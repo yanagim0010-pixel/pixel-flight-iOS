@@ -939,7 +939,7 @@ gl.useProgram(rprog);gl.uniform3fv(RU.uFog,FOG);gl.useProgram(prog);
 // ===== 曳光弾・マズルフラッシュ用：なめらかな加算発光リボン =====
 const TFS=`precision highp float;varying vec2 vQ;varying vec3 vW;varying vec3 vC;uniform vec3 uCam;uniform float uFD;uniform float uOp;
 void main(){float e=1.-vQ.y*vQ.y;float a=vQ.x*e*e;if(a<=.003)discard;float d=length(uCam-vW);float f=exp(-d*d*uFD*.6);gl_FragColor=vec4(vC*a*f,a*f*uOp);}`;
-const tprog=mkProg(RVS,TFS,['aP','aQ','aC']);const RAILS=[],GPAL={blue:[[.2,.5,1],[.6,.85,1]],red:[[1,.12,.08],[1,.5,.38]],pink:[[1,.28,.68],[1,.72,.9]],rail:[[1,.72,.08],[1,.9,.42]]};const GSK=()=>{const s=typeof skEq==='function'&&skEq('gun');if(s&&s.gc==='rail'&&typeof G!=='undefined'&&G.mode==='duel'&&G.state!=='title')return '';return s?s.gc:'';}; // VS ACE ではレールガン不可const TU={};['uVP','uCam','uFD','uOp'].forEach(n=>TU[n]=gl.getUniformLocation(tprog,n));
+const tprog=mkProg(RVS,TFS,['aP','aQ','aC']);const RAILS=[],GPAL={blue:[[.2,.5,1],[.6,.85,1]],red:[[1,.12,.08],[1,.5,.38]],pink:[[1,.28,.68],[1,.72,.9]],rail:[[1,.72,.08],[1,.9,.42]]};const GSK=()=>{const s=typeof skEq==='function'&&skEq('gun');if(s&&s.gc==='rail'&&typeof G!=='undefined'&&G.mode==='duel'&&G.state!=='title')return '';return s?s.gc:'';};const TU={};['uVP','uCam','uFD','uOp'].forEach(n=>TU[n]=gl.getUniformLocation(tprog,n));
 const TBF=new Float32Array(120000),TBC=new Float32Array(60000),TDB=gl.createBuffer();let TO=0,TC_=0,TT=0;const MF=[]; // TT=0:加算発光 / 1:不透明の芯
 const RB=new Float32Array(160000*8),RDB=gl.createBuffer(),TL=1.6;let TRAILS=[];
 const TWC=[.96,.98,1],hueC=h=>{h=((h%1)+1)%1*6;const x=1-Math.abs(h%2-1),c=h<1?[1,x,0]:h<2?[x,1,0]:h<3?[0,1,x]:h<4?[0,x,1]:h<5?[x,0,1]:[1,0,x];return c.map(v=>.35+.65*v);};
