@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -3972,11 +3972,11 @@ function fcarrierM(nw){const m=new MB(),hl=[.45,.47,.51],hd=[.36,.38,.42],dk=[.2
  prism(m,[[24,12,10],[24,12,-112],[31,12,-112],[43,12,-80],[41,12,-20]],[0,2,0],deck,0,hd);
  m.mir(sd=>{for(const z of[-60,0,60])m.box((sd>0?25.4:-30.4),9.5,z,.8,4,26,dk);}); // 格納庫の開口部
  // 甲板マーキング
- obox(m,[24,13.06,-45],norm([-.22,0,1]),UP,140,.06,1.1,yl,.35);for(let k=0;k<12;k++){const t=k/11,x=36-22*t,z=-108+128*t;obox(m,[x+9,13.06,z-2],norm([-.22,0,1]),UP,5,.06,.6,wh,.3);obox(m,[x-9,13.06,z+2],norm([-.22,0,1]),UP,5,.06,.6,wh,.3);}
- for(let k=0;k<4;k++){const z=-96+k*7;obox(m,[25,13.08,z],norm([1,0,.22]),UP,28,.08,.25,[.75,.75,.72]);} // 着艦ワイヤー
- for(const x of[-10,8]){m.box(x,13.05,25,.5,.06,150,[.08,.08,.09]);m.box(x,13.06,25,1.6,.04,150,[.3,.3,.32]);} // カタパルト溝
+ obox(m,[24,13.12,-45],norm([-.22,0,1]),UP,140,.06,1.1,yl,.35);for(let k=0;k<12;k++){const t=k/11,x=36-22*t,z=-108+128*t;obox(m,[x+9,13.12,z-2],norm([-.22,0,1]),UP,5,.06,.6,wh,.3);obox(m,[x-9,13.12,z+2],norm([-.22,0,1]),UP,5,.06,.6,wh,.3);}
+ for(let k=0;k<4;k++){const z=-96+k*7;obox(m,[25,13.22,z],norm([1,0,.22]),UP,28,.08,.25,[.75,.75,.72]);} // 着艦ワイヤー
+ for(const x of[-10,8]){m.box(x,13.17,25,.5,.06,150,[.08,.08,.09]);m.box(x,13.04,25,1.6,.06,150,[.3,.3,.32]);} // カタパルト溝
  m.box(-10,13.1,-55,1.4,.3,2,yl,.4);m.box(8,13.1,-40,1.4,.3,2,yl,.4);
- for(let z=-100;z<=110;z+=14)m.box(-29.6,13.06,z,.3,.06,6,wh,.4);m.box(-2,13.05,10,.3,.05,190,wh,.25);
+ for(let z=-100;z<=110;z+=14)m.box(-29.6,13.1,z,.3,.06,6,wh,.4);m.box(-2,13.1,10,.3,.06,190,wh,.25);
  // ジェット・ブラスト・ディフレクター（射出位置の後ろで立ち上がる板）
  obox(m,[-10,15.8,-67],[1,0,0],norm([0,.85,-.5]),13,6,.5,[.38,.4,.44]);obox(m,[8,15.8,-52],[1,0,0],norm([0,.85,-.5]),13,6,.5,[.38,.4,.44]);
  // 舷側エレベーター
@@ -3998,7 +3998,7 @@ function akagiM(){const m=new MB(),hl=[.4,.42,.45],hd=[.32,.34,.37],dk=[.17,.18,
  loft(m,[[-108,13,8,1],[-96,19,9,0],[-60,22,9.5,0],[0,22.5,9.5,0],[50,21,9.5,0],[84,16,9.4,0],[104,9,9.2,0],[118,3,9,-.5],[124,.4,8.6,-1]],14,hl,(i,k)=>{const a=Math.PI*2*k/14+Math.PI/14;return Math.sin(a)<-.38?rd:Math.sin(a)<-.12?[.24,.25,.28]:k%2&&i>0&&i<7?hd:hl;});
  m.box(0,3,-108.3,26,12,.6,hd);
  // 格納庫の舷側（上下2段の格納庫・丸窓の列）
- m.box(0,10.5,-6,43,5,184,hd);for(const sd of[1,-1])for(let z=-88;z<=82;z+=6){m.box(sd*21.6,10.6,z,.2,.7,1.4,bk);m.box(sd*21.6,8.4,z+3,.2,.5,.9,bk);}
+ m.box(0,10.3,-6,43,4.6,184,hd);for(const sd of[1,-1])for(let z=-88;z<=82;z+=6){m.box(sd*21.6,10.6,z,.2,.7,1.4,bk);m.box(sd*21.6,8.4,z+3,.2,.5,.9,bk);}
  // 飛行甲板（全長に近い木甲板。艦首・艦尾は船体から張り出す）
  m.box(0,12.6,0,31,.8,228,wd);for(let x=-14;x<=14;x+=2)m.box(x,13.06,0,.18,.08,226,wd2);
  for(const sd of[1,-1])m.box(sd*15.3,13.22,0,.4,.08,226,wh);for(let z=-108;z<=104;z+=8)m.box(0,13.22,z,.35,.08,4,wh,.15); // 縁と中心線
