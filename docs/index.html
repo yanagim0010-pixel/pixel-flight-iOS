@@ -194,7 +194,7 @@ body.mmode #mmDock{display:flex;position:fixed;z-index:13;left:50%;transform:tra
 .stp{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #2c4d7a;padding-bottom:5px;margin-bottom:6px}
 .stp span{font-size:11px;font-weight:900;letter-spacing:3px;color:#9bd}.stp b{font-size:28px;color:#ffd23f;text-shadow:2px 2px 0 #000;letter-spacing:1px}.stp em{font-style:normal;color:#5f5;font-weight:900;font-size:14px;animation:obbl 1s steps(2) infinite}
 .stg{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}
-.sti{display:grid;grid-template-columns:76px 1fr 46px;align-items:center;gap:6px;font-size:11px;padding:1px 2px}
+.sti>b{display:none}.sti{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:6px;font-size:11px;padding:1px 2px}
 .sti span{display:flex;align-items:center;gap:4px;color:#bcd;font-weight:700;white-space:nowrap}.sti b{text-align:right;color:#fff;font-size:11px}
 .sti i{display:flex;gap:2px;height:8px}.sti i s{flex:1;background:#1a2442;border:1px solid #2c3d66}.sti i s.on{background:linear-gradient(#7ff,#1aa8d8);border-color:#000}.sti i s.nx{background:#3f3;animation:obbl .8s steps(2) infinite;border-color:#000}
 .sti.hl{background:rgba(255,210,63,.12);outline:1px solid #ffd23f}
@@ -220,14 +220,14 @@ body.mmode #mmDock{display:flex;position:fixed;z-index:13;left:50%;transform:tra
 .unm i{display:flex;gap:3px;margin-top:4px;height:8px;width:120px}.unm i s{flex:1;background:#0c1428;border:1px solid #2c3d66}.unm i s.on{background:#ffd23f;border-color:#000}
 .ulv{font-size:13px;font-weight:900;color:#9bd}.ulv b{font-size:34px;color:#ffd23f;text-shadow:2px 2px 0 #000;margin:0 2px}
 .ucmp{display:grid;grid-template-columns:1fr 26px 1fr;align-items:stretch;gap:4px;margin:12px 0 10px}
-.uc{border:2px solid #2c4d7a;background:rgba(8,16,36,.85);padding:8px;font-size:12px}.uc span{display:block;font-size:10px;font-weight:900;letter-spacing:2px;color:#9bd}.uc b{display:block;color:#fff;font-size:13px;margin:2px 0}.uc p{margin:0;color:#bcd;font-size:11px;line-height:1.45}
+.uc{border:2px solid #2c4d7a;background:rgba(8,16,36,.85);padding:8px;font-size:12px;height:84px;overflow:hidden;min-width:0}.uc span{display:block;font-size:10px;font-weight:900;letter-spacing:2px;color:#9bd}.uc b{display:block;color:#fff;font-size:13px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uc p{margin:0;color:#bcd;font-size:12px;line-height:1.4}
 .uc.b{border-color:#5f5;background:rgba(20,50,20,.7)}.uc.b span{color:#7f7}.uc.b b{color:#bfb}.uc.mx{border-color:#ffd23f;background:rgba(60,45,5,.7)}
 .uar{display:flex;align-items:center;justify-content:center;color:#ffd23f;font-size:20px;animation:upBob 1s ease-in-out infinite}
 .ucost{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.45);border:2px solid #4a5a7a;padding:8px 10px;margin-bottom:12px;position:relative}
 .ucost div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.ucost span{font-size:11px;color:#9ab}.ucost b{font-size:17px;color:#fff}.ucost b.ng{color:#ff6b88}
 .ucost em{grid-column:1/3;font-style:normal;text-align:center;color:#ff8aa0;font-size:12px;font-weight:900}
 .ubt{display:grid;gap:10px}.ubt .gbig{width:100%}
-.ugr{margin:10px 0 2px}.ugh{font-size:12px;font-weight:900;color:#ffd23f;letter-spacing:1px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ugh small{font-size:10px;color:#9ab;font-weight:400;letter-spacing:0}.ugs{display:flex;gap:6px;margin-top:6px;overflow-x:auto;padding:8px 2px 4px}.ugc{flex:1 1 0;min-width:58px;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 3px 6px;background:#0d1730;border:2px solid #2c3d66;color:#cde;font-family:inherit;cursor:pointer;box-shadow:2px 2px 0 #000}.ugc b{font-size:11px;color:#9bd}.ugc small{font-size:9px;line-height:1.15;text-align:center;color:#abc;min-height:2.3em;word-break:break-all}.ugc.on{background:linear-gradient(180deg,#3a2a06,#1a1404);border-color:#ffd23f;box-shadow:0 0 0 2px #000,0 0 14px rgba(255,210,63,.55)}.ugc.on b{color:#ffd23f}.ugc.on small{color:#ffe9a8}.ugc em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;font-weight:900;background:#ffd23f;color:#111;padding:1px 5px;border:2px solid #000;white-space:nowrap}.ugc.lock{opacity:.55;filter:grayscale(.8)}.ugc.lock i{position:absolute;top:4px;right:4px;font-style:normal;font-size:11px}.ugc.nope{animation:ugNo .3s}@keyframes ugNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}#upGo.hint{animation:ugHint .6s 2}@keyframes ugHint{50%{filter:brightness(1.5);transform:scale(1.03)}}.upt{position:relative}.upt .eqd{position:absolute;top:2px;left:2px;text-decoration:none;font-size:8px;font-weight:900;background:#ffd23f;color:#111;padding:0 3px;border:1px solid #000;z-index:1}.ueq2{margin-top:12px;border-top:1px dashed #2c3d66;padding-top:8px}.ueq2 span{font-size:11px;font-weight:900;color:#9bd}.ueq2 small{display:block;font-size:10px;color:#789;margin-top:4px}
+.ugr{margin:10px 0 2px}.ucn{font-style:normal;font-size:.75em;opacity:.8;margin-left:8px}.ung{text-align:center;color:#ff8aa0;font-size:12px;font-weight:900;margin:-4px 0 8px}.ugh{font-size:12px;font-weight:900;color:#ffd23f;letter-spacing:1px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ugh small{font-size:10px;color:#9ab;font-weight:400;letter-spacing:0}.ugs{display:flex;gap:6px;margin-top:6px;overflow-x:auto;padding:8px 2px 4px}.ugc{flex:1 1 0;min-width:58px;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 3px 6px;background:#0d1730;border:2px solid #2c3d66;color:#cde;font-family:inherit;cursor:pointer;box-shadow:2px 2px 0 #000}.ugc b{font-size:11px;color:#9bd}.ugc small{font-size:9px;line-height:1.15;text-align:center;color:#abc;min-height:2.3em;word-break:break-all}.ugc.on{background:linear-gradient(180deg,#3a2a06,#1a1404);border-color:#ffd23f;box-shadow:0 0 0 2px #000,0 0 14px rgba(255,210,63,.55)}.ugc.on b{color:#ffd23f}.ugc.on small{color:#ffe9a8}.ugc em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;font-weight:900;background:#ffd23f;color:#111;padding:1px 5px;border:2px solid #000;white-space:nowrap}.ugc.lock{opacity:.55;filter:grayscale(.8)}.ugc.lock i{position:absolute;top:4px;right:4px;font-style:normal;font-size:11px}.ugc.nope{animation:ugNo .3s}@keyframes ugNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}#upGo.hint{animation:ugHint .6s 2}@keyframes ugHint{50%{filter:brightness(1.5);transform:scale(1.03)}}.upt{position:relative}.upt .eqd{position:absolute;top:2px;left:2px;text-decoration:none;font-size:8px;font-weight:900;background:#ffd23f;color:#111;padding:0 3px;border:1px solid #000;z-index:1}.ueq2{margin-top:12px;border-top:1px dashed #2c3d66;padding-top:8px}.ueq2 span{font-size:11px;font-weight:900;color:#9bd}.ueq2 small{display:block;font-size:10px;color:#789;margin-top:4px}
 #upS.lvup .usb::before{content:'LEVEL UP!';position:absolute;left:0;right:0;margin-top:-6px;text-align:center;font-size:34px;font-weight:900;color:#ffd23f;letter-spacing:4px;text-shadow:3px 3px 0 #000,0 0 20px #ff0;animation:lvUp 1.2s ease-out forwards;pointer-events:none;z-index:3}
 #upS.lvup .ulv b{animation:lvNum .6s ease-out}
 @keyframes lvUp{0%{transform:scale(2.2);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
@@ -249,13 +249,13 @@ body.mmode #advWrap .gcm{order:4;min-height:44px;padding-top:4px!important;paddi
 #gch{position:fixed;inset:0;z-index:30;display:none;background:radial-gradient(ellipse at 50% 0%,#3a1a5a 0%,#10142e 45%,#05070f 100%);color:#dff;font-family:"Courier New",monospace}
 #gch.show{display:block}
 #gch .gchB{position:absolute;inset:0;overflow:auto;padding:calc(66px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;max-width:640px;margin:0 auto}
-.gbn{position:relative;height:200px;border:3px solid #000;box-shadow:0 0 0 2px #ffd23f,5px 5px 0 2px #000;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#ffcf5a 0%,#ff5f8f 25%,#5a2aa8 55%,#140a30 85%)}
-.gbn::before{content:'';position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 8deg,transparent 8deg 22deg);animation:gRot 18s linear infinite}
+.gbn{position:relative;height:clamp(200px,40vh,340px);border:3px solid #000;box-shadow:0 0 0 2px #ffd23f,5px 5px 0 2px #000;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#ffcf5a 0%,#ff5f8f 25%,#5a2aa8 55%,#140a30 85%)}
+.dk-hint{display:none!important}.gbn::before{content:none}
 @keyframes gRot{to{transform:rotate(360deg)}}
 .gbnA{position:absolute;inset:0}.gbp{position:absolute;image-rendering:pixelated;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.45))}
 .gbp.p0{width:62%;right:-4%;top:14%;animation:gFl 3s ease-in-out infinite}.gbp.p1{width:40%;right:44%;top:-4%;opacity:.9;animation:gFl 3.6s ease-in-out infinite .4s}.gbp.p2{width:36%;right:48%;bottom:-6%;opacity:.85;animation:gFl 3.2s ease-in-out infinite .8s}
 @keyframes gFl{50%{transform:translateY(-8px)}}
-.gbnT{position:absolute;left:12px;top:12px;text-shadow:3px 3px 0 #000}.gbnT small{display:inline-block;background:#ff3d6e;color:#fff;font-weight:900;padding:2px 8px;border:2px solid #000;font-size:11px;letter-spacing:2px}
+.gbnT{position:absolute;left:12px;top:12px;text-shadow:3px 3px 0 #000}.gbnT small{text-shadow:none;display:inline-block;background:#ff3d6e;color:#fff;font-weight:900;padding:2px 8px;border:2px solid #000;font-size:11px;letter-spacing:2px}
 .gbnT b{display:block;font-size:30px;font-weight:900;color:#fff;letter-spacing:2px;margin-top:6px}.gbnT span{display:block;font-size:12px;color:#ffe9a0;font-weight:900}
 .gbnR{position:absolute;left:12px;bottom:10px;display:flex;gap:6px}.gbnR span{background:rgba(0,0,0,.65);border:1px solid #000;padding:2px 6px;font-size:11px;font-weight:900}
 .gbn .shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);background-size:260% 100%;animation:gbShine 3.4s linear infinite}
@@ -267,7 +267,7 @@ body.mmode #advWrap .gcm{order:4;min-height:44px;padding-top:4px!important;paddi
 .gpull.g1{background:linear-gradient(180deg,#4a8cff,#1d4fc0)}
 .gpull.g10{background:linear-gradient(180deg,#ffcf3a,#ff7a1a 55%,#e0245e);animation:gbPulse 1.6s ease-in-out infinite}
 .gpull.g10::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 45%,transparent 60%);background-size:250% 100%;animation:gbShine 2.2s linear infinite;pointer-events:none}
-.gpull em{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:10px;font-weight:900;background:#fff;color:#e0245e;padding:2px 8px;border:2px solid #000}
+.gpull em{text-shadow:none;position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:10px;font-weight:900;background:#fff;color:#e0245e;padding:2px 8px;border:2px solid #000}
 .gpull:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}.gpull.ng{animation:gNg .3s}@keyframes gNg{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .gpull.sm{min-height:60px}.gpull.sm b{font-size:16px}
 .gmr{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
@@ -691,7 +691,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v16.9</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.0</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -757,8 +757,8 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <li>🚀 目標を破壊したら<b>離脱まで</b>が任務。新しく出る緑の矢印に沿って盆地を抜け、海岸の離脱ポイント（緑の光の柱）へ。高度を上げると敵ミサイルも飛んでくる。迎撃機をかわしながら低く逃げるか、応戦して全滅させよ</li><li>⚠ 基地を破壊すると警報が鳴り、<b>迎撃機が次々と発進</b>する。離脱ポイントは<b>東の海岸線</b>。画面の緑の印を目指すか、迎撃機を全滅させれば任務完了。空母へ帰還せよ</li><li>このミッションでは EXオービターは使えない。ブーストは常にソニックムーブ。最高難易度だ</li></ul>
 <p class="bf-rw">報酬：初回クリア <b>4000 CR</b>／2回目以降 1000 CR＋残り時間ボーナス</p>
 <div class="bf-b"><button id="bfGo">▶ 出撃</button><button id="bfRe">↻ ルートを再生</button><button id="bfBk">◀ 戻る</button></div></div></div>
-<div id="mpk" class="pk"><div class="pkb srk"><div class="pkh">SORTIE</div><div class="pks">マップとモードを選んで出撃</div><div class="sec">① MAP</div><div id="mpkT" class="pkt"></div><div id="mpkL" class="pkl"></div><div class="sec">② MODE</div><div class="modes"><div class="mode"><button id="go">ノーマルプレイ</button><small id="goSub">ウェーブ制・ボスあり</small></div><div class="mode" id="sdWrap"><button id="sdb">☠ サドンデス</button><small>敵が途切れず出続ける</small></div></div><button id="frb">✈ フリー飛行<small>敵なし・好きなだけ景色を楽しむ</small></button><button id="lnb">▶ 出撃！</button><button class="pkx" id="mpkX">戻る</button></div></div>
-<div id="msk" class="pk"><div class="pkb"><div class="pkh">MISSION</div><div class="pks">特別な作戦に出撃</div><div class="pkl"><button id="advb" class="pkc"><b>🏔 アドベンチャー<span class="dif">高難易度</span></b><small>MISSION 01 CANYON RUN<br>谷を低空で抜けて敵基地を叩け</small></button><button id="dlb" class="pkc"><b>⚔ VS ACE<span class="dif">高難易度</span></b><small>ACE DUEL<br>無強化・ミサイル6発で敵エースと一騎打ち</small></button><div id="fortWrap"><button id="ftb" class="pkc"><b>🏰 要塞攻略</b><small>AIR FORTRESS ASSAULT<br>巨大空中要塞のエンジン4基とコアを破壊せよ</small></button></div><button id="nvb" class="pkc" style="background:linear-gradient(135deg,#0e4a6e,#0a1a33 70%);border-color:#2d7fa8"><b>⚓ 大規模海戦<span class="dif dif2">超高難易度</span></b><small>NAVAL BATTLE</small></button></div><button class="pkx" id="mskX">閉じる</button></div></div>
+<div id="mpk" class="pk"><div class="pkb srk"><div class="pkh">SORTIE</div><div class="sec">① MAP</div><div id="mpkT" class="pkt"></div><div id="mpkL" class="pkl"></div><div class="sec">② MODE</div><div class="modes"><div class="mode"><button id="go">ノーマルプレイ</button><small id="goSub">ウェーブ制・ボスあり</small></div><div class="mode" id="sdWrap"><button id="sdb">☠ サドンデス</button><small>敵が途切れず出続ける</small></div></div><button id="frb">✈ フリー飛行</button><button id="lnb">▶ 出撃！</button><button class="pkx" id="mpkX">戻る</button></div></div>
+<div id="msk" class="pk"><div class="pkb"><div class="pkh">MISSION</div><div class="pkl"><button id="advb" class="pkc"><b>🏔 アドベンチャー<span class="dif">高難易度</span></b><small>MISSION 01 CANYON RUN<br>谷を低空で抜けて敵基地を叩け</small></button><button id="dlb" class="pkc"><b>⚔ VS ACE<span class="dif">高難易度</span></b><small>ACE DUEL<br>無強化・ミサイル6発で敵エースと一騎打ち</small></button><div id="fortWrap"><button id="ftb" class="pkc"><b>🏰 要塞攻略</b><small>AIR FORTRESS ASSAULT<br>巨大空中要塞のエンジン4基とコアを破壊せよ</small></button></div><button id="nvb" class="pkc" style="background:linear-gradient(135deg,#0e4a6e,#0a1a33 70%);border-color:#2d7fa8"><b>⚓ 大規模海戦<span class="dif dif2">超高難易度</span></b><small>NAVAL BATTLE</small></button></div><button class="pkx" id="mskX">閉じる</button></div></div>
 <div id="nvk" class="pk"><div class="pkb"><div class="pkh">⚓ 大規模海戦</div><div class="pks">出撃する機体を選択 ― 選んだ機体で所属陣営が決まる<br>遊撃フェーズ×2（索敵→攻撃→撤退）→ 艦隊決戦　／　勝利：敵艦隊の全滅　敗北：旗艦（空母）撃沈・自機撃墜<br><span style="color:#ffd23f">ミサイル自動2連・魚雷 [G]・ワープ/覚醒/オービター/レーザー封印・自然回復なし</span></div><div id="nvL" class="pkl"></div><div id="nvSk" style="margin:8px 0 4px"></div><button id="nvGo" class="pkc" style="align-items:center;background:#123a52;border-color:#5ef0ff;margin-top:6px"><b>▶ 出撃</b></button><button class="pkx" id="nvX">戻る</button></div></div>
 <div id="dkConf"><div class="dkc"><div class="dkc-h" id="dkcH">UPGRADE CONFIRM</div><div id="dkcB"></div><div class="dkc-b"><button id="dkcNo">キャンセル</button><button id="dkcOk">強化する</button></div></div></div>
 <script>
@@ -2014,21 +2014,21 @@ const CFG={
 // ===== 進化（周回で貯めたクレジットで強化。全部同時に有効） =====
 const UPG=[
  {id:'frame',name:tr('機体フレーム'),tag:tr('基本性能'),lv:['STRIKE BLUE','CRIMSON FANG','OBSIDIAN'],cost:[500,1500,4000],
-  d:[tr('巡航速度+10%。機体が青に、撃破時の爆発が青い炎に'),tr('巡航速度+20%。真紅の機体、爆発がひと回り大きく赤く'),tr('巡航速度+30%。漆黒の機体、黒紫の大爆発＋衝撃波リング')]},
+  d:[JX('速度+10%・青い機体','Speed +10% · blue'),JX('速度+20%・真紅の機体','Speed +20% · crimson'),JX('速度+30%・漆黒の機体','Speed +30% · obsidian')]},
  {id:'boost',name:tr('アフターバーナー'),tag:tr('ブースト'),lv:['AB-II','AB-III','HYPER AB'],cost:[400,1200,3200],
-  d:[tr('持続+25%・最高速+8%'),tr('持続+60%・最高速+16%'),tr('持続+130%・最高速+28%・点火時にソニックブーム')]},
+  d:[JX('ブーストが長持ち','Longer boost'),JX('ブーストがさらに長持ち','Even longer boost'),JX('最長ブースト＋ソニックブーム','Max boost + sonic boom')]},
  {id:'fcs',name:tr('FCS 射撃管制'),tag:tr('ロックオン'),lv:['FCS-2','FCS-3','FCS-X'],cost:[400,1200,3200],
-  d:[tr('ロック時間 0.55→0.42秒'),tr('ロック時間 0.30秒'),tr('ロック時間 0.18秒・ロック範囲拡大')]},
+  d:[JX('ロックが速い','Faster lock'),JX('ロックがさらに速い','Even faster lock'),JX('最速ロック・範囲拡大','Fastest lock · wider')]},
  {id:'msl',name:tr('ミサイル'),tag:tr('ミサイル系'),lv:[tr('ツインミサイル'),tr('トライミサイル'),tr('ライトニングレーザー'),tr('スウォームミサイル')],cost:[600,1800,12000,22000],
-  d:[tr('常に2発同時発射。ロックした敵へ振り分け、1機なら2発とも集中。射程+15%'),tr('常に3発同時発射。ロックした敵へ振り分け、1機なら3発とも集中。射程+30%'),tr('光速ビーム。最大3機ロック（弾数を1使う）。ロックが少ないほどビームが束ねられ強力に（3機:1本ずつ／2機:1.5倍×2本／1機:3倍の極太1本）。ほぼ回避不能。射程+45%'),tr('3発を機体の後方へ射出。鋭く5〜6回、不規則に折れ曲がりながら、それぞれ別の敵へ。ロック中の敵を優先し、標的が先に落ちたら次の敵へ向かう。射程+60%')]},
+  d:[JX('2発同時に撃つ','Fires 2 at once'),JX('3発同時に撃つ','Fires 3 at once'),JX('必中ビーム。狙いを絞るほど強い','Beam that never misses'),JX('3発が別々の敵を追う','3 missiles, 3 targets')]},
  {id:'gun',name:tr('スマートガン'),tag:tr('機銃'),lv:['SG-1','SG-2','SG-3'],cost:[500,1500,4000],
-  d:[tr('照準補正：照準のごく近くの敵へ狙いを合わせる（偏差射撃）'),tr('照準補正の範囲・偏差精度アップ・連射+30%'),tr('照準補正最大（偏差ほぼ正確）・連射+70%・熱がたまりにくい')]},
+  d:[JX('弾が敵に吸い寄せられる','Bullets bend to targets'),JX('補正アップ・連射アップ','Better aim · faster fire'),JX('補正最大・連射最大','Best aim · fastest fire')]},
  {id:'warp',name:tr('ブリンクドライブ'),tag:tr('ワープ'),lv:['BLINK','BLINK+'],cost:[2000,4500],
-  d:[tr('G／WARPボタンで前方へ瞬間移動。追ってくる敵ミサイルを振り切る（再使用9秒）'),tr('ワープ距離+20%・再使用5秒')]},
+  d:[JX('前方へ瞬間移動','Teleport forward'),JX('距離アップ・すぐ使える','Farther · shorter cooldown')]},
  {id:'flare',name:tr('フレア'),tag:tr('フレア'),lv:['FLARE-II','AUTO FLARE'],cost:[2500,7000],
-  d:[tr('再使用時間 4秒 → 2.6秒'),tr('再使用2.6秒＋ミサイルが間近（約150m）まで迫ると自動でフレアを撒く')]},
+  d:[JX('フレアが早く使える','Faster flare'),JX('ミサイル接近で自動フレア','Auto flare')]},
  {id:'od',name:tr('オーバードライブ'),tag:tr('覚醒'),lv:['OVERDRIVE','OVERDRIVE MAX'],cost:[6000,14000],
-  d:[tr('撃破でゲージが溜まり、H／ODボタンで8秒間覚醒：ミサイル無限・オーバーヒートなし・連射1.5倍・即ロック'),tr('覚醒12秒・ゲージが1.4倍溜まりやすい')]}];
+  d:[JX('撃墜でたまる。8秒間パワーアップ','Charge by kills · 8s power-up'),JX('12秒に延長・たまりやすい','12s · charges faster')]}];
 let UL={};try{UL=JSON.parse(STORE.get('pixsky_up')||'{}')||{};}catch(e){UL={};}UPG.forEach(u=>{UL[u.id]=clamp(UL[u.id]|0,0,u.cost.length);});
 let UO=null;try{UO=JSON.parse(STORE.get('pixsky_own')||'null');}catch(e){UO=null;}UO=UO||{};UPG.forEach(u=>{UO[u.id]=clamp(Math.max(UO[u.id]|0,UL[u.id]),0,u.cost.length);}); // 購入済みの段階（UL は装備中の段階）
 let EXON=STORE.get('pixsky_ex')!=='0';
@@ -3959,7 +3959,7 @@ $('msk').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // 提供割合（確率表示）
 function oddsOpen(){const pct=x=>(Math.round(x*1000)/1000)+'%',rows=[];
  const tw=SKR[5].w+SKR[4].w+SKR[3].w;
- let h='<div class="ds" style="text-align:left;font-size:12px">'+JX('1回ごとの提供割合です。10連の10回目は、それまでに★4以上が出ていない場合のみ ★4以上確定（★5 16%・★4 84%）。被りはクレジットに変換。','Rates per pull. On a ×10 pull, the 10th pull is guaranteed ★4+ only if no ★4+ appeared before it (★5 16% / ★4 84%). Duplicates convert to credits.')+'</div><div style="max-height:46vh;overflow:auto"><table class="odt">';
+ let h='<div class="ds" style="text-align:left;font-size:12px">'+JX('1回ごとの提供割合です。10連の10回目は、それまでに★4以上が出ていない場合のみ ★4以上確定（★5 16%・★4 84%）。被りはクレジットに変換。スキンは見た目のみ（レールガンを除く）。','Rates per pull. On a ×10 pull, the 10th pull is guaranteed ★4+ only if no ★4+ appeared before it (★5 16% / ★4 84%). Duplicates convert to credits. Skins are cosmetic (except the railgun).')+'</div><div style="max-height:46vh;overflow:auto"><table class="odt">';
  for(const r of[5,4,3]){const pool=SKINS.filter(s=>s.r===r),rp=SKR[r].w/tw*100;h+='<tr class="h"><td>'+'★'.repeat(r)+' ('+pool.length+')</td><td>'+pct(rp)+'</td></tr>';for(const s of pool)h+='<tr><td>'+s.n+'</td><td>'+pct(rp/pool.length)+'</td></tr>';}
  h+='</table></div><div class="ds" style="font-size:11px;color:#9ab">'+JX('天井：ガチャを '+PITY+' 回引くごとに、好きな★5を1つ選んで交換できます。','Pity: every '+PITY+' pulls, you can exchange for any ★5 of your choice.')+'</div>';
  askBox(JX('提供割合','DROP RATES'),h,'OK',()=>{});$('dkcNo').style.display='none';}
@@ -4660,12 +4660,11 @@ function gchRender(){$('gchCr').textContent=CR.toLocaleString()+' CR';$('gchX').
  if(!isFull()){h='<div class="glk">'+pxImg('gacha',64)+'<b>'+JX('ガチャは製品版で遊べます','The gacha is part of the full version')+'</b><button class="gbig gold" id="gGoFull"><span>'+JX('製品版について','FULL VERSION')+'</span></button></div>';}
  else if(!gachaOpen()){const fl=UPG.find(u=>u.id==='frame').lv.length;h='<div class="glk">'+pxImg('gacha',64)+'<b>'+JX('「基本性能」を Lv'+fl+'（MAX）まで強化すると解放','Upgrade FRAME to Lv'+fl+' (MAX) to unlock')+'</b><small>'+JX('現在 Lv','Now Lv')+(UO.frame||0)+' / '+fl+'</small><button class="gbig gold" id="gGoFrame"><span>'+JX('ハンガーへ','TO HANGAR')+'</span></button></div>';}
  else{const p5=SKINS.filter(s=>s.r===5),pick=p5.filter(s=>s.k==='body').slice(0,3),pc=SKD.pc||0,pok=pc>=PITY;
-  h='<div class="gbn"><div class="gbnA">'+pick.map((s,i)=>{const t=skThumb(s);return t?'<img class="gbp p'+i+'" src="'+t+'">':'';}).join('')+'</div><div class="gbnT"><small>PICK UP</small><b>SKY GALLERY</b><span>'+JX('★5 機体・エフェクト','★5 aircraft & effects')+'</span></div><div class="gbnR"><span style="color:'+SKR[5].c+'">★5 '+SKR[5].w+'%</span><span style="color:'+SKR[4].c+'">★4 '+SKR[4].w+'%</span><span style="color:'+SKR[3].c+'">★3 '+SKR[3].w+'%</span></div><i class="shine"></i></div>'
+  h='<div class="gbn"><div class="gbnA">'+pick.map((s,i)=>{const t=skThumb(s);return t?'<img class="gbp p'+i+'" src="'+t+'">':'';}).join('')+'</div><div class="gbnT"><small>PICK UP</small><b>SKY GALLERY</b><span>'+JX('★5 機体・エフェクト','★5 aircraft & effects')+'</span></div><i class="shine"></i></div>'
    +'<div class="gpt"><span>'+JX('天井','PITY')+'</span><div class="pbar"><i style="width:'+Math.min(100,pc/PITY*100)+'%"></i></div><b>'+Math.min(pc,PITY)+'/'+PITY+'</b>'+(pok?'<button class="gmini hot" id="pityX">'+JX('★5 交換','★5 EXCHANGE')+'</button>':'')+'</div>'
    +'<div class="gpl"><button class="gpull g1" data-n="1"><b>'+JX('1回','×1')+'</b><span><i>C</i>'+GC1.toLocaleString()+'</span></button><button class="gpull g10" data-n="10"><em>'+JX('★4以上 1つ確定','★4+ GUARANTEED')+'</em><b>'+JX('10連','×10')+'</b><span><i>C</i>'+GC10.toLocaleString()+'</span></button></div>'
    +'<div class="gmr"><button class="gmini" id="gOdds">📊 '+JX('提供割合','RATES')+'</button><button class="gmini" id="gToSkin">'+pxImg('skin',14)+' '+JX('スキン変更','SKINS')+'</button>'+(PAYWALL?'<button class="gmini buy" id="gBuyCr">💎 '+GC10.toLocaleString()+' CR '+priceOf(IAP.cr10)+'</button>':'')+'</div>'
-   +'<div class="gls"><div class="glh">★5 LINEUP</div>'+p5.map(s=>'<div class="gp">'+skVis(s)+'<div><b>'+s.n+'</b><small>'+skKind(s.k)+(s.d?' ・ '+s.d:'')+'</small></div></div>').join('')+'</div>'
-   +'<div class="sub">'+JX('被りはクレジットに変換：★3 ','Duplicates convert: ★3 ')+SKR[3].dup+' / ★4 '+SKR[4].dup+' / ★5 '+SKR[5].dup+' CR'+JX('。スキンは見た目のみで性能は変わりません',' — skins are cosmetic only')+'</div>';}
+   ;}
  B.innerHTML=h;
  B.querySelectorAll('.gpull').forEach(b=>b.onclick=()=>{initAudio();gPull(+b.dataset.n);});
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};on('gOdds',oddsOpen);on('gBuyCr',buyCredits);on('pityX',()=>{initAudio();pityOpen();});on('gGoFull',()=>pwOpen('SKY GALLERY'));
@@ -5083,7 +5082,7 @@ function renderHangar(){if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin
  else{h='<div id="stW">'+statHTML(null)+'</div><div class="upg">'+UPG.map(u=>{const o=UO[u.id]|0,mx=u.cost.length,full=o>=mx,ok=!DBG&&!full&&CR>=u.cost[o];
    const ul=UL[u.id]|0;return '<button class="upt'+(ok?' can':'')+(full?' max':'')+'" data-u="'+u.id+'">'+(o&&ul<o?'<u class="eqd">'+JX('使用','USE')+' Lv'+ul+'</u>':'')+pxImg(u.id,34,ul)+'<b>'+u.tag+'</b><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<o?'on':'')+'"></s>').join('')+'</i>'+(full?'<em class="mx">MAX</em>':ok?'<em class="ok">'+JX('強化可','UP!')+'</em>':'<small>'+u.cost[o].toLocaleString()+' CR</small>')+'</button>';}).join('')
    +'<button class="upt ex'+(exUnlocked()?'':' lk')+'" data-u="ex">'+pxImg('ex',34)+'<b>EX</b><i><s class="'+(EXON?'on':'')+'"></s></i>'+(exUnlocked()?'<small>'+(EXON?'ON':'OFF')+'</small>':'<small>🔒 '+UPG.filter(u=>UO[u.id]>=u.cost.length).length+'/'+UPG.length+'</small>')+'</button></div>'
-   +'<div class="sub">'+JX('項目をタップすると詳細と強化ボタンが出ます','Tap an item for details and the upgrade button')+'</div>';}
+   ;}
  if(DBG)h='<div style="margin-bottom:8px"><button class="allb" data-all="max">ALL MAX</button> <button class="allb" data-all="0">ALL OFF</button></div>'+h;
  $('hgl').innerHTML=h;
  const fx=big=>{saveUp();initAudio();if(AC&&AC.state!=='running')acKick();if(big)SFX.wave();else tone(880,.06,'square',.05);renderHangar();crText();if(UPS.u)upSheet(UPS.u,true);};
@@ -5097,12 +5096,12 @@ const UPS={u:null};
 function upSheet(u,keep){UPS.u=u;const o=UO[u.id]|0,l=UL[u.id]|0,mx=u.cost.length,full=o>=mx,c=full?0:u.cost[o],ok=DBG||(!full&&CR>=c),sh=$('upS');
  const lvRow=Array.from({length:mx+1},(_,k)=>{const own=DBG||k<=o;return '<button class="lvb'+(k===l?' on':'')+(own?'':' lock')+'" data-l="'+k+'"'+(own?'':' disabled')+'>'+(k?(own?k:'🔒'):'OFF')+'</button>';}).join('');
  const gnm=k=>k?u.lv[k-1]:(u.id==='msl'?JX('単発ミサイル','SINGLE'):u.id==='flare'?JX('標準フレア','STANDARD'):JX('標準','STANDARD'));
- const grd='<div class="ugr"><div class="ugh">'+JX('装備グレード','EQUIPPED GRADE')+'<small>'+JX('購入済みならタップで切替（ダウンも可）','Tap an owned grade to switch')+'</small></div><div class="ugs">'+Array.from({length:mx+1},(_,k)=>{const own=DBG||k<=o;return '<button class="ugc'+(k===l?' on':'')+(own?'':' lock')+'" data-l="'+k+'">'+(k===l?'<em>'+JX('装備中','ON')+'</em>':'')+pxImg(u.id,34,k)+'<b>Lv'+k+'</b><small>'+gnm(k)+'</small>'+(own?'':'<i>🔒</i>')+'</button>';}).join('')+'</div></div>';
+ const grd='<div class="ugr"><div class="ugh">'+JX('装備グレード','EQUIPPED GRADE')+'</div><div class="ugs">'+Array.from({length:mx+1},(_,k)=>{const own=DBG||k<=o;return '<button class="ugc'+(k===l?' on':'')+(own?'':' lock')+'" data-l="'+k+'">'+(k===l?'<em>'+JX('装備中','ON')+'</em>':'')+pxImg(u.id,34,k)+'<b>Lv'+k+'</b><small>'+gnm(k)+'</small>'+(own?'':'<i>🔒</i>')+'</button>';}).join('')+'</div></div>';
  sh.querySelector('.usb').innerHTML='<div class="uhd">'+pxImg(u.id,56,l)+'<div class="unm"><small>'+u.tag+'</small><b>'+u.name+'</b><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<o?'on':'')+'"></s>').join('')+'</i></div><div class="ulv">Lv<b>'+o+'</b>/'+mx+'</div></div>'+grd
-  +'<div class="ucmp"><div class="uc a"><span>'+JX('現在','NOW')+'</span><b>'+(o?'Lv'+o+' '+u.lv[o-1]:JX('未強化','BASE'))+'</b><p>'+(o?u.d[o-1]:JX('まだ強化していません','Not upgraded yet'))+'</p></div><div class="uar">▶</div>'
-  +(full?'<div class="uc b mx"><span>MAX</span><b>'+JX('強化完了','COMPLETE')+'</b><p>'+JX('これ以上は強化できません','Fully upgraded')+'</p></div>':'<div class="uc b"><span>'+JX('強化後','NEXT')+'</span><b>Lv'+(o+1)+' '+u.lv[o]+'</b><p>'+u.d[o]+'</p></div>')+'</div>'
-  +(full?'':'<div class="ucost"><div><span>'+JX('所持クレジット','YOUR CREDITS')+'</span><b>'+CR.toLocaleString()+'</b></div><div><span>'+JX('必要クレジット','COST')+'</span><b class="'+(ok?'':'ng')+'">'+c.toLocaleString()+'</b></div>'+(ok?'':'<em>'+JX('あと ','NEED ')+(c-CR).toLocaleString()+' CR</em>')+'</div>')
-  +'<div class="ubt">'+(full?'':'<button class="gbig gold" id="upGo"'+(ok?'':' disabled')+'><span>'+JX('強化','UPGRADE')+'</span></button>')+'<button class="gbig" id="upBk"><span>'+JX('戻る','BACK')+'</span></button></div>'
+  +'<div class="ucmp"><div class="uc a"><span>'+JX('現在','NOW')+'</span><b>'+(o?u.lv[o-1]:JX('未強化','BASE'))+'</b><p>'+(o?u.d[o-1]:'—')+'</p></div><div class="uar">▶</div>'
+  +(full?'<div class="uc b mx"><span>MAX</span><b>'+JX('強化完了','COMPLETE')+'</b><p></p></div>':'<div class="uc b"><span>'+JX('強化後','NEXT')+'</span><b>'+u.lv[o]+'</b><p>'+u.d[o]+'</p></div>')+'</div>'
+  
+  +'<div class="ubt">'+(full?'':'<button class="gbig gold" id="upGo"'+(ok?'':' disabled')+'><span>'+JX('強化','UPGRADE')+' <i class="ucn">C '+c.toLocaleString()+'</i></span></button>'+(ok?'':'<div class="ung">'+JX('あと ','NEED ')+(c-CR).toLocaleString()+' CR</div>')+'')+'<button class="gbig" id="upBk"><span>'+JX('戻る','BACK')+'</span></button></div>'
   ;
  if(!keep){sh.classList.remove('lvup');sh.classList.add('show');}const sw=$('stW');if(sw)sw.innerHTML=statHTML(full?null:u);
  const go=$('upGo');if(go)go.onclick=()=>upBuy(u);$('upBk').onclick=()=>{UPS.u=null;sh.classList.remove('show');const sw=$('stW');if(sw)sw.innerHTML=statHTML(null);};
