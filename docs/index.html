@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -3191,11 +3191,11 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
  if(P.alive&&P.hp<35){const g=hx.createRadialGradient(cx,cy,Math.min(VW,VH)*.28,cx,cy,Math.max(VW,VH)*.6);g.addColorStop(0,'rgba(120,0,0,0)');g.addColorStop(1,'rgba(160,0,0,'+(.25+.15*Math.sin(G.time*6))+')');hx.fillStyle=g;hx.fillRect(0,0,VW,VH);}
  if(TOUCH&&P.alive&&G.state==='play'&&!G.pause)drawTouch();}
 // ===== 演出ごとのエンブレム（何が起きたかを一目で）=====
-const KCI=t=>({fighter:'plane',bomber:'plane',ace:'plane',boss:'plane',turret:'plane',carrier:'ship',battleship:'ship',nvShip:'ship',nvTorp:'torp',aceIntro:'ace',aceDown:'aceD',fortIntro:'fort',coreOpen:'fort',fortDown:'fortD',navWin:'win',ending:'win',navLose:'lose',cvIntro:'warnS',bsIntro:'warnS',dualIntro:'warnS',navSpot:'warnS',scramble:'warn',samIntro:'sam'})[t]||'plane';
-const KCLAB={plane:'KILL CAM',ship:'SINK CAM',torp:'TORPEDO CAM',aceD:'ACE KILL',fortD:'FORTRESS DOWN'};
+const KCI=t=>({fighter:'plane',bomber:'plane',ace:'plane',boss:'plane',turret:'base',target:'base',carrier:'ship',battleship:'ship',nvShip:'ship',nvTorp:'torp',aceIntro:'ace',aceDown:'aceD',fortIntro:'fort',coreOpen:'fort',fortDown:'fortD',navWin:'win',ending:'win',navLose:'lose',cvIntro:'warnS',bsIntro:'warnS',dualIntro:'warnS',navSpot:'warnS',scramble:'warn',samIntro:'sam'})[t]||'plane';
+const KCLAB={plane:'KILL CAM',base:'STRIKE CAM',ship:'SINK CAM',torp:'TORPEDO CAM',aceD:'ACE KILL',fortD:'FORTRESS DOWN'};
 function kcEmblem(k,x,y,R,col,t){const ic=KCI(k.type),h=hx,a=clamp((t-.12)/.38,0,1),sc=a<1?1+2.70158*Math.pow(a-1,3)+1.70158*Math.pow(a-1,2):1;if(a<=0)return;
  h.save();h.translate(x,y);h.scale(sc,sc);
- const kill=['plane','ship','aceD','fortD'].includes(ic);
+ const kill=['plane','ship','aceD','fortD','base'].includes(ic);
  if(kill){h.save();h.rotate(t*.6);h.fillStyle=col;h.globalAlpha*=.28;h.beginPath();for(let i=0;i<24;i++){const an=i/24*Math.PI*2,rr=i%2?R*1.05:R*1.55;h.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}h.closePath();h.fill();h.restore();}
  h.fillStyle='rgba(6,10,26,.9)';h.beginPath();h.arc(0,0,R,0,7);h.fill();h.lineWidth=3;h.strokeStyle=col;h.beginPath();h.arc(0,0,R,0,7);h.stroke();
  h.save();h.rotate(-t*1.2);h.setLineDash([4,5]);h.lineWidth=1.5;h.beginPath();h.arc(0,0,R+5,0,7);h.stroke();h.restore();h.setLineDash([]);
@@ -3205,6 +3205,12 @@ function kcEmblem(k,x,y,R,col,t){const ic=KCI(k.type),h=hx,a=clamp((t-.12)/.38,0
  const ship=(cl)=>{P_([[-1,.05],[1,.05],[.78,.42],[-.86,.42]],1,cl);P_([[-.45,.05],[-.45,-.22],[.15,-.22],[.15,.05]],1,cl);P_([[-.25,-.22],[-.25,-.5],[-.02,-.5],[-.02,-.22]],1,cl);h.lineWidth=2;P_([[.25,-.08],[.75,-.18]],0,cl);P_([[-.6,-.02],[-.95,-.12]],0,cl);};
  h.lineWidth=2;h.lineCap='round';h.lineJoin='round';
  if(ic==='plane'){h.save();h.rotate(.75);h.save();h.globalAlpha*=.5;for(let i=1;i<4;i++){h.fillStyle='rgba(60,60,64,.9)';h.beginPath();h.arc(0,(.9+i*.32)*s,(.12+i*.07)*s,0,7);h.fill();}h.restore();plane('#e8eef6');fire(.05,.1,1.1);h.restore();}
+ else if(ic==='base'){ // 地上基地（砲台・アンテナ塔）の破壊
+  h.fillStyle='#8a6a40';h.fillRect(-1.25*s,.5*s,2.5*s,.5*s);h.strokeStyle='#c8a070';h.lineWidth=2;h.beginPath();h.moveTo(-1.2*s,.5*s);h.lineTo(1.2*s,.5*s);h.stroke();
+  P_([[-.8,.5],[-.8,.05],[.25,.05],[.25,.5]],1,'#d8dee8');P_([[-.62,.05],[-.62,-.15],[-.1,-.15],[-.1,.05]],1,'#aab4c4');h.fillStyle='#1a2236';for(const wx of[-.6,-.3,0])h.fillRect(wx*s,.18*s,.16*s,.14*s);
+  h.strokeStyle='#d8dee8';h.lineWidth=2.5;P_([[.55,.5],[.7,-.55],[.85,.5]],0,'#d8dee8');P_([[.6,.1],[.8,.1]],0,'#d8dee8');P_([[.64,-.2],[.76,-.2]],0,'#d8dee8');
+  h.save();h.translate(.7*s,-.62*s);h.rotate(-.5+.15*Math.sin(t*4));h.beginPath();h.arc(0,0,.32*s,.15*Math.PI,.85*Math.PI);h.closePath();h.fillStyle='#d8dee8';h.fill();h.restore();
+  fire(-.15,-.2,.75);fire(.7,-.5,.5);}
  else if(ic==='ship'){h.save();h.beginPath();h.rect(-R,-R,2*R,R*.98+.22*s);h.clip();h.rotate(-.28);ship('#d8dee8');fire(-.1,-.15,1);h.restore();h.strokeStyle='#5ef0ff';h.lineWidth=2;h.beginPath();for(let i=0;i<=16;i++){const u=-1.3+i*2.6/16;h.lineTo(u*s,(.36+.06*Math.sin(i*1.4+t*6))*s);}h.stroke();
   h.fillStyle='rgba(94,240,255,.25)';h.fillRect(-R,.4*s,2*R,R);}
  else if(ic==='torp'){h.strokeStyle='#5ef0ff';h.lineWidth=2;for(let i=0;i<3;i++){const xx=-1.25+i*.28-(t*1.5%.28);P_([[xx,.2],[xx+.14,.2]],0,'#5ef0ff');}
