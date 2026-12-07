@@ -687,9 +687,25 @@ body.pzOn #pzv{display:flex}
 .pzS{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #pzv .pzS button{margin:0;font-family:inherit;font-size:12px;font-weight:700;color:#cde;background:rgba(20,30,60,.85);border:none;box-shadow:inset 0 0 0 1px #3a5288;padding:8px 12px;cursor:pointer}
 #pzv .pzS #tsk{color:#ff9ab0;box-shadow:inset 0 0 0 1px #ff6d96}
+
+/* ===== 撮影モードUI（v17.8）：上端アイコン列＋右のシャッター ===== */
+#phUI .pbar{left:0;right:0;transform:none;width:auto;background:linear-gradient(180deg,rgba(2,6,18,.7),transparent);border:none;box-shadow:none;padding:6px calc(8px + env(safe-area-inset-right)) 14px calc(8px + env(safe-area-inset-left));gap:6px;justify-content:flex-start;overflow:visible}
+#phUI .pbar{height:auto;margin:0;flex:none}#phUI .pbar .ttl{display:none}#phUI .pbar .sp{flex:1;display:block;background:none;height:0}#phUI .pbar .ib i{display:block;height:auto;width:auto;background:none}
+#phUI .pbar .ib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:54px;height:48px;padding:0;background:rgba(10,20,48,.75);border:none;box-shadow:inset 0 0 0 1px #3a5a90;border-radius:10px}
+#phUI .pbar .ib i{font-style:normal;font-size:18px;line-height:1}#phUI .pbar .ib small{font-size:9px;font-weight:700;letter-spacing:0;color:#bcd}
+#phMn{background:rgba(42,28,72,.85)!important}#phSv{background:rgba(18,58,42,.85)!important;border:none!important}
+#phSnap{position:absolute;right:calc(14px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:68px;height:68px;padding:0!important;border-radius:50%;background:rgba(255,255,255,.18)!important;border:4px solid #fff!important;box-shadow:0 0 0 2px #000,0 0 16px rgba(0,0,0,.4)!important}
+#phSnap i{display:block;width:48px;height:48px;margin:0 auto;border-radius:50%;background:#ffd23f;box-shadow:inset 0 -4px 0 rgba(150,90,0,.4)}
+#phSnap:active{transform:translateY(-50%) scale(.92)!important}
+#phUI.hid #phSnap{display:none}
+#phUI .ptc{top:50%;right:calc(96px + env(safe-area-inset-right));gap:10px}#phUI .ptc button{width:44px;height:44px;font-size:16px;border:none!important;background:rgba(10,20,48,.6)!important;box-shadow:inset 0 0 0 1px #3a5a90!important}
+#phUI .help{top:calc(64px + env(safe-area-inset-top));animation:phHelpF 6s forwards}@keyframes phHelpF{0%,75%{opacity:.85}100%{opacity:0}}
+#phUI .row{background:rgba(6,12,30,.72);border:none;box-shadow:none;border-radius:12px;padding:6px 10px}
+#phCams button{padding:6px 8px!important;font-size:12px!important}
+#phKe{top:calc(70px + env(safe-area-inset-top))!important}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
-<div class="pbar"><span class="ttl" id="phT"></span><button id="phSnap"></button><button id="phHide"></button><button id="phRst"></button><button id="phSv"></button><button id="phMn"></button><button id="phX"></button></div>
+<div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
 <div class="help" id="phHelp"></div>
 <div class="ptc"><button id="phUp">▲</button><button id="phDn">▼</button></div>
 <div class="pbot"><div class="row rprow"><button id="phPl">❚❚</button><button id="phSp">1×</button><div class="tlw"><input type="range" id="phTl" min="0" max="1000" value="0"><div id="phKm"></div><div id="phKs"></div></div><button id="phKey">＋KEY</button><button id="phTlOn">🎞</button><div id="phCams"></div></div>
@@ -725,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -923,7 +939,7 @@ gl.useProgram(rprog);gl.uniform3fv(RU.uFog,FOG);gl.useProgram(prog);
 // ===== 曳光弾・マズルフラッシュ用：なめらかな加算発光リボン =====
 const TFS=`precision highp float;varying vec2 vQ;varying vec3 vW;varying vec3 vC;uniform vec3 uCam;uniform float uFD;uniform float uOp;
 void main(){float e=1.-vQ.y*vQ.y;float a=vQ.x*e*e;if(a<=.003)discard;float d=length(uCam-vW);float f=exp(-d*d*uFD*.6);gl_FragColor=vec4(vC*a*f,a*f*uOp);}`;
-const tprog=mkProg(RVS,TFS,['aP','aQ','aC']);const RAILS=[],GPAL={blue:[[.2,.5,1],[.6,.85,1]],red:[[1,.12,.08],[1,.5,.38]],pink:[[1,.28,.68],[1,.72,.9]],rail:[[1,.8,.28],[1,.97,.82]]};const GSK=()=>{const s=typeof skEq==='function'&&skEq('gun');return s?s.gc:'';};const TU={};['uVP','uCam','uFD','uOp'].forEach(n=>TU[n]=gl.getUniformLocation(tprog,n));
+const tprog=mkProg(RVS,TFS,['aP','aQ','aC']);const RAILS=[],GPAL={blue:[[.2,.5,1],[.6,.85,1]],red:[[1,.12,.08],[1,.5,.38]],pink:[[1,.28,.68],[1,.72,.9]],rail:[[1,.72,.08],[1,.9,.42]]};const GSK=()=>{const s=typeof skEq==='function'&&skEq('gun');return s?s.gc:'';};const TU={};['uVP','uCam','uFD','uOp'].forEach(n=>TU[n]=gl.getUniformLocation(tprog,n));
 const TBF=new Float32Array(120000),TBC=new Float32Array(60000),TDB=gl.createBuffer();let TO=0,TC_=0,TT=0;const MF=[]; // TT=0:加算発光 / 1:不透明の芯
 const RB=new Float32Array(160000*8),RDB=gl.createBuffer(),TL=1.6;let TRAILS=[];
 const TWC=[.96,.98,1],hueC=h=>{h=((h%1)+1)%1*6;const x=1-Math.abs(h%2-1),c=h<1?[1,x,0]:h<2?[x,1,0]:h<3?[0,1,x]:h<4?[0,x,1]:h<5?[x,0,1]:[1,0,x];return c.map(v=>.35+.65*v);};
@@ -2140,7 +2156,7 @@ function fortFx(R,U){const F=FORT;if(!(F.on&&F.st==='fly')||!F.M)return;const d=
 function fxDraw(){TO=0;TC_=0;TT=0;const fw=norm(sub(ctr,eye)),R=norm(cross(fw,cup)),U=cross(R,fw);if(G.mode==='fort')fortFx(R,U);
  for(const b of BL){if(b.big)continue;const q=sub(b.p,eye),dd=dot(q,q);if(dd<200)continue;const D=Math.sqrt(dd),d=norm(b.v),S=tSide(d,b.p,R),
    gp=!b.en&&!b.od?GPAL[GSK()]:null,c=b.en?[1,.2,.35]:b.od?[1,.5,.1]:gp?gp[0]:[1,.45,.12],cw=b.en?[1,.5,.6]:b.od?[1,.78,.3]:gp?gp[1]:[1,.72,.3],Lt=b.o?Math.min(46,len(sub(b.p,b.o))):b.en?26:34,tl=madd(b.p,d,-Lt);let gw=.5+D*.0045,cr=.14+D*.0024;if(Lt<1)continue;
-  if(b.rg){gw*=.66;cr*=.96;if(b.rl&&len(sub(b.p,b.rl))>2){RAILS.push({a:b.rl,b:b.p.slice(),t0:G.time,s:0,st:1,l:.7});if(Math.random()<.4){const Up=norm(cross(d,S)),o0=madd(b.p,d,-rnd(0,Lt*2)),ofs=()=>add(mul(S,rnd(-2.2,2.2)),mul(Up,rnd(-2.2,2.2))),a0=add(o0,ofs());RAILS.push({a:a0,b:add(madd(a0,d,-rnd(5,11)),ofs()),t0:G.time,s:Math.random()*999,l:.2});}}b.rl=b.p.slice();}
+  if(b.rg){gw*=.95;cr*=1.35;if(b.rl&&len(sub(b.p,b.rl))>2){RAILS.push({a:b.rl,b:b.p.slice(),t0:G.time,s:0,st:1,l:.7});if(Math.random()<.4){const Up=norm(cross(d,S)),o0=madd(b.p,d,-rnd(0,Lt*2)),ofs=()=>add(mul(S,rnd(-2.2,2.2)),mul(Up,rnd(-2.2,2.2))),a0=add(o0,ofs());RAILS.push({a:a0,b:add(madd(a0,d,-rnd(5,11)),ofs()),t0:G.time,s:Math.random()*999,l:.2});}}b.rl=b.p.slice();}
   TT=1;tq(b.p,madd(b.p,d,-Lt*.8),mul(S,cr),1,0,cw,1);TT=0;tq(b.p,tl,mul(S,gw),1,0,c,.42);tq(b.p,madd(b.p,d,-Lt*.3),mul(S,cr*.55),1,0,[1,.92,.75],.75);tStar(b.p,.45+D*.0022,c,.28,R,U);}
  const RLF=1.2,hs=x=>{x=Math.sin(x)*43758.5453;return x-Math.floor(x);},qt=Math.floor(G.time*12);
  for(let i=RAILS.length-1;i>=0;i--){const r=RAILS[i],age=G.time-r.t0,rl=r.l||RLF;if(age>rl||age<0){RAILS.splice(i,1);continue;} // レールガン：弾道に残る稲妻
@@ -5006,10 +5022,10 @@ function phHide(h){PH.hide=h;$('phUI').classList.toggle('hid',h);if(h)phToast(JX
 const RPSP=[1,.5,.25],PHM=[['orig','🎥',()=>JX('ゲーム','GAME')],['me','✈',()=>JX('自機','PLAYER')],['fps','👁',()=>'FPS'],['tgt','🎯',()=>JX('撃墜機','TARGET')],['free','🕹',()=>JX('フリー','FREE')]];
 const SHKL=()=>({n:JX('通常','NORMAL'),l:JX('控えめ','LOW'),o:JX('なし','OFF')})[SHK.m];
 function phLabels(){$('phT').textContent=PH.rp?JX('🎬 撃墜リプレイ','🎬 KILL REPLAY'):JX('📷 撮影モード','📷 PHOTO MODE');
- $('phSnap').textContent=JX('📸 撮影','📸 SHOT');$('phHide').textContent=JX('👁 UI非表示','👁 HIDE UI');$('phRst').textContent=JX('⟲ リセット','⟲ RESET');$('phX').textContent=JX('✕ 戻る','✕ BACK');
+ const ib=(i,t)=>'<i>'+i+'</i><small>'+t+'</small>';$('phSnap').innerHTML='<i></i>';$('phSnap').title=JX('撮影','SHOT');$('phHide').innerHTML=ib('👁',JX('UI非表示','HIDE'));$('phRst').innerHTML=ib('⟲',JX('リセット','RESET'));$('phX').innerHTML=ib('✕',JX('戻る','BACK'));
  $('phPl').textContent=RP.play?'❚❚':'▶';if(PH.rp&&RP.clip)tlUI();$('phSp').textContent=(RP.sp===1?'1':RP.sp===.5?'½':'¼')+'×';
  $('phCams').innerHTML=PHM.map(m=>'<button data-m="'+m[0]+'" class="'+(PH.mode===m[0]?'on':'')+'">'+m[1]+' '+m[2]()+'</button>').join('');
- $('phLf').textContent=JX('ズーム','ZOOM');$('phShk').textContent=JX('📳 揺れ：','📳 SHAKE: ')+SHKL();$('phMn').textContent=JX('🏠 メニュー','🏠 MENU');$('phSv').textContent=JX('💾 保存','💾 SAVE');$('phSv').style.display=PH.rp&&!PH.scene?'':'none';$('phAskN').textContent=JX('キャンセル','CANCEL');$('phLr').textContent=JX('傾き','TILT');
+ $('phLf').textContent=JX('ズーム','ZOOM');$('phShk').textContent=JX('📳 揺れ：','📳 SHAKE: ')+SHKL();$('phMn').innerHTML=ib('🏠',JX('メニュー','MENU'));$('phSv').innerHTML=ib('💾',JX('保存','SAVE'));$('phSv').style.display=PH.rp&&!PH.scene?'':'none';$('phAskN').textContent=JX('キャンセル','CANCEL');$('phLr').textContent=JX('傾き','TILT');
  $('phHelp').textContent=TOUCH?JX('左側ドラッグ：移動　右側ドラッグ：視点　2本指：ズーム　▲▼：上下','Left drag: move   Right drag: look   Pinch: zoom   ▲▼: up/down')+(PH.rp?JX('\n🎥✈👁 では視点だけ回ります（移動するとフリーに）','\n🎥✈👁 rotate the view around the plane (moving switches to FREE)'):'')
   :JX('WASD：移動　Space/Shift：上下　ドラッグ・矢印：視点　Z/C：傾き　ホイール：ズーム　Ctrl：高速\nF：撮影　H：UI非表示　R：リセット　Esc：戻る','WASD: move   Space/Shift: up/down   Drag/arrows: look   Z/C: tilt   Wheel: zoom   Ctrl: fast\nF: shot   H: hide UI   R: reset   Esc: back')
   +(PH.rp?JX('\nV：再生/停止　B：速度　N：カメラ切替　🎥✈👁 ではドラッグで機体のまわりを見回す','\nV: play/pause   B: speed   N: camera   In 🎥✈👁 drag looks around the plane'):'');}
