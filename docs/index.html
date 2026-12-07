@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -4955,7 +4955,7 @@ function phMove(dt){const k=PH.k,d=phDir(),rt=norm(cross(d,[0,1,0]));let mv=[0,0
  let F=fw,S=sd;if(PH.stick){F+=PH.stick.f;S+=PH.stick.s;}
  if(F||S||up){mv=add(add(mul(d,F),mul(rt,S)),[0,up,0]);m=1;}
  const ry=(k.ArrowRight?1:0)-(k.ArrowLeft?1:0),rp=(k.ArrowUp?1:0)-(k.ArrowDown?1:0),rr=(k.KeyC?1:0)-(k.KeyZ?1:0);
- if(rr||m){tlBreak();phToFree();PH.vd=1;}
+ if(rr||(m&&(fw||sd||up||Math.hypot(F,S)>.2))){tlBreak();phToFree();PH.vd=1;}
  if(ry||rp)phLook(-ry*dt*2.25,-rp*dt*1.8);if(rr){PH.roll=clamp(PH.roll+rr*dt*.9,-.8,.8);phSync();}
  if(m){const sp=(k.ControlLeft||k.AltLeft?240:85);PH.pos=madd(PH.pos,mv,dt*sp);}
  const off=sub(PH.pos,PH.anc),L=len(off);if(L>PH.R)PH.pos=madd(PH.anc,off,PH.R/L); // 被写体から離れすぎない
@@ -5050,7 +5050,7 @@ function phFrame(rdt){const c=RP.clip;
   if(A&&PH.mode!=='free'&&PH.mode!=='tgt'){const sh=(A._sh||0)*.6*SHKF();if(sh>.01)eye=madd(eye,rdir(),sh);} // 画面揺れ（設定に従う）
   {const cr=cross(sub(ctr,eye),cup);if(len(cr)>1e-6)camR=norm(cr);}
   G.fogD=FOGD*(ENV.fd||1);
-  if(PH.rp&&A){if(snd)for(const ev of snd)rpSndPlay(ev);G.ts=RP.sp;audioTick();if(EBG&&P){const d=dist(eye,P.p);EBG.gain.setTargetAtTime(clamp(1/(1+Math.pow(d/45,1.2)),0,1),AC.currentTime,.05);}} // 今のカメラ位置で聞こえる音
+  if(PH.rp&&A){if(snd)for(const ev of snd)rpSndPlay(ev);G.ts=RP.sp;audioTick();if(EBG&&P){const d=dist(eye,P.p);EBG.gain.setTargetAtTime(RP.play?clamp(1/(1+Math.pow(d/45,1.2)),0,1):0,AC.currentTime,.05);}if(!RP.play&&AC)for(const v of RP.vo.values()){try{v.g.gain.setTargetAtTime(0,AC.currentTime,.03);}catch(_){}}} // 今のカメラ位置で聞こえる音
   render();hud();if(tlFade>0){hx.fillStyle='rgba(0,0,0,'+Math.min(1,tlFade)+')';hx.fillRect(0,0,VW,VH);}
   if(PH.wantThumb){PH.wantThumb=false;PH.thumb=scThumb();scSave();}
   if(PH.snap){PH.snap=false;phCapture();}
@@ -5076,7 +5076,7 @@ function phPhoto(){const tn=G.time,fr=RP.buf.filter(f=>f.t>=tn-10&&f.t<=tn);if(f
  const c={fr,tk:t1,pos:(P&&P.p?P.p:eye).slice(),eo:null,t0,t1,map:CURMAP,sev:RP.sev.filter(e=>e.t>=t0&&e.t<=t1),photo:1};
  PH.kc2=RP.clip;RP.clip=c;PH.photo=1;const e0=eye.slice(),c0=ctr.slice(),f0=fov;phEnter(true);if(!PH.on){RP.clip=PH.kc2;PH.photo=0;return;}
  RP.t=t1;RP.play=false;PH.mode='free';phFrom(e0,c0,f0);PH.home={pos:PH.pos.slice(),yaw:PH.yaw,pit:PH.pit,fov:PH.fov};$('phKm').style.display='none';phLabels();}
-function rpToggle(){const c=RP.clip;PH.scrub=0;RP.play=!RP.play;if(RP.play&&c){if(RP.t>=c.t1-.05||RP.t<c.t0)RP.t=c.t0;}if(RP.play&&PH.ksel>=0){PH.ksel=-1;try{tlUI();}catch(e){}}}
+function rpToggle(){const c=RP.clip;PH.scrub=0;RP.play=!RP.play;if(RP.play){PH.k={};PH.stick=null;PH.ptr.clear();PH.pinch=null;$('phStick').style.display='none';}if(RP.play&&c){if(RP.t>=c.t1-.05||RP.t<c.t0)RP.t=c.t0;}if(RP.play&&PH.ksel>=0){PH.ksel=-1;try{tlUI();}catch(e){}}}
 function phEnter(rp,from){if(PH.on)return;if(rp&&!RP.clip)return;PH.from=from||($('rsv').classList.contains('show')?'rs':'pause');PH.ksel=-1;RP.tlOn=!!(RP.clip&&RP.clip.tl&&RP.clip.tl.length);PH.rsN=$('rsv').classList.contains('ng');
  PH.on=true;PH.rp=!!rp;PH.k={};PH.stick=null;PH.pinch=null;PH.ptr.clear();PH.hide=false;PH.ly=PH.lp=0;PH.zf=1;PH.oh=.36;PH.oaT=0;
  if(rp&&AC){for(const m of MSL)if(m.snd){try{m.snd.g.gain.cancelScheduledValues(0);m.snd.g.gain.value=0;}catch(e){}}if(AC.state==='suspended')AC.resume();}
@@ -5143,7 +5143,7 @@ function phInit(){const ui=$('phUI'),pl=$('phPad');
   else if(PH.stick&&PH.stick.id===e.pointerId){const R=48;let ox=q.x-q.x0,oy=q.y-q.y0;const L=Math.hypot(ox,oy);if(L>R){ox*=R/L;oy*=R/L;}PH.stick.s=ox/R;PH.stick.f=-oy/R;if(L>4)phToFree();$('phKnob').style.transform='translate(calc(-50% + '+ox+'px),calc(-50% + '+oy+'px))';}});
  const up=e=>{if(PH.hide){if(PH.tapT&&PH.ptr.size<=1&&performance.now()-PH.tapT<300&&Math.hypot(e.clientX-PH.tapP[0],e.clientY-PH.tapP[1])<10)phHide(false);PH.tapT=0;}
   PH.ptr.delete(e.pointerId);if(PH.ptr.size<2)PH.pinch=null;if(PH.stick&&PH.stick.id===e.pointerId){PH.stick=null;$('phStick').style.display='none';}};
- pl.addEventListener('pointerup',up);pl.addEventListener('pointercancel',up);
+ pl.addEventListener('pointerup',up);pl.addEventListener('pointercancel',up);addEventListener('pointerup',e=>{if(PH.on&&PH.ptr.has(e.pointerId))up(e);},true);addEventListener('pointercancel',e=>{if(PH.on&&PH.ptr.has(e.pointerId))up(e);},true);
  pl.addEventListener('wheel',e=>{e.preventDefault();const k=Math.exp(e.deltaY*.0012);if(PH.mode==='free')PH.fov=clamp(PH.fov*k,.35,1.9);else PH.zf=clamp(PH.zf*k,.35,1.7);phSync();},{passive:false});
  pl.addEventListener('contextmenu',e=>e.preventDefault());
  $('phb').onclick=()=>phPhoto();$('shb').onclick=shkCycle;$('rpb').onclick=()=>phEnter(true);$('rsRp').onclick=()=>phEnter(true);}
