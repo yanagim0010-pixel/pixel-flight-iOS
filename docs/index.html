@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -3436,13 +3436,17 @@ const CVD={us:{cx:[8,-10],wz:[-46,-61],hz:[-40,-55],end:118,lx0:24,lz0:-45,lk:-.
 const cvd=cv=>CVD[nvNat(cv)],lnX=(D,z)=>D.lx0+D.lk*(z-D.lz0);
 const nvTur=k=>k==='bb'?[BST,MESH.bst,[1,1,-1]]:k==='ca'?[CAT,MESH.cat,[1,1,-1,-1]]:k==='dd'?[DDT,MESH.ddt,[1,-1,-1]]:null;
 const nvLoc=(s,o)=>add(add(add(s.p,mul(s.r,o[0])),mul(s.u,o[1])),mul(s.f,o[2]));
-function nvHS(e){const K=NVK[e.k],o=[[add(madd(e.p,e.f,K.hz),[0,K.hy,0]),K.hr+2]];for(let k=1;k<=K.hn;k++)for(const sg of[1,-1])o.push([add(madd(e.p,e.f,K.hz+sg*k*K.hsp),[0,K.hy,0]),K.hr*(k===K.hn?.8:1)]);if(e.k!=='cv')o.push([add(madd(e.p,e.f,K.hz+10),[0,K.hy+12,0]),K.hr*.8]);return o;}
+function nvHS(e){if(e.k==='cv')return nvHScv(e);const K=NVK[e.k],o=[[add(madd(e.p,e.f,K.hz),[0,K.hy,0]),K.hr+2]];for(let k=1;k<=K.hn;k++)for(const sg of[1,-1])o.push([add(madd(e.p,e.f,K.hz+sg*k*K.hsp),[0,K.hy,0]),K.hr*(k===K.hn?.8:1)]);if(e.k!=='cv')o.push([add(madd(e.p,e.f,K.hz+10),[0,K.hy+12,0]),K.hr*.8]);return o;}
 const nvAlive=t=>!!t&&(t===P?P.alive:!t.dead),nvKind=(team,i)=>{const us=(NAV.side==='us')===(team==='a');return us?'mustang':(i%2?'ki27':'zero');};
 function nvSegD2(p,a,b){const ab=[b[0]-a[0],b[2]-a[2]],L=ab[0]*ab[0]+ab[1]*ab[1]||1,t=clamp(((p[0]-a[0])*ab[0]+(p[2]-a[2])*ab[1])/L,0,1),dx=p[0]-a[0]-ab[0]*t,dz=p[2]-a[2]-ab[1]*t;return dx*dx+dz*dz;}
 function nvSlot(F,x,z){const sd=[F.h[2],0,-F.h[0]],k=F.sc||1;x*=k;z*=k;return[F.c[0]+sd[0]*x+F.h[0]*z,0,F.c[2]+sd[2]*x+F.h[2]*z];}
 function nvMkShip(team,k,sx,sz){const K=NVK[k],s={type:'nship',nv:1,team,k,sx,sz,p:[0,0,0],f:[0,0,1],bank:0,hp:K.hp,max:K.hp,st:0,slow:1,spd:10,flash:0,rad:K.rad,sc:K.sc,
   mcd:rnd(2,K.main?K.main.cd:5),aacd:rnd(0,1),flcd:rnd(1,4),tgt:null,tgtT:0,ph:rnd(0,6.28),ta:null,cd:99,passive:1};const TR=nvTur(k);if(TR)s.ta=TR[2].map(()=>[0,0,1]);ebasis(s);return s;}
-function nvTeleport(team){const F=NAV.F[team];for(const s of NAV.S){if(s.team!==team||s.dead)continue;s.p=nvSlot(F,s.sx,s.sz);s.f=F.h.slice();s.spd=F.spd;ebasis(s);const TR=nvTur(s.k);if(TR)s.ta=TR[2].map(sg=>mul(s.f,sg));}}
+// 空母の当たり判定：船体（2列・甲板より上に出ない）＋艦橋。赤城と米空母で艦橋の位置が違う
+function nvHScv(e){const jp=nvNat(e)==='jp',o=[[add(madd(e.p,e.f,3),[0,6,0]),14]],L=(x,y,z)=>add(add(madd(e.p,e.f,z),mul(e.r,x)),[0,y,0]);
+ for(let z=-100;z<=110;z+=21)for(const x of[-8,8])o.push([L(x,4,z),Math.abs(z)>90?9:11.5]);
+ if(jp)o.push([L(-17.6,17,12),5.5]);else{o.push([L(-30,22,-6),9]);o.push([L(-30,34,-3),7]);}return o;}
+function nvTeleport(team){const F=NAV.F[team];for(const s of NAV.S){if(s.team!==team||s.dead)continue;s.p=nvSlot(F,s.sx,s.sz);s.f=F.h.slice();s.spd=F.spd;s.wk=[];s.wkT=0;ebasis(s);const TR=nvTur(s.k);if(TR)s.ta=TR[2].map(sg=>mul(s.f,sg));}}
 // 陣形の再編：空いた内側の配置ほど優先して、近くの艦が埋める
 function nvReform(team){const slots=NVSLOT[team].filter(q=>q[2]!=='cv'),es=NAV.S.filter(s=>s.team===team&&!s.dead&&s.k!=='cv'),used=new Set();
  for(const q of slots){let best=null,bd=1e18;for(const s of es){if(used.has(s))continue;const d=(s.sx-q[0])**2+(s.sz-q[1])**2+(s.k===q[2]?0:9e4);if(d<bd){bd=d;best=s;}}if(!best)break;used.add(best);best.sx=q[0];best.sz=q[1];}}
@@ -3595,7 +3599,7 @@ function navDraw(){if(!NAV.on||!NAV.S)return;
  for(const w of NAV.FL)draw(skinMeshM(w.kind,true),mdl(w.r,w.u,w.f,w.p,PJS),new Float32Array([.1,.08,.06,.55]));
  for(const b of NAV.SH){const d=norm(b.v),q=basisF(d);draw(MESH.shell,mdl(q.r,q.u,d,b.p,2.4));bcube(madd(b.p,d,-6),1.1,[1,.55,.2],1);}
  for(const b of NAV.BM){const d=norm(b.v),q=basisF(d);draw(MESH.nbomb,mdl(q.r,q.u,d,b.p,1.8));}
- for(const t of NAV.TP){if(t.mode==='run')continue;const d=norm(t.v),q=basisF(d);draw(MESH.torp,mdl(q.r,q.u,d,t.p,1.3));}
+ for(const t of NAV.TP){if(t.mode==='run'){const d=t.h,q=basisF(d),pp=[t.p[0],.05,t.p[2]];draw(MESH.torp,mdl(q.r,q.u,d,pp,1.7),t.team==='e'?new Float32Array([1,.35,.3,.35]):null);bcube(madd(pp,d,3.2),.55,[.95,.98,1],1);continue;}const d=norm(t.v),q=basisF(d);draw(MESH.torp,mdl(q.r,q.u,d,t.p,1.3));} // 航走中の魚雷も水面すれすれに見せる（敵は赤み）
  for(const f of NAV.FK)bcube(f.p,.5,[1,.85,.5],1);
  for(const b of NAV.NB){const d=norm(b.v),c=b.team==='a'?[1,.95,.5]:[1,.45,.4];bcube(b.p,.45,c,1);bcube(madd(b.p,d,-2.4),.3,c,1);}
  nvHookDraw();navWakeDraw();}
