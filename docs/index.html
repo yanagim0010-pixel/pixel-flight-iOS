@@ -762,7 +762,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -3698,7 +3698,7 @@ function navCineHud(){const bar=VH*.11;hx.fillStyle='#000';hx.fillRect(0,0,VW,ba
  if(C.type==='win'&&C.t>6.8){hx.globalAlpha=clamp((C.t-6.8)/.8,0,1);T('VICTORY',VW/2,VH*.4,'#ffd23f',30,'center');T(tr('敵艦隊 全滅 ― 撃沈 ')+NAV.sunkE+' / 14',VW/2,VH*.4+30,'#fff',12,'center');hx.globalAlpha=1;}
  if(NAV.tr){const t=NAV.tr.t,a=t<1?t:t<2.3?1:Math.max(0,1-(t-2.3)/1.1);hx.fillStyle='rgba(0,0,0,'+a+')';hx.fillRect(0,0,VW,VH);if(t>.6&&t<2.9){hx.globalAlpha=Math.min(1,a*1.4);T(NAV.tr.ti,VW/2,VH*.45,'#ffd23f',20,'center');T(NAV.tr.sb,VW/2,VH*.45+24,'#dff',11,'center');hx.globalAlpha=1;}}}
 
-function navStart(){nvInit();NAV.on=1;DUEL.ul=Object.assign({},UL);UL.msl=loFix('msl',1);UL.frame=0;UL.boost=0;UL.warp=0;UL.od=0;UL.tonbo=0;P.od=0;P.odG=0;P.odR=0;P.exc=0;
+function navStart(){nvInit();NAV.on=1;DUEL.ul=Object.assign({},UL);UL.msl=loFix('msl',1);UL.warp=0;UL.od=0;UL.tonbo=0;P.od=0;P.odG=0;P.odR=0;P.exc=0;
  const pk=NVP.find(p=>p.k===NAV.pick)||NVP[0];let sk=skById(pk.id);if(NAV.skinSel==='def')sk=null;else if(NAV.skinSel){const s2=skById(NAV.skinSel);if(s2&&nvOwn(s2.id))sk=s2;}NAV.sk=sk;NAV.side=pk.k==='mustang'?'us':'jp';
  Object.assign(NAV,{def:null,defDone:0,ph:'r1s',S:[],AF:[],NB:[],SH:[],FK:[],TP:[],BM:[],FL:[],AA:[],EA:[],F:{},cine:null,tor:3,torR:0,torCd:0,eRes:24,eKill:0,aLost:0,sunkE:0,sunkByP:0,tr:null,spot:0,t0:G.time,tLeft:0,lnT:0,rc:null,rcT:0,doomed:0,atkMsg:0,
   wing:[{id:'A2',sec:'A',ja:tr('アルファ2'),en:'Alpha Two',o:[16,0,-14],alive:1},{id:'A3',sec:'A',ja:tr('アルファ3'),en:'Alpha Three',o:[-16,0,-14],alive:1},{id:'B1',sec:'B',ja:tr('ブラボー1'),en:'Bravo One',o:[52,6,-38],alive:1},{id:'B2',sec:'B',ja:tr('ブラボー2'),en:'Bravo Two',o:[68,6,-52],alive:1},{id:'B3',sec:'B',ja:tr('ブラボー3'),en:'Bravo Three',o:[38,6,-52],alive:1}]});
@@ -4857,7 +4857,7 @@ gxInit();
 // ===== 出撃・ミッションを全画面ページに（上部に戻る・タイトル・クレジット） =====
 // ===== 出撃準備（ミッション各モード）：強化段階・スキンを選んで出撃 =====
 const LO={mode:null,go:null,fx:{}};
-const LOFIX={duel:{frame:0,boost:0,fcs:0,msl:0,gun:0,warp:0,flare:0,od:0},naval:{frame:0,boost:0,msl:1,warp:0,od:0}}; // このモードで固定される強化（これより下は「縛り」で選べる）
+const LOFIX={duel:{frame:0,boost:0,fcs:0,msl:0,gun:0,warp:0,flare:0,od:0},naval:{msl:1,warp:0,od:0}}; // このモードで固定される強化（これより下は「縛り」で選べる）
 const LONM=()=>({adv:JX('アドベンチャー','ADVENTURE'),fort:JX('要塞攻略','AIR FORTRESS'),duel:'VS ACE',naval:JX('大規模海戦','NAVAL BATTLE')});
 const loFix=(id,def)=>LO.mode===G.mode&&LO.fx[id]!=null?LO.fx[id]:def;
 function loOpen(mode,go){LO.mode=mode;LO.go=go;LO.fx={};const F=LOFIX[mode]||{};for(const k in F)LO.fx[k]=F[k];
