@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -2243,12 +2243,14 @@ function spawnTurret(){if(ST.on){for(let k=0;k<300;k++){const a=rnd(0,6.28),r=rn
  if(h>(BH?6:12)&&h<(BH?330:160)&&(!BH||hl<=0||Math.abs(bhAt(x+8,z)-hl)<.5&&Math.abs(bhAt(x-8,z)-hl)<.5&&Math.abs(bhAt(x,z+8)-hl)<.5&&Math.abs(bhAt(x,z-8)-hl)<.5)&&dist([x,0,z],[P.p[0],0,P.p[2]])>500&&[3,15,30,50,80,120].every(dy=>!slabHit([x,h+dy,z],12))&&E.every(e=>e.type!=='turret'||dist(e.p,[x,h,z])>250)){ // 家具・高架の中や下には置かない
   E.push({type:'turret',p:[x,ground(x,z)-1,z],aim:[0,.3,1],hp:CFG.tHp,max:CFG.tHp,cd:rnd(6,10),gcd:2,rad:8,flash:0,sc:150});return;}}}
 // ===== 大型海上空母：海上をとてもゆっくり進み、一定間隔で艦載機を発進させる（1隻あたり最大8機）（ボスの約3倍の大きさ・4倍の体力） =====
-function spawnCarrier(o={}){let p=null;for(let k=0;k<400&&!p;k++){const a=rnd(0,6.28),R=rnd(800,1500),x=clamp(P.p[0]+Math.cos(a)*R,-HALF*.8,HALF*.8),z=clamp(P.p[2]+Math.sin(a)*R,-HALF*.8,HALF*.8);
+// 通常モードの空母：海戦の米空母モデル（0.8倍に縮めて当たり判定に合わせる）
+function cvUS(){if(MESH.cvUS)return;const src=fcarrierM(1),d=new Float32Array(src.d),S=.8;for(let i=0;i<d.length;i+=10){d[i]*=S;d[i+1]*=S;d[i+2]*=S;}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);MESH.cv=MESH.cvUS={b,n:d.length/10,d};MESH.carrier_hf=MESH.carrier_hb=null;}
+function spawnCarrier(o={}){cvUS();let p=null;for(let k=0;k<400&&!p;k++){const a=rnd(0,6.28),R=rnd(800,1500),x=clamp(P.p[0]+Math.cos(a)*R,-HALF*.8,HALF*.8),z=clamp(P.p[2]+Math.sin(a)*R,-HALF*.8,HALF*.8);
   let ok=true;for(let i=-2;i<=2&&ok;i++)for(let j=-1;j<=1;j++)if(groundRaw(x+i*45,z+j*30)>-4){ok=false;break;}if(ok)p=[x,0,z];}
  if(!p){const S=seaSpot([P.p[0]+rnd(-900,900),0,P.p[2]+rnd(-900,900)]);p=S?S.p:[Math.cos(1)*HALF*.92,0,Math.sin(1)*HALF*.92];}
  if(FI.on){const a=rnd(0,6.28),r=rnd(0,60);p=[Math.cos(a)*r,SEAY,Math.sin(a)*r];}
  const hp=Math.round(cvHpAt(G.wave)),e={type:'carrier',p,f:norm([-p[0]+rnd(-300,300),0,-p[2]+rnd(-300,300)]),bank:0,hp,max:hp,cd:CFG.cvLaunch*.4,gcd:2,mcd:8,rad:40,flash:0,sc:CFG.cvScore};
- fitShip(e);ebasis(e);E.push(e);addWeak(e,[22,26,-12],15);if(o.dual)return e;
+ fitShip(e);ebasis(e);E.push(e);addWeak(e,[-24,24,-3],15);if(o.dual)return e;
  G.sq.push({t:G.time+3.1,fn:()=>{if(e.dead||G.state!=='play')return;msg('WARNING',tr('⚠ 大型海上空母 出現 — 弱点は甲板の艦橋（管制塔）'),4);SFX.warn();
   radio('carrier',"Warning! Enemy supercarrier detected. It will launch fighters. Hit the island tower, Pixel One!",'警告！敵の大型空母を確認。艦載機を発進させるぞ。甲板の艦橋を狙え、ピクセル1！',{pri:1,cd:0});plLine('big');
   if(P.alive)kcTrigger('cvIntro',add(e.p,[0,10,0]),{intro:1,txt:['WARNING','ENEMY SUPERCARRIER','#ff9a40'],stopT:.01,dur:3.6,slow:1,push:.5});}});return e;} // 登場時：カメラを空母へ寄せて強調
@@ -4879,7 +4881,7 @@ function rpRec(){if(PH.on||!P)return;if(G.state!=='play'&&G.state!=='dead'){if(R
  if(G.time-RP.last<1/120)return;RP.last=G.time;
  RP.buf.push({t:G.time,P:rpV(P),E:E.map(rpV),M:MSL.map(rpV),B:BL.map(rpV),PT:PT.map(q=>[q,q.p,q.life]),TR:TRAILS.map(q=>[q,q.pts.slice()]),L:LIGHTS.map(l=>Object.assign({},l)),FX:FXH.slice(),
   MF:MF.map(m=>Object.assign({},m)),RL:RAILS.slice(),W:WRK.map(w=>Object.assign({},w)),FN:G.fn.map(rpV),NS:NAV.on&&NAV.S?NAV.S.map(rpV):null,NX:rpNV(),cam:[sub(eye,G.shV||[0,0,0]),ctr.slice(),cup.slice(),fov],vs:G.vs,sh:G.shake||0,FT:FORT.st?{p:FORT.p.slice(),f:FORT.f.slice(),u:FORT.u.slice(),r:FORT.r.slice(),hatch:FORT.hatch,opening:FORT.opening,on:FORT.on,st:FORT.st,t:FORT.t,dead:FENG.map((l,i)=>FORT.dead&&FORT.dead.has(l)?i:-1).filter(i=>i>=0),hv:FORT.st==='dying'&&FORT.halves?FORT.halves.map(h=>Object.assign({},h,{p:h.p.slice()})):null}:null});
- const keep=RP.pend?RP.pend.t-3.7:G.time-6.3;while(RP.buf.length&&RP.buf[0].t<keep)RP.buf.shift();if(RP.buf.length>1500)RP.buf.shift();while(RP.sev.length&&(RP.sev[0].t<keep||RP.sev.length>700))RP.sev.shift();
+ const keep=RP.pend?Math.min(RP.pend.t-3.7,G.time-10.3):G.time-10.3;while(RP.buf.length&&RP.buf[0].t<keep)RP.buf.shift();while(RP.buf.length>1500)RP.buf.shift();while(RP.sev.length&&(RP.sev[0].t<keep||RP.sev.length>700))RP.sev.shift();
  if(RP.pend&&G.time>=RP.pend.t+2.5)rpFin();}
 // 指定時刻の場面を世界に一時的に差し込む（描画のあと phRestore で元に戻す）
 let RPS=null;
@@ -5022,8 +5024,8 @@ async function phShare(){try{const b=await (await fetch(PH.url)).blob(),f=new Fi
 // ----- 開始・終了 -----
 function phMenu(){if(RP.pend)rpFin();$('phb').textContent=JX('📷 撮影モード','📷 PHOTO MODE');const ok=!!(RP.clip&&RP.clip.map===CURMAP);$('rpb').style.display=ok?'':'none';$('rpb').textContent=JX('🎬 撃墜リプレイ','🎬 KILL REPLAY');$('shb').textContent=JX('📳 画面揺れ：','📳 SHAKE: ')+SHKL();}
 function rpRsBtn(){if(RP.pend)rpFin();const b=$('rsRp');const ok=!!(RP.clip&&RP.clip.map===CURMAP);b.style.display=ok?'':'none';b.innerHTML=JX('🎬 リプレイ','🎬 REPLAY')+'<small>R</small>';}
-// ===== 撮影モード：直前6秒を巻き戻せる（撃墜リプレイと同じタイムライン操作） =====
-function phPhoto(){const tn=G.time,fr=RP.buf.filter(f=>f.t>=tn-6&&f.t<=tn);if(fr.length<12){phEnter(false);return;}const t0=fr[0].t,t1=fr[fr.length-1].t;
+// ===== 撮影モード：直前10秒を巻き戻せる（撃墜リプレイと同じタイムライン操作） =====
+function phPhoto(){const tn=G.time,fr=RP.buf.filter(f=>f.t>=tn-10&&f.t<=tn);if(fr.length<12){phEnter(false);return;}const t0=fr[0].t,t1=fr[fr.length-1].t;
  const c={fr,tk:t1,pos:(P&&P.p?P.p:eye).slice(),eo:null,t0,t1,map:CURMAP,sev:RP.sev.filter(e=>e.t>=t0&&e.t<=t1),photo:1};
  PH.kc2=RP.clip;RP.clip=c;PH.photo=1;const e0=eye.slice(),c0=ctr.slice(),f0=fov;phEnter(true);if(!PH.on){RP.clip=PH.kc2;PH.photo=0;return;}
  RP.t=t1;RP.play=false;PH.mode='free';phFrom(e0,c0,f0);PH.home={pos:PH.pos.slice(),yaw:PH.yaw,pit:PH.pit,fov:PH.fov};$('phKm').style.display='none';phLabels();}
