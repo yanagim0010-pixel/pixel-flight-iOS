@@ -1,0 +1,44 @@
+#!/bin/bash
+# `npx cap add ios` の後に1回だけ実行：iOS 15 以上・Game Center・全画面表示・アイコン等を設定する
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT/ios/App"
+
+# 1) 最低 iOS 15（StoreKit 2 を使うため）
+perl -pi -e "s/platform :ios, '[0-9.]+'/platform :ios, '15.0'/" Podfile
+perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' App.xcodeproj/project.pbxproj
+
+# 2) Game Center の権限（entitlements）
+cat > App/App.entitlements <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.game-center</key>
+	<true/>
+</dict>
+</plist>
+PLIST
+if ! grep -q "CODE_SIGN_ENTITLEMENTS" App.xcodeproj/project.pbxproj; then
+  perl -pi -e 's/^(\s*)PRODUCT_BUNDLE_IDENTIFIER = /$1CODE_SIGN_ENTITLEMENTS = App\/App.entitlements;\n$1PRODUCT_BUNDLE_IDENTIFIER = /' App.xcodeproj/project.pbxproj
+fi
+
+# 3) Info.plist：全画面・ステータスバー非表示・暗号化の申告・対応言語
+plutil -replace CFBundleDisplayName -string "PIXEL SKY" App/Info.plist
+plutil -replace UIStatusBarHidden -bool YES App/Info.plist
+plutil -replace UIViewControllerBasedStatusBarAppearance -bool NO App/Info.plist
+plutil -replace UIRequiresFullScreen -bool YES App/Info.plist
+plutil -replace ITSAppUsesNonExemptEncryption -bool NO App/Info.plist
+plutil -replace CFBundleDevelopmentRegion -string "ja" App/Info.plist
+plutil -replace CFBundleLocalizations -json '["ja","en"]' App/Info.plist
+plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
+
+# 4) アプリアイコン・起動画面
+cp "$ROOT/assets/icon-1024.png" App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+for f in splash-2732x2732.png splash-2732x2732-1.png splash-2732x2732-2.png; do
+  cp "$ROOT/assets/splash-2732.png" "App/Assets.xcassets/Splash.imageset/$f"
+done
+
+# 5) バージョン
+agvtool new-marketing-version "${APP_VERSION:-1.0.0}" >/dev/null
+echo "iOS project configured."

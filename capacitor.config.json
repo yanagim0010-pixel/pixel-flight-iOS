@@ -1,0 +1,13 @@
+{
+  "appId": "com.example.pixelsky",
+  "appName": "PIXEL SKY",
+  "webDir": "docs",
+  "backgroundColor": "#0a1430",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "backgroundColor": "#0a1430",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

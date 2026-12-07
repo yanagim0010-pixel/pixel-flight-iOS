@@ -1,0 +1,44 @@
+# Codemagic（クラウドのMac）で iOS アプリを組み立てて TestFlight に送る設定
+# 事前準備は SETUP.md の「Codemagic の設定」を参照
+workflows:
+  ios-release:
+    name: PIXEL SKY iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: PIXELSKY_ASC_KEY        # Codemagic に登録した App Store Connect API キーの名前
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.example.pixelsky  # ← 自分のバンドルIDに変更（capacitor.config.json の appId と同じ）
+      vars:
+        APP_STORE_APPLE_ID: 0000000000           # ← App Store Connect のアプリ情報にある「Apple ID」（数字）
+        APP_VERSION: 1.0.0
+      node: 20
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events: []
+    scripts:
+      - name: Install packages
+        script: npm install
+      - name: Create & configure iOS project
+        script: |
+          npx cap add ios
+          ./scripts/ios-setup.sh
+          npx cap sync ios
+      - name: Code signing
+        script: xcode-project use-profiles
+      - name: Build number
+        script: |
+          cd ios/App
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          agvtool new-version -all $((LATEST + 1))
+      - name: Build ipa
+        script: xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

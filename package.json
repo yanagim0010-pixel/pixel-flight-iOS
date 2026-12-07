@@ -1,0 +1,17 @@
+{
+  "name": "pixelsky-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PIXEL SKY iOS app (Capacitor)",
+  "scripts": {
+    "sync": "npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "pixsky-native": "file:./native"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
