@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.8</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.9</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -3905,10 +3905,11 @@ function jetSet(o,tc){if(!JE)return;const A=AC,t=A.currentTime,T=(p,v)=>p.setTar
  if(o.crack!=null){T(JE.cg.gain,o.crack);JE.lfo.frequency.setTargetAtTime(18+o.crack*30,t,.3);}if(o.vol!=null)T(JE.out.gain,o.vol);}
 function jetStop(fade){if(!JE)return;const j=JE;JE=null;const t=AC.currentTime,f=fade||.4;j.out.gain.cancelScheduledValues(t);j.out.gain.setValueAtTime(j.out.gain.value,t);j.out.gain.linearRampToValueAtTime(0,t+f);setTimeout(()=>{j.srcs.forEach(n=>{try{n.stop();}catch(e){}});try{j.out.disconnect();}catch(e){}},f*1000+120);}
 // ===== レールガン発射音：バシュッ（鋭い破裂＋下降するザップ＋低いドン＋放電のジジッ） =====
-function railFx(){if(!on())return;const v=.9+Math.random()*.2;
- nz(.05,.32*v,'highpass',7000,4000,1,MS,0,.001);osc('sawtooth',3200,160,.16,.1*v,MS,0,.001);osc('square',1600,90,.12,.05*v,MS,.005,.001);
- osc('sine',140,38,.26,.4*v,MS,0,.002);nz(.18,.22*v,'lowpass',900,140,1,MS,0,.002);
- for(let i=0;i<3;i++)nz(.05,.07,'bandpass',rnd(2500,5200),rnd(1500,3000),8,MS,.03+i*.035+Math.random()*.02,.001);}
+function railFx(){if(!on())return;const b=bus(1.05,0,.32,20000),r=rnd(.95,1.05); // 重い砲声「ドゴォン」＋電磁の余韻
+ nz(.05,.9,'bandpass',1100*r,500,.7,b,0,.001);nz(.08,.55,'highpass',3500,2000,.7,b,0,.001); // 発射の破裂
+ osc('sine',95*r,26,.55,1.1,b,0,.002);osc('triangle',190*r,48,.32,.45,b,0,.002); // 腹に響く低音
+ nz(.55,.85,'lowpass',1400*r,90,.7,b,0,.002);nz(.9,.28,'lowpass',420,70,.5,b,.06,.05); // 砲声の胴鳴りと残響
+ osc('sawtooth',620*r,110,.22,.06,b,.01,.003);for(let k=0;k<2;k++)nz(.06,.05,'bandpass',rnd(2800,4600),rnd(1800,2600),7,b,.08+k*.07+Math.random()*.03,.001);} // わずかな電磁の唸り
 // ===== 空母発艦の効果音 =====
 function cvHatchFx(){if(!on())return;nz(.9,.22,'bandpass',350,1900,2.5,MS,0,.05);osc('sine',95,45,.3,.35,MS,0,.003);nz(.16,.3,'bandpass',900,450,3,MS,0,.002);
  for(let i=0;i<3;i++){osc('square',740,740,.16,.045,MS,.15+i*.42);osc('square',560,560,.16,.045,MS,.36+i*.42);}} // 油圧の開放音・ガチャン・警告ブザー
