@@ -702,7 +702,7 @@ body.pzOn #pzv{display:flex}
 #phUI .help{top:calc(64px + env(safe-area-inset-top));animation:phHelpF 6s forwards}@keyframes phHelpF{0%,75%{opacity:.85}100%{opacity:0}}
 #phUI .row{background:rgba(6,12,30,.72);border:none;box-shadow:none;border-radius:12px;padding:6px 10px}
 #phCams button{padding:6px 8px!important;font-size:12px!important}
-#phKe{top:calc(70px + env(safe-area-inset-top))!important}
+#phKe{top:calc(70px + env(safe-area-inset-top))!important}.phK.drag{transform:translateX(-50%) scale(1.35)!important;box-shadow:0 0 0 2px #fff,0 0 12px #ffd23f!important;z-index:9!important}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v19.4</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -4948,18 +4948,18 @@ const rotV=(v,k,a)=>{const c=Math.cos(a),s=Math.sin(a);return add(add(mul(v,c),m
 function phOrbit(piv,ly,lp){if(!ly&&!lp)return;let e=sub(eye,piv),c=sub(ctr,piv),u=cup.slice();const Y=[0,1,0];e=rotV(e,Y,ly);c=rotV(c,Y,ly);u=rotV(u,Y,ly);const r=norm(cross(sub(c,e),u));e=rotV(e,r,lp);c=rotV(c,r,lp);u=rotV(u,r,lp);eye=add(piv,e);ctr=add(piv,c);cup=u;}
 const LOOKK=.0068; // 視点移動の速さ（以前の1.5倍）
 function tlBreak(){if(RP.play&&RP.tlOn&&RP.clip&&RP.clip.tl&&RP.clip.tl.length){RP.tlOn=false;phToast(JX('タイムライン追従を OFF にしました（🎞 で再開）','Timeline follow OFF (tap 🎞 to resume)'));phLabels();}}
-function phLook(dx,dy){tlBreak();if(PH.mode==='free'){PH.yaw-=dx*PH.fov;PH.pit=clamp(PH.pit-dy*PH.fov,-1.45,1.45);}else if(PH.mode==='tgt'){PH.oa-=dx*1.4;PH.oh=clamp(PH.oh-dy,-1.2,1.35);PH.oaT=performance.now();}else{PH.ly-=dx;PH.lp=clamp(PH.lp-dy,-1.4,1.4);}}
+function phLook(dx,dy){tlBreak();PH.vd=1;if(PH.mode==='free'){PH.yaw-=dx*PH.fov;PH.pit=clamp(PH.pit-dy*PH.fov,-1.45,1.45);}else if(PH.mode==='tgt'){PH.oa-=dx*1.4;PH.oh=clamp(PH.oh-dy,-1.2,1.35);PH.oaT=performance.now();}else{PH.ly-=dx;PH.lp=clamp(PH.lp-dy,-1.4,1.4);}}
 function phToFree(){if(PH.mode==='free')return;phFrom(eye,ctr,fov);PH.mode='free';PH.ly=PH.lp=0;phLabels();}
 function phMove(dt){const k=PH.k,d=phDir(),rt=norm(cross(d,[0,1,0]));let mv=[0,0,0],m=0;
  const fw=(k.KeyW?1:0)-(k.KeyS?1:0),sd=(k.KeyD?1:0)-(k.KeyA?1:0),up=(k.Space||k.KeyE||k.up?1:0)-(k.ShiftLeft||k.KeyQ||k.dn?1:0);
  let F=fw,S=sd;if(PH.stick){F+=PH.stick.f;S+=PH.stick.s;}
  if(F||S||up){mv=add(add(mul(d,F),mul(rt,S)),[0,up,0]);m=1;}
  const ry=(k.ArrowRight?1:0)-(k.ArrowLeft?1:0),rp=(k.ArrowUp?1:0)-(k.ArrowDown?1:0),rr=(k.KeyC?1:0)-(k.KeyZ?1:0);
- if(rr||m){tlBreak();phToFree();}
+ if(rr||m){tlBreak();phToFree();PH.vd=1;}
  if(ry||rp)phLook(-ry*dt*2.25,-rp*dt*1.8);if(rr){PH.roll=clamp(PH.roll+rr*dt*.9,-.8,.8);phSync();}
- if(m){const sp=(k.ControlLeft||k.AltLeft?120:42);PH.pos=madd(PH.pos,mv,dt*sp);}
+ if(m){const sp=(k.ControlLeft||k.AltLeft?240:85);PH.pos=madd(PH.pos,mv,dt*sp);}
  const off=sub(PH.pos,PH.anc),L=len(off);if(L>PH.R)PH.pos=madd(PH.anc,off,PH.R/L); // 被写体から離れすぎない
- const gy=ground(PH.pos[0],PH.pos[2])+1.5;if(PH.pos[1]<gy)PH.pos[1]=gy;}
+ const gy=ground(PH.pos[0],PH.pos[2])+1.5;if(PH.pos[1]<gy)PH.pos[1]=gy;tlAuto();}
 
 
 // ===== タイムライン：最大5つのキー（モード・視点・座標）。次のキーへの移り方＝直線／フェード／瞬間（モードが変わるときは瞬間） =====
@@ -4976,17 +4976,27 @@ function tlApply(t){const K=RP.clip&&RP.clip.tl;if(!K||!K.length)return 0;let i=
  if(tr==='lin'){tlSet(tlMix(a.s,b.s,u*u*(3-2*u)));return fa;}
  tlSet(a.s);if(tr==='fade'&&b.t-t<TLW)fa=Math.max(fa,1-(b.t-t)/TLW);return fa;}
 const TLN=()=>({lin:JX('直線','LINEAR'),fade:JX('フェード','FADE'),cut:JX('瞬間','CUT')});
+const TLMAX=8;
 function tlAdd(){const c=RP.clip;if(!c)return;c.tl=c.tl||[];const near=c.tl.findIndex(k=>Math.abs(k.t-RP.t)<.06);
  if(near>=0){c.tl[near].s=tlCap();PH.ksel=near;phToast(JX('キーを上書きしました','Key updated'));}
- else{if(c.tl.length>=5){phToast(JX('キーは5つまでです','Up to 5 keys'));return;}c.tl.push({t:RP.t,s:tlCap(),tr:'lin'});c.tl.sort((a,b)=>a.t-b.t);PH.ksel=c.tl.findIndex(k=>Math.abs(k.t-RP.t)<.001);RP.tlOn=true;phToast(JX('キーを追加しました（','Key added (')+c.tl.length+'/5）');}
+ else{if(c.tl.length>=TLMAX){phToast(JX('キーは'+TLMAX+'つまでです','Up to '+TLMAX+' keys'));return;}c.tl.push({t:RP.t,s:tlCap(),tr:'lin'});c.tl.sort((a,b)=>a.t-b.t);PH.ksel=c.tl.findIndex(k=>Math.abs(k.t-RP.t)<.001);RP.tlOn=true;phToast(JX('キーを追加しました（','Key added (')+c.tl.length+'/'+TLMAX+'）');}
  tone(1200,.05,'square',.04);tlUI();}
+// キー印の長押しで時間を移動（前後のキーの間だけ）
+function tlKeyDrag(b,i){let tm=0,on=0,pid=null;const c=RP.clip,K=c.tl;
+ b.addEventListener('pointerdown',e=>{e.stopPropagation();pid=e.pointerId;b._dr=0;tm=setTimeout(()=>{on=1;b._dr=1;try{b.setPointerCapture(pid);}catch(_){}b.classList.add('drag');PH.ksel=i;RP.play=false;tone(900,.04,'square',.04);try{vib(15);}catch(_){}},380);});
+ b.addEventListener('pointermove',e=>{if(!on||e.pointerId!==pid)return;e.preventDefault();const r=$('phKs').getBoundingClientRect(),u=clamp((e.clientX-r.left)/Math.max(1,r.width),0,1);let t=c.t0+(c.t1-c.t0)*u;
+  const lo=i>0?K[i-1].t+.08:c.t0,hi=i<K.length-1?K[i+1].t-.08:c.t1;t=clamp(t,lo,hi);K[i].t=t;RP.t=t;b.style.left=((t-c.t0)/Math.max(.01,c.t1-c.t0)*100)+'%';$('phKeT')&&($('phKeT').textContent=JX('キー','KEY ')+(i+1)+'  '+(t-c.t0).toFixed(1)+'s');});
+ const end=e=>{clearTimeout(tm);if(on){on=0;b.classList.remove('drag');setTimeout(()=>{b._dr=0;tlUI();},30);}};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);}
+// 選択中のキーの位置で視点を変えたら、そのキーに自動で記録（キーごとに自由な視点を設定できる）
+function tlAuto(){const c=RP.clip,K=c&&c.tl;if(!PH.vd)return;PH.vd=0;if(!K||PH.ksel<0||RP.play)return;const k=K[PH.ksel];if(!k||Math.abs(k.t-RP.t)>.06)return;k.s=tlCap();
+ if(!PH.vdT||performance.now()-PH.vdT>3000)phToast(JX('キー'+(PH.ksel+1)+'を今の視点で更新','Key '+(PH.ksel+1)+' updated'));PH.vdT=performance.now();}
 function tlUI(){const c=RP.clip,K=(c&&c.tl)||[],box=$('phKs');box.innerHTML='';
- K.forEach((k,i)=>{const b=document.createElement('button');b.className='phK'+(PH.ksel===i?' on':'');b.textContent=i+1;b.style.left=((k.t-c.t0)/Math.max(.01,c.t1-c.t0)*100)+'%';b.onclick=e=>{e.stopPropagation();PH.ksel=i;RP.play=false;RP.t=k.t;tlSet(k.s);tlUI();phLabels();};box.appendChild(b);});
+ K.forEach((k,i)=>{const b=document.createElement('button');b.className='phK'+(PH.ksel===i?' on':'');b.textContent=i+1;b.style.left=((k.t-c.t0)/Math.max(.01,c.t1-c.t0)*100)+'%';b.onclick=e=>{e.stopPropagation();if(b._dr)return;PH.ksel=i;RP.play=false;RP.t=k.t;tlSet(k.s);tlUI();phLabels();};tlKeyDrag(b,i);box.appendChild(b);});
  const ed=$('phKe'),k=K[PH.ksel];ed.classList.toggle('show',!!k);
  if(k){const prev=K[PH.ksel-1];$('phKeT').textContent=JX('キー','KEY ')+(PH.ksel+1)+'  '+(k.t-c.t0).toFixed(1)+'s  '+(PHM.find(m=>m[0]===k.s.mode)||[0,''])[1];
   const forced=prev&&prev.s.mode!==k.s.mode;$('phKeTr').textContent=JX('移り方：','IN: ')+(PH.ksel===0?'—':forced?TLN().cut+JX('（モード変更）',' (mode change)'):TLN()[k.tr]);$('phKeTr').disabled=PH.ksel===0||forced;
   $('phKeSet').textContent=JX('今の視点で上書き','Overwrite with view');$('phKeDel').textContent=JX('🗑 削除','🗑 DELETE');}
- $('phKey').textContent='＋KEY '+K.length+'/5';$('phTlOn').classList.toggle('on',!!RP.tlOn&&K.length>0);$('phTlOn').textContent='🎞 '+(RP.tlOn?'ON':'OFF');}
+ $('phKey').textContent='＋KEY '+K.length+'/'+TLMAX;$('phTlOn').classList.toggle('on',!!RP.tlOn&&K.length>0);$('phTlOn').textContent='🎞 '+(RP.tlOn?'ON':'OFF');}
 // ===== シーン保存（IndexedDB に最大5件。リプレイとタイムラインをまとめて保存） =====
 const SCDB={db:null,MAX:5};
 function sdbOpen(){return new Promise((res,rej)=>{if(SCDB.db)return res(SCDB.db);if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('pixsky',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('scenes'))r.result.createObjectStore('scenes',{keyPath:'id'});};r.onsuccess=()=>{SCDB.db=r.result;res(SCDB.db);};r.onerror=()=>rej(r.error);});}
@@ -5071,9 +5081,9 @@ function phEnter(rp,from){if(PH.on)return;if(rp&&!RP.clip)return;PH.from=from||(
  PH.on=true;PH.rp=!!rp;PH.k={};PH.stick=null;PH.pinch=null;PH.ptr.clear();PH.hide=false;PH.ly=PH.lp=0;PH.zf=1;PH.oh=.36;PH.oaT=0;
  if(rp&&AC){for(const m of MSL)if(m.snd){try{m.snd.g.gain.cancelScheduledValues(0);m.snd.g.gain.value=0;}catch(e){}}if(AC.state==='suspended')AC.resume();}
  if(PH.from==='rs')$('rsv').classList.remove('show');$('ov').classList.remove('show');document.body.classList.add('phm');tp.style.display='none';
- if(rp){const c=RP.clip;RP.t=Math.max(c.t0,c.tk-2.6);RP.play=true;RP.sp=1;PH.mode='orig';PH.anc=c.pos.slice();PH.R=520;const A=rpFrame(RP.t).A;phFrom(A.cam[0],A.cam[1],A.cam[3]);PH.oa=Math.atan2(A.cam[0][2]-c.pos[2],A.cam[0][0]-c.pos[0]);const eo=c.eo;PH.or=eo&&(eo.k||eo.type==='carrier'||eo.type==='battleship'||eo.type==='boss')?170:eo&&eo.type==='fpart'?260:45;
+ if(rp){const c=RP.clip;RP.t=Math.max(c.t0,c.tk-2.6);RP.play=true;RP.sp=1;PH.mode='orig';PH.anc=c.pos.slice();PH.R=1600;const A=rpFrame(RP.t).A;phFrom(A.cam[0],A.cam[1],A.cam[3]);PH.oa=Math.atan2(A.cam[0][2]-c.pos[2],A.cam[0][0]-c.pos[0]);const eo=c.eo;PH.or=eo&&(eo.k||eo.type==='carrier'||eo.type==='battleship'||eo.type==='boss')?170:eo&&eo.type==='fpart'?260:45;
   const u=(c.tk-c.t0)/Math.max(.01,c.t1-c.t0);$('phKm').style.left=(u*100)+'%';tlUI();}
- else{PH.anc=P&&P.p?P.p.slice():eye.slice();PH.R=420;phFrom(eye,ctr,fov);PH.mode='free';}
+ else{PH.anc=P&&P.p?P.p.slice():eye.slice();PH.R=1600;phFrom(eye,ctr,fov);PH.mode='free';}
  PH.home={pos:PH.pos.slice(),yaw:PH.yaw,pit:PH.pit,fov:PH.fov};
  const ui=$('phUI');ui.classList.remove('hid');ui.classList.add('show');ui.classList.toggle('rp',PH.rp);$('phShot').classList.remove('show');phLabels();tone(880,.05,'square',.04);}
 function phExit(){if(!PH.on)return;PH.on=false;if(PH.photo){PH.photo=0;RP.clip=PH.kc2||null;PH.kc2=null;$('phKm').style.display='';}PH.k={};PH.stick=null;$('phStick').style.display='none';$('phUI').classList.remove('show');$('phShot').classList.remove('show');document.body.classList.remove('phm');
@@ -5085,7 +5095,7 @@ function phQuitMenu(){const fr=PH.from;if(fr==='menu'){phExit();return;}if(fr===
 function phQuitDo(){$('phAsk').classList.remove('show');phExit();if(G.mode==='tut'){$('tsk').click();return;}
  G.pause=false;if(AC)AC.resume();radioStop();G.kc=null;G.kcQ=[];MSL=[];BL=[];E=[];P.inv=1e9;FORT.on=false;bank();G.state='title';$('pz').style.display='none';showOver();setTimeout(()=>{if($('rsv').classList.contains('show'))rsClose();},60);}
 function phReset(){const h=PH.home;if(!h)return;PH.ly=PH.lp=0;PH.zf=1;PH.oh=.36;if(PH.rp&&PH.mode!=='free'){phSync();return;}PH.pos=h.pos.slice();PH.yaw=h.yaw;PH.pit=h.pit;PH.fov=h.fov;PH.roll=0;phSync();phLabels();}
-function phSync(){const f=$('phFov'),r=$('phRoll');if(f)f.value=Math.round((PH.mode==='free'?PH.fov:PH.zf*1.1)*57.3);if(r)r.value=Math.round(PH.roll*57.3);}
+function phSync(){PH.vd=1;const f=$('phFov'),r=$('phRoll');if(f)f.value=Math.round((PH.mode==='free'?PH.fov:PH.zf*1.1)*57.3);if(r)r.value=Math.round(PH.roll*57.3);}
 function phHide(h){PH.hide=h;$('phUI').classList.toggle('hid',h);if(h)phToast(JX('画面をタップでUIを再表示','Tap to show the UI'));}
 const RPSP=[1,.5,.25],PHM=[['orig','🎥',()=>JX('ゲーム','GAME')],['me','✈',()=>JX('自機','PLAYER')],['fol','📌',()=>JX('追従','FOLLOW')],['fps','👁',()=>'FPS'],['tgt','🎯',()=>JX('撃墜機','TARGET')],['free','🕹',()=>JX('フリー','FREE')]];
 const SHKL=()=>({n:JX('通常','NORMAL'),l:JX('控えめ','LOW'),o:JX('なし','OFF')})[SHK.m];
