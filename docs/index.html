@@ -691,7 +691,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.2</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -2094,14 +2094,15 @@ function fortFx(R,U){const F=FORT;if(!(F.on&&F.st==='fly')||!F.M)return;const d=
 function fxDraw(){TO=0;TC_=0;TT=0;const fw=norm(sub(ctr,eye)),R=norm(cross(fw,cup)),U=cross(R,fw);if(G.mode==='fort')fortFx(R,U);
  for(const b of BL){if(b.big)continue;const q=sub(b.p,eye),dd=dot(q,q);if(dd<200)continue;const D=Math.sqrt(dd),d=norm(b.v),S=tSide(d,b.p,R),
    gp=!b.en&&!b.od?GPAL[GSK()]:null,c=b.en?[1,.2,.35]:b.od?[1,.5,.1]:gp?gp[0]:[1,.45,.12],cw=b.en?[1,.5,.6]:b.od?[1,.78,.3]:gp?gp[1]:[1,.72,.3],Lt=b.o?Math.min(46,len(sub(b.p,b.o))):b.en?26:34,tl=madd(b.p,d,-Lt);let gw=.5+D*.0045,cr=.14+D*.0024;if(Lt<1)continue;
-  if(b.rg){gw*=1.5;cr*=1.5;}
+  if(b.rg){gw*=1.5;cr*=1.5;if(b.rl&&len(sub(b.p,b.rl))>2)RAILS.push({a:b.rl,b:b.p.slice(),t0:G.time,s:Math.random()*999});b.rl=b.p.slice();}
   TT=1;tq(b.p,madd(b.p,d,-Lt*.8),mul(S,cr),1,0,cw,1);TT=0;tq(b.p,tl,mul(S,gw),1,0,c,.42);tq(b.p,madd(b.p,d,-Lt*.3),mul(S,cr*.55),1,0,[1,.92,.75],.75);tStar(b.p,.45+D*.0022,c,.28,R,U);}
- for(let i=RAILS.length-1;i>=0;i--){const r=RAILS[i],age=G.time-r.t0;if(age>.42||age<0){RAILS.splice(i,1);continue;} // レールガン：弾道に残る稲妻
-  const k=1-age/.42,d=norm(sub(r.b,r.a)),mid=lerp(r.a,r.b,.5),D=len(sub(mid,eye));if(D<6)continue;const S=tSide(d,mid,R),Up=norm(cross(d,S)),j=.45+D*.004;let pa=r.a;
-  for(let n=1;n<=4;n++){const pb=n===4?r.b:add(lerp(r.a,r.b,n/4),add(mul(S,rnd(-j,j)),mul(Up,rnd(-j,j))));const sd=norm(sub(pb,pa)),S2=tSide(sd,pa,R);
-   tq(pa,pb,mul(S2,.22+D*.0025),1,1,[.35,.8,1],.9*k);tq(pa,pb,mul(S2,.07+D*.0009),1,1,[.9,.98,1],1.2*k);pa=pb;}
-  if(Math.random()<.25){const q=lerp(r.a,r.b,Math.random()),e=add(q,add(mul(S,rnd(-3,3)*j),mul(Up,rnd(-3,3)*j)));tq(q,e,mul(S,.05+D*.0008),1,0,[.6,.9,1],.8*k);}}
- if(RAILS.length>360)RAILS.splice(0,RAILS.length-360);
+ const RLF=1.2,hs=x=>{x=Math.sin(x)*43758.5453;return x-Math.floor(x);},qt=Math.floor(G.time*12);
+ for(let i=RAILS.length-1;i>=0;i--){const r=RAILS[i],age=G.time-r.t0,rl=r.l||RLF;if(age>rl||age<0){RAILS.splice(i,1);continue;} // レールガン：弾道に残る稲妻
+  const k0=1-age/rl,k=(age<.08?1.6:1)*k0*k0*(.75+.25*hs(r.s+qt)),d=norm(sub(r.b,r.a)),mid=lerp(r.a,r.b,.5),D=len(sub(mid,eye));if(D<6)continue;const S=tSide(d,mid,R),Up=norm(cross(d,S)),j=(.6+D*.005)*(1+age*1.5);let pa=r.a;
+  for(let n=1;n<=4;n++){const pb=n===4?r.b:add(lerp(r.a,r.b,n/4),add(mul(S,(hs(r.s+n*7.1+qt*3.3)*2-1)*j),mul(Up,(hs(r.s+n*3.7+qt*5.9)*2-1)*j)));const sd=norm(sub(pb,pa)),S2=tSide(sd,pa,R);
+   tq(pa,pb,mul(S2,.3+D*.0032),1,1,[.3,.7,1],.8*k);tq(pa,pb,mul(S2,.09+D*.0011),1,1,[.92,.98,1],1.3*k);pa=pb;}
+  if(hs(r.s+qt*1.7)<.3){const q=lerp(r.a,r.b,hs(r.s+qt)),e=add(q,add(mul(S,(hs(r.s+qt*2.3)*6-3)*j),mul(Up,(hs(r.s+qt*4.1)*6-3)*j)));tq(q,e,mul(S,.06+D*.0009),1,0,[.6,.9,1],.9*k);}}
+ if(RAILS.length>900)RAILS.splice(0,RAILS.length-900);
  if(P&&P.alive)for(let i=MF.length-1;i>=0;i--){const m=MF[i],age=G.time-m.t0;if(age>m.life||age<0){MF.splice(i,1);continue;}
   const k0=1-age/m.life,o=add(P.p,add(add(mul(P.r,m.lo[0]),mul(P.u,m.lo[1])),mul(P.f,m.lo[2]))),de=len(sub(o,eye)),k=k0*clamp(de/9,.3,1),z=m.sz,f=P.f,S=tSide(f,o,R);
   const mp=GPAL[GSK()],mc1=mp?mp[1]:[1,.7,.28],mc2=mp?mp[0]:[1,.62,.22];TT=1;tq(o,madd(o,f,2.2*z),mul(S,.42*z),1,0,mc1,.95*k0);TT=0;tq(o,madd(o,f,2.6*z),mul(S,.6*z),1,0,mc2,1.1*k);tq(o,madd(o,f,1.5*z),mul(S,.24*z),1,0,[1,.97,.85],1.6*k);
@@ -2745,7 +2746,7 @@ function upShots(dt){if(dt>0)for(const e of E){if(e.pp0){const iv=mul(sub(e.p,e.
    if(dot(dc,dv)<0||dot(td,dv)<(b.rg?.93:.985))b.tg=null;else b.v=mul(rotTo(dv,td,b.h*dt),sp);}} // 狙った敵へだけ、ごく緩く補正（ミサイルのようには曲がらない）
   const a=b.p;b.p=madd(b.p,b.v,dt);b.life-=dt;
   if(b.en){if(P.alive&&P.inv<=0&&segHit(a,b.p,P.p,b.r||4)){b.life=0;hurtP(b.dmg||CFG.dmgBullet);if(b.big)explode(b.p,.9);}else if(b.big&&b.p[1]<ground(b.p[0],b.p[2])){b.life=0;explode(b.p,.8);}}
-  else{for(const e of E){if(b.life<=0)break;for(const[c,r]of hitSpheres(e))if(segHit(a,b.p,c,r+.5)){if(e.ace&&!aceGunHit(e))break;b.life=0;hurtE(e,b.rd||1,b.p);if(b.rg)sparks(b.p,[.6,.9,1],10);break;}}
+  else{for(const e of E){if(b.life<=0)break;for(const[c,r]of hitSpheres(e))if(segHit(a,b.p,c,r+.5)){if(e.ace&&!aceGunHit(e))break;b.life=0;hurtE(e,b.rd||1,b.p);if(b.rg){sparks(b.p,[.6,.9,1],14);for(let q=0;q<6;q++)RAILS.push({a:b.p.slice(),b:madd(b.p,rdir(),rnd(5,13)),t0:G.time,s:Math.random()*999,l:.55});addLight(b.p,.8,[.4,.8,1],.3);}break;}}
    for(const m of MSL)if(m.en&&b.life>0&&segHit(a,b.p,m.p,3)){b.life=0;m.life=0;m.shot=1;}}
   if(b.life>0&&b.p[1]<ground(b.p[0],b.p[2])){b.life=0;sparks(b.p,[.8,.7,.5],3);if(Math.random()<.5)part(b.p,[rnd(-2,2),rnd(3,6),rnd(-2,2)],rnd(.8,1.3),.8,[.62,.56,.45],0,-1,2,.8,0,.35);}}
  BL=BL.filter(b=>b.life>0);
@@ -4712,7 +4713,7 @@ pgInit();
 // ===== メインメニュー：スマホゲーム風の画面と、初回・解放時のチュートリアル =====
 const MM={on:false,t:0,coachChk:false};
 const mmRank=()=>{const w=maxWave();return w>=20?'LEGEND':w>=10?'ACE':w>=5?'WINGMAN':'ROOKIE';};
-function mmIs(){return !$('gch').classList.contains('show')&&$('ov').classList.contains('show')&&G.state==='title'&&$('pz').style.display==='none'&&$('rsm').style.display==='none'&&!PH.on&&!(typeof DK!=='undefined'&&DK.on);}
+function mmIs(){return !$('gch').classList.contains('show')&&!$('rsv').classList.contains('show')&&$('ov').classList.contains('show')&&G.state==='title'&&$('pz').style.display==='none'&&$('rsm').style.display==='none'&&!PH.on&&!(typeof DK!=='undefined'&&DK.on);}
 function mmRefresh(){$('mmCrV').textContent=CR.toLocaleString()+' CR';$('mmRk').textContent='★ '+mmRank()+'  BEST WAVE '+maxWave();$('mmNm').textContent='PIXEL ONE'+(OB.cn?' «'+OB.cn+'»':'');
  $('mmL1').textContent=JX('訓練','TRAINING');$('mmL2').textContent=JX('操作方法','CONTROLS');$('mmL3').textContent=JX('ランキング','RANKING');$('mmL4').textContent=JX('設定','SETTINGS');$('mmL5').textContent=JX('シーン','SCENES');$('scH').textContent=JX('🎬 保存したシーン','🎬 SAVED SCENES');$('scS').textContent=JX('撃墜リプレイとタイムラインを最大5件まで保存できます','Up to 5 kill replays with timelines');$('scX').textContent=JX('閉じる','CLOSE');
  $('mmSetH').textContent=JX('⚙ 設定','⚙ SETTINGS');$('mmSetX').textContent=JX('閉じる','CLOSE');$('mmShk').textContent=JX('📳 画面揺れ：','📳 SCREEN SHAKE: ')+SHKL();}
