@@ -196,7 +196,7 @@ body.mmode #mmDock{display:flex;position:fixed;z-index:13;left:50%;transform:tra
 .stg{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}
 .sti>b{display:none}.sti{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:6px;font-size:11px;padding:1px 2px}
 .sti span{display:flex;align-items:center;gap:4px;color:#bcd;font-weight:700;white-space:nowrap}.sti b{text-align:right;color:#fff;font-size:11px}
-.sti i{display:flex;gap:2px;height:8px}.sti i s{flex:1;background:#1a2442;border:1px solid #2c3d66}.sti i s.on{background:linear-gradient(#7ff,#1aa8d8);border-color:#000}.sti i s.nx{background:#3f3;animation:obbl .8s steps(2) infinite;border-color:#000}
+.sti i{display:flex;gap:2px;height:8px}.sti i s{flex:1;background:#1a2442;border:1px solid #2c3d66}.sti i s.on{background:#ffd23f;border-color:#000}.sti i s.own,.upt i s.own,.unm i s.own{background:#3a3418;border-color:#6a5a28}.sti i s.nx{background:#3f3;animation:obbl .8s steps(2) infinite;border-color:#000}
 .sti.hl{background:rgba(255,210,63,.12);outline:1px solid #ffd23f}
 .upg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .upt{position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;cursor:pointer;color:#dff;border:2px solid #000;
@@ -204,9 +204,9 @@ body.mmode #mmDock{display:flex;position:fixed;z-index:13;left:50%;transform:tra
 .upt b{font-size:12px;white-space:nowrap}.upt small{font-size:10px;color:#9ab}
 .upt i{display:flex;gap:2px;width:72%;height:6px}.upt i s{flex:1;background:#0c1428;border:1px solid #2c3d66}.upt i s.on{background:#ffd23f;border-color:#000}
 .upt em{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:10px;font-weight:900;padding:2px 6px;border:2px solid #000}
-.upt em.ok{background:linear-gradient(#ff6f9c,#e0245e);color:#fff;animation:upBob 1s ease-in-out infinite}.upt em.mx{background:#ffd23f;color:#2a1a00}
+.upt em.ok{background:linear-gradient(#ff6f9c,#e0245e);color:#fff;animation:upBob 1s ease-in-out infinite}.upt em.mx{background:#5ef0ff;color:#04202a}
 .upt.can{background:linear-gradient(180deg,#3d4f2a,#1b2612);box-shadow:inset 0 0 0 1px #9f6,3px 3px 0 #000,0 0 14px rgba(150,255,100,.35)}
-.upt.max{background:linear-gradient(180deg,#4a3c14,#231b06);box-shadow:inset 0 0 0 1px #ffd23f,3px 3px 0 #000}
+.upt.max{background:linear-gradient(180deg,#163a4a,#0a1a26);box-shadow:inset 0 0 0 1px #5ef0ff,3px 3px 0 #000}
 .upt.lk{filter:grayscale(.8) brightness(.7)}.upt:active{transform:translate(2px,2px)}
 @keyframes upBob{50%{transform:translateY(-3px)}}
 /* 強化シート（下からせり上がる） */
@@ -221,7 +221,7 @@ body.mmode #mmDock{display:flex;position:fixed;z-index:13;left:50%;transform:tra
 .ulv{font-size:13px;font-weight:900;color:#9bd}.ulv b{font-size:34px;color:#ffd23f;text-shadow:2px 2px 0 #000;margin:0 2px}
 .ucmp{display:grid;grid-template-columns:1fr 26px 1fr;align-items:stretch;gap:4px;margin:12px 0 10px}
 .uc{border:2px solid #2c4d7a;background:rgba(8,16,36,.85);padding:8px;font-size:12px;height:84px;overflow:hidden;min-width:0}.uc span{display:block;font-size:10px;font-weight:900;letter-spacing:2px;color:#9bd}.uc b{display:block;color:#fff;font-size:13px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uc p{margin:0;color:#bcd;font-size:12px;line-height:1.4}
-.uc.b{border-color:#5f5;background:rgba(20,50,20,.7)}.uc.b span{color:#7f7}.uc.b b{color:#bfb}.uc.mx{border-color:#ffd23f;background:rgba(60,45,5,.7)}
+.uc.b{border-color:#5f5;background:rgba(20,50,20,.7)}.uc.b span{color:#7f7}.uc.b b{color:#bfb}.uc.mx{border-color:#5ef0ff;background:rgba(8,40,52,.75)}.uc.mx span,.uc.mx b{color:#9ff}
 .uar{display:flex;align-items:center;justify-content:center;color:#ffd23f;font-size:20px;animation:upBob 1s ease-in-out infinite}
 .ucost{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.45);border:2px solid #4a5a7a;padding:8px 10px;margin-bottom:12px;position:relative}
 .ucost div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.ucost span{font-size:11px;color:#9ab}.ucost b{font-size:17px;color:#fff}.ucost b.ng{color:#ff6b88}
@@ -691,7 +691,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -5072,7 +5072,7 @@ const STV={frame:l=>'+'+l*10+'%',boost:l=>['—','+25%','+60%','+130%'][l],fcs:l
 const STL=()=>({frame:JX('速度','SPEED'),boost:JX('加速','BOOST'),fcs:JX('ロック','LOCK'),msl:JX('ミサイル','MISSILE'),gun:JX('機銃','GUN'),warp:JX('ワープ','WARP'),flare:JX('フレア','FLARE'),od:JX('覚醒','DRIVE')});
 function statHTML(prev){const L={};UPG.forEach(u=>L[u.id]=UL[u.id]|0);const pw=powerOf(L),nx=prev?Object.assign({},L,{[prev.id]:Math.min(prev.cost.length,(UO[prev.id]|0)+1)}):null,pw2=nx?powerOf(nx):0,lb=STL();
  return '<div class="stc"><div class="stp"><span>'+JX('戦闘力','POWER')+'</span><b id="pwN" data-v="'+pw+'">'+pw.toLocaleString()+'</b>'+(nx&&pw2>pw?'<em>▲ '+(pw2-pw).toLocaleString()+'</em>':'')+'</div><div class="stg">'
-  +UPG.map(u=>{const l=L[u.id],mx=u.cost.length,n=nx&&nx[u.id]>l?nx[u.id]:l;return '<div class="sti'+(prev&&prev.id===u.id?' hl':'')+'"><span>'+pxImg(u.id,14)+lb[u.id]+'</span><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<l?'on':k<n?'nx':'')+'"></s>').join('')+'</i><b>'+STV[u.id](l)+'</b></div>';}).join('')+'</div></div>';}
+  +UPG.map(u=>{const l=L[u.id],mx=u.cost.length,n=nx&&nx[u.id]>l?nx[u.id]:l;return '<div class="sti'+(prev&&prev.id===u.id?' hl':'')+'"><span>'+pxImg(u.id,14)+lb[u.id]+'</span><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<l?'on':k<n?'nx':k<(UO[u.id]|0)?'own':'')+'"></s>').join('')+'</i><b>'+STV[u.id](l)+'</b></div>';}).join('')+'</div></div>';}
 // ===== ハンガー本体：強化（DK.mode='up'）／スキン変更（DK.mode='skin'） =====
 function renderHangar(){if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin'||DK.sel==='gacha')DK.sel=DK.lastUp||'frame';if(DK.sel!=='skin')G.sePrev=null;try{if(exUnlocked())ach('maxup');}catch(e){}
  $('hgcr').innerHTML=(DBG?'<span style="color:#ff3d6e">DEBUG </span>':'')+'<i class="coin">C</i><b>'+CR.toLocaleString()+'</b> CR';$('hgx').textContent=JX('◀ メニュー','◀ MENU');
@@ -5080,7 +5080,7 @@ function renderHangar(){if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin
  $('dkTabs').innerHTML='';let h='';
  if(DK.mode==='skin'){h='<button class="gotoG" id="toGacha"><span>🎰</span><b>'+JX('スキンガチャへ','TO SKIN GACHA')+'</b><small>SKY GALLERY</small></button>'+skinCard();}
  else{h='<div id="stW">'+statHTML(null)+'</div><div class="upg">'+UPG.map(u=>{const o=UO[u.id]|0,mx=u.cost.length,full=o>=mx,ok=!DBG&&!full&&CR>=u.cost[o];
-   const ul=UL[u.id]|0;return '<button class="upt'+(ok?' can':'')+(full?' max':'')+'" data-u="'+u.id+'">'+(o&&ul<o?'<u class="eqd">'+JX('使用','USE')+' Lv'+ul+'</u>':'')+pxImg(u.id,34,ul)+'<b>'+u.tag+'</b><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<o?'on':'')+'"></s>').join('')+'</i>'+(full?'<em class="mx">MAX</em>':ok?'<em class="ok">'+JX('強化可','UP!')+'</em>':'<small>'+u.cost[o].toLocaleString()+' CR</small>')+'</button>';}).join('')
+   const ul=UL[u.id]|0;return '<button class="upt'+(ok?' can':'')+(full?' max':'')+'" data-u="'+u.id+'">'+(o&&ul<o?'<u class="eqd">'+JX('使用','USE')+' Lv'+ul+'</u>':'')+pxImg(u.id,34,ul)+'<b>'+u.tag+'</b><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<ul?'on':k<o?'own':'')+'"></s>').join('')+'</i>'+(full?'<em class="mx">MAX</em>':ok?'<em class="ok">'+JX('強化可','UP!')+'</em>':'<small>'+u.cost[o].toLocaleString()+' CR</small>')+'</button>';}).join('')
    +'<button class="upt ex'+(exUnlocked()?'':' lk')+'" data-u="ex">'+pxImg('ex',34)+'<b>EX</b><i><s class="'+(EXON?'on':'')+'"></s></i>'+(exUnlocked()?'<small>'+(EXON?'ON':'OFF')+'</small>':'<small>🔒 '+UPG.filter(u=>UO[u.id]>=u.cost.length).length+'/'+UPG.length+'</small>')+'</button></div>'
    ;}
  if(DBG)h='<div style="margin-bottom:8px"><button class="allb" data-all="max">ALL MAX</button> <button class="allb" data-all="0">ALL OFF</button></div>'+h;
@@ -5097,8 +5097,8 @@ function upSheet(u,keep){UPS.u=u;const o=UO[u.id]|0,l=UL[u.id]|0,mx=u.cost.lengt
  const lvRow=Array.from({length:mx+1},(_,k)=>{const own=DBG||k<=o;return '<button class="lvb'+(k===l?' on':'')+(own?'':' lock')+'" data-l="'+k+'"'+(own?'':' disabled')+'>'+(k?(own?k:'🔒'):'OFF')+'</button>';}).join('');
  const gnm=k=>k?u.lv[k-1]:(u.id==='msl'?JX('単発ミサイル','SINGLE'):u.id==='flare'?JX('標準フレア','STANDARD'):JX('標準','STANDARD'));
  const grd='<div class="ugr"><div class="ugh">'+JX('装備グレード','EQUIPPED GRADE')+'</div><div class="ugs">'+Array.from({length:mx+1},(_,k)=>{const own=DBG||k<=o;return '<button class="ugc'+(k===l?' on':'')+(own?'':' lock')+'" data-l="'+k+'">'+(k===l?'<em>'+JX('装備中','ON')+'</em>':'')+pxImg(u.id,34,k)+'<b>Lv'+k+'</b><small>'+gnm(k)+'</small>'+(own?'':'<i>🔒</i>')+'</button>';}).join('')+'</div></div>';
- sh.querySelector('.usb').innerHTML='<div class="uhd">'+pxImg(u.id,56,l)+'<div class="unm"><small>'+u.tag+'</small><b>'+u.name+'</b><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<o?'on':'')+'"></s>').join('')+'</i></div><div class="ulv">Lv<b>'+o+'</b>/'+mx+'</div></div>'+grd
-  +'<div class="ucmp"><div class="uc a"><span>'+JX('現在','NOW')+'</span><b>'+(o?u.lv[o-1]:JX('未強化','BASE'))+'</b><p>'+(o?u.d[o-1]:'—')+'</p></div><div class="uar">▶</div>'
+ sh.querySelector('.usb').innerHTML='<div class="uhd">'+pxImg(u.id,56,l)+'<div class="unm"><small>'+u.tag+'</small><b>'+u.name+'</b><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<l?'on':k<o?'own':'')+'"></s>').join('')+'</i></div><div class="ulv">Lv<b>'+o+'</b>/'+mx+'</div></div>'+grd
+  +'<div class="ucmp"><div class="uc a"><span>'+JX('現在','NOW')+'</span><b>'+gnm(l)+'</b><p>'+(l?u.d[l-1]:'—')+'</p></div><div class="uar">▶</div>'
   +(full?'<div class="uc b mx"><span>MAX</span><b>'+JX('強化完了','COMPLETE')+'</b><p></p></div>':'<div class="uc b"><span>'+JX('強化後','NEXT')+'</span><b>'+u.lv[o]+'</b><p>'+u.d[o]+'</p></div>')+'</div>'
   
   +'<div class="ubt">'+(full?'':'<button class="gbig gold" id="upGo"'+(ok?'':' disabled')+'><span>'+JX('強化','UPGRADE')+' <i class="ucn">C '+c.toLocaleString()+'</i></span></button>'+(ok?'':'<div class="ung">'+JX('あと ','NEED ')+(c-CR).toLocaleString()+' CR</div>')+'')+'<button class="gbig" id="upBk"><span>'+JX('戻る','BACK')+'</span></button></div>'
