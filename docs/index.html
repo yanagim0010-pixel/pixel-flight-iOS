@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.4</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -4989,6 +4989,7 @@ function phFrame(rdt){const c=RP.clip;
   if(PH.mode==='free')phCam();
   else if(orig&&A){eye=A.cam[0].slice();ctr=A.cam[1].slice();cup=A.cam[2].slice();fov=clamp(A.cam[3]*PH.zf,.3,2);phOrbit(P.p,PH.ly,PH.lp);}
   else if(PH.mode==='me'&&P){const fh=P.f;eye=add(madd(P.p,fh,-26),mul(P.u,7));ctr=madd(P.p,fh,30);cup=P.u.slice();fov=clamp(1.1*PH.zf,.3,2);phOrbit(P.p,PH.ly,PH.lp);}
+  else if(PH.mode==='fol'&&P){const Rr=30*PH.zf,pt=clamp(.22+PH.lp,-1.35,1.35),yw=PH.ly;eye=add(P.p,[Math.cos(pt)*Math.sin(yw)*Rr,Math.sin(pt)*Rr,Math.cos(pt)*Math.cos(yw)*Rr]);ctr=P.p.slice();cup=[0,1,0];fov=1.1;} // 追従：中心は自機、向きはマップ基準で固定
   else if(PH.mode==='fps'&&P){eye=add(madd(P.p,P.f,3.5),mul(P.u,1.6));let d=rotV(P.f,P.u,PH.ly);const r=norm(cross(d,P.u));d=rotV(d,r,PH.lp);ctr=add(eye,d);cup=rotV(P.u,r,PH.lp);fov=clamp(1.2*PH.zf,.3,2);}
   else if(PH.mode==='tgt'){if(!PH.oaT||performance.now()-PH.oaT>1500)PH.oa+=rdt*.32;const tp=rpTgt(),ch=Math.cos(PH.oh),R_=PH.or;eye=add(tp,[Math.cos(PH.oa)*ch*R_,Math.sin(PH.oh)*R_,Math.sin(PH.oa)*ch*R_]);const gy=ground(eye[0],eye[2])+3;if(eye[1]<gy)eye[1]=gy;ctr=tp.slice();cup=[0,1,0];fov=clamp(1.1*PH.zf,.3,2);}
   if(A&&PH.mode!=='free'&&PH.mode!=='tgt'){const sh=(A._sh||0)*.6*SHKF();if(sh>.01)eye=madd(eye,rdir(),sh);} // 画面揺れ（設定に従う）
@@ -5041,7 +5042,7 @@ function phQuitDo(){$('phAsk').classList.remove('show');phExit();if(G.mode==='tu
 function phReset(){const h=PH.home;if(!h)return;PH.ly=PH.lp=0;PH.zf=1;PH.oh=.36;if(PH.rp&&PH.mode!=='free'){phSync();return;}PH.pos=h.pos.slice();PH.yaw=h.yaw;PH.pit=h.pit;PH.fov=h.fov;PH.roll=0;phSync();phLabels();}
 function phSync(){const f=$('phFov'),r=$('phRoll');if(f)f.value=Math.round((PH.mode==='free'?PH.fov:PH.zf*1.1)*57.3);if(r)r.value=Math.round(PH.roll*57.3);}
 function phHide(h){PH.hide=h;$('phUI').classList.toggle('hid',h);if(h)phToast(JX('画面をタップでUIを再表示','Tap to show the UI'));}
-const RPSP=[1,.5,.25],PHM=[['orig','🎥',()=>JX('ゲーム','GAME')],['me','✈',()=>JX('自機','PLAYER')],['fps','👁',()=>'FPS'],['tgt','🎯',()=>JX('撃墜機','TARGET')],['free','🕹',()=>JX('フリー','FREE')]];
+const RPSP=[1,.5,.25],PHM=[['orig','🎥',()=>JX('ゲーム','GAME')],['me','✈',()=>JX('自機','PLAYER')],['fol','📌',()=>JX('追従','FOLLOW')],['fps','👁',()=>'FPS'],['tgt','🎯',()=>JX('撃墜機','TARGET')],['free','🕹',()=>JX('フリー','FREE')]];
 const SHKL=()=>({n:JX('通常','NORMAL'),l:JX('控えめ','LOW'),o:JX('なし','OFF')})[SHK.m];
 function phLabels(){$('phT').textContent=PH.rp?JX('🎬 撃墜リプレイ','🎬 KILL REPLAY'):JX('📷 撮影モード','📷 PHOTO MODE');
  const ib=(i,t)=>'<i>'+i+'</i><small>'+t+'</small>';$('phSnap').innerHTML='<i></i>';$('phSnap').title=JX('撮影','SHOT');$('phHide').innerHTML=ib('👁',JX('UI非表示','HIDE'));$('phRst').innerHTML=ib('⟲',JX('リセット','RESET'));$('phX').innerHTML=ib('✕',JX('戻る','BACK'));
@@ -5061,7 +5062,7 @@ addEventListener('keydown',e=>{if(!PH.on){if(e.code==='KeyR'&&!e.repeat&&$('rsv'
  if(e.code==='Escape'||e.code==='KeyP')phExit();else if(e.code==='KeyF'||e.code==='Enter')PH.snap=true;else if(e.code==='KeyH')phHide(true);else if(e.code==='KeyR')phReset();
  else if(PH.rp&&e.code==='KeyV'){rpToggle();phLabels();}else if(PH.rp&&e.code==='KeyK')tlAdd();else if(PH.rp&&e.code==='KeyB'){RP.sp=RPSP[(RPSP.indexOf(RP.sp)+1)%3];phLabels();}
  else if(PH.rp&&e.code==='KeyN'){const i=PHM.findIndex(m=>m[0]===PH.mode);phSetMode(PHM[(i+1)%PHM.length][0]);}},true);
-function phSetMode(m){tlBreak();if(m==='free')phFrom(eye,ctr,fov);PH.mode=m;PH.ly=PH.lp=0;PH.zf=1;phSync();phLabels();}
+function phSetMode(m){tlBreak();if(m==='free')phFrom(eye,ctr,fov);PH.mode=m;PH.ly=PH.lp=0;PH.zf=1;if(m==='fol'&&P&&P.f){PH.ly=Math.atan2(-P.f[0],-P.f[2]);PH.lp=0;}phSync();phLabels();}
 addEventListener('keyup',e=>{if(!PH.on)return;e.stopPropagation();PH.k[e.code]=0;},true);
 addEventListener('blur',()=>{PH.k={};});
 function phInit(){const ui=$('phUI'),pl=$('phPad');
