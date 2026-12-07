@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -3960,17 +3960,17 @@ function akagiM(){const m=new MB(),hl=[.4,.42,.45],hd=[.32,.34,.37],dk=[.17,.18,
  // 格納庫の舷側（上下2段の格納庫・丸窓の列）
  m.box(0,10.5,-6,43,5,184,hd);for(const sd of[1,-1])for(let z=-88;z<=82;z+=6){m.box(sd*21.6,10.6,z,.2,.7,1.4,bk);m.box(sd*21.6,8.4,z+3,.2,.5,.9,bk);}
  // 飛行甲板（全長に近い木甲板。艦首・艦尾は船体から張り出す）
- m.box(0,12.6,0,31,.8,228,wd);for(let x=-14;x<=14;x+=2)m.box(x,13.02,0,.18,.04,226,wd2);
- for(const sd of[1,-1])m.box(sd*15.3,13.05,0,.4,.06,226,wh);for(let z=-108;z<=104;z+=8)m.box(0,13.05,z,.35,.06,4,wh,.15); // 縁と中心線
- for(let k=0;k<6;k++)m.box(-12.5+k*5,13.06,-112.5,2.5,.07,2.6,k%2?wh:[.8,.12,.1]); // 艦尾の紅白の識別帯
+ m.box(0,12.6,0,31,.8,228,wd);for(let x=-14;x<=14;x+=2)m.box(x,13.06,0,.18,.08,226,wd2);
+ for(const sd of[1,-1])m.box(sd*15.3,13.22,0,.4,.08,226,wh);for(let z=-108;z<=104;z+=8)m.box(0,13.22,z,.35,.08,4,wh,.15); // 縁と中心線
+ for(let k=0;k<6;k++)m.box(-12.5+k*5,13.22,-112.5,2.5,.08,2.6,k%2?wh:[.8,.12,.1]); // 艦尾の紅白の識別帯
  // 日の丸（艦首側の甲板）
- {const c=[0,13.07,84];for(let i=0;i<18;i++){const a0=i/18*6.283,a1=(i+1)/18*6.283;m.t(c,[c[0]+Math.cos(a1)*5.4,c[1],c[2]+Math.sin(a1)*5.4],[c[0]+Math.cos(a0)*5.4,c[1],c[2]+Math.sin(a0)*5.4],[.82,.1,.1]);}}
+ {const c=[0,13.34,84];for(let i=0;i<18;i++){const a0=i/18*6.283,a1=(i+1)/18*6.283;m.t(c,[c[0]+Math.cos(a1)*5.4,c[1],c[2]+Math.sin(a1)*5.4],[c[0]+Math.cos(a0)*5.4,c[1],c[2]+Math.sin(a0)*5.4],[.82,.1,.1]);}}
  // 艦尾甲板の識別カナ「ア」
- m.box(0,13.07,-98,7,.05,1,wh);m.box(3.2,13.07,-99.5,1,.05,3.2,wh);m.box(-.3,13.07,-101.5,1,.05,6,wh);m.box(-1.6,13.07,-104,2.6,.05,1,wh);
+ m.box(0,13.3,-98,7,.04,1,wh);m.box(3.2,13.3,-99.5,1,.04,3.2,wh);m.box(-.3,13.3,-101.5,1,.04,6,wh);m.box(-1.6,13.3,-104,2.6,.04,1,wh);
  // エレベーター3基（甲板と少し色違い）
- for(const z of[62,0,-62])m.box(0,13.03,z,12,.05,13,[.5,.38,.25]);
+ for(const z of[62,0,-62])m.box(0,13.14,z,12,.08,13,[.5,.38,.25]);
  // 制動索（艦尾側に横一列）と両舷の索止め
- for(let k=0;k<6;k++){const z=-96+k*6;m.box(0,13.1,z,28,.08,.25,[.12,.12,.12]);m.mir(sd=>m.box(sd*14.6,13.35,z,.6,.6,.6,[.25,.25,.27]));}
+ for(let k=0;k<6;k++){const z=-96+k*6;m.box(0,13.16,z,28,.1,.25,[.12,.12,.12]);m.mir(sd=>m.box(sd*14.6,13.35,z,.6,.6,.6,[.25,.25,.27]));}
  // 艦首・艦尾の甲板支柱（張り出した飛行甲板を下から支える鉄骨）
  for(const z of[96,104,112])m.mir(sd=>{m.box(sd*9,10.4,z,.9,4.4,.9,dk);obox(m,[sd*5,10.4,z],[1,0,0],norm([sd*.6,1,0]),.5,5,.5,dk);});
  for(const z of[-100,-106])m.mir(sd=>m.box(sd*10,10.2,z,.9,4.6,.9,dk));
@@ -4853,7 +4853,8 @@ function shkCycle(){SHK.m=SHK.m==='n'?'l':SHK.m==='l'?'o':'n';STORE.set('pixsky_
 const PH={on:false,rp:false,k:{},pos:[0,0,0],yaw:0,pit:0,roll:0,fov:1.1,anc:[0,0,0],R:420,hide:false,mode:'free',ptr:new Map(),stick:null,pinch:null,oa:0,or:60,oh:.36,ly:0,lp:0,zf:1,snap:false,from:'pause',home:null};
 const RP={buf:[],last:-1,pend:null,clip:null,t:0,sp:1,play:true,sev:[],inSp:0,vo:new Map()};
 const rpRecOn=()=>!PH.on&&!G.pause&&!!P&&(G.state==='play'||G.state==='dead');
-const rpV=o=>{const c=Object.assign({},o);c._o=o;for(const k of['p','f','u','r','v'])if(Array.isArray(o[k]))c[k]=o[k].slice();return c;};
+const rpV=o=>{const c=Object.assign({},o);c._o=o;for(const k of['p','f','u','r','v'])if(Array.isArray(o[k]))c[k]=o[k].slice();if(Array.isArray(o.ta))c.ta=o.ta.map(v=>Array.isArray(v)?v.slice():v);return c;};
+const rpNV=()=>NAV.on?{AF:(NAV.AF||[]).map(rpV),SH:(NAV.SH||[]).map(rpV),BM:(NAV.BM||[]).map(rpV),TP:(NAV.TP||[]).map(rpV),FK:(NAV.FK||[]).map(rpV),NB:(NAV.NB||[]).map(rpV),FL:(NAV.FL||[]).map(rpV)}:null;
 function rpKill(pos,e){if(RP.pend||PH.on||!pos)return;RP.pend={t:G.time,pos:pos.slice(),eo:e||null};}
 function rpFin(){const p=RP.pend;RP.pend=null;if(!p)return;const fr=RP.buf.filter(f=>f.t>=p.t-3.5&&f.t<=p.t+2.5);if(fr.length>12){const t0=fr[0].t,t1=fr[fr.length-1].t;RP.clip={fr,tk:p.t,pos:p.pos,eo:p.eo,t0,t1,map:CURMAP,sev:RP.sev.filter(e=>e.t>=t0&&e.t<=t1)};}}
 // 効果音の記録（spatial の呼び出しと、自機の直接の効果音）。再生時は今のカメラ位置で鳴らし直す
@@ -4871,8 +4872,8 @@ function rpRec(){if(PH.on||!P)return;if(G.state!=='play'&&G.state!=='dead'){if(R
  if(G.time<RP.last-.01){RP.buf=[];RP.sev=[];RP.pend=null;} // 時間が巻き戻った＝新しいゲーム
  if(G.time-RP.last<1/120)return;RP.last=G.time;
  RP.buf.push({t:G.time,P:rpV(P),E:E.map(rpV),M:MSL.map(rpV),B:BL.map(rpV),PT:PT.map(q=>[q,q.p,q.life]),TR:TRAILS.map(q=>[q,q.pts.slice()]),L:LIGHTS.map(l=>Object.assign({},l)),FX:FXH.slice(),
-  MF:MF.map(m=>Object.assign({},m)),RL:RAILS.slice(),W:WRK.map(w=>Object.assign({},w)),FN:G.fn.map(rpV),NS:NAV.on&&NAV.S?NAV.S.map(rpV):null,cam:[sub(eye,G.shV||[0,0,0]),ctr.slice(),cup.slice(),fov],vs:G.vs,sh:G.shake||0,FT:FORT.st?{p:FORT.p.slice(),f:FORT.f.slice(),u:FORT.u.slice(),r:FORT.r.slice(),hatch:FORT.hatch,opening:FORT.opening,on:FORT.on,st:FORT.st,t:FORT.t,dead:FENG.map((l,i)=>FORT.dead&&FORT.dead.has(l)?i:-1).filter(i=>i>=0),hv:FORT.st==='dying'&&FORT.halves?FORT.halves.map(h=>Object.assign({},h,{p:h.p.slice()})):null}:null});
- const keep=RP.pend?RP.pend.t-3.7:G.time-4.3;while(RP.buf.length&&RP.buf[0].t<keep)RP.buf.shift();if(RP.buf.length>1500)RP.buf.shift();while(RP.sev.length&&(RP.sev[0].t<keep||RP.sev.length>700))RP.sev.shift();
+  MF:MF.map(m=>Object.assign({},m)),RL:RAILS.slice(),W:WRK.map(w=>Object.assign({},w)),FN:G.fn.map(rpV),NS:NAV.on&&NAV.S?NAV.S.map(rpV):null,NX:rpNV(),cam:[sub(eye,G.shV||[0,0,0]),ctr.slice(),cup.slice(),fov],vs:G.vs,sh:G.shake||0,FT:FORT.st?{p:FORT.p.slice(),f:FORT.f.slice(),u:FORT.u.slice(),r:FORT.r.slice(),hatch:FORT.hatch,opening:FORT.opening,on:FORT.on,st:FORT.st,t:FORT.t,dead:FENG.map((l,i)=>FORT.dead&&FORT.dead.has(l)?i:-1).filter(i=>i>=0),hv:FORT.st==='dying'&&FORT.halves?FORT.halves.map(h=>Object.assign({},h,{p:h.p.slice()})):null}:null});
+ const keep=RP.pend?RP.pend.t-3.7:G.time-6.3;while(RP.buf.length&&RP.buf[0].t<keep)RP.buf.shift();if(RP.buf.length>1500)RP.buf.shift();while(RP.sev.length&&(RP.sev[0].t<keep||RP.sev.length>700))RP.sev.shift();
  if(RP.pend&&G.time>=RP.pend.t+2.5)rpFin();}
 // 指定時刻の場面を世界に一時的に差し込む（描画のあと phRestore で元に戻す）
 let RPS=null;
@@ -4880,14 +4881,15 @@ function rpFrame(t){const F=RP.clip.fr;let lo=0,hi=F.length-1;while(lo<hi-1){con
 function rpMap(arr){if(!arr._m)arr._m=new Map(arr.map(x=>[x._o,x]));return arr._m;}
 function rpIp(a,m,al){const b=m.get(a._o);if(!b||al<=0)return a;const o=Object.assign({},a);if(a.p&&b.p)o.p=lerp(a.p,b.p,al);for(const k of['f','u','r'])if(a[k]&&b[k]){const v=lerp(a[k],b[k],al),L=len(v);o[k]=L>1e-6?mul(v,1/L):a[k];}return o;}
 function rpSwap(t,orig){const{A,B,al}=rpFrame(t);if(A.FT&&!FORT.M)fortBuild();
- RPS={nvOn:NAV.on,ft:A.FT?{p:FORT.p,f:FORT.f,u:FORT.u,r:FORT.r,hatch:FORT.hatch,opening:FORT.opening,on:FORT.on,st:FORT.st,t:FORT.t,dead:FORT.dead,halves:FORT.halves}:null,P,E,MSL,BL,PT,TRAILS,LIGHTS,FXH,WRK,fn:G.fn,ns:NAV.S,time:G.time,vs:G.vs,kc:G.kc,st:G.state,intro:G.intro,mf:MF.slice(),rl:RAILS.slice(),ts:G.ts};
+ RPS={nvOn:NAV.on,ft:A.FT?{p:FORT.p,f:FORT.f,u:FORT.u,r:FORT.r,hatch:FORT.hatch,opening:FORT.opening,on:FORT.on,st:FORT.st,t:FORT.t,dead:FORT.dead,halves:FORT.halves}:null,P,E,MSL,BL,PT,TRAILS,LIGHTS,FXH,WRK,fn:G.fn,ns:NAV.S,nx:{AF:NAV.AF,SH:NAV.SH,BM:NAV.BM,TP:NAV.TP,FK:NAV.FK,NB:NAV.NB,FL:NAV.FL},time:G.time,vs:G.vs,kc:G.kc,st:G.state,intro:G.intro,mf:MF.slice(),rl:RAILS.slice(),ts:G.ts};
  P=rpIp(A.P,new Map([[B.P._o,B.P]]),al);E=A.E.map(x=>rpIp(x,rpMap(B.E),al));MSL=A.M.map(x=>rpIp(x,rpMap(B.M),al));BL=A.B;
  PT=A.PT.map(q=>Object.assign({},q[0],{p:q[1],life:q[2]}));TRAILS=A.TR.map(q=>Object.assign({},q[0],{pts:q[1]}));LIGHTS=A.L;FXH=A.FX.slice();WRK=A.W;G.fn=A.FN;
  if(A.NS){NAV.S=A.NS.map(x=>rpIp(x,B.NS?rpMap(B.NS):new Map(),al));NAV.on=1;}
+ if(A.NX){const X=A.NX,Y=B.NX||{};for(const k in X)NAV[k]=X[k].map(x=>rpIp(x,Y[k]?rpMap(Y[k]):new Map(),al));}
  if(A.FT){const T=A.FT;if(!FORT.M)fortBuild();Object.assign(FORT,{p:T.p,f:T.f,u:T.u,r:T.r,hatch:T.hatch,opening:T.opening,on:T.on,st:T.st,t:T.t,dead:new Set(T.dead.map(i=>FENG[i]))});if(T.hv)FORT.halves=T.hv;}
  MF.length=0;MF.push(...A.MF);RAILS.length=0;RAILS.push(...A.RL);
  G.time=A.t+(B.t-A.t)*al;G.vs=PH.mode==='fps'?0:orig&&!PH.ly&&!PH.lp?A.vs:1;G.kc=null;G.state='play';G.intro=null;A._sh=A.sh+((B.sh||0)-(A.sh||0))*al;return A;}
-function rpRestore(){const s=RPS;if(!s)return;P=s.P;E=s.E;MSL=s.MSL;BL=s.BL;PT=s.PT;TRAILS=s.TRAILS;LIGHTS=s.LIGHTS;FXH=s.FXH;WRK=s.WRK;G.fn=s.fn;NAV.S=s.ns;G.time=s.time;G.vs=s.vs;G.kc=s.kc;G.state=s.st;G.intro=s.intro;G.ts=s.ts;NAV.on=s.nvOn;if(s.ft)Object.assign(FORT,s.ft);
+function rpRestore(){const s=RPS;if(!s)return;P=s.P;E=s.E;MSL=s.MSL;BL=s.BL;PT=s.PT;TRAILS=s.TRAILS;LIGHTS=s.LIGHTS;FXH=s.FXH;WRK=s.WRK;G.fn=s.fn;NAV.S=s.ns;if(s.nx)Object.assign(NAV,s.nx);G.time=s.time;G.vs=s.vs;G.kc=s.kc;G.state=s.st;G.intro=s.intro;G.ts=s.ts;NAV.on=s.nvOn;if(s.ft)Object.assign(FORT,s.ft);
  MF.length=0;MF.push(...s.mf);RAILS.length=0;RAILS.push(...s.rl);RPS=null;}
 // 撃墜された敵（リプレイ中の位置）
 function rpTgt(){const c=RP.clip,eo=c.eo;if(eo){for(const x of E)if(x._o===eo)return x.p;if(NAV.S)for(const x of NAV.S)if(x._o===eo)return x.p;}return c.pos;}
