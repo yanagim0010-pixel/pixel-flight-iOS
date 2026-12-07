@@ -30,6 +30,8 @@ plutil -replace UIViewControllerBasedStatusBarAppearance -bool NO App/Info.plist
 plutil -replace UIRequiresFullScreen -bool YES App/Info.plist
 plutil -replace ITSAppUsesNonExemptEncryption -bool NO App/Info.plist
 plutil -replace CFBundleDevelopmentRegion -string "ja" App/Info.plist
+# 撮影モードの画像を「写真」に保存するための説明文（無いと保存時にアプリが落ちる）
+plutil -replace NSPhotoLibraryAddUsageDescription -string "撮影モードで撮った画像を写真に保存します。Saves screenshots from Photo Mode to your Photos." App/Info.plist
 plutil -replace CFBundleLocalizations -json '["ja","en"]' App/Info.plist
 plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
 
