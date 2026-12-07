@@ -1,4 +1,4 @@
 node_modules/
-ios/
+/ios/
 package-lock.json
 .DS_Store
