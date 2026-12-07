@@ -691,7 +691,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v17.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -1838,9 +1838,21 @@ function battleshipM(){const m=new MB(),gr=[.34,.37,.42],gd=[.26,.28,.33],dk=[.1
 function bsTurretM(){const m=new MB(),c=[.32,.35,.4];m.box(0,0,-1,11,4.2,13,c);m.box(0,2.4,-2,9,1,9,[.24,.26,.3]);m.t([5.5,2.1,5.5],[-5.5,2.1,5.5],[0,1,8.5],c);for(const x of[-2.8,0,2.8])m.box(x,.6,13,1.1,1.1,18,[.12,.12,.14]);return m.build();}
 MESH.bs=battleshipM();MESH.bst=bsTurretM();
 const BST=[[0,12,66],[0,15.6,46],[0,11.6,-62]]; // 主砲の位置（前2基・後1基）
-function funnelM(){const m=new MB(),b=[.55,.66,.88],F=2.1,B=-1.2,w=1.0,n=.11,bk=[[-w,-w,B],[w,-w,B],[w,w,B],[-w,w,B]],fr=[[-n,-n,F],[n,-n,F],[n,n,F],[-n,n,F]];
- for(let i=0;i<4;i++){const j=(i+1)%4;m.q(bk[i],bk[j],fr[j],fr[i],i%2?b:b.map(v=>v*1.3));}
- m.q(bk[3],bk[2],bk[1],bk[0],[.25,.32,.5]);m.box(0,0,F+.1,.22,.22,.22,[.55,.85,1],1);m.box(0,0,B-.08,1.15,1.15,.16,[.3,.5,.95],.7);return m.build();}
+// オービター：細身の菱形ドローン（3枚のフィン・発光コア・推進器）＋回転するリング
+function funnelM(){const m=new MB(),H=[.3,.34,.46],H2=[.48,.55,.72],FN=[.38,.46,.7],ED=[.75,.85,1],nf=[0,0,2.4],nt=[0,0,-1.5],K=6,R0=.5,ring=[];
+ for(let i=0;i<K;i++){const a=i/K*6.2832+.26;ring.push([Math.cos(a)*R0,Math.sin(a)*R0,.15]);}
+ for(let i=0;i<K;i++){const a=ring[i],b=ring[(i+1)%K];m.t(nf,a,b,i%2?H:H2);m.t(nt,b,a,i%2?H2:H);} // 機体（前後に尖った六角錐）
+ m.box(0,0,2.42,.12,.12,.3,ED,1); // 先端の照準レンズ
+ for(let k=0;k<3;k++){const a=k/3*6.2832+1.5708,c=Math.cos(a),sn=Math.sin(a),root=z=>[c*.32,sn*.32,z],tip=[c*1.15,sn*1.15,-1.2]; // フィン
+  m.t(root(.6),root(-1.1),tip,FN);m.t(root(-1.1),[c*.9,sn*.9,-1.5],tip,FN.map(v=>v*.8));m.box(c*1.15,sn*1.15,-1.25,.14,.14,.14,[.4,.85,1],1);}
+ for(let i=0;i<K;i++){const a=ring[i];m.box(a[0]*1.02,a[1]*1.02,.15,.07,.07,.07,[.35,.75,1],.8);} // 胴の発光ライン
+ for(let i=0;i<8;i++){const a0=i/8*6.2832,a1=(i+1)/8*6.2832;m.t([0,0,-1.56],[Math.cos(a1)*.2,Math.sin(a1)*.2,-1.52],[Math.cos(a0)*.2,Math.sin(a0)*.2,-1.52],[1,.6,.25],1);} // 推進器（丸いノズル）
+ return m.build();}
+function fnRing(bb,f,p,sc,a,T){const c=Math.cos(a),sn=Math.sin(a),r=add(mul(bb.r,c),mul(bb.u,sn)),u=sub(mul(bb.u,c),mul(bb.r,sn)),tl=.35,r2=add(mul(r,Math.cos(tl)),mul(f,Math.sin(tl))),f2=sub(mul(f,Math.cos(tl)),mul(r,Math.sin(tl)));draw(MESH.fuR,mdl(r2,u,f2,p,sc),T);}
+function funnelRingM(){const m=new MB(),N=20,Rr=1.32,w=.1,C=[.36,.78,1];for(let i=0;i<N;i++){const a0=i/N*6.2832,a1=(i+1)/N*6.2832,p=(a,r,z)=>[Math.cos(a)*r,Math.sin(a)*r,z];
+  m.q(p(a0,Rr,-w),p(a1,Rr,-w),p(a1,Rr,w),p(a0,Rr,w),i%5?[.18,.22,.32]:C,i%5?0:1);m.q(p(a0,Rr-.08,-w),p(a1,Rr-.08,-w),p(a1,Rr,-w),p(a0,Rr,-w),C,.7);m.q(p(a0,Rr-.08,w),p(a1,Rr-.08,w),p(a1,Rr,w),p(a0,Rr,w),C,.7);}
+ return m.build();}
+MESH.fuR=funnelRingM();
 MESH.fu=funnelM();
 const PJS=.9; // 戦闘中も精密モデルを使う（大きさは従来機に合わせて0.9倍）
 function pjFine(){const k=(UL.frame||0)+'_'+(UL.boost||0)+'_ng_'+camoKey();if(!DJM[k])DJM[k]=dockJetM(UL.frame||0,UL.boost||0,true);return DJM[k];}
@@ -2103,6 +2115,7 @@ function fxDraw(){TO=0;TC_=0;TT=0;const fw=norm(sub(ctr,eye)),R=norm(cross(fw,cu
    tq(pa,pb,mul(S2,.3+D*.0032),1,1,[.3,.7,1],.8*k);tq(pa,pb,mul(S2,.09+D*.0011),1,1,[.92,.98,1],1.3*k);pa=pb;}
   if(hs(r.s+qt*1.7)<.3){const q=lerp(r.a,r.b,hs(r.s+qt)),e=add(q,add(mul(S,(hs(r.s+qt*2.3)*6-3)*j),mul(Up,(hs(r.s+qt*4.1)*6-3)*j)));tq(q,e,mul(S,.06+D*.0009),1,0,[.6,.9,1],.9*k);}}
  if(RAILS.length>900)RAILS.splice(0,RAILS.length-900);
+ for(const u of G.fn){const D=len(sub(u.p,eye));if(D<4)continue;const fl=.75+.25*Math.sin(G.time*30+(u.side||0));tStar(madd(u.p,u.f,-1.9),(.5+D*.003)*fl,[1,.55,.2],.5,R,U);tStar(madd(u.p,u.f,2.8),.25+D*.0016,[.5,.9,1],.6,R,U);tStar(u.p,.9+D*.004,[.3,.7,1],.16,R,U);} // オービターの光
  if(P&&P.alive)for(let i=MF.length-1;i>=0;i--){const m=MF[i],age=G.time-m.t0;if(age>m.life||age<0){MF.splice(i,1);continue;}
   const k0=1-age/m.life,o=add(P.p,add(add(mul(P.r,m.lo[0]),mul(P.u,m.lo[1])),mul(P.f,m.lo[2]))),de=len(sub(o,eye)),k=k0*clamp(de/9,.3,1),z=m.sz,f=P.f,S=tSide(f,o,R);
   const mp=GPAL[GSK()],mc1=mp?mp[1]:[1,.7,.28],mc2=mp?mp[0]:[1,.62,.22];TT=1;tq(o,madd(o,f,2.2*z),mul(S,.42*z),1,0,mc1,.95*k0);TT=0;tq(o,madd(o,f,2.6*z),mul(S,.6*z),1,0,mc2,1.1*k);tq(o,madd(o,f,1.5*z),mul(S,.24*z),1,0,[1,.97,.85],1.6*k);
@@ -2846,7 +2859,7 @@ function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);g
  if(OB.ace)obAceDraw();drawWrecks();if(ADV.on)drawSams();
  if(G.mode==='adv'&&ADV.ph==='egress'&&ADV.egM)draw(ADV.egM,I4);
  if(G.mode==='adv')for(const b of ADV.bl){const bb=basisF(norm(b.v));draw(MESH.bomb,mdl(bb.r,bb.u,norm(b.v),b.p,2.4));}
- for(const u of G.fn){const bb=basisF(u.f);draw(MESH.fu,mdl(bb.r,bb.u,u.f,u.p,1.15),u.st==='aim'&&u.t<.12?new Float32Array([.6,.85,1,.7]):null);}
+ for(const u of G.fn){const bb=basisF(u.f),fl=u.st==='aim'&&u.t<.12?new Float32Array([.6,.85,1,.7]):null;draw(MESH.fu,mdl(bb.r,bb.u,u.f,u.p,1.15),fl);fnRing(bb,u.f,u.p,1.15,G.time*4+(u.side||0)*2,fl);}
  for(const m of MSL){const b=basisF(m.f);draw(m.en?MESH.em:m.fun?MESH.fm:MESH.pm,mdl(b.r,b.u,m.f,m.p,1.3));}
  wi=0;for(const b of BL){if(!b.big){const q=sub(b.p,eye);if(dot(q,q)<200)continue;}if(b.big){if(!MESH.shell)MESH.shell=shellM();const d=norm(b.v),q=basisF(d);draw(MESH.shell,mdl(q.r,q.u,d,b.p,2.2));bcube(madd(b.p,d,-6),1.1,[1,.55,.2],1);continue;}}
  navDraw();
@@ -5607,7 +5620,7 @@ function renderDock(dt){const W=cv.width,H=cv.height,as=W/H;gl.viewport(0,0,W,H)
  const ml=skinBody()&&skinBody().mesh?-1:aceSkin()?0:(UL.msl||0);if(ml===4){if(!MESH.pod)MESH.pod=podM();for(const x of[-3.7,3.7])draw(MESH.pod,mdl(b.r,b.u,F,loc(x,-.95,-2),S*.95));}
  else if(ml===3){if(!MESH.lzt)MESH.lzt=lzTubeM();for(const x of[-3.5,3.5,0])draw(MESH.lzt,mdl(b.r,b.u,F,loc(x,x?-.62:-1.45,x?-1.9:-.6),S*.95));}
  else if(ml>=0){const ms=ml>=2?[-3.2,3.2,0]:ml>=1?[-3.2,3.2]:[-3.2];for(const x of ms)draw(MESH.pm,mdl(b.r,b.u,F,loc(x*1.1,x?-.5:-1.3,x?-1.6:-.4),S*.7));}
- if(exAvail())for(let k=0;k<3;k++){const a=DK.t*.9+k*2.094,q=add(p,[Math.cos(a)*15,7+Math.sin(DK.t*2+k)*1.5,Math.sin(a)*15]),f=norm([-Math.sin(a),-.15,Math.cos(a)]),bb=basisF(f);draw(MESH.fu,mdl(bb.r,bb.u,f,q,2.2));}}
+ if(exAvail())for(let k=0;k<3;k++){const a=DK.t*.9+k*2.094,q=add(p,[Math.cos(a)*15,7+Math.sin(DK.t*2+k)*1.5,Math.sin(a)*15]),f=norm([-Math.sin(a),-.15,Math.cos(a)]),bb=basisF(f);draw(MESH.fu,mdl(bb.r,bb.u,f,q,2.2));fnRing(bb,f,q,2.2,DK.t*4+k*2);}}
 function tryCode(){const v=$('chc').value.trim().toLowerCase();$('chc').value='';
  if(v==='yanase'){DBG=true;STORE.set('pixsky_mapl','5');STORE.set('pixsky_w10','31');STORE.set('pixsky_duel1','1');STORE.set('pixsky_stn','1');if(maxWave()<10)STORE.set('pixsky_maxw','10');$('chm').style.color='#7f7';$('chm').textContent=tr('デバッグモード ON — 全マップ・全モード解放');renderHangar();try{renderMapSel();lockRefresh();}catch(e){}}
  else if(v){$('chm').style.color='#f88';$('chm').textContent=tr('コードが違います');}}
