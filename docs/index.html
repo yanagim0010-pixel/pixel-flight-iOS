@@ -414,7 +414,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v16.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v16.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -574,6 +574,32 @@ function drawSmoke(list,R,Uv){if(!list.length)return;let o=0;
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,o/12);
  gl.depthMask(true);gl.disable(gl.BLEND);gl.disableVertexAttribArray(3);gl.useProgram(prog);}
 
+// ---- 雲のスプライト：ふわっとした縁、太陽側が明るく底は灰青、夜は月明かり ----
+const CFS=`precision highp float;varying vec2 vUV;varying vec2 vQ;varying vec4 vC;varying float vS;varying vec3 vW;
+uniform vec3 uCam;uniform vec3 uFog;uniform float uFD;uniform float uN;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(.5,a.y*.75)));}
+void main(){vec2 uv=vUV;float r=length(uv);float n=n2(uv*1.7+vS)*.5+n2(uv*3.6-vS*1.3)*.3+n2(uv*7.9+vS*2.1)*.2;
+ float m=1.-smoothstep(.2,1.,r+(n-.5)*.75);float d=b2(gl_FragCoord.xy*.5)*.25+b2(gl_FragCoord.xy);
+ float a=floor(vC.a*m*14.+d*.999)/14.;if(a<=0.)discard;
+ float lit=clamp(vC.r+.32*vQ.y+(n-.5)*.35,0.,1.);
+ vec3 dark=mix(vec3(.6,.66,.76),vec3(.07,.08,.13),uN),bright=mix(vec3(1.,.99,.96),vec3(.3,.34,.45),uN);vec3 c=mix(dark,bright,lit);
+ float dist=length(uCam-vW);c=mix(c,uFog,clamp(1.-exp(-dist*dist*uFD),0.,1.));c=floor(c*24.+d)/24.;gl_FragColor=vec4(c,a);}`;
+const cprog=mkProg(SVS,CFS,['aP','aQ','aC','aS']);const CU={};['uVP','uR','uU','uCam','uFog','uFD','uN'].forEach(n=>CU[n]=gl.getUniformLocation(cprog,n));
+const CB=new Float32Array(1400*6*12),CDB=gl.createBuffer();let CMIST=0;
+function drawClouds(R,Uv){const M=MAPC[CURMAP],L=M&&M.clouds;CMIST=0;if(!L||!L.length)return;const V=[];
+ for(const q of L){const dx=q.p[0]-eye[0],dy=q.p[1]-eye[1],dz=q.p[2]-eye[2],d2=dx*dx+dy*dy+dz*dz;if(d2>3.6e7)continue;const d=Math.sqrt(d2);
+  const near=clamp((d-q.sz*.35)/(q.sz*1.1),0,1);CMIST=Math.max(CMIST,1-d/(q.sz*.9));if(near<=0)continue; // 近づくと透けて、雲の中は画面全体の霧で表す
+  const lc=add(sub(q.p,q.c),[0,0,0]),ll=len(lc)||1,sun=dot(mul(lc,1/ll),ENV.L);V.push({q,d2,a:.8*near,l:clamp(.35+q.h*.45+sun*.25,0,1)});}
+ V.sort((a,b)=>b.d2-a.d2);let o=0;
+ for(const v of V){if(o+72>CB.length)break;const q=v.q;for(let k=0;k<6;k++){CB[o++]=q.p[0];CB[o++]=q.p[1];CB[o++]=q.p[2];CB[o++]=SCN[k*2];CB[o++]=SCN[k*2+1];CB[o++]=q.sz;CB[o++]=0;CB[o++]=v.l;CB[o++]=0;CB[o++]=0;CB[o++]=v.a;CB[o++]=q.seed;}}
+ if(!o)return;gl.useProgram(cprog);gl.uniformMatrix4fv(CU.uVP,false,VP);gl.uniform3fv(CU.uR,R);gl.uniform3fv(CU.uU,Uv);gl.uniform3fv(CU.uCam,eye);gl.uniform1f(CU.uFD,G.fogD);gl.uniform3fv(CU.uFog,ENV.fog);gl.uniform1f(CU.uN,ENV.night?1:0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,CDB);gl.bufferData(gl.ARRAY_BUFFER,CB.subarray(0,o),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(3);
+ gl.vertexAttribPointer(0,3,gl.FLOAT,false,48,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,48,12);gl.vertexAttribPointer(2,4,gl.FLOAT,false,48,28);gl.vertexAttribPointer(3,1,gl.FLOAT,false,48,44);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,o/12);
+ gl.depthMask(true);gl.disable(gl.BLEND);gl.disableVertexAttribArray(3);gl.useProgram(prog);}
+
 // ---- wingtip vapor trails (ribbons, soft edges, dithered alpha) ----
 const RVS=`attribute vec3 aP;attribute vec2 aQ;attribute vec3 aC;uniform mat4 uVP;varying vec2 vQ;varying vec3 vW;varying vec3 vC;void main(){vQ=aQ;vW=aP;vC=aC;gl_Position=uVP*vec4(aP,1.);}`;
 const RFS=`precision highp float;varying vec2 vQ;varying vec3 vW;varying vec3 vC;uniform vec3 uCam;uniform vec3 uFog;uniform float uFD;
@@ -728,16 +754,12 @@ function ground(x,z){const g=Math.max(groundRaw(x,z),0);return BH?Math.max(g,bhA
 let world,sky;
 let MAPWATER=0;function addWater(m,night){MAPWATER=1;return;const WT=48,WS=HALF*6/WT;for(let j=0;j<WT;j++)for(let i=0;i<WT;i++){const x=-HALF*3+i*WS,z=-HALF*3+j*WS,r=rnd(-.025,.025);
   m.q([x,0,z],[x+WS,0,z],[x+WS,0,z+WS],[x,0,z+WS],night?[.07+r,.15+r,.3+r]:[.16+r,.42+r,.72+r],night?.05:.25);}}
-function addClouds(m,night,cnt){const ce=night?.1:.66,cc=night?.55:1;
- const puff=(cx,cy,cz,rx,ry,rz,base)=>{const LA=5,LO=8,V=(a,b)=>{const t=-Math.PI*.18+Math.PI*.68*a/LA,ph=Math.PI*2*b/LO+cx*.01;let y=cy+Math.sin(t)*ry;y=Math.max(y,base);return[cx+Math.cos(t)*Math.cos(ph)*rx,y,cz+Math.cos(t)*Math.sin(ph)*rz];};
-  const C=y=>{const k=clamp((y-base)/(ry*1.6),0,1);return[(.88+.12*k)*cc,(.91+.09*k)*cc,(.97+.03*k)*cc*(night?1.15:1)];},ctr_=[cx,cy-ry*.2,cz];
-  for(let a=0;a<LA;a++)for(let b=0;b<LO;b++){const A=V(a,b),B=V(a,b+1),Cc=V(a+1,b+1),D=V(a+1,b),col=C((A[1]+Cc[1])/2);qOut(m,A,B,Cc,D,ctr_,col,ce);}
-  const top=[cx,cy+ry,cz];for(let b=0;b<LO;b++)tOut(m,V(LA,b),V(LA,b+1),top,ctr_,[cc,cc,cc],ce);
-  for(let b=0;b<LO;b++)tOut(m,V(0,b),V(0,b+1),[cx,base,cz],[cx,base+5,cz],[.84*cc,.88*cc,.95*cc],ce*.94);};
- for(let k=0;k<cnt;k++){const cx=rnd(-HALF*1.3,HALF*1.3),cz=rnd(-HALF*1.3,HALF*1.3),cy=rnd(300,450),sz=rnd(.7,1.4),n=4+(Math.random()*5|0),ang=rnd(0,6.28);
-  for(let i=0;i<n;i++){const t=(i/(n-1||1))-.5,mid=1-Math.abs(t)*1.2,r=(18+mid*22)*sz*rnd(.85,1.15),off=t*90*sz;
-   const px=cx+Math.cos(ang)*off+rnd(-12,12)*sz,pz=cz+Math.sin(ang)*off+rnd(-12,12)*sz;puff(px,cy+r*.35,pz,r*1.25,r*(.75+mid*.35),r*1.15,cy);
-   if(mid>.45)puff(px+rnd(-.4,.4)*r,cy+r*(.95+mid*.3),pz+rnd(-.4,.4)*r,r*.62,r*.55,r*.6,cy+r*.5);}}}
+let MAPCLOUD=null;
+function addClouds(m,night,cnt){const L=[];MAPCLOUD=L;
+ for(let k=0;k<cnt;k++){const cx=rnd(-HALF*1.3,HALF*1.3),cz=rnd(-HALF*1.3,HALF*1.3),base=rnd(300,450),sz=rnd(.75,1.5),ang=rnd(0,6.28),len_=rnd(60,150)*sz,wid=rnd(35,70)*sz,n=10+(Math.random()*8|0);
+  for(let i=0;i<n;i++){const t=rnd(-1,1),u=rnd(-1,1),mid=1-Math.abs(t)*.7,r=rnd(26,44)*sz*(.65+mid*.5);
+   const x=cx+Math.cos(ang)*t*len_-Math.sin(ang)*u*wid,z=cz+Math.sin(ang)*t*len_+Math.cos(ang)*u*wid,y=base+r*.55+Math.random()*mid*r*1.1*sz; // 底は平らに、中央ほど高く盛り上がる
+   L.push({p:[x,y,z],sz:r,c:[cx,base+30*sz,cz],h:clamp((y-base)/(80*sz),0,1),seed:rnd(0,97)});}}}
 function islandMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF];
  const tree=(x,y,z,s)=>{m.box(x,y+1.5*s,z,.9*s,3*s,.9*s,[.4,.27,.15]);const g=[.12+rnd(0,.08),.38+rnd(0,.12),.15];
   m.pyr(x,y+2.5*s,z,2.8*s,5*s,g);m.pyr(x,y+5*s,z,2*s,4.5*s,g.map(v=>v*1.15));};
@@ -1368,7 +1390,7 @@ function allyHud(){const e=ALLY.e;if(!e||!P||!P.alive||G.state!=='play')return;c
 const MAPDEF={island:{name:tr('島'),icon:'🏝',city:0,night:0},islandN:{name:tr('島・夜'),icon:'🌙',city:0,night:1},city:{name:tr('市街地'),icon:'🏙',city:1,night:0},cityN:{name:tr('市街地・夜'),icon:'🌃',city:1,night:1},ruins:{name:tr('古代遺跡'),icon:'🏛',city:0,night:0,ruins:1},ruinsN:{name:tr('古代遺跡・夜'),icon:'🏛',city:0,night:1,ruins:1},ty:{name:tr('台風の目'),icon:'🌀',city:0,night:0,ty:1},sky:{name:tr('浮島'),icon:'☁️',city:0,night:0,fi:1},skyN:{name:tr('浮島・夜'),icon:'🌌',city:0,night:1,fi:1},strato:{name:tr('成層圏'),icon:'🛰',city:0,night:0,st:1},ocean:{name:tr('大洋'),icon:'⚓',city:0,night:0,ocean:1}};
 const MAPC={},ISLHM=HM.slice();let CITYHM=null,CITYBH=null,CITYSL=null,SKYD=null,SKYN=null,SKYNC=null,CURMAP='';
 const ENVD={night:0,fog:FOG,amb:1,sun:1,L:LDIR,lk:.7},ENVR={night:0,room:1,fog:[.86,.82,.74],amb:1.05,sun:.8,L:LDIR,lk:.8,fd:.18},ENVN={night:1,fog:[.045,.06,.12],amb:.55,sun:.5,L:MDIR,lk:1.7};let ENV=ENVD;
-function getMap(id){if(MAPC[id])return MAPC[id];const D=MAPDEF[id],keep=HM.slice(),keepBH=BH;let hm,mesh,bh=null,sl=[];MAPWATER=0;
+function getMap(id){if(MAPC[id])return MAPC[id];const D=MAPDEF[id],keep=HM.slice(),keepBH=BH;let hm,mesh,bh=null,sl=[];MAPWATER=0;MAPCLOUD=null;
  if(D.room){HM.set(roomHM());hm=HM.slice();BH=new Float32Array(BHN*BHN);SLABS=[];mesh=roomMesh();bh=BH;sl=SLABS;}
  else if(D.ruins){if(!RUINHM)RUINHM=ruinsHM();HM.set(RUINHM);hm=RUINHM;BH=new Float32Array(BHN*BHN);SLABS=[];mesh=ruinsMesh(D.night);bh=BH;sl=SLABS;}
  else if(D.st){HM.fill(-60);hm=HM.slice();BH=null;SLABS=[];mesh=stratoMesh();bh=null;sl=[];}
@@ -1377,7 +1399,7 @@ function getMap(id){if(MAPC[id])return MAPC[id];const D=MAPDEF[id],keep=HM.slice
  else if(D.ty){HM.set(tyHM());hm=HM.slice();BH=null;SLABS=[];mesh=tyMesh();bh=null;sl=[];}
  else if(D.city){if(!CITYHM)CITYHM=cityHM();HM.set(CITYHM);BH=new Float32Array(BHN*BHN);SLABS=[];mesh=cityMesh(D.night);bh=BH;sl=SLABS;hm=CITYHM;}
  else{HM.set(ISLHM);mesh=islandMesh(D.night);hm=ISLHM;}
- if(D.ruins)bxBuild();const bx=(D.room||D.fi||D.ruins||D.st)?BOXES:null,bg=(D.room||D.fi||D.ruins||D.st)?BXG:null,fd=D.fi?{isl:FI.isl,sph:FI.sph}:null;HM.set(keep);BH=keepBH;return MAPC[id]={hm,mesh,bh,sl,bx,bg,fd,night:D.night,water:MAPWATER,htex:MAPWATER?hmTex(hm):null};}
+ if(D.ruins)bxBuild();const bx=(D.room||D.fi||D.ruins||D.st)?BOXES:null,bg=(D.room||D.fi||D.ruins||D.st)?BXG:null,fd=D.fi?{isl:FI.isl,sph:FI.sph}:null;HM.set(keep);BH=keepBH;return MAPC[id]={hm,mesh,bh,sl,bx,bg,fd,night:D.night,water:MAPWATER,clouds:MAPCLOUD,htex:MAPWATER?hmTex(hm):null};}
 function hmTex(hm){const n=N+1,d=new Uint8Array(n*n*4);for(let i=0;i<n*n;i++){d[i*4]=clamp((hm[i]+60)/120,0,1)*255;d[i*4+3]=255;}const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,d);
  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));gl.bindTexture(gl.TEXTURE_2D,null);return t;} // 海面シェーダー用の地形の高さ（浅瀬・波打ち際）
 function setMap(id){if(!MAPDEF[id])id='island';const M=getMap(id);HM.set(M.hm);world=M.mesh;BH=M.bh;SLABS=M.sl||[];BOXES=M.bx||[];BXG=M.bg||null;FI.on=!!M.fd;ST.on=!!MAPDEF[id].st;SEAY=M.fd?SEAY_FI:ST.on?280:0;if(M.fd){FI.isl=M.fd.isl;FI.sph=M.fd.sph;}
@@ -2550,6 +2572,7 @@ function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);g
  for(const m of MSL){const b=basisF(m.f);draw(m.en?MESH.em:m.fun?MESH.fm:MESH.pm,mdl(b.r,b.u,m.f,m.p,1.3));}
  wi=0;for(const b of BL){if(!b.big){const q=sub(b.p,eye);if(dot(q,q)<200)continue;}if(b.big){if(!MESH.shell)MESH.shell=shellM();const d=norm(b.v),q=basisF(d);draw(MESH.shell,mdl(q.r,q.u,d,b.p,2.2));bcube(madd(b.p,d,-6),1.1,[1,.55,.2],1);continue;}}
  navDraw();
+ {const fw=norm(sub(ctr,eye)),R=norm(cross(fw,cup));drawClouds(R,cross(R,fw));}
  const SM=[];for(const t of PT){const k=t.life/t.max,sz=Math.max(.05,t.size+t.grow*(t.max-t.life));let c=t.col;
   if(t.sm){const age=1-k,a=t.sm*Math.min(1,age*9)*Math.pow(k,.65);if(a<.02)continue;
    const cc=t.hot?lerp(t.pal?t.pal[1]:[1,.55,.18],t.col,clamp(age*3.5,0,1)):t.col;const dv=sub(t.p,eye);
@@ -2736,6 +2759,7 @@ function drawCockpit(a){if(a<=.01)return;if(hasProp()){drawCockpitRetro(a);retur
 function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,W,H);if(DK.on)return;
  const S=W<H?W/360:H/360;hx.setTransform(S,0,0,S,0,0);VW=W/S;VH=H/S;tyHud(VW,VH);
  if(G.state!=='brief'&&!ADV.on&&!ENV.night&&!ENV.room&&!(ENV.ty&&TY.st+TY.w>.3))sunFlare();
+ if(CMIST>0){hx.fillStyle=ENV.night?'rgba(40,46,62,'+(CMIST*.75)+')':'rgba(236,240,246,'+(CMIST*.8)+')';hx.fillRect(0,0,VW,VH);}
  if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on)return;if(OB.on&&OB.cine&&G.state==='play'&&P){obHud();return;}
   if(G.state==='title'||G.state==='brief'||!P)return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(NAV.on&&NAV.cine){navCineHud();return;}const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#7dffa8':'#bff6ff',cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);
@@ -4266,7 +4290,8 @@ const OBPRO=[{wait:1.8},
  obSay('op',"Pixel One, this is Sky Control. Comm check. How do you read?",'ピクセル1、こちらスカイコントロール。通信テスト。感度どうか？'),
  obSay('pl',"Sky Control, Pixel One. Loud and clear.",'スカイコントロール、こちらピクセル1。感度良好'),
  obSay('op',"Copy. For the log, state your codename.",'了解。記録のため、コードネームを名乗れ',.2),
- {input:1},
+ {input:1}];
+const OBPRO2=[ // 名前入力のあと
  obSay('pl',"This is Pixel One. Codename {CN}. As you well know.",'こちらピクセル1、コードネーム{CN}だ。ご存知の通りな'),
  obSay('op',"...Same as ever. Copy, {CN}. You've been out of the cockpit a while, so we run the full pre-flight check. By the book.",'……相変わらずだな。了解、{CN}。久しぶりの空だ、規定どおり飛行前チェックから始める'),
  obSay('pl',"Roger. Let's get it over with.",'了解。さっさと済ませよう',.6),
@@ -4282,22 +4307,22 @@ const OBEPI=[{wait:1.2},
 const OBTL=[["Controls feel good.",'操縦系統、異常なし'],["Bank and pull. Got it.",'傾けて、引く。了解'],["Now that's a kick.",'いい加速だ'],["Targets down.",'標的、全機撃破'],["Splash. Missiles are good.",'撃墜。ミサイルも問題なし'],["...That was a little close.",'……少し肝が冷えたぜ'],["Thought you had my six? Not today.",'背後を取ったつもりか？ 甘いな']];
 const radioIdle=()=>!RADIO.cur&&!RADIO.q.length&&(!RADIO.sub||(RADIO.sub.end&&performance.now()/1000>=RADIO.sub.end));
 function obSeq(L){OB.q=L;OB.qi=0;OB.wt=0;OB.busy=false;}
-function obStart(){OB.on=true;OB.st='pro';OB.cine=true;OB.cam='orbit';OB.ca=2.3;OB.ace=null;OB.freeze=false;OB.skipEnd=false;OB.q=[];G.mode='tut';start();obPlace();obSkipBtn();}
+function obStart(){OB.inDone=false;OB.on=true;OB.st='pro';OB.cine=true;OB.cam='orbit';OB.ca=2.3;OB.ace=null;OB.freeze=false;OB.skipEnd=false;OB.q=[];G.mode='tut';start();obPlace();obSkipBtn();}
 // 演出中は空域の中心を大きく周回する（空域外に出ないように）
 const obR=()=>Math.min(1500,HALF*.35);
 function obPlace(){const R=obR(),a=Math.random()*6.283;P.p=[Math.cos(a)*R,0,Math.sin(a)*R];P.p[1]=Math.max(520,ground(P.p[0],P.p[2])+320);P.f=[-Math.sin(a),0,Math.cos(a)];P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.man=null;P.oob=false;P.auto=false;camF=P.f.slice();camU=P.u.slice();}
-function obToTut(){OB.st='tut';OB.cine=false;OB.cam=null;obSkipBtn();msg('TUTORIAL',tr('基本操作を覚えよう'),2.5);SFX.wave();tutNext();}
+function obToTut(){OB.q=[];OB.qi=0;OB.busy=false;OB.st='tut';OB.cine=false;OB.cam=null;obSkipBtn();msg('TUTORIAL',tr('基本操作を覚えよう'),2.5);SFX.wave();tutNext();}
 function obEpi(){OB.st='epi';obPlace();OB.cine=true;OB.cam='orbit';OB.ca=Math.atan2(P.f[2],P.f[0])+1.2;TUT.cam=null;TUT.di=null;TUT.hold=0;TUT.slow=0;for(const e of E)if((e.passive||e.type==='dummy')&&!e.dead)e.dead=true;E=E.filter(e=>!e.dead);MSL=[];obSkipBtn();obSeq(OBEPI);}
 function obFinish(){if(!OB.on)return;STORE.set('pixsky_ob','1');OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.st='done';obSkipBtn();OB.skipEnd=true;tutEnd(true);OB.skipEnd=false;}
 function obReset(){OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.freeze=false;OB.st='';$('obIn').classList.remove('show');obSkipBtn();}
-function obSkip(){if(!OB.on)return;radioStop();if(OB.st==='pro'){if(!OB.cn&&!OB.inDone){const i=OB.q.findIndex(s=>s.input);OB.qi=i;OB.busy=false;OB.wt=0;return;}if(OB.freeze)return;obToTut();}else if(OB.st==='epi'){OB.ace=null;obFinish();}}
+function obSkip(){if(!OB.on)return;if(OB.st==='pro'){if(OB.freeze)return;radioStop();if(OB.q===OBPRO){OB.qi=OB.q.findIndex(s=>s.input);OB.busy=false;OB.wt=0;return;}obToTut();}else if(OB.st==='epi'){radioStop();OB.ace=null;obFinish();}}
 function obSkipBtn(){const b=$('obSkip');if(!b)return;b.style.display=OB.on&&OB.cine&&!OB.freeze?'':'none';b.textContent=JX('スキップ ▶▶','SKIP ▶▶');}
 function obTick(dt,rdt){if(!OB.on||G.state!=='play'||!P||!P.alive)return;obAceTick(dt);
  if(OB.cine){let f=norm([P.f[0],0,P.f[2]]);const bk=.2;{const R=obR(),pp=[P.p[0],0,P.p[2]],rr=len(pp)||1,rad=mul(pp,1/rr),tg=[-rad[2],0,rad[0]],des=norm(add(tg,mul(rad,clamp((R-rr)/R*1.6,-1.2,1.2))));f=norm(lerp(f,des,Math.min(1,dt*.9)));} // 空域の中心を半径Rで周回するよう舵を当てる
  P.f=f;const r0=norm(cross(f,[0,1,0]));P.u=norm(add([0,bk?Math.cos(bk):1,0],mul(r0,bk?Math.sin(bk):0)));P.r=norm(cross(P.f,P.u));P.cp=P.cr=0;P.man=null;P.auto=false;P.oob=false;const gy=ground(P.p[0],P.p[2])+220;if(P.p[1]<gy)P.p[1]+=(gy-P.p[1])*Math.min(1,dt);} // 演出中は水平飛行のまま
  if(OB.wt>0){OB.wt-=rdt;return;}
  const s=OB.q[OB.qi];if(!s)return;
- if(OB.busy){if(s.say){if(radioIdle()){OB.busy=false;OB.qi++;OB.wt=s.gap==null?.35:s.gap;}}else if(s.input){if(OB.inDone){OB.busy=false;OB.qi++;OB.wt=.25;}}else if(s.until&&s.until()){OB.busy=false;OB.qi++;}return;}
+ if(OB.busy){if(s.say){if(radioIdle()){OB.busy=false;OB.qi++;OB.wt=s.gap==null?.35:s.gap;}}else if(s.input){if(OB.inDone){obSeq(OBPRO2);OB.wt=.25;}}else if(s.until&&s.until()){OB.busy=false;OB.qi++;}return;}
  if(s.say){const pt=s.say[0];radio('ob'+OB.st+OB.qi,s.say[1],s.say[2],{who:pt==='pl'?'PIXEL ONE':pt==='ace'?'BANSHEE':'',pt,pri:1,cd:0,force:1});OB.busy=true;}
  else if(s.wait){OB.wt=s.wait;OB.qi++;}else if(s.input){obInput();OB.busy=true;}else if(s.fn){OB.qi++;s.fn();}else if(s.until)OB.busy=true;}
 // ----- コードネーム入力 -----
