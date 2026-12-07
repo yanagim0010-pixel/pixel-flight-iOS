@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -1270,7 +1270,7 @@ function fortStart(){fortBuild();const pa=Math.atan2(P.p[2],P.p[0]);Object.assig
  for(const s of[-1,1]){for(const z of[-450,-200,50,300])add_('aa',[s*165,20,z],14,11,400);for(const z of[-560,560])add_('aa',[s*55,66,z],14,10,400);}
  msg('WARNING',tr('⚠ 空中戦艦 接近 — エンジン4基を破壊してコアを露出させろ'),5);SFX.warn();
  radio('fortin',"Warning! Enemy air fortress inbound! Its core is sealed under armor. Knock out all four engines to expose it!",'警告！敵の空中要塞が接近中！コアは装甲の下だ。エンジン4基を破壊して引きずり出せ！',{pri:1,cd:0});plLine('big');
- kcTrigger('fortIntro',FORT.p,{intro:1,txt:['WARNING','AIR FORTRESS','#ff6bff'],stopT:.01,dur:4.6,slow:1,push:.25,R:1500});}
+ kcTrigger('fortIntro',FORT.p,{flp:[0,0,0],intro:1,txt:['WARNING','AIR FORTRESS','#ff6bff'],stopT:.01,dur:4.6,slow:1,push:.25,R:1500});}
 function fortPose(dt){const F=FORT;F.a+=dt*34/F.R;const yT=F.y-(4-F.eng)*45;F.p=[Math.cos(F.a)*F.R,F.p[1]+(yT+Math.sin(G.time*.25)*18-F.p[1])*Math.min(1,dt*.5),Math.sin(F.a)*F.R];if(!dt)F.p[1]=F.y;
  const f=norm([-Math.sin(F.a),0,Math.cos(F.a)]),eL=E.filter(e=>e.type==='fpart'&&e.kind==='eng'&&!e.dead&&e.lp[0]<0).length,eR=E.filter(e=>e.type==='fpart'&&e.kind==='eng'&&!e.dead&&e.lp[0]>0).length;
  F.roll+=((eR-eL)*.05-F.roll)*Math.min(1,dt*.6);const r0=norm(cross(f,UP)),u0=cross(r0,f),c=Math.cos(F.roll),s=Math.sin(F.roll);F.f=f;F.r=add(mul(r0,c),mul(u0,s));F.u=add(mul(u0,c),mul(r0,-s));}
@@ -1299,7 +1299,7 @@ function fpartTick(e,dt){e.p=fW(e.lp);if(e.dead)return;const d=dist(P.p,e.p),rag
 function fpartDie(e){const F=FORT;F.dead.add(e.lp);F.kc[e.kind]=(F.kc[e.kind]||0)+1;if(e.kind==='eng'){explode(e.p,4);for(let i=1;i<=5;i++)G.sq.push({t:G.time+i*.2,fn:()=>explode(add(e.p,rdir().map(v=>v*40)),2.4)});G.shake=Math.max(G.shake,1.2);F.eng--;
   if(F.eng>0){msg('ENGINE DOWN',tr('残りエンジン ')+F.eng+tr(' 基 — 要塞の反撃が激しくなる'),3);radio('engdown'+F.eng,"Engine down! "+F.eng+" to go! It's getting angry!",'エンジン撃破！残り'+F.eng+tr('基！反撃が激しくなるぞ！'),{pri:1,cd:0});}
   else{F.opening=true;msg('WARNING',tr('⚠ 装甲ハッチ開放 — コアが露出する！'),3.5);SFX.warn();radio('hatch',"All engines down! Something's happening on the bridge... the armor is opening!",'全エンジン撃破！艦橋の上で何か起きてる…装甲が開くぞ！',{pri:1,cd:0});
-   kcTrigger('coreOpen',fW([0,225,212]),{intro:1,txt:['CORE EXPOSED',tr('最後の足掻きに注意せよ'),'#ff6a3d'],stopT:.01,dur:4.4,slow:1,push:.35,R:380});}}
+   kcTrigger('coreOpen',fW([0,225,212]),{intro:1,flp:[0,225,212],txt:['CORE EXPOSED',tr('最後の足掻きに注意せよ'),'#ff6a3d'],stopT:.01,dur:4.4,slow:1,push:.35,R:380});}}
  else if(e.kind==='main'){explode(e.p,3);G.shake=Math.max(G.shake,.8);const n=E.filter(o=>o.type==='fpart'&&o.kind==='main'&&!o.dead).length;msg('MAIN GUN DOWN',tr('主砲撃破 — 残り ')+n+tr(' 基'),2.5);radio('maindown'+n,"Main gun destroyed!",'主砲を破壊した！',{pri:1,cd:0});}
  else if(e.kind==='core'){F.st='dying';F.on=false;F.t=0;E.forEach(o=>{if(o.type==='fpart'&&!o.dead){o.dead=true;explode(o.p,1.2);}});
   for(let i=0;i<16;i++)G.sq.push({t:G.time+i*.16,fn:()=>explode(fW([rnd(-130,130),rnd(-40,80),rnd(-650,700)]),rnd(2.5,4))});
@@ -2482,6 +2482,7 @@ function reset(){NAV.on=0;ALLY.e=null;ALLY.say=0;ALLY.want=ST.on&&['normal','sd'
 function hitSpheres(e){if(e.type==='nship')return nvHS(e);if(e.type==='battleship'){const o=[];for(const k of[0,1,-1,2,-2,3,-3,4,-4,5,-5])o.push([add(madd(e.p,e.f,k*21),[0,6,0]),Math.abs(k)>=5?9:Math.abs(k)>=4?11:13.5]);o.push([add(madd(e.p,e.f,12),[0,24,0]),12]);return o;}
  if(e.type==='carrier'){const o=[];for(const k of[0,1,-1,2,-2,3,-3,4,-4])o.push([add(madd(e.p,e.f,k*20),[0,8,0]),18]);return o;}
  if(e.type==='boss')return[[madd(e.p,e.f,-15),15],[e.p,15],[madd(e.p,e.f,15),12],[madd(e.p,e.r,-28),9],[madd(e.p,e.r,28),9]];
+ if(e.type==='fpart'&&e.kind==='eng'){const i=FENG.indexOf(e.lp),big=i>=2,z0=(big?-440:-500)-30,z1=big?-160:-260,r=big?62:54,o=[[e.p,e.rad]];for(let z=z0;z<=z1;z+=40)o.push([fW([e.lp[0],e.lp[1],z]),r]);return o;}
  if(e.type==='weak')return[[e.p,e.rad]];if(e.type==='turret')return[[add(e.p,[0,7,0]),e.rad]];if(e.type==='target')return[[add(e.p,[0,20,0]),30]];return[[e.p,e.rad]];}
 function segHit(a,b,c,r){const ab=sub(b,a),L=dot(ab,ab)||1e-6,t=clamp(dot(sub(c,a),ab)/L,0,1);const q=madd(a,ab,t);const d=sub(c,q);return dot(d,d)<r*r;}
 const cvIsl=e=>add(add(madd(e.p,e.f,-12),mul(e.r,22)),[0,26,0]); // 空母の艦橋（アイランド）＝弱点
@@ -2636,6 +2637,7 @@ function kcFx(k){const c=k.tp,big=(k.type==='boss'||(k.type==='carrier'||k.type=
  part(c,[0,0,0],.3,4*s,[1,.95,.75],0,0,26*s,0,0,.85);
  if(k.type==='boss')for(let i=1;i<=5;i++)G.sq.push({t:G.time+i*.22,fn:()=>explode(madd(c,rdir(),rnd(15,35)),2.2)});}
 function kcTick(rdt){const k=G.kc;if(!k)return;if(!P.alive||G.state!=='play'){kcEnd(true);return;}k.t+=rdt;
+ if(k.flp&&FORT.on){const T=fW(k.flp),d=sub(T,k.tp);if(len(d)>0){k.tp=T;if(k.eye0)k.eye0=add(k.eye0,d);if(k.ctr)k.ctr=add(k.ctr,d);if(k.eye)k.eye=add(k.eye,d);}} // 動く要塞にカメラを追従
  if(k.ph==='stop'&&k.t>=G.kc.stopT){k.ph='cam';k.t=0;kcCam(k);if(k.dual)kcCamDual(k);else if(k.fu)kcCamFu(k);else if(k.lv||(k.type==='carrier'||k.type==='battleship')||k.intro)kcCamSD(k);if(k.intro){if(k.type!=='ending')SFX.warn();}else if(k.noFx){}else{kcFx(k);SFX.finisher((k.type==='boss'||(k.type==='carrier'||k.type==='battleship'))||k.lv==='strong');}
   if(AC&&!muted){const t=AC.currentTime;MS.gain.cancelScheduledValues(t);MS.gain.setTargetAtTime(VOL,t,.05);}}
  else if(k.ph==='cam'&&k.t>=G.kc.dur)kcEnd(false);}
