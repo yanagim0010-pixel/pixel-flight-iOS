@@ -46,6 +46,25 @@ body.phm #tp{display:none!important}
 #rsRp{background:#ff3d6e;color:#fff}
 #phb,#rpb{font-family:inherit;font-size:14px;font-weight:bold;background:#2a1c48;color:#ffd23f;border:2px solid #ffd23f;padding:4px 18px;cursor:pointer;margin:0 4px}
 #rpb{background:#48142a;color:#ff9ab8;border-color:#ff6d96}
+#obSp{position:fixed;inset:0;z-index:90;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;color:#9fb;font-family:"Courier New",monospace;cursor:pointer;user-select:none;-webkit-user-select:none}
+#obSp.show{display:flex}
+#obSp .t1{font-size:13px;letter-spacing:4px;color:#ff5a5a;animation:obbl 1s steps(2) infinite}
+#obSp .t2{font-size:min(22px,5vw);font-weight:900;letter-spacing:3px;margin:14px 0 6px;color:#e8fff0;text-shadow:0 0 8px #4f8}
+#obSp .t3{font-size:12px;letter-spacing:2px;opacity:.75;animation:obbl 1.6s steps(2) infinite}
+#obSp .wave{display:flex;gap:3px;height:26px;align-items:flex-end;margin-top:18px}#obSp .wave i{width:4px;background:#4f8;animation:obwv .9s ease-in-out infinite}
+@keyframes obwv{0%,100%{height:4px}50%{height:24px}}@keyframes obbl{50%{opacity:.25}}
+#obSpX{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));font-family:inherit;font-size:11px;background:none;color:#678;border:1px solid #345;padding:4px 10px;cursor:pointer}
+#obIn{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
+#obIn.show{display:flex}
+#obIn .obb{background:#06121c;border:2px solid #4f8;box-shadow:4px 4px 0 #000,0 0 18px #4f84;padding:14px 16px;width:min(88vw,380px);color:#dff;font-family:"Courier New",monospace;text-align:center}
+#obIn .obh{color:#4f8;font-weight:900;letter-spacing:3px;font-size:13px}
+#obIn .obq{font-size:12px;margin:8px 0 10px;color:#bdd}
+#obCn{width:100%;box-sizing:border-box;font-family:inherit;font-size:22px;font-weight:900;letter-spacing:2px;text-align:center;background:#000;color:#ffd23f;border:2px solid #2a6;padding:8px;outline:none;user-select:text;-webkit-user-select:text}
+#obCn:focus{border-color:#4f8}
+#obS{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:10px 0}
+#obS button{font-family:inherit;font-size:11px;background:#0c2230;color:#9fb;border:1px solid #2a6;padding:3px 8px;cursor:pointer}
+#obOk{font-family:inherit;font-weight:900;font-size:15px;letter-spacing:3px;background:#4f8;color:#022;border:2px solid #000;box-shadow:3px 3px 0 #000;padding:8px 26px;cursor:pointer}
+#obSkip{position:fixed;z-index:64;right:calc(12px + env(safe-area-inset-right));top:calc(14vh + 6px);font-family:"Courier New",monospace;font-weight:900;font-size:12px;background:rgba(0,0,0,.5);color:#cde;border:1px solid #567;padding:5px 12px;cursor:pointer}
 #hud{pointer-events:none}
 #tp{position:fixed;inset:0;touch-action:none;display:none}
 #end{position:fixed;inset:0;z-index:50;display:none;background:radial-gradient(ellipse at 50% 30%,#14204a 0%,#05060f 70%);color:#dff;overflow:hidden;font-family:inherit;text-align:center}
@@ -375,6 +394,9 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <div class="row"><label><span id="phLf"></span><input type="range" id="phFov" min="20" max="109" value="63"></label><label><span id="phLr"></span><input type="range" id="phRoll" min="-45" max="45" value="0"></label></div></div>
 <div id="phFlash"></div><div id="phMsg"></div>
 <div id="phShot"><div class="box"><img id="phImg" alt=""><div class="btns"><button id="phSave">💾 SAVE</button><button id="phShare">↗ SHARE</button><button id="phClose">✕</button></div></div></div></div>
+<div id="obSp"><div class="t1">📡 INCOMING TRANSMISSION</div><div class="t2">SKY CONTROL → PIXEL ONE</div><div class="t3" id="obSpT">TAP TO RESPOND</div><div class="wave"><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.6s"></i></div><button id="obSpX">SKIP</button></div>
+<div id="obIn"><div class="obb"><div class="obh">📻 COMM CHECK — CODENAME</div><div class="obq" id="obQ"></div><input id="obCn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send"><div id="obS"></div><button id="obOk">OK</button></div></div>
+<button id="obSkip" style="display:none">SKIP</button>
 <div id="tp"></div>
 <div id="end"><div class="stars"></div><div class="roll" id="endRoll">
 <h1>MISSION COMPLETE</h1><p style="color:#9cf">ALL 10 WAVES CLEARED</p>
@@ -392,7 +414,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v16.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v16.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -875,7 +897,7 @@ function fortStart(){fortBuild();const pa=Math.atan2(P.p[2],P.p[0]);Object.assig
  for(const s of[-1,1])for(const z of[-60,-160])add_('vls',[s*50,68,z],30,18,800);
  for(const s of[-1,1]){for(const z of[-450,-200,50,300])add_('aa',[s*165,20,z],14,11,400);for(const z of[-560,560])add_('aa',[s*55,66,z],14,10,400);}
  msg('WARNING',tr('⚠ 空中戦艦 接近 — エンジン4基を破壊してコアを露出させろ'),5);SFX.warn();
- radio('fortin',"Warning! Enemy air fortress inbound! Its core is sealed under armor. Knock out all four engines to expose it!",'警告！敵の空中要塞が接近中！コアは装甲の下だ。エンジン4基を破壊して引きずり出せ！',{pri:1,cd:0});
+ radio('fortin',"Warning! Enemy air fortress inbound! Its core is sealed under armor. Knock out all four engines to expose it!",'警告！敵の空中要塞が接近中！コアは装甲の下だ。エンジン4基を破壊して引きずり出せ！',{pri:1,cd:0});plLine('big');
  kcTrigger('fortIntro',FORT.p,{intro:1,txt:['WARNING','AIR FORTRESS','#ff6bff'],stopT:.01,dur:4.6,slow:1,push:.25,R:1500});}
 function fortPose(dt){const F=FORT;F.a+=dt*34/F.R;const yT=F.y-(4-F.eng)*45;F.p=[Math.cos(F.a)*F.R,F.p[1]+(yT+Math.sin(G.time*.25)*18-F.p[1])*Math.min(1,dt*.5),Math.sin(F.a)*F.R];if(!dt)F.p[1]=F.y;
  const f=norm([-Math.sin(F.a),0,Math.cos(F.a)]),eL=E.filter(e=>e.type==='fpart'&&e.kind==='eng'&&!e.dead&&e.lp[0]<0).length,eR=E.filter(e=>e.type==='fpart'&&e.kind==='eng'&&!e.dead&&e.lp[0]>0).length;
@@ -911,7 +933,7 @@ function fpartDie(e){const F=FORT;F.dead.add(e.lp);F.kc[e.kind]=(F.kc[e.kind]||0
   for(let i=0;i<16;i++)G.sq.push({t:G.time+i*.16,fn:()=>explode(fW([rnd(-130,130),rnd(-40,80),rnd(-650,700)]),rnd(2.5,4))});
   F.halves=FORT.halves.map((mh,i)=>({m:mh,p:FORT.p.slice(),v:add(mul(FORT.f,i?-10:10),[0,-4,0]),pt:0,pr:(i?-1:1)*.07,r:FORT.r,u:FORT.u,f:FORT.f}));
   MSL=MSL.filter(m=>!m.en);E=E.filter(o=>o.type!=='fighter'||(explode(o.p,1.3),false));P.inv=99;
-  radio('fortdown',"The core is gone! The fortress is going down! Outstanding, Pixel One!",'コア撃破！要塞が墜ちるぞ！見事だ、ピクセル1！',{pri:1,cd:0});
+  radio('fortdown',"The core is gone! The fortress is going down! Outstanding, Pixel One!",'コア撃破！要塞が墜ちるぞ！見事だ、ピクセル1！',{pri:1,cd:0});plLine('bossdn');
   kcTrigger('fortDown',fW([0,100,0]),{intro:1,txt:['FORTRESS DOWN','THE SKY IS YOURS','#ffd23f'],stopT:.01,dur:5.5,slow:1,push:.15,R:1400});
   G.sq.push({t:G.time+10,fn:()=>{if(G.mode==='fort'&&G.state==='play')fortFinish();}});}}
 function fortLastStand(){const F=FORT;F.last=true;const add_=(kind,lp,hp,rad,sc)=>E.push({type:'fpart',kind,lp,p:fW(lp),hp,max:hp,rad,sc,flash:0,cd:rnd(1,3),gcd:rnd(.5,1.5),aim:[0,0,1],passive:0});
@@ -1099,9 +1121,9 @@ function duelStart(){DUEL.ul=Object.assign({},UL);DUEL.vw=1;G.view=0;G.vs=0; // 
  Object.assign(DUEL,{e,evaded:0,hits:0,lk:0,mcd:7,mleft:6,st:'merge',stT:0,t0:G.time,tw:0,say:0,sm:1,smT:0,smLast:-99,six:0});G.wave=1;
  msg('VS ACE',tr('敵エース《BANSHEE》 — 無強化・ミサイル6発・補充なし'),4);SFX.warn();
  radio('duelin',"Pixel One, bandit is an ace, callsign Banshee. Your upgrades are locked. Six missiles, no resupply. Make every shot count, and use your guns.",'ピクセル1、相手はエース、コールサイン《バンシー》だ。機体強化は封印、ミサイルは6発で補充なし。一発も無駄にするな。機銃も使え。',{pri:1,cd:0});
- G.sq.push({t:G.time+5,fn:()=>aceSay('0',"So you're the famous Pixel One. Let's dance.",'お前が噂のピクセル1か。踊ろうぜ。',0)});
+ G.sq.push({t:G.time+5,fn:()=>aceSay('0',"So you're the famous Pixel One. Let's dance.",'お前が噂のピクセル1か。踊ろうぜ。',0)});G.sq.push({t:G.time+8.5,fn:()=>plLine('duel')});
  kcTrigger('aceIntro',e.p,{intro:1,txt:['VS ACE',tr('敵エース《BANSHEE》'),'#ff4a4a'],stopT:.01,dur:3.6,slow:1,push:.3,R:38});}
-function aceSay(k,en,ja,cd){if(RADIO.ok&&!RADIO.voice2)radio('ace_'+k,'Intercepted bandit chatter: '+en,'敵無線を傍受：「'+ja+'」',{cd:cd||14});else radio('ace_'+k,en,ja,{who:'BANSHEE',cd:cd||14});} // 別の声が無い端末では管制が傍受した形で伝える
+function aceSay(k,en,ja,cd){if(RADIO.ok&&!RADIO.voice2)radio('ace_'+k,'Intercepted bandit chatter: '+en,'敵無線を傍受：「'+ja+'」',{cd:cd||14,pt:'ace'});else radio('ace_'+k,en,ja,{who:'BANSHEE',cd:cd||14});} // 別の声が無い端末では管制が傍受した形で伝える
 function aceTick(e,dt){aceSmoke(e,dt);DUEL.jinkT=Math.max(0,(DUEL.jinkT||0)-dt);if(!e.U){e.U=[0,1,0];e.r=norm(cross(e.f,e.U));e.r0=e.r;e.u=e.U;}if(G.kc&&G.kc.type==='aceIntro'){if(!e.hx)e.hx={c:e.p.slice(),f:e.f.slice(),r:norm(cross(e.f,UP)),u:cross(norm(cross(e.f,UP)),e.f),a:-Math.PI/2};const H=e.hx,R0=9,w=2.1;
   H.a+=w*dt;H.c=madd(H.c,H.f,e.spd*dt);const off=add(mul(H.r,Math.cos(H.a)*R0),mul(H.u,Math.sin(H.a)*R0));e.p=add(H.c,add(off,mul(H.u,R0)));
   e.f=norm(add(mul(H.f,e.spd),mul(add(mul(H.r,-Math.sin(H.a)),mul(H.u,Math.cos(H.a))),R0*w)));e.U=norm(mul(off,-1));e.U=norm(sub(e.U,mul(e.f,dot(e.U,e.f))));e.r=norm(cross(e.f,e.U));e.u=e.U;e.r0=e.r;
@@ -1178,7 +1200,7 @@ function aceGunHit(e){const now=G.time;DUEL.gh=(DUEL.gh||[]).filter(t=>now-t<1);
   e.man={type:'break',t:0,dur:1.6,dir:norm(add(mul(side,sg),[0,rnd(-.5,.5),0]))};dropFlares(e,4);msg('',tr('敵エースが射線を外した — 回り込め！'),1.4);aceSay('jink'+(Math.random()*2|0),["Whoa! Not like that!","You'll have to do better!"][Math.random()*2|0],['おっと！そうはいかん！','その程度じゃ当たらんよ！'][Math.random()*2|0],6);}return true;}
 function aceDie(e){explode(e.p,1.7);SFX.boom(1.4,.9,20000,0,0);AWK={p:e.p.slice(),f:e.f.slice(),u:(e.U||e.u).slice(),r:e.r.slice(),v:mul(e.f,Math.max(e.spd,70)),sp:(Math.random()<.5?-1:1)*rnd(3,4),yw:(Math.random()<.5?-1:1)*rnd(1,1.6),t:0}; // エース機も炎上しながらきりもみ落下
  radio('acedown',"Splash the ace! Banshee is down! That was real flying, Pixel One!",'エース撃墜！バンシー撃墜だ！見事な飛びっぷりだったぞ、ピクセル1！',{pri:1,cd:0});
- G.sq.push({t:G.time+.6,fn:()=>aceSay('last',"Impossible... who ARE you...?",'馬鹿な…お前は一体…',0)});MSL=MSL.filter(m=>!m.en);P.inv=99;
+ G.sq.push({t:G.time+.6,fn:()=>aceSay('last',"Impossible... who ARE you...?",'馬鹿な…お前は一体…',0)});G.sq.push({t:G.time+3.4,fn:()=>plLine('acedn')});MSL=MSL.filter(m=>!m.en);P.inv=99;
  kcTrigger('aceDown',e.p,{intro:1,txt:['ACE DOWN','BANSHEE IS SPLASHED','#ffd23f'],stopT:.35,dur:6,slow:.22,push:.25,R:70});G.sq.push({t:G.time+7,fn:()=>{if(G.mode==='duel'&&G.state==='play')duelFinish();}});}
 function duelFinish(){const first=STORE.get('pixsky_duel1')!=='1';if(first)G.sq.push({t:0,fn:()=>{}});const _f=first,tm=Math.round(G.time-DUEL.t0),ms=P.ms|0,rw=(first?6000:2000)+Math.max(0,300-tm)*5+ms*200+Math.round(P.hp)*5;duelRestore();CR+=rw;STORE.set('pixsky_duel1','1');saveUp();if(stratoOpen()&&!STORE.get('pixsky_stn')){STORE.set('pixsky_stn','1');ach('secret');setTimeout(()=>{askBox('UNLOCKED',tr('<div class="nm">🛰 隠しステージ解放</div><div class="ds" style="text-align:center">高度20km、宇宙との境界「成層圏」が解放された。<br>そこでは BANSHEE が僚機として共に飛ぶ。</div>'),'OK',()=>{});$('dkcNo').style.display='none';},1200);}
  if(G.score>+(STORE.get('pixsky_hi')||0))STORE.set('pixsky_hi',G.score);bank();E=[];MSL=[];G.state='title';showOver();
@@ -1830,7 +1852,7 @@ function spawnCarrier(o={}){let p=null;for(let k=0;k<400&&!p;k++){const a=rnd(0,
  const hp=Math.round(cvHpAt(G.wave)),e={type:'carrier',p,f:norm([-p[0]+rnd(-300,300),0,-p[2]+rnd(-300,300)]),bank:0,hp,max:hp,cd:CFG.cvLaunch*.4,gcd:2,mcd:8,rad:40,flash:0,sc:CFG.cvScore};
  fitShip(e);ebasis(e);E.push(e);addWeak(e,[22,26,-12],15);if(o.dual)return e;
  G.sq.push({t:G.time+3.1,fn:()=>{if(e.dead||G.state!=='play')return;msg('WARNING',tr('⚠ 大型海上空母 出現 — 弱点は甲板の艦橋（管制塔）'),4);SFX.warn();
-  radio('carrier',"Warning! Enemy supercarrier detected. It will launch fighters. Hit the island tower, Pixel One!",'警告！敵の大型空母を確認。艦載機を発進させるぞ。甲板の艦橋を狙え、ピクセル1！',{pri:1,cd:0});
+  radio('carrier',"Warning! Enemy supercarrier detected. It will launch fighters. Hit the island tower, Pixel One!",'警告！敵の大型空母を確認。艦載機を発進させるぞ。甲板の艦橋を狙え、ピクセル1！',{pri:1,cd:0});plLine('big');
   if(P.alive)kcTrigger('cvIntro',add(e.p,[0,10,0]),{intro:1,txt:['WARNING','ENEMY SUPERCARRIER','#ff9a40'],stopT:.01,dur:3.6,slow:1,push:.5});}});return e;} // 登場時：カメラを空母へ寄せて強調
 function carrierBonus(e){if(!P||!P.alive)return; // 撃沈のご褒美：機体・ミサイル全回復、覚醒ゲージ+50%、オービター+1回
  P.hp=100;P.ms=6;P.heat=0;P.over=false;if(UL.od&&P.od<=0){P.odG=Math.min(1,P.odG+.5);if(P.odG>=1)P.odR=1;}if(typeof exAvail==='function'&&exAvail())P.exc=Math.min(CFG.exAmmo,P.exc+1);
@@ -1846,7 +1868,7 @@ function spawnBattleship(o={}){const nr=o.near;let p=null;for(let k=0;k<400&&!p;
   e={type:'battleship',p,f,bank:0,hp,max:hp,cd:4,gcd:1.5,mcd:6,rad:40,flash:0,sc:CFG.bsScore,ta:[f.slice(),f.slice(),mul(f,-1)]};
  fitShip(e);ebasis(e);E.push(e);for(const sd of[-1,1])addWeak(e,[15*sd,6,-4],10);if(o.dual)return e;
  G.sq.push({t:G.time+3.1,fn:()=>{if(e.dead||G.state!=='play')return;msg('WARNING',tr('⚠ 敵戦艦 出現 — 弱点は側面（前後は装甲が厚い）'),5);SFX.warn();
-  radio('battleship',"Warning! Enemy battleship inbound. Main guns, missiles and AA. Hit its sides, Pixel One!",'警告！敵戦艦が接近中。主砲・ミサイル・機銃を装備。弱点は側面だ！',{pri:1,cd:0});
+  radio('battleship',"Warning! Enemy battleship inbound. Main guns, missiles and AA. Hit its sides, Pixel One!",'警告！敵戦艦が接近中。主砲・ミサイル・機銃を装備。弱点は側面だ！',{pri:1,cd:0});plLine('big');
   if(P.alive)kcTrigger('bsIntro',add(e.p,[0,12,0]),{intro:1,txt:['WARNING','ENEMY BATTLESHIP','#ff6a4a'],stopT:.01,dur:3.6,slow:1,push:.5});}});return e;}
 // ===== 20の倍数ウェーブ：空母＋戦艦の同時出現（WARNING演出で2隻を同時に映す） =====
 function spawnFleet(){const cv=spawnCarrier({dual:1}),bs=spawnBattleship({dual:1,near:cv});
@@ -1886,12 +1908,13 @@ function spawnBoss(){const hp=CFG.bHp[0]+G.wave*CFG.bHp[1],e={type:'boss',a:rnd(
 const IOSW=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); // iOS は読み上げ中に効果音（WebAudio）が止められる
 const RADIO={mode:STORE.get('pixsky_rmode2')||(STORE.get('pixsky_radio')==='0'?'off':'voice'),get on(){return this.mode!=='off';},q:[],cur:null,last:{},sub:null,voice:null,ok:('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined'};
 function pickVoice(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));}catch(e){}if(!vs.length)return null;
- for(const n of['Google US English','Samantha','Daniel','Alex','Microsoft Guy','Microsoft David','Google UK English Male','Aaron','Fred']){const v=vs.find(v=>v.name.includes(n));if(v)return v;}
+ for(const n of['Alex','Aaron','Microsoft Guy','Microsoft David','Google UK English Male','Fred','Daniel','Google US English','Samantha']){const v=vs.find(v=>v.name.includes(n));if(v)return v;}
  return vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0];}
+function pickVoiceF(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));}catch(e){}for(const n of['Samantha','Google US English','Microsoft Aria','Microsoft Zira','Microsoft Jenny','Ava','Allison','Susan','Karen','Tessa','Moira','Victoria','Serena','Google UK English Female']){const v=vs.find(v=>v.name.includes(n));if(v)return v;}return null;} // 管制オペレーター（女性）の声
 function pickVoice2(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));}catch(e){}const v1=RADIO.voice;vs=vs.filter(v=>!v1||v.name!==v1.name);if(!vs.length)return null; // 敵エース用の別の声
  for(const n of['Daniel','Google UK English Male','Arthur','Rishi','Microsoft George','Microsoft Ryan','Oliver','Gordon','Fred','Aaron','Alex','Microsoft Guy','Microsoft David','Karen','Moira','Tessa'])
   {const v=vs.find(v=>v.name.includes(n));if(v)return v;}return vs.find(v=>v1&&v.lang!==v1.lang)||vs[0];}
-if(RADIO.ok){try{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();}):(speechSynthesis.onvoiceschanged=()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();});}catch(e){RADIO.ok=false;}}
+if(RADIO.ok){try{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();RADIO.voiceF=pickVoiceF();speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();RADIO.voiceF=pickVoiceF();}):(speechSynthesis.onvoiceschanged=()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();RADIO.voiceF=pickVoiceF();});}catch(e){RADIO.ok=false;}}
 function radioUnlock(){if(!RADIO.ok||RADIO.mode!=='voice')return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
 function squelch(end){if(!on())return;const b=bus(.32,0,0);nz(end?.13:.09,.55,'bandpass',2400,1700,1.4,b);osc('square',end?1250:1650,end?850:1650,.05,.07,b);}
 // ---- 海戦（日本側）の無線：帝国海軍調の日本語で読み上げ ----
@@ -1918,27 +1941,27 @@ function nvJP(k,ja){const b=k.replace(/\d+$/,'');if(NVJPT[b])return NVJPT[b];
  return ja.replace(/ピクセル1|ピクセルワン/g,'隊長').replace(/だ！/g,'なり！').replace(/しろ/g,'せよ').replace(/ぞ！/g,'ぞ！');}
 function pickVoiceJa(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^ja[-_]/i.test(v.lang));}catch(e){}if(!vs.length)return null;
  for(const n of['Otoya','Hattori','Daichi','Microsoft Keita','Microsoft Ichiro','Microsoft Daichi','Google 日本語','Kyoko','O-ren','Microsoft Haruka','Microsoft Ayumi']){const v=vs.find(v=>v.name.includes(n));if(v)return v;}return vs[0];}
-function radio(key,en,ja,o={}){const cd=o.cd==null?6:o.cd,now=performance.now()/1000;if(!RADIO.on||G.state==='title')return;if(NAV&&NAV.on&&key==='pull')return;if(now-(RADIO.last[key]??-99)<cd)return;RADIO.last[key]=now;
- const it={en,ja:LANG==='en'?'':ja,key,who:o.who||'',jp:(LANG!=='en'&&NAV&&NAV.on&&NAV.side==='jp')?nvJP(key,ja):''};if(o.pri){RADIO.q=[it];if(RADIO.cur){RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}}}else{if(RADIO.q.length>=2)RADIO.q.shift();RADIO.q.push(it);}radioNext();}
+function radio(key,en,ja,o={}){const cd=o.cd==null?6:o.cd,now=performance.now()/1000;if((!RADIO.on&&!o.force)||G.state==='title')return;en=en.replace(/\{CN\}/g,OB.cn||'Pixel One');ja=ja.replace(/\{CN\}/g,OB.cn||'ピクセル1');if(NAV&&NAV.on&&key==='pull')return;if(now-(RADIO.last[key]??-99)<cd)return;RADIO.last[key]=now;
+ const it={en,ja:LANG==='en'?'':ja,key,who:o.who||'',pt:o.pt||(o.who==='PIXEL ONE'?'pl':o.who==='BANSHEE'?'ace':'op'),jp:(LANG!=='en'&&NAV&&NAV.on&&NAV.side==='jp')?nvJP(key,ja):''};if(o.pri){RADIO.q=[it];if(RADIO.cur){RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}}}else{if(RADIO.q.length>=2)RADIO.q.shift();RADIO.q.push(it);}radioNext();}
 function rvoice(dur,who){if(!AC||!MS||muted||AC.state!=='running')return;const t0=AC.currentTime+.12,hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),out=AC.createGain();
  hp.type='highpass';hp.frequency.value=420;lp.type='lowpass';lp.frequency.value=2700;out.gain.value=.5;hp.connect(lp);lp.connect(out);out.connect(MS);
- const base=who==='BANSHEE'?95:who?175:118;let t=t0;const end=t0+Math.min(dur,7)-.2;
+ const base=who==='ace'?95:who==='op'?190:120;let t=t0;const end=t0+Math.min(dur,7)-.2;
  const hs=AC.createBufferSource();hs.buffer=NB;hs.loop=true;const hf=AC.createBiquadFilter();hf.type='bandpass';hf.frequency.value=2200;hf.Q.value=.7;const hg=AC.createGain();hg.gain.setValueAtTime(0,t0);hg.gain.linearRampToValueAtTime(.05,t0+.05);hg.gain.setValueAtTime(.05,end);hg.gain.linearRampToValueAtTime(0,end+.08);hs.connect(hf);hf.connect(hg);hg.connect(out);hs.start(t0);hs.stop(end+.2);
  let n=0;while(t<end){const L=rnd(.06,.15),o=AC.createOscillator(),f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),g=AC.createGain(),v=[[300,2300],[700,1200],[500,1800],[350,900],[600,1000]][Math.random()*5|0];
   o.type='sawtooth';const p=base*rnd(.88,1.22)*(1-.12*(n%7)/7);o.frequency.setValueAtTime(p,t);o.frequency.linearRampToValueAtTime(p*rnd(.85,1.08),t+L);
   f1.type='bandpass';f1.frequency.value=v[0];f1.Q.value=4;f2.type='bandpass';f2.frequency.value=v[1];f2.Q.value=6;o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(hp);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(rnd(.55,.9),t+.015);g.gain.setValueAtTime(rnd(.4,.7),t+L*.7);g.gain.linearRampToValueAtTime(0,t+L);o.start(t);o.stop(t+L+.02);
   t+=L+(Math.random()<.2?rnd(.1,.2):rnd(.015,.05));n++;}}
-function radioNext(){if(RADIO.cur||!RADIO.q.length||G.pause)return;const it=RADIO.q.shift();RADIO.cur=it;RADIO.lastSay=performance.now()/1000;const dur=it.jp?Math.max(2.4,it.jp.length*.15):Math.max(2.2,it.en.length*.072);const t0=performance.now()/1000;RADIO.sub={en:it.jp||it.en,ja:it.jp?'':it.ja,jp:!!it.jp,t0,end:0,who:it.who};
+function radioNext(){if(RADIO.cur||!RADIO.q.length||G.pause)return;const it=RADIO.q.shift();RADIO.cur=it;RADIO.lastSay=performance.now()/1000;const dur=it.jp?Math.max(2.4,it.jp.length*.15):Math.max(2.2,it.en.length*.072);const t0=performance.now()/1000;RADIO.sub={en:it.jp||it.en,ja:it.jp?'':it.ja,jp:!!it.jp,t0,end:0,who:it.who,pt:it.pt};
  squelch(0);let fin=false;const done=()=>{if(fin)return;fin=true;if(RADIO.cur===it){RADIO.cur=null;RADIO.lastEnd=performance.now()/1000;squelch(1);}const nw=performance.now()/1000,hold=Math.max(nw,t0+dur);if(RADIO.sub&&RADIO.sub.en===it.en&&!RADIO.sub.end)RADIO.sub.end=hold;setTimeout(radioNext,350+(hold-nw)*1000);}; // 声が出ない端末でも字幕は最低限表示
- if(RADIO.mode==='fx'||!RADIO.ok){rvoice(dur,it.who);setTimeout(done,dur*1000);}
- else if(!muted){try{const u=new SpeechSynthesisUtterance(it.jp||it.en);u.lang='en-US';const ace=it.who==='BANSHEE';if(it.jp){u.lang='ja-JP';const v=RADIO.vja||(RADIO.vja=pickVoiceJa());if(v){u.voice=v;u.lang=v.lang;}u.rate=it.who?1.05:.96;u.pitch=it.who?.72:.5;}else if(ace&&RADIO.voice2){u.voice=RADIO.voice2;u.lang=RADIO.voice2.lang;}else if(RADIO.voice)u.voice=RADIO.voice;if(!it.jp){u.rate=ace?1.05:it.who?1.18:1.1;u.pitch=ace?.7:it.who?1.15:.85;}u.volume=1;u.onend=done;u.onerror=done;
+ if(RADIO.mode!=='voice'||!RADIO.ok){if(RADIO.mode!=='off')rvoice(dur,it.pt);setTimeout(done,dur*1000);}
+ else if(!muted){try{const u=new SpeechSynthesisUtterance(it.jp||it.en);u.lang='en-US';const ace=it.pt==='ace',pt=it.pt||'op';if(it.jp){u.lang='ja-JP';const v=RADIO.vja||(RADIO.vja=pickVoiceJa());if(v){u.voice=v;u.lang=v.lang;}u.rate=pt==='op'?1.02:1.05;u.pitch=pt==='op'?1.15:ace?.55:.72;}else if(ace&&RADIO.voice2){u.voice=RADIO.voice2;u.lang=RADIO.voice2.lang;}else if(pt==='op'&&RADIO.voiceF){u.voice=RADIO.voiceF;u.lang=RADIO.voiceF.lang;}else if(RADIO.voice)u.voice=RADIO.voice;if(!it.jp){u.rate=ace?1.05:pt==='pl'?1.12:1.08;u.pitch=ace?.7:pt==='pl'?.85:(RADIO.voiceF?1.02:1.25);}u.volume=1;u.onend=done;u.onerror=done;
    setTimeout(()=>{try{if(RADIO.cur===it)speechSynthesis.speak(u);}catch(e){done();}},150);setTimeout(done,(dur+4)*1000);}catch(e){setTimeout(done,dur*1000);}}
  else setTimeout(done,dur*1000);}
 function radioPause(p){if(!RADIO.ok)return;if(p){RADIO.q=[];RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}if(RADIO.sub&&!RADIO.sub.end)RADIO.sub.end=performance.now()/1000;}}
 function radioStop(){RADIO.act=performance.now()/1000;RADIO.q=[];RADIO.cur=null;RADIO.sub=null;if(RADIO.ok)try{speechSynthesis.cancel();}catch(e){}}
 const DIG=['zero','one','two','three','four','five','six','seven','eight','niner'];
-function radioWave(){const w=G.wave;if(G.mode==='sd')return;
+function radioWave(){const w=G.wave;if(G.mode==='sd')return;if(w===1||Math.random()<.2)G.sq.push({t:G.time+4.5,fn:()=>plLine(w===1?'go':'wv')});
  if(w%3===0){radio('wave',"Warning! Large aerial fortress inbound. All units, engage!",'警告！大型の空中要塞が接近中。全機、交戦せよ！',{pri:1,cd:0});return;}
  let n=null,bd=1e9;for(const e of E){const d=dist(e.p,P.p);if(d<bd){bd=d;n=e;}}if(!n)return;
  const b=Math.round(((Math.atan2(n.p[0]-P.p[0],-(n.p[2]-P.p[2]))*180/Math.PI)+360)%360/5)*5%360,bs=String(b).padStart(3,'0');
@@ -2009,13 +2032,13 @@ const CHAT=[["Pixel One, skies look clear. Visibility is excellent today.","ピ�
  ["Sunset's going to be beautiful tonight. Make sure you're back to see it.", "今夜の夕焼けはきれいだぞ。見に帰ってこいよ。"],
  ["Pixel One, quiet skies are a gift. The next wave won't be.", "ピクセル1、静かな空は贈り物だ。次のウェーブはそうじゃないぞ。"]];
 const KILLV=[["Splash one!","撃墜！"],["Good kill!","いい腕だ！"],["Target down!","目標撃破！"],["Bandit destroyed.","敵機の撃墜を確認。"],["Nice shot, Pixel One!","ナイスショットだ、ピクセル1！"]];
-function radioKill(e){RADIO.act=performance.now()/1000;if(e.type==='battleship'){radio('bsdown',"Battleship sunk! That's one for the history books!",'戦艦撃沈！歴史に残る戦果だ！',{pri:1,cd:0});return;}
- if(e.type==='carrier'){radio('cvdown',"Carrier is going down! Massive hit, Pixel One!",'空母撃沈！大戦果だ、ピクセル1！',{pri:1,cd:0});return;}
- if(e.type==='boss'){radio('bossdown',"Fortress destroyed! Outstanding work, Pixel One!",'要塞撃破！見事だ、ピクセル1！',{pri:1,cd:0});return;}
- if(Math.random()<.3){const k=KILLV[Math.random()*KILLV.length|0];radio('kill',k[0],k[1],{cd:7});}}
+function radioKill(e){RADIO.act=performance.now()/1000;if(e.type==='battleship'){radio('bsdown',"Battleship sunk! That's one for the history books!",'戦艦撃沈！歴史に残る戦果だ！',{pri:1,cd:0});plLine('bsdn');return;}
+ if(e.type==='carrier'){radio('cvdown',"Carrier is going down! Massive hit, Pixel One!",'空母撃沈！大戦果だ、ピクセル1！',{pri:1,cd:0});plLine('cvdn');return;}
+ if(e.type==='boss'){radio('bossdown',"Fortress destroyed! Outstanding work, Pixel One!",'要塞撃破！見事だ、ピクセル1！',{pri:1,cd:0});plLine('bossdn');return;}
+ if(Math.random()<.3){const k=KILLV[Math.random()*KILLV.length|0];radio('kill',k[0],k[1],{cd:7});}else if(Math.random()<.2)plLine('kill');}
 function radioTick(){if(G.state!=='play'||G.pause||!P||!P.alive)return;const nowR=performance.now()/1000;
  if(!RADIO.act)RADIO.act=nowR;if(K.Space||K.KeyJ||K.M0||TC.fire||MSL.some(m=>!m.en))RADIO.act=nowR;
- if(G.mode!=='adv'&&G.mode!=='naval'&&!RADIO.cur&&!RADIO.q.length&&!P.oob&&!MSL.some(m=>m.en&&m.tgt===P)&&!E.some(e=>dist(e.p,P.p)<500)&&nowR-RADIO.act>CFG.idleChat&&nowR-Math.max(RADIO.lastEnd||0,(RADIO.lastSay||0)+3)>CFG.idleChat&&(!RADIO.chatAt||nowR-Math.max(RADIO.chatAt,RADIO.lastEnd||0)>CFG.chatGap)){ // 前の雑談が話し終わってから10秒
+ if(!OB.on&&G.mode!=='tut'&&G.mode!=='adv'&&G.mode!=='naval'&&!RADIO.cur&&!RADIO.q.length&&!P.oob&&!MSL.some(m=>m.en&&m.tgt===P)&&!E.some(e=>dist(e.p,P.p)<500)&&nowR-RADIO.act>CFG.idleChat&&nowR-Math.max(RADIO.lastEnd||0,(RADIO.lastSay||0)+3)>CFG.idleChat&&(!RADIO.chatAt||nowR-Math.max(RADIO.chatAt,RADIO.lastEnd||0)>CFG.chatGap)){ // 前の雑談が話し終わってから10秒
   if(!RADIO.deck||!RADIO.deck.length){RADIO.deck=CHAT.map((_,i)=>i).sort(()=>Math.random()-.5);}const c=CHAT[RADIO.deck.pop()]; // 全部話し終えるまで同じ雑談は繰り返さない
   radio('chat',c[0],c[1],{cd:CFG.chatGap});RADIO.act=nowR;RADIO.chatAt=nowR;}
  const ma=MSL.some(m=>m.en&&m.tgt===P);if(ma&&!RADIO.ma)radio('msl',"Missile, missile! Break, Pixel One!",'ミサイル接近！回避しろ！',{pri:1,cd:8});RADIO.ma=ma;
@@ -2031,13 +2054,21 @@ function radioTick(){if(G.state!=='play'||G.pause||!P||!P.alive)return;const now
   else if(P.oob&&P.oobT>2.5)radio('oob2',"Autopilot engaged. Bringing you back to the combat area.",'自動操縦に切り替えた。作戦空域へ戻すぞ。',{pri:1,cd:15});
   else if(!P.oob&&hr>lim*.86&&out)radio('edge',"Pixel One, nearing the edge of the combat area. Come about.",'ピクセル1、作戦空域の端に近い。旋回して戻れ。',{cd:14});
   RADIO.oob=P.oob;}
- const low=P.hp<30;if(low&&!RADIO.low)radio('hp',"Pixel One, you're taking heavy damage!",'ピクセル1、被害が大きいぞ！',{cd:15});RADIO.low=low;}
+ const low=P.hp<30;if(low&&!RADIO.low){radio('hp',"Pixel One, you're taking heavy damage!",'ピクセル1、被害が大きいぞ！',{cd:15});plLine('hp');}RADIO.low=low;}
+function rhWrapEn(t,m){const out=[];let cur='';for(const w of t.split(' ')){if(cur&&(cur+' '+w).length>m){out.push(cur);cur=w;}else cur=cur?cur+' '+w:w;}if(cur)out.push(cur);return out;}
+function rhWrapJa(t,m){const out=[];let i=0;while(i<t.length){let n=Math.min(m,t.length-i);if(i+n<t.length&&'、。」』）！？…ー'.includes(t[i+n]))n++;out.push(t.slice(i,i+n));i+=n;}return out;}
 function radioHud(){const s=RADIO.sub;if(!s||G.state==='title')return;const now=performance.now()/1000;let a=1;if(s.end&&now>s.end){a=clamp(1-(now-s.end)/1.4,0,1);if(a<=0){RADIO.sub=null;return;}}
- const nb=(E.some(e=>e.type==='boss')?1:0)+(E.some(e=>e.type==='carrier')?1:0)+(E.some(e=>e.type==='battleship')?1:0),y=G.kc?(VH>VW?172:62):(VH>VW?172:50)+nb*24, // 体力バーやキルカメラの帯と重ならない位置
- w=Math.min(VW-20,Math.max(210,s.en.length*(s.jp?10.4:6.2)+24)),x0=VW/2-w/2;hx.globalAlpha=a*.85;hx.fillStyle='rgba(4,18,26,.72)';hx.fillRect(x0,y-12,w,33);hx.fillStyle='#4f8';hx.fillRect(x0,y-12,3,33);hx.globalAlpha=a;
- T(((now*3|0)%2&&!s.end?'● ':'○ ')+(s.who||(s.jp?'機動部隊司令部':'SKY CONTROL')),x0+8,y-3,s.who?'#9cf':'#7f9',8,'left');
- if(s.jp){const sh=s.en.slice(0,Math.min(s.en.length,Math.floor((now-s.t0)*9)+1)),cut=s.en.length>30?Math.ceil(s.en.length/2):99;T(sh.slice(0,cut),VW/2,y+6,'#e8fff0',10,'center');if(sh.length>cut)T(sh.slice(cut),VW/2,y+18,'#e8fff0',10,'center');}
- else{T(s.en.slice(0,Math.min(s.en.length,Math.floor((now-s.t0)*24)+1)),VW/2,y+7,'#e8fff0',10,'center');T(s.ja,VW/2,y+17,'#9cb',8,'center');}hx.globalAlpha=1;}
+ const nb=(E.some(e=>e.type==='boss')?1:0)+(E.some(e=>e.type==='carrier')?1:0)+(E.some(e=>e.type==='battleship')?1:0),pt=s.pt||'op',PS=40,GP=4;
+ const cine=OB.on&&OB.cine,maxW=Math.min(VW-20-PS-GP,cine?520:VW>VH?Math.max(240,VW-300-PS):500);
+ const A=s.jp?rhWrapJa(s.en,Math.max(8,Math.floor((maxW-16)/10.2))):rhWrapEn(s.en,Math.max(16,Math.floor((maxW-16)/6.1))),B=s.ja?rhWrapJa(s.ja,Math.max(8,Math.floor((maxW-16)/8.2))):[];
+ const lw=Math.max(...A.map(l=>l.length*(s.jp?10.2:6.1)),...B.map(l=>l.length*8.2),150),w=Math.min(maxW,lw+18),h=Math.max(PS,15+A.length*12+B.length*10+3);
+ const top=cine?VH-Math.max(h,PS)-6:(G.kc?(VH>VW?160:50):(VH>VW?160:38)+nb*24),gx=VW/2-(PS+GP+w)/2,x0=gx+PS+GP; // 体力バーやキルカメラの帯と重ならない位置
+ hx.globalAlpha=a;ptDraw(pt,gx,top,PS,!s.end,now-s.t0);
+ hx.globalAlpha=a*.85;hx.fillStyle='rgba(4,18,26,.78)';hx.fillRect(x0,top,w,h);hx.fillStyle=PTCOL[pt];hx.fillRect(x0,top,3,h);hx.globalAlpha=a;
+ const nm=pt==='pl'?'PIXEL ONE'+(OB.cn?' «'+OB.cn+'»':''):pt==='ace'?(s.who||'BANSHEE'):(s.jp?'機動部隊司令部':(s.who||'SKY CONTROL'));
+ T(((now*3|0)%2&&!s.end?'● ':'○ ')+nm,x0+8,top+9,PTCOL[pt],8,'left');
+ let n=Math.floor((now-s.t0)*(s.jp?9:24))+1,yy=top+21;for(const l of A){if(n<=0)break;T(l.slice(0,n),x0+8,yy,'#e8fff0',10,'left');n-=l.length;yy+=12;}
+ yy=top+21+A.length*12-1;for(const l of B){T(l,x0+8,yy,'#9cb',8,'left');yy+=10;}hx.globalAlpha=1;}
 function refreshRadioBtn(){const b=$('rdo');if(!b)return;const m=RADIO.ok?RADIO.mode:RADIO.mode==='voice'?'fx':RADIO.mode;b.innerHTML=tr('📻 無線: ')+(m==='voice'?tr('音声読み上げ'):m==='fx'?tr('無線音＋字幕'):'OFF')+(m==='voice'&&IOSW?tr('<br><small style="font-size:9px;color:#fa8">※iPhoneは読み上げ中に効果音が止まります</small>'):'');}
 function toggleRadio(){const L=RADIO.ok?['fx','voice','off']:['fx','off'];RADIO.mode=L[(L.indexOf(RADIO.mode)+1)%L.length];STORE.set('pixsky_rmode2',RADIO.mode);STORE.set('pixsky_radio',RADIO.on?'1':'0');if(RADIO.mode!=='voice')try{speechSynthesis.cancel();}catch(e){}if(!RADIO.on)radioStop();refreshRadioBtn();if(G.state==='play')msg('',RADIO.mode==='voice'?'RADIO: VOICE':RADIO.mode==='fx'?tr('RADIO: FX＋字幕'):'RADIO OFF',1);}
 function nextWave(){G.wave++;const w=G.wave;if(G.mode==='normal'){if(w>=5)ach('wave5');if(w>=15)ach('wave15');}for(let i=0,n=ST.on?Math.ceil(CFG.fighters(w)*1.5):CFG.fighters(w);i<n;i++)spawnFighter();for(let i=0;i<CFG.turrets(w);i++)spawnTurret();
@@ -2045,7 +2076,7 @@ function nextWave(){G.wave++;const w=G.wave;if(G.mode==='normal'){if(w>=5)ach('w
 function msg(a,b='',t=2.5){G.msg=a;G.sub=b;G.msgT=t;}
 function reset(){NAV.on=0;ALLY.e=null;ALLY.say=0;ALLY.want=ST.on&&['normal','sd','free'].includes(G.mode);MSL.forEach(stopV);newPlayer();E=[];BL=[];MSL=[];PT=[];TRAILS=[];G.sq=[];G.pops=[];G.wave=0;G.score=0;G.next=-1;G.state='play';G.deadT=0;G.slow=false;G.kc=null;G.kcQ=[];G.banked=0;G.earned=0;G.beams=[];G.warpFx=0;G.kills=0;G.fn=[];G.hi=+(STORE.get(hiKey())||0);
  camF=P.f.slice();camU=P.u.slice();
- if(G.mode==='sd'){G.wave=1;for(let i=0;i<CFG.sdCount;i++)spawnFighter();msg('SUDDEN DEATH',tr('敵')+CFG.sdCount+tr('機 — 撃墜すると')+CFG.sdDelay[0]+'〜'+CFG.sdDelay[1]+tr('秒後に増援'),3);SFX.wave();}else if(G.mode==='tut')tutStart();else if(G.mode==='adv')advStart();else if(G.mode==='fort')fortStart();else if(G.mode==='duel')duelStart();else if(G.mode==='naval')navStart();else if(G.mode==='free'){}else nextWave();}
+ if(G.mode==='sd'){G.wave=1;for(let i=0;i<CFG.sdCount;i++)spawnFighter();msg('SUDDEN DEATH',tr('敵')+CFG.sdCount+tr('機 — 撃墜すると')+CFG.sdDelay[0]+'〜'+CFG.sdDelay[1]+tr('秒後に増援'),3);SFX.wave();G.sq.push({t:G.time+3.5,fn:()=>plLine('sd')});}else if(G.mode==='tut')tutStart();else if(G.mode==='adv')advStart();else if(G.mode==='fort')fortStart();else if(G.mode==='duel')duelStart();else if(G.mode==='naval')navStart();else if(G.mode==='free'){}else nextWave();}
 
 // ================= combat =================
 function hitSpheres(e){if(e.type==='nship')return nvHS(e);if(e.type==='battleship'){const o=[];for(const k of[0,1,-1,2,-2,3,-3,4,-4,5,-5])o.push([add(madd(e.p,e.f,k*21),[0,6,0]),Math.abs(k)>=5?9:Math.abs(k)>=4?11:13.5]);o.push([add(madd(e.p,e.f,12),[0,24,0]),12]);return o;}
@@ -2300,7 +2331,7 @@ function upPlayer(dt){const inv=G.inv?-1:1;
    if(first){SFX.splash(1);splashFx(P.p,1);ach('skim');if(TOUCH&&navigator.vibrate)try{vib(40);}catch(e){}if(G.time-(P.wetMsg||-9)>4){P.wetMsg=G.time;msg('',tr('着水注意！機首を上げろ'),1.2);}}
    else if(G.time-(P.splT||0)>.05){P.splT=G.time;splashFx(P.p,.45);}
   }else if(G.mode==='naval'&&(G.kc||G.safeT>0)){P.p[1]=ground(P.p[0],P.p[2])+6;P.f=norm([P.f[0],Math.max(P.f[1],.03),P.f[2]]);P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else if(G.kc||G.safeT>0){P.p=madd(P.p,P.f,-P.spd*dt*2);P.p[1]=Math.max(P.p[1]+6,ground(P.p[0],P.p[2])+8);P.f=norm(add(P.f,[0,.8,0]));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else{P.inv=0;P.crashHit=true;hurtP(999);return;}}
- {const hr=areaR(P.p);P.oob=hr>HALF*1.15;if(P.oob){P.oobT+=dt;P.auto=true;}else P.oobT=0;if(P.auto&&hr<HALF*.95)P.auto=false;} // エリア外：ダメージなし・自動操縦で中心へ
+ {const hr=areaR(P.p);P.oob=hr>HALF*1.15&&!(OB.on&&OB.cine);if(P.oob){P.oobT+=dt;P.auto=true;}else P.oobT=0;if(P.auto&&hr<HALF*.95)P.auto=false;} // エリア外：ダメージなし・自動操縦で中心へ
  P.gunT-=dt;P.heat=Math.max(0,P.heat-dt*(G.mode==='naval'?.56:.42));if(P.over&&P.heat<.3)P.over=false;
  if(!G.kc&&(K.Space||K.KeyJ||K.M0||TC.fire)&&!P.over&&P.gunT<=0&&!navNoAtk()){P.gunT=1/(UV.gunRate()*(G.mode==='naval'?1.18:1));if(P.od<=0){P.heat+=UV.gunHeat();if(P.heat>=1){P.heat=1;P.over=true;}}P.gs*=-1;
   const ml=muzzleL(),o=add(P.p,add(add(mul(P.r,ml[0]),mul(P.u,ml[1])),mul(P.f,ml[2]))),ad=gunAimDir(o);BL.push({p:o,o:o.slice(),v:madd(mul(norm(add(ad||P.f,mul(rdir(),ad?.0025:.006))),540),P.f,P.spd),life:1.6,en:false,h:GAT?UV.gunAim().hm:0,tg:GAT,od:P.od>0});
@@ -2407,7 +2438,7 @@ function update(dt){upLights(dt);flaresTick(dt);if(P){P.flCd=Math.max(0,(P.flCd|
  if(G.state==='play'){
   if(G.mode==='normal'&&!E.length&&G.next<0&&!G.rtb&&G.wave===10&&G.mode==='normal'&&STORE.get('pixsky_clear')!=='1'&&P.alive){markWave(10);G.next=1e9;startEnding();}
   upWrecks(dt);if(G.mode==='tut')tutTick(dt);if(G.mode==='adv')advTick(dt);
-  if(G.mode==='normal'&&!E.length&&G.next<0&&!G.rtb){markWave(G.wave);G.next=3.2;P.hp=Math.min(100,P.hp+CFG.clearHeal);P.ms=6;msg('WAVE CLEAR','+'+CFG.clearHeal+' HP / MISSILE FULL',3);tone(880,.3,'triangle',.1);radio('clear',"Sector clear. Good work, Pixel One. Stand by.",'空域クリア。よくやった、ピクセル1。次に備えよ。',{cd:0});}
+  if(G.mode==='normal'&&!E.length&&G.next<0&&!G.rtb){markWave(G.wave);G.next=3.2;P.hp=Math.min(100,P.hp+CFG.clearHeal);P.ms=6;msg('WAVE CLEAR','+'+CFG.clearHeal+' HP / MISSILE FULL',3);tone(880,.3,'triangle',.1);radio('clear',"Sector clear. Good work, Pixel One. Stand by.",'空域クリア。よくやった、ピクセル1。次に備えよ。',{cd:0});if(Math.random()<.5)plLine('clr');}
   if(G.next>=0){G.next-=dt;if(G.next<0){G.next=-1;nextWave();}}
   G.alertT-=dt;if(P.alive&&MSL.some(m=>m.en&&m.tgt===P)&&G.alertT<=0){G.alertT=.22;SFX.alert();}}
  awkTick(dt);if(G.state==='dead'){G.deadT+=dt;pFallTick(dt);if(P.landed&&G.deadT>5&&!$('ov').classList.contains('show')&&!DK.on)showOver();}}
@@ -2459,6 +2490,7 @@ function camera(dt){if(G.state==='brief'){advBriefCam(dt);return;}if(G.intro){in
  if((K.KeyQ||TC.back)&&P&&P.alive&&!G.kc&&G.state==='play'){eye=add(madd(P.p,P.f,16),mul(P.u,10));ctr=add(madd(P.p,P.f,-160),mul(P.u,-4));cup=P.u.slice();fov=1.15;} // 後方確認
  if(G.kc&&G.kc.type==='scramble'){const bc=ABC,y0=groundRaw(bc[0],bc[1]-140);eye=[bc[0]+40,y0+18,bc[1]-205];ctr=[bc[0]+60,y0+16,bc[1]-140];cup=[0,1,0];fov=1.05;} // 迎撃機の発進を滑走路脇から
  if(NAV.on&&NAV.cine&&P&&P.alive){navCineCam();const cr=cross(sub(ctr,eye),cup);if(len(cr)>1e-6)camR=norm(cr);return;}
+ if(OB.on&&OB.cam&&P&&P.alive&&G.state==='play')obCam(dt);
  G.fogD=G.kc&&G.kc.ph==='cam'&&G.kc.type!=='scramble'&&G.kc.type!=='samIntro'?FOGD*.35:FOGD*(ENV.fd||1);
  const cr=cross(sub(ctr,eye),cup);if(len(cr)>1e-6)camR=norm(cr);}
 function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);gl.viewport(0,0,cv.width,cv.height);const FC=ENV.fog;gl.clearColor(FC[0],FC[1],FC[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -2469,7 +2501,7 @@ function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);g
  if(G.intro)introDraw();
  if(P&&P.fall&&!P.landed&&G.state==='dead')draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),new Float32Array([.15,.1,.08,.35]));
  if(G.state==='dead')drawPWreck();drawAWK();
- if(P&&P.alive&&!G.intro&&G.state!=='title'&&G.state!=='brief'&&(G.vs>.22||(G.kc&&G.kc.ph==='cam')||(NAV.on&&NAV.cine))){draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),P.od>0?new Float32Array([1,.85,.3,.2+.12*Math.sin(G.time*12)]):P.inv>0&&(G.time*20|0)%2?new Float32Array([.5,.9,1,.5]):null);jetAB(P.p,P.r,P.u,P.f,P.abk||0,PJS);drawProp(P.p,P.r,P.u,P.f,PJS);}
+ if(P&&P.alive&&!G.intro&&G.state!=='title'&&G.state!=='brief'&&(G.vs>.22||(G.kc&&G.kc.ph==='cam')||(NAV.on&&NAV.cine)||(OB.on&&OB.cam))){draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),P.od>0?new Float32Array([1,.85,.3,.2+.12*Math.sin(G.time*12)]):P.inv>0&&(G.time*20|0)%2?new Float32Array([.5,.9,1,.5]):null);jetAB(P.p,P.r,P.u,P.f,P.abk||0,PJS);drawProp(P.p,P.r,P.u,P.f,PJS);}
  for(const e of E){if(e.type==='fpart'||e.type==='weak'||e.nv)continue;const T=e.flash>0?new Float32Array([1,1,1,e.flash]):null;
   if(e.type==='fighter'){if(e.ace){if(!MESH.ace)MESH.ace=aceJetM();draw(MESH.ace,mdl(e.r,e.u,e.f,e.p,1.05),T);}else draw(MESH.ef,mdl(e.r,e.u,e.f,e.p),T);}
   else if(e.type==='turret'){draw(MESH.tb,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);if(e.plat&&MESH.plat)draw(MESH.plat,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);const b=basisF(e.aim);draw(MESH.th,mdl(b.r,b.u,e.aim,add(e.p,[0,10,0])),T);}
@@ -2478,7 +2510,7 @@ function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);g
   else if(e.type==='dummy')draw(MESH.dummy,mdl([1,0,0],[0,1,0],[0,0,1],add(e.p,[0,Math.sin(G.time*2+e.p[0])*.6,0]),1.4),T);
   else if(e.type==='target')draw(MESH.tgt,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);
   else draw(MESH.boss,mdl(e.r,e.u,e.f,e.p),T);}
- drawWrecks();if(ADV.on)drawSams();
+ if(OB.ace)obAceDraw();drawWrecks();if(ADV.on)drawSams();
  if(G.mode==='adv'&&ADV.ph==='egress'&&ADV.egM)draw(ADV.egM,I4);
  if(G.mode==='adv')for(const b of ADV.bl){const bb=basisF(norm(b.v));draw(MESH.bomb,mdl(bb.r,bb.u,norm(b.v),b.p,2.4));}
  for(const u of G.fn){const bb=basisF(u.f);draw(MESH.fu,mdl(bb.r,bb.u,u.f,u.p,1.15),u.st==='aim'&&u.t<.12?new Float32Array([.6,.85,1,.7]):null);}
@@ -2671,7 +2703,7 @@ function drawCockpit(a){if(a<=.01)return;if(hasProp()){drawCockpitRetro(a);retur
 function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,W,H);if(DK.on)return;
  const S=W<H?W/360:H/360;hx.setTransform(S,0,0,S,0,0);VW=W/S;VH=H/S;tyHud(VW,VH);
  if(G.state!=='brief'&&!ADV.on&&!ENV.night&&!ENV.room&&!(ENV.ty&&TY.st+TY.w>.3))sunFlare();
- if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on)return;
+ if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on)return;if(OB.on&&OB.cine&&G.state==='play'&&P){obHud();return;}
   if(G.state==='title'||G.state==='brief'||!P)return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(NAV.on&&NAV.cine){navCineHud();return;}const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#7dffa8':'#bff6ff',cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);
  if(P.alive&&G.state==='play'&&s<.5)drawCockpit(1-s*2);
@@ -3089,7 +3121,7 @@ function navSink(s,src){s.dead=true;s.hp=0;const K=NVK[s.k],c=add(s.p,[0,10,0]),
  if(s.team==='e'){NAV.sunkE++;const last=!NAV.S.some(o=>o.team==='e'&&!o.dead);if(src==='p'){NAV.sunkByP++;G.score+=s.sc;G.pops.push({p:add(c,[0,20,0]),t:1.8,s:'+'+s.sc});}
   msg('',K.n+tr(' 撃沈！')+(src==='p'?tr('（あなたの戦果）'):''),2.6);
   if(s.k==='cv')radio('ecv',"Enemy carrier sunk! Their fighters have nowhere to land!",'敵空母撃沈！ 敵機の帰る場所はないぞ！',{pri:1,cd:0});else if(s.k==='bb')radio('ebb',"Enemy battleship is going down! Huge hit!",'敵戦艦、轟沈！ 大戦果だ！',{pri:1,cd:0});else radio('esk',"Enemy "+(s.k==='ca'?'cruiser':'destroyer')+" sunk!",'敵'+K.n+tr('撃沈！'),{cd:4});
-  if(src==='p')rpKill(c,s);if(src==='p'&&!last&&!NAV.tr&&P.alive){if(big)kcTrigger(s.k==='cv'?'carrier':'battleship',c);else kcTrigger('nvShip',c,{lv:'light',stopT:.06,dur:1.6,slow:.45,txt:[s.k==='ca'?'CRUISER SUNK':'DESTROYER SUNK',tr('敵')+K.n+tr(' 撃沈'),'#ffb040']});}
+  if(src==='p'){rpKill(c,s);if(Math.random()<.45)G.sq.push({t:G.time+2.4,fn:()=>plLine('sink')});}if(src==='p'&&!last&&!NAV.tr&&P.alive){if(big)kcTrigger(s.k==='cv'?'carrier':'battleship',c);else kcTrigger('nvShip',c,{lv:'light',stopT:.06,dur:1.6,slow:.45,txt:[s.k==='ca'?'CRUISER SUNK':'DESTROYER SUNK',tr('敵')+K.n+tr(' 撃沈'),'#ffb040']});}
   if(s.k==='cv'&&!NAV.S.some(o=>o.team==='e'&&o.k==='cv'&&!o.dead))G.sq.push({t:G.time+2.5,fn:()=>{if(NAV.on)msg(tr('敵空母 全滅'),tr('敵機の発艦が止まった！'),3);}});}
  else{msg('',tr('味方')+K.n+tr('が撃沈された…'),3);if(s.k!=='cv')radio('ask'+s.k,"We lost a "+(s.k==='bb'?'battleship':s.k==='ca'?'cruiser':'destroyer')+"!",'味方'+K.n+tr('が沈む…！'),{cd:3});}
  if(!NAV.tr){G.sq.push({t:G.time+3,fn:()=>{if(!NAV.on)return;nvReform(s.team);if(s.team==='e'&&NAV.S.some(o=>o.team==='e'&&!o.dead))G.pops.push({p:add(NAV.F.e.c,[0,60,0]),t:1.5,s:tr('敵艦隊 陣形再編')});}});}}
@@ -3224,7 +3256,7 @@ function navStart(){nvInit();NAV.on=1;DUEL.ul=Object.assign({},UL);UL.msl=1;UL.w
  for(const team of['a','e'])NVSLOT[team].forEach(q=>NAV.S.push(nvMkShip(team,q[2],q[0],q[1])));
  navRaidSetup(1);
   msg(tr('⚓ 大規模海戦'),tr('遊撃 1/2 — 敵艦隊を索敵せよ'),4);SFX.warn();
- radio('nvin',"Pixel One, this is Task Force Command. Enemy fleet is out there somewhere. Lead your strike group, find them, and hit them hard. Torpedoes are loaded.",'こちら機動部隊司令部。敵艦隊はこの海域のどこかにいる。攻撃隊を率いて索敵、発見しだい叩け。魚雷は装填済みだ。',{pri:1,cd:0});}
+ radio('nvin',"Pixel One, this is Task Force Command. Enemy fleet is out there somewhere. Lead your strike group, find them, and hit them hard. Torpedoes are loaded.",'こちら機動部隊司令部。敵艦隊はこの海域のどこかにいる。攻撃隊を率いて索敵、発見しだい叩け。魚雷は装填済みだ。',{pri:1,cd:0});G.sq.push({t:G.time+9,fn:()=>plLine('nv')});}
 function navHeal(){if(!P.alive)return;P.hp=100;P.ms=6;P.heat=0;P.over=false;NAV.tor=3;NAV.torR=0;}
 function navPlaceP(pos,look){P.p=pos.slice();P.f=norm([look[0]-pos[0],0,look[2]-pos[2]]);P.u=[0,1,0];P.r=norm(cross(P.f,P.u));camF=P.f.slice();camU=P.u.slice();P.spd=UV.cruise();P.man=null;}
 function navRaidSetup(n){const far=q=>NVISL.every(([x,z,r])=>Math.hypot(q[0]-x,q[2]-z)>r+1100);let ta,te,ac,ec,k=0;do{ta=rnd(0,6.283);te=ta+Math.PI+rnd(-.9,.9);ac=[Math.cos(ta)*2300,0,Math.sin(ta)*2300];const re=rnd(1900,2300);ec=[Math.cos(te)*re,0,Math.sin(te)*re];}while(k++<200&&!(far(ac)&&far(ec)));
@@ -3239,7 +3271,7 @@ function navSpot(){const n=NAV.raid;NAV.spot=1;NAV.rf=0;NAV.ph='r'+n+'a';NAV.tLe
  for(let i=0;i<cnt;i++){const a=i/cnt*6.28+rnd(-.2,.2),r=rnd(250,480),p=[ec[0]+Math.cos(a)*r,rnd(300,460),ec[2]+Math.sin(a)*r];E.push(nvMkF('e',nvKind('e',i),p,sub([P.p[0],p[1],P.p[2]],p)));}
  const tg=NAV.S.filter(s=>s.team==='e'&&!s.dead);let k=0;for(const a of NAV.AF)if(a.wid){a.form=null;a.role='tor';a.as='';a.torT=0;a.ts=tg[(k++*3+1)%tg.length];}
  msg('TALLY HO',tr('敵艦隊発見！ 攻撃開始 — 制限時間 ')+NAV.tLeft+tr('秒'),4);SFX.warn();
- radio('spot'+n,"Tally ho! Enemy fleet in sight! All planes, attack! Stay low over the waves, their flak fuses can't track you down there!",'敵艦隊発見！ 全機突撃せよ！ 海面すれすれを飛べ、敵の炸裂弾の信管が誤作動する！',{pri:1,cd:0});
+ radio('spot'+n,"Tally ho! Enemy fleet in sight! All planes, attack! Stay low over the waves, their flak fuses can't track you down there!",'敵艦隊発見！ 全機突撃せよ！ 海面すれすれを飛べ、敵の炸裂弾の信管が誤作動する！',{pri:1,cd:0});plLine('spot');
  const v=tg.filter(s=>s.k==='cv'||s.k==='bb');if(P.alive&&v.length)kcTrigger('navSpot',add(v[0].p,[0,10,0]),{intro:1,dual:v.length>1?[v[0],v[1]]:undefined,dlab:v.length>1?[tr('敵')+NVK[v[0].k].n,tr('敵')+NVK[v[1].k].n]:undefined,txt:['TALLY HO',tr('敵艦隊発見'),'#ff6a4a'],stopT:.01,dur:3.8,slow:1,push:.2});}
 function navReinf(){NAV.rf=1;const ec=NAV.F.e.c,ac=NAV.F.a.c,d=norm([ac[0]-ec[0],0,ac[2]-ec[2]]),sd=[d[2],0,-d[0]],tg=NAV.S.filter(o=>o.team==='e'&&!o.dead),jp=NAV.side==='jp';
  for(let i=0;i<3;i++){const p=add(add(add(ec,mul(d,1350)),mul(sd,(i-1)*45)),[0,160+i*8,0]),a=nvMkF('a',nvKind('a',i),p,[-d[0],-.05,-d[2]],{rf:1,role:'tor',as:'',torT:0,ts:tg[(i*4+2)%Math.max(1,tg.length)],hp:14,max:14,call:jp?[tr('七番機'),tr('八番機'),tr('九番機')][i]:'Charlie '+(i+1),callE:'Charlie '+(i+1)});NAV.AF.push(a);}
@@ -3266,7 +3298,7 @@ function navFBSetup(){NAV.ph='fb';NAV.cine=null;E=E.filter(e=>!e.nv);MSL=MSL.fil
  radio('fb',"All ships, all planes! This is the decisive battle! Sink every last one of them, and keep the bandits off our carrier!",'全艦、全機に告ぐ！ これより艦隊決戦に入る！ 敵艦を一隻残らず沈めろ！ 敵機を旗艦に近づけるな！',{pri:1,cd:0});}
 function nvLaunch(cv,i){const p=add(madd(cv.p,cv.f,85),[0,16,0]);E.push(nvMkF('e',nvKind('e',NAV.eKill+i+NAV.eRes),p,add(cv.f,[0,.35,0]),{role:(NAV.lc=(NAV.lc||0)+1)%2?'atk':'cap',spd:70}));NAV.eRes--;}
 function navWin(){NAV.ph='win';if(P.alive)P.inv=99;msg('VICTORY',tr('敵艦隊 全滅！'),6);SFX.wave&&SFX.wave();
- radio('win',"Enemy fleet destroyed! Every last ship! Pixel One, you've won the battle of the century!",'敵艦隊、全滅！ 一隻残らずだ！ ピクセル1、世紀の大勝利だ！',{pri:1,cd:0});
+ radio('win',"Enemy fleet destroyed! Every last ship! Pixel One, you've won the battle of the century!",'敵艦隊、全滅！ 一隻残らずだ！ ピクセル1、世紀の大勝利だ！',{pri:1,cd:0});G.sq.push({t:G.time+4,fn:()=>plLine('nvwin')});
  const w=WRK[WRK.length-1];if(w&&P.alive)kcTrigger('navWin',add(w.p,[0,10,0]),{intro:1,txt:['VICTORY',tr('敵艦隊 全滅'),'#ffd23f'],stopT:.01,dur:4.2,slow:1,push:.3});
  G.sq.push({t:G.time+4.6,fn:()=>{if(NAV.on&&G.mode==='naval'&&G.state==='play'){if(P.alive&&nvCV()&&!nvCV().dead)navWinCine();else navFinish(true);}}});}
 function navWinCine(){G.kc=null;G.kcQ=[];NAV.cine={type:'win',t:0,cv:nvCV(),dur:11.5};P.inv=1e9;BL=BL.filter(b=>!b.en);msg('',tr('味方艦隊の上空を凱旋飛行'),3);}
@@ -3360,7 +3392,7 @@ function nvMenu(){if(!NAV.pick||!nvOwn((NVP.find(p=>p.k===NAV.pick)||{}).id))NAV
   const se=$('nvSkS');if(NAV.skinSel==='def')se.value='def';se.onchange=()=>{NAV.skinSel=se.value;};}else{$('nvSk').innerHTML=tr('<div style="font-size:9px;color:#678">初回クリア後、ここでスキン変更ができるようになります</div>');NAV.skinSel='';}
  $('nvGo').disabled=!NAV.pick;}
 
-function start(){RP.buf=[];RP.pend=null;RP.clip=null;RP.last=-1;G.rtb=0;G.hi0=+(STORE.get(hiKey())||0);G.maxw0=+(STORE.get('pixsky_maxw')||0);if($('rsv').classList.contains('show')){RSTOK++;$('rsv').classList.remove('show');}duelRestore();FLR=[];G.wallFire=null;FORT.on=false;FORT.st='';G.safeT=0;TY.pend=[];TY.bolts=[];TY.fl=0;TY.zone=0;G.intro=null;INTRO=null;WRK=[];PWK=null;LIGHTS=[];{const wm=G.mode==='naval'?'ocean':(G.mode==='duel'||G.mode==='tut')?'island':G.mode==='fort'?(MAPDEF[G.map].night?'islandN':'island'):G.map;if(G.mode!=='adv'&&CURMAP!==wm&&!ADV.on)setMap(wm);}if(G.mode!=='adv')advExit();else advEnter();$('brief').classList.remove('show');gyCalib();setTimeout(bakeAll,0);$('hg').classList.remove('show');$('go').blur();$('pz').style.display='none';initAudio();if(AC&&AC.state!=='running')acKick();$('ov').classList.remove('show');goFull();tcReset();radioStop();radioUnlock();reset();
+function start(){if(G.mode!=='tut'&&OB.on)obReset();RP.buf=[];RP.pend=null;RP.clip=null;RP.last=-1;G.rtb=0;G.hi0=+(STORE.get(hiKey())||0);G.maxw0=+(STORE.get('pixsky_maxw')||0);if($('rsv').classList.contains('show')){RSTOK++;$('rsv').classList.remove('show');}duelRestore();FLR=[];G.wallFire=null;FORT.on=false;FORT.st='';G.safeT=0;TY.pend=[];TY.bolts=[];TY.fl=0;TY.zone=0;G.intro=null;INTRO=null;WRK=[];PWK=null;LIGHTS=[];{const wm=G.mode==='naval'?'ocean':(G.mode==='duel'||G.mode==='tut')?'island':G.mode==='fort'?(MAPDEF[G.map].night?'islandN':'island'):G.map;if(G.mode!=='adv'&&CURMAP!==wm&&!ADV.on)setMap(wm);}if(G.mode!=='adv')advExit();else advEnter();$('brief').classList.remove('show');gyCalib();setTimeout(bakeAll,0);$('hg').classList.remove('show');$('go').blur();$('pz').style.display='none';initAudio();if(AC&&AC.state!=='running')acKick();$('ov').classList.remove('show');goFull();tcReset();radioStop();radioUnlock();reset();
  if(G.mode==='normal'||G.mode==='sd'||G.mode==='adv'||G.mode==='fort'||G.mode==='free')introStart();
  if(G.mode==='free')radio('start',ST.on?"Sky Control to Pixel One. Twenty kilometres up, the sky turns black. No hostiles. Enjoy the view.":"Sky Control to Pixel One. No hostiles in the area. Enjoy the flight.",ST.on?'管制よりピクセル1へ。高度2万メートル、空が黒くなる場所だ。敵影なし。景色を楽しめ。':'管制よりピクセル1へ。周辺に敵影なし。空を楽しんでこい。',{pri:1,cd:0});else if(ST.on&&G.mode!=='tut'&&G.mode!=='adv'&&G.mode!=='duel')radio('start',"Sky Control to Pixel One. You're at the edge of space. Enemy numbers are heavy, but you won't be alone up there.",'管制よりピクセル1へ。ここは宇宙の入口だ。敵の数は多いが、今回は一人じゃない。',{pri:1,cd:0});else if(G.mode!=='tut'&&G.mode!=='adv'&&G.mode!=='duel'&&G.mode!=='naval')radio('start',G.mode==='sd'?"Sky Control to Pixel One. Hostiles are endless. Stay alive.":"Sky Control to Pixel One. Weapons free. Good hunting.",G.mode==='sd'?'管制よりピクセル1へ。敵は途切れない。生き残れ。':'管制よりピクセル1へ。兵装使用許可。健闘を祈る。',{pri:1,cd:0});if(G.mode==='normal')radioWave();G.tipT=G.mode==='tut'||G.mode==='adv'?0:G.time+(TOUCH?8:10);G.pause=false;G.ts=1;}
 // ===== 空母・戦艦の撃沈演出：中央で真っ二つに折れて炎上し、ゆっくり沈んで消える =====
@@ -3762,7 +3794,7 @@ function advScramble(){if(!ADV.on||!P.alive)return;const bc=ABC,y0=groundRaw(bc[
 function advStart(){ADV.ph='ingress';ADV.hunt=0;ADV.samCut=0;ADV.samAlert=0;ADV.samGo=0;ADV.scr=0;ADV.huntGo=0;ADV.egT=0;ADV.nmT=0;ADV.t=0;ADV.limit=advLimit();ADV.hiT=0;ADV.samT=0;ADV.nb=4;ADV.bl=[];ADV.done=0;G.fogD=FOGD;advSpawnBase();
  const A=advAt(60),y=Math.max(groundRaw(A.x,A.z),0)+60;P.p=[A.x,y,A.z];P.f=A.T.slice();P.u=[0,1,0];P.r=norm(cross(P.f,P.u));camF=P.f.slice();camU=P.u.slice();
  msg('MISSION 01','CANYON RUN — ALT '+ADV.ceil*3+tr(' 以下を維持せよ'),3);SFX.wave();
- radio('advgo',"Stay low, stay fast. Radar ceiling is four-eighty. Clock is running, Pixel One. Go!",'低く、速く飛べ。レーダー高度は480。時計は動き出したぞ、ピクセル1。行け！',{pri:1,cd:0});}
+ radio('advgo',"Stay low, stay fast. Radar ceiling is four-eighty. Clock is running, Pixel One. Go!",'低く、速く飛べ。レーダー高度は480。時計は動き出したぞ、ピクセル1。行け！',{pri:1,cd:0});G.sq.push({t:G.time+5,fn:()=>plLine('adv')});}
 const advInBasin=()=>!!P&&Math.hypot(P.p[0]-ABC[0],P.p[2]-ABC[1])<470; // 盆地の中は高度制限なし
 const advBombReady=()=>ADV.tgt&&!ADV.tgt.dead&&ADV.nb>0&&Math.hypot(P.p[0]-ADV.tgt.p[0],P.p[2]-ADV.tgt.p[2])<1100;
 function dropBomb(){if(ADV.nb<=0)return;ADV.nb--;ADV.bl.push({p:add(P.p,mul(P.u,-3)),v:add(mul(P.f,Math.max(P.spd,90)*1.7),[0,-45,0]),life:6});tone(220,.25,'square',.08);msg('',tr('BOMB AWAY  残り ')+ADV.nb,1);
@@ -3881,7 +3913,7 @@ function tutAlt(){let g=0;for(let a=0;a<6.28;a+=.52)for(const r of[0,150,320])g=
 function tutCenter(){const h=Math.hypot(P.p[0],P.p[2]);let d=h>1?[-P.p[0]/h,0,-P.p[2]/h]:norm([P.f[0],0,P.f[2]]);const st=mul(d,-Math.min(h,700)); // 背後の敵：始める前にマップ中心へ向かう位置・向きに整える（離脱中に空域外へ出ないように）
  P.p=[st[0],Math.max(520,ground(st[0],st[2])+320),st[2]];if(h<=1)P.p=[-d[0]*700,P.p[1],-d[2]*700];P.f=d;P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.man=null;P.oob=false;P.auto=false;camF=P.f.slice();camU=P.u.slice();MSL=[];msg('',tr('中央空域へ移動'),1.2);}
 function tutMissile(){const q=add(madd(P.p,P.f,-240),[0,15,0]);eMissile(q,norm(sub(P.p,q)));}
-function tutStart(){TUT.on=true;TUT.i=-1;G.wave=0;P.p=[0,Math.max(520,ground(0,0)+300),0];msg('TUTORIAL',tr('基本操作を覚えよう'),2.5);SFX.wave();tutNext();}
+function tutStart(){TUT.on=true;TUT.i=-1;G.wave=0;P.p=[0,Math.max(520,ground(0,0)+300),0];if(OB.on){obSeq(OBPRO);return;}msg('TUTORIAL',tr('基本操作を覚えよう'),2.5);SFX.wave();tutNext();}
 function tutNext(){const prev=TPH[TUT.i];TUT.i++;const ph=TPH[TUT.i];
  if(!ph||!prev||ph.g!==prev.g){for(const e of E)if((e.passive||e.type==='dummy')&&!e.dead)e.dead=true;E=E.filter(e=>!e.dead);TUT.tg=[];}
  TUT.acc=0;TUT.clr=0;TUT.pr=0;TUT.rel=false;TUT.cam=null;TUT.di=null;TUT.hold=0;if(!ph){tutEnd(true);return;}ph.init&&ph.init();if(ph.en)radio('tut'+TUT.i,ph.en,ph.ja,{pri:1,cd:0});}
@@ -3890,9 +3922,9 @@ function tutTick(dt){if(!TUT.on||!P.alive)return;P.hp=Math.max(P.hp,40);const rt
  const ph=TPH[TUT.i];if(!ph)return;if(ph.until&&ph.until())TUT.rel=true; // 指示どおり押したらスローを解除
  TUT.slow=ph.slow&&!TUT.rel?ph.slow:0;const pr=clamp(ph.tick(rt),0,1);TUT.pr=pr;
  for(const e of TUT.tg)if(!e.dead&&e.type!=='dummy'&&dist(e.p,P.p)>1800){e.p=add(madd(P.p,P.f,500),[rnd(-60,60),0,rnd(-60,60)]);}
- if(pr>=1){const nx=TPH[TUT.i+1],last=!nx||nx.g!==ph.g;TUT.clr=1;TUT.slow=0;TUT.wait=last?1.4:.35;if(last){SFX.wave();msg('','✓ CLEAR — '+ph.g,1.3);}else tone(1100,.08,'triangle',.06);}}
-function tutEnd(ok){if(ok)ach('tutorial');TUT.cam=null;TUT.di=null;TUT.hold=0;const first=STORE.get('pixsky_tut')!=='1';STORE.set('pixsky_tut','1');TUT.on=false;TUT.slow=0;
- if(ok){msg('TUTORIAL COMPLETE',first?tr('初回ボーナス +300 CR'):tr('おつかれさま！'),3.5);radio('tutend',"That's everything, Pixel One. You're ready for the real thing. Good luck out there.",'以上だ、ピクセル1。もう実戦に出られる。健闘を祈る。',{pri:1,cd:0});if(first){CR+=300;saveUp();}
+ if(pr>=1){const nx=TPH[TUT.i+1],last=!nx||nx.g!==ph.g;TUT.clr=1;TUT.slow=0;TUT.wait=last?1.4:.35;if(last){SFX.wave();msg('','✓ CLEAR — '+ph.g,1.3);const L=OB.on&&OBTL[TGROUPS.indexOf(ph.g)];if(L){radio('obt'+TUT.i,L[0],L[1],{who:'PIXEL ONE',pri:1,cd:0,force:1});TUT.wait=2.6;}}else tone(1100,.08,'triangle',.06);}}
+function tutEnd(ok){if(ok&&OB.on&&OB.st==='tut'){obEpi();return;}if(OB.on)obReset();if(ok)ach('tutorial');TUT.cam=null;TUT.di=null;TUT.hold=0;const first=STORE.get('pixsky_tut')!=='1';STORE.set('pixsky_tut','1');TUT.on=false;TUT.slow=0;
+ if(ok){msg('TUTORIAL COMPLETE',first?tr('初回ボーナス +300 CR'):tr('おつかれさま！'),3.5);if(!OB.skipEnd)radio('tutend',"That's everything, Pixel One. You're ready for the real thing. Good luck out there.",'以上だ、ピクセル1。もう実戦に出られる。健闘を祈る。',{pri:1,cd:0});if(first){CR+=300;saveUp();}
   G.sq.push({t:G.time+4,fn:()=>{tutToTitle(ok,first);}});}else tutToTitle(false,false);}
 function tutToTitle(ok,first){E=[];MSL=[];G.state='title';G.mode='normal';showOver();$('res').style.display='none';$('ovMsg').textContent=ok?tr('チュートリアル完了！')+(first?tr('\n初回ボーナス +300 CR'):'')+tr('\nノーマルプレイで出撃しよう'):tr('チュートリアルを終了しました\n左上の 🎓 からいつでも再挑戦できます');crText();}
 function tutHud(portrait){if(!TUT.on||G.kc)return;const ph=TPH[TUT.i];if(!ph)return;
@@ -3980,7 +4012,7 @@ function lockRefresh(){for(const id in UNL){const el=$(id),L=isLocked(id);el.cla
 function lockInfo(id){const u=UNL[id];tone(220,.08,'square',.05);askBox('LOCKED','<div class="nm">🔒 '+u.n+tr('</div><div class="ds" style="text-align:center">ノーマルプレイで <b style="color:#ffd23f">WAVE ')+u.w+tr('</b> を1度クリアすると解放されます。<br><small>現在の最高到達：WAVE ')+maxWave()+tr(' クリア</small></div>'),'OK',()=>{});$('dkcNo').style.display='none';}
 $('sdb').onclick=()=>{if(isLocked('sdb')){lockInfo('sdb');return;}selMode('sd');};
 $('ftb').onclick=()=>tutAsk('fort',()=>{G.mode='fort';start();});
-$('tub').onclick=()=>askBox('TUTORIAL',tr('<div class="nm">🎓 チュートリアル</div><div class="ds" style="text-align:center">チュートリアルをプレイしますか？<br>基本操作・機銃・ミサイル・回避などを7ステップで練習します</div>'),tr('プレイする'),()=>{G.mode='tut';start();});
+$('tub').onclick=()=>askBox('TUTORIAL',tr('<div class="nm">🎓 チュートリアル</div><div class="ds" style="text-align:center">チュートリアルをプレイしますか？<br>基本操作・機銃・ミサイル・回避などを7ステップで練習します</div>'),tr('プレイする'),()=>{obStart();});
 $('advb').onclick=()=>tutAsk('adv',()=>advBrief());$('bfGo').onclick=()=>{G.mode='adv';start();};$('bfRe').onclick=()=>{ADV.briefT=0;};$('bfBk').onclick=()=>{$('brief').classList.remove('show');advExit();G.state='title';G.mode='normal';$('ov').classList.add('show');};$('tsk').onclick=()=>{G.pause=false;radioPause(false);$('pz').style.display='none';tutEnd(false);};
 $('rtb').onclick=()=>doRTB();
 $('pr').onclick=()=>{bank();G.pause=false;$('pz').style.display='none';start();};
@@ -4112,6 +4144,173 @@ tp.addEventListener('pointermove',e=>{e.preventDefault();const[x,y]=tpos(e),f=TC
  if(e.pointerId===TC.sid)tcStick(x,y);},{passive:false});
 function tcUp(e){if(TC.lv&&e.pointerId===TC.lv.id){lvUp();return;}TC.free.delete(e.pointerId);if(TC.lk&&e.pointerId===TC.lk.id)TC.lk=null;if(TC.pinch&&(e.pointerId===TC.pinch.a||e.pointerId===TC.pinch.b))TC.pinch=null;if(TC.bp&&e.pointerId===TC.bp.id)TC.bp=null;if(e.pointerId===TC.sid){TC.sid=null;TC.sx=TC.sy=0;TC.sbtn=0;if(TC.bp){TC.sid=TC.bp.id;TC.ox=TC.bp.x;TC.oy=TC.bp.y;TC.sbtn=1;}}const id=TC.ptr[e.pointerId];if(id){tcPress(id,false);delete TC.ptr[e.pointerId];}}
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>tp.addEventListener(n,tcUp));
+
+// ===== 無線のドット絵ポートレート（32×32をコードで描く）：op=管制オペレーター / pl=自機パイロット / ace=敵エース《BANSHEE》 =====
+const PTC={};
+function ptMake(kind,fr){const N=32,c=new Array(N*N).fill(null);
+ const set=(x,y,col)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<N&&y<N)c[y*N+x]=col;},get=(x,y)=>x>=0&&y>=0&&x<N&&y<N?c[y*N+x]:null;
+ const inE=(cx,cy,rx,ry)=>(x,y)=>{const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry;return dx*dx+dy*dy<=1;};
+ const fill=(sh,col)=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(sh(x,y))set(x,y,col);};
+ const shade=(sh,base,hi,lo,d=1.6)=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(sh(x,y)){let col=base;if(lo&&!sh(x+d,y+d*.8))col=lo;else if(hi&&!sh(x-d,y-d))col=hi;set(x,y,col);}};
+ const and=(a,b)=>(x,y)=>a(x,y)&&b(x,y),not=a=>(x,y)=>!a(x,y),or=(a,b)=>(x,y)=>a(x,y)||b(x,y);
+ const px=(list,col)=>{for(const[x,y]of list)set(x,y,col);};
+ const talk=fr&1,blink=fr&2;
+ if(kind==='pl'){ // 自機パイロット：ヘルメット＋濃いバイザー＋酸素マスク（正面）
+  const suit=inE(16,37.5,17,11);shade(suit,'#5a6544','#6f7b56','#3f4730');
+  px([[9,28],[10,29],[11,30],[12,31],[22,28],[21,29],[20,30],[19,31]],'#2f3526'); // ハーネス
+  px([[6,30],[7,30],[6,31],[7,31]],'#c8a23a');px([[24,29],[25,29],[24,30],[25,30]],'#9a2a2a'); // 肩のパッチ
+  const hel=inE(16,13.2,11.6,12.6);shade(hel,'#7e8878','#a3ad9b','#565e51',2);
+  fill(and(inE(16,9,10.2,4.6),(x,y)=>y<9),'#646d5f'); // バイザーカバー
+  px([[15,1],[16,1],[15,2],[16,2],[15,3],[16,3]],'#d9b947'); // センターストライプ
+  px([[5,15],[5,16],[5,17],[26,15],[26,16],[26,17]],'#4b5246');px([[4,16],[27,16]],'#3a4036'); // イヤーカップ
+  const vis=and(inE(16,15,9.6,6.6),(x,y)=>y>=9);fill(vis,'#161d29');
+  for(let y=9;y<22;y++)for(let x=0;x<N;x++)if(vis(x,y)){const k=x+y-22;if(k>=0&&k<=1)set(x,y,'#3c5878');if(k===3)set(x,y,'#2a3f58');if(y===9||y===10)set(x,y,'#232c3a');}
+  const g=(fr>>2)%6;if(g<2)px([[10+g,12],[11+g,12],[10+g,13]],'#d8ecff');else set(11,12,'#8fb1d6');
+  fill(and(inE(16,22.5,8.6,4),not(vis)),'#d9a27c');px([[8,20],[23,20],[8,21],[23,21]],'#b07a58'); // 頬
+  const msk=(x,y)=>y>=19&&y<=27&&Math.abs(x+.5-16)<=5.2-(y-19)*.32;shade(msk,'#3d4449','#5e666d','#262b2f',1.2);
+  px([[15,24],[16,24],[15,25],[16,25]],'#1d2124');px([[14,24],[17,24]],'#4a5157');px([[15,23],[16,23]],'#6d767d');
+  px([[9,21],[10,21],[21,21],[22,21],[8,20],[23,20]],'#2c3135'); // ストラップ
+  for(let y=27;y<32;y++){set(15,y,y%2?'#3a3f45':'#25292d');set(16,y,y%2?'#30353a':'#1f2226');} // ホース
+ }
+ else if(kind==='op'){ // 管制オペレーター（女性）：ボブヘア＋ヘッドセット＋制服
+  const body=inE(16,38,16,11);shade(body,'#24365c','#31477a','#18243e');
+  fill((x,y)=>y>=27&&Math.abs(x+.5-16)<=(y-26)*.9+.5,'#e4ebf2');px([[16,29],[15,29],[16,30],[15,30],[16,31],[15,31]],'#b3303a'); // 襟とネクタイ
+  px([[7,30],[8,30]],'#d8b847');px([[24,30],[25,30],[24,31]],'#8fa3c4'); // 記章
+  const hairB=or(inE(16,13,11.4,11.8),and(inE(16,17,11,10.5),(x,y)=>y<25));shade(hairB,'#2b2442','#3e3560','#1c1730',1.4);
+  fill((x,y)=>y>=22&&y<=27&&x>=14&&x<=17,'#e9b896');px([[14,24],[17,24]],'#d19c7a'); // 首
+  const face=inE(16,15.2,7.6,9);shade(face,'#f6cfac','#fde2c6','#e0ab88',1.6);
+  fill(and(face,(x,y)=>y<9.5+((x*7)%3===0?2:(x%3===1?1:0))||x<9.4&&y<19||x>22.4&&y<19),'#2b2442'); // 前髪
+  px([[12,7],[13,8],[19,7],[20,8]],'#4a4078');
+  px([[11,12],[12,12],[13,12],[19,12],[20,12],[21,12]],'#2b2442'); // 眉
+  if(blink){px([[11,15],[12,15],[13,15],[19,15],[20,15],[21,15]],'#2a1f2e');}
+  else{px([[11,14],[12,14],[13,14],[19,14],[20,14],[21,14]],'#1e1626');px([[12,15],[13,15],[19,15],[20,15]],'#2b8db0');px([[12,16],[13,16],[19,16],[20,16]],'#1b5a73');px([[11,15],[11,16],[21,15],[21,16]],'#fff7f0');px([[13,15],[20,15]],'#e8fbff');}
+  set(16,18,'#d39a78');px([[11,18],[21,18]],'#f4a7a2');
+  if(talk){px([[15,20],[16,20],[17,20],[15,21],[16,21],[17,21]],'#7a2b3a');px([[16,21]],'#c8586a');}else px([[15,20],[16,20],[17,20]],'#c0606e');
+  const band=(x,y)=>{const d=Math.hypot(x+.5-16,(y+.5-13)*1.03);return d>=11.4&&d<=12.6&&y<9;};fill(band,'#30333b'); // ヘッドバンド
+  fill(inE(5.3,15.5,2.4,3.4),'#3b3f48');fill(inE(26.7,15.5,2.4,3.4),'#3b3f48');px([[4,15],[27,15]],'#5a6070');set(5,13,'#5ef07a'); // イヤーカップ
+  px([[6,18],[7,19],[8,20],[9,21],[10,21],[11,22],[12,22]],'#2a2d34');px([[13,21],[13,22],[14,22]],'#5a5f6a'); // マイク
+ }
+ else{ // 敵エース《BANSHEE》：黒いヘルメットに赤い爪痕、バイザーを上げた鋭い目、片側に外した酸素マスク
+  const suit=inE(16,38,17,11);shade(suit,'#26262c','#38383f','#18181c');px([[10,28],[11,29],[12,30],[13,31],[21,28],[20,29],[19,30],[18,31]],'#8e1f24');
+  const hel=inE(16,13.4,11.6,12.6);shade(hel,'#3a3d45','#565a64','#24262c',2);
+  fill(and(inE(16,6.6,9.4,3.4),(x,y)=>y<9),'#b8892e');px([[11,5],[12,5],[13,5]],'#f0cd78');px([[9,7],[10,8],[22,8],[23,7]],'#7c5a1c'); // 上げたバイザー
+  for(let i=0;i<3;i++)for(let k=0;k<8;k++){set(17+i*2.4+k*.55,1+k,'#c4262e');if(k<6)set(18+i*2.4+k*.55,1+k,'#7a1418');} // 爪痕
+  const face=and(inE(16,17,7.4,8.4),(x,y)=>y>=9);shade(face,'#e2b08c','#f0c6a4','#b98364',1.6);
+  fill(and(inE(16,17,8.6,9.4),not(face)),'#2b2d33');fill(and(face,(x,y)=>y<10.5),'#2b2d33'); // 内装
+  px([[10,12],[11,12],[12,13],[13,13],[22,12],[21,12],[20,13],[19,13]],'#2a1d1a'); // 吊り上がった眉
+  if(blink)px([[11,15],[12,15],[13,15],[19,15],[20,15],[21,15]],'#2a1d1a');
+  else{px([[11,14],[12,14],[13,15],[19,15],[20,14],[21,14]],'#1a1214');px([[12,15],[20,15]],'#ffb21e');px([[11,15],[21,15]],'#f4e6d6');px([[12,16],[13,16],[19,16],[20,16]],'#a06a50');}
+  px([[13,11],[13,12],[14,13],[14,14],[15,15]],'#a65a4c'); // 傷
+  set(16,18,'#b98364');
+  if(talk){px([[14,21],[15,21],[16,21],[17,21],[15,22],[16,22]],'#5a1c20');px([[18,20]],'#5a1c20');}else px([[14,21],[15,21],[16,21],[17,20],[18,20]],'#5a2a28'); // 不敵な笑み
+  const msk=(x,y)=>y>=20&&y<=26&&x>=22&&x<=26&&Math.abs(x-24)+Math.abs(y-23)<=4;shade(msk,'#3d4449','#5e666d','#24282c',1);px([[24,24]],'#1b1e21');
+  px([[21,19],[22,19],[23,19]],'#2c3135');
+ }
+ // 外周の輪郭線
+ const o=c.slice();for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!o[y*N+x]&&(get(x-1,y)||get(x+1,y)||get(x,y-1)||get(x,y+1)))o[y*N+x]='#0a0d12';
+ const cv_=document.createElement('canvas');cv_.width=cv_.height=N;const g2=cv_.getContext('2d');for(let i=0;i<N*N;i++)if(o[i]){g2.fillStyle=o[i];g2.fillRect(i%N,i/N|0,1,1);}return cv_;}
+function ptImg(kind,fr){const k=kind+fr;return PTC[k]||(PTC[k]=ptMake(kind,fr));}
+const PTCOL={op:'#4f8',pl:'#7cf',ace:'#f55'};
+// 無線の字幕ボックスの左に描く。talk=発話中、t=表示開始からの秒
+function ptDraw(kind,x,y,S,talk,t){const now=performance.now()/1000;let fr=0;if(talk&&kind!=='pl'&&(now*7.5|0)%2)fr|=1;if(kind!=='pl'&&(now%3.4)<.13)fr|=2;if(kind==='pl')fr=((now*6|0)%9)<<2;
+ hx.fillStyle='rgba(4,14,24,.9)';hx.fillRect(x,y,S,S);
+ const gr=hx.createLinearGradient(0,y,0,y+S);gr.addColorStop(0,kind==='ace'?'rgba(120,20,30,.55)':kind==='pl'?'rgba(20,60,110,.55)':'rgba(20,90,70,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');hx.fillStyle=gr;hx.fillRect(x,y,S,S);
+ const sm=hx.imageSmoothingEnabled;hx.imageSmoothingEnabled=false;hx.drawImage(ptImg(kind,fr),x+1,y+1,S-2,S-2);hx.imageSmoothingEnabled=sm;
+ hx.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<S;i+=2)hx.fillRect(x,y+i,S,1); // 走査線
+ if(t<.25){hx.globalAlpha*=.8;for(let i=0;i<6;i++){hx.fillStyle=Math.random()<.5?'#cfe':'#123';hx.fillRect(x,y+Math.random()*S,S,1+Math.random()*3);}hx.globalAlpha/=.8;} // 受信直後のノイズ
+ hx.strokeStyle=PTCOL[kind];hx.lineWidth=1.2;hx.strokeRect(x+.5,y+.5,S-1,S-1);}
+
+// ===== 初回起動イベント：飛行中に無線の通信テスト → コードネーム入力 → 管制とのやりとりで操作を覚える → 謎のエース機とすれ違う =====
+const OB={on:false,st:'',q:[],qi:0,wt:0,busy:false,freeze:false,cine:false,cam:null,ca:2.3,ace:null,inDone:false,skipEnd:false,cn:(STORE.get('pixsky_cn')||'')};
+const obSay=(pt,en,ja,gap)=>({say:[pt,en,ja],gap});
+const OBPRO=[{wait:1.8},
+ obSay('op',"Pixel One, this is Sky Control. Comm check. How do you read?",'ピクセル1、こちらスカイコントロール。通信テスト。感度どうか？'),
+ obSay('pl',"Sky Control, Pixel One. Loud and clear.",'スカイコントロール、こちらピクセル1。感度良好'),
+ obSay('op',"Copy. For the log, state your codename.",'了解。記録のため、コードネームを名乗れ',.2),
+ {input:1},
+ obSay('pl',"This is Pixel One. Codename {CN}. As you well know.",'こちらピクセル1、コードネーム{CN}だ。ご存知の通りな'),
+ obSay('op',"...Same as ever. Copy, {CN}. You've been out of the cockpit a while, so we run the full pre-flight check. By the book.",'……相変わらずだな。了解、{CN}。久しぶりの空だ、規定どおり飛行前チェックから始める'),
+ obSay('pl',"Roger. Let's get it over with.",'了解。さっさと済ませよう',.6),
+ {fn:()=>obToTut()}];
+const OBEPI=[{wait:1.2},
+ obSay('op',"All checks complete, {CN}. That's every... Wait. Unknown aircraft closing fast, dead ahead!",'全項目クリアだ、{CN}。以上で……待て。前方から所属不明機、急速接近！',.05),
+ {fn:()=>obAceSpawn()},{until:()=>OB.ace&&OB.ace.passed},
+ obSay('ace',"So you're Pixel One... {CN}, was it? Don't go dying before we meet.",'お前がピクセル1……{CN}、だったか。俺と会うまで、墜ちるなよ'),
+ obSay('pl',"...Who the hell was that?",'……何者だ、あいつ'),
+ obSay('op',"No match on file. All we have is a callsign... Banshee. Return to base, {CN}. And... welcome back to the sky.",'照合データなし。判明したのはコールサインだけだ……《バンシー》。帰投しろ、{CN}。――おかえり、空へ',1.2),
+ {fn:()=>obFinish()}];
+// チュートリアルの各項目をクリアしたときの自機パイロットのひと言
+const OBTL=[["Controls feel good.",'操縦系統、異常なし'],["Bank and pull. Got it.",'傾けて、引く。了解'],["Now that's a kick.",'いい加速だ'],["Targets down.",'標的、全機撃破'],["Splash. Missiles are good.",'撃墜。ミサイルも問題なし'],["...That was a little close.",'……少し肝が冷えたぜ'],["Thought you had my six? Not today.",'背後を取ったつもりか？ 甘いな']];
+const radioIdle=()=>!RADIO.cur&&!RADIO.q.length&&(!RADIO.sub||(RADIO.sub.end&&performance.now()/1000>=RADIO.sub.end));
+function obSeq(L){OB.q=L;OB.qi=0;OB.wt=0;OB.busy=false;}
+function obStart(){OB.on=true;OB.st='pro';OB.cine=true;OB.cam='orbit';OB.ca=2.3;OB.ace=null;OB.freeze=false;OB.skipEnd=false;OB.q=[];G.mode='tut';start();obPlace();obSkipBtn();}
+// 演出中は空域の中心を大きく周回する（空域外に出ないように）
+const obR=()=>Math.min(1500,HALF*.35);
+function obPlace(){const R=obR(),a=Math.random()*6.283;P.p=[Math.cos(a)*R,0,Math.sin(a)*R];P.p[1]=Math.max(520,ground(P.p[0],P.p[2])+320);P.f=[-Math.sin(a),0,Math.cos(a)];P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.man=null;P.oob=false;P.auto=false;camF=P.f.slice();camU=P.u.slice();}
+function obToTut(){OB.st='tut';OB.cine=false;OB.cam=null;obSkipBtn();msg('TUTORIAL',tr('基本操作を覚えよう'),2.5);SFX.wave();tutNext();}
+function obEpi(){OB.st='epi';obPlace();OB.cine=true;OB.cam='orbit';OB.ca=Math.atan2(P.f[2],P.f[0])+1.2;TUT.cam=null;TUT.di=null;TUT.hold=0;TUT.slow=0;for(const e of E)if((e.passive||e.type==='dummy')&&!e.dead)e.dead=true;E=E.filter(e=>!e.dead);MSL=[];obSkipBtn();obSeq(OBEPI);}
+function obFinish(){if(!OB.on)return;STORE.set('pixsky_ob','1');OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.st='done';obSkipBtn();OB.skipEnd=true;tutEnd(true);OB.skipEnd=false;}
+function obReset(){OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.freeze=false;OB.st='';$('obIn').classList.remove('show');obSkipBtn();}
+function obSkip(){if(!OB.on)return;radioStop();if(OB.st==='pro'){if(!OB.cn&&!OB.inDone){const i=OB.q.findIndex(s=>s.input);OB.qi=i;OB.busy=false;OB.wt=0;return;}if(OB.freeze)return;obToTut();}else if(OB.st==='epi'){OB.ace=null;obFinish();}}
+function obSkipBtn(){const b=$('obSkip');if(!b)return;b.style.display=OB.on&&OB.cine&&!OB.freeze?'':'none';b.textContent=JX('スキップ ▶▶','SKIP ▶▶');}
+function obTick(dt,rdt){if(!OB.on||G.state!=='play'||!P||!P.alive)return;obAceTick(dt);
+ if(OB.cine){let f=norm([P.f[0],0,P.f[2]]);const bk=.2;{const R=obR(),pp=[P.p[0],0,P.p[2]],rr=len(pp)||1,rad=mul(pp,1/rr),tg=[-rad[2],0,rad[0]],des=norm(add(tg,mul(rad,clamp((R-rr)/R*1.6,-1.2,1.2))));f=norm(lerp(f,des,Math.min(1,dt*.9)));} // 空域の中心を半径Rで周回するよう舵を当てる
+ P.f=f;const r0=norm(cross(f,[0,1,0]));P.u=norm(add([0,bk?Math.cos(bk):1,0],mul(r0,bk?Math.sin(bk):0)));P.r=norm(cross(P.f,P.u));P.cp=P.cr=0;P.man=null;P.auto=false;P.oob=false;const gy=ground(P.p[0],P.p[2])+220;if(P.p[1]<gy)P.p[1]+=(gy-P.p[1])*Math.min(1,dt);} // 演出中は水平飛行のまま
+ if(OB.wt>0){OB.wt-=rdt;return;}
+ const s=OB.q[OB.qi];if(!s)return;
+ if(OB.busy){if(s.say){if(radioIdle()){OB.busy=false;OB.qi++;OB.wt=s.gap==null?.35:s.gap;}}else if(s.input){if(OB.inDone){OB.busy=false;OB.qi++;OB.wt=.25;}}else if(s.until&&s.until()){OB.busy=false;OB.qi++;}return;}
+ if(s.say){const pt=s.say[0];radio('ob'+OB.st+OB.qi,s.say[1],s.say[2],{who:pt==='pl'?'PIXEL ONE':pt==='ace'?'BANSHEE':'',pt,pri:1,cd:0,force:1});OB.busy=true;}
+ else if(s.wait){OB.wt=s.wait;OB.qi++;}else if(s.input){obInput();OB.busy=true;}else if(s.fn){OB.qi++;s.fn();}else if(s.until)OB.busy=true;}
+// ----- コードネーム入力 -----
+const OBCN_EN=['FALCON','RAVEN','GHOST','BLAZE','VIPER','REAPER','NOVA','HAWK','SABER','COMET','KESTREL','ORCA','ONYX','TALON','JESTER','WOLF'],OBCN_JA=['ハヤテ','カゲロウ','シデン','ムラクモ','イナズマ','ツバメ','カラス','ホムラ'];
+function obSan(v){v=String(v||'').replace(/[<>&"'`\\\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,12);if(/^[\x20-\x7e]+$/.test(v))v=v.toUpperCase();return v;}
+function obInput(){OB.inDone=false;OB.freeze=true;obSkipBtn();const pool=LANG==='en'?OBCN_EN:OBCN_JA.concat(OBCN_EN),pick=pool.slice().sort(()=>Math.random()-.5).slice(0,5);
+ $('obQ').textContent=JX('コードネームを入力してください（12文字まで）','Enter your codename (up to 12 characters)');$('obOk').textContent=JX('名乗る','TRANSMIT');
+ const inp=$('obCn');inp.value=OB.cn||'';inp.placeholder=pick[0];
+ $('obS').innerHTML=pick.map(n=>'<button>'+n+'</button>').join('');
+ $('obIn').classList.add('show');tone(1320,.06,'square',.04);if(!TOUCH)setTimeout(()=>{try{inp.focus();}catch(e){}},60);}
+function obSubmit(){if(!$('obIn').classList.contains('show'))return;const inp=$('obCn');const v=obSan(inp.value)||obSan(inp.placeholder)||'GHOST';OB.cn=v;STORE.set('pixsky_cn',v);try{inp.blur();}catch(e){}$('obIn').classList.remove('show');OB.freeze=false;OB.inDone=true;obSkipBtn();squelch(1);}
+// ----- 謎のエース機とのすれ違い -----
+function obAceSpawn(){OB.ace={rel0:[980,380,38],rel1:[22,-4,8],p:P.p.slice(),v:mul(P.f,P.spd),t:0,T:3,roll:0,passed:false,wh:false};obAceTick(0);OB.cam='ace';}
+function obAceBasis(){const a=OB.ace,f=norm(a.v),r0=norm(cross(f,[0,1,0])),u0=cross(r0,f),c=Math.cos(a.roll),s=Math.sin(a.roll);a.f=f;a.u=norm(add(mul(u0,c),mul(r0,s)));a.r=norm(cross(a.f,a.u));}
+function obAceTick(dt){const a=OB.ace;if(!a)return;a.t+=dt;
+ if(a.t<=a.T){const f=norm([P.f[0],0,P.f[2]]),r=norm(cross(f,[0,1,0])),u=a.t/a.T,rl=a.rel0.map((v,i)=>v+(a.rel1[i]-v)*u),dr=a.rel0.map((v,i)=>(a.rel1[i]-v)/a.T); // 自機から見た相対位置で近づける（自機の向きが変わっても必ず機首の前をかすめる）
+  a.p=add(add(madd(P.p,f,rl[0]),mul(r,rl[1])),[0,rl[2],0]);a.v=add(add(mul(f,P.spd+dr[0]),mul(r,dr[1])),[0,dr[2],0]);}
+ else a.p=madd(a.p,a.v,dt);
+ if(a.t>a.T-.15){const sp=len(a.v);a.v=mul(norm(add(norm(a.v),[0,dt*1.5,0])),Math.min(sp+dt*60,330));} // すれ違ったら急上昇
+ if(a.t>a.T-.55&&a.t<a.T+.7)a.roll+=dt*7.2; // すれ違いざまにロール
+ obAceBasis();trailEmit(a,[madd(madd(a.p,a.r,6.1),a.f,-3),madd(madd(a.p,a.r,-6.1),a.f,-3)],1);
+ if(!a.wh&&a.t>a.T-.35){a.wh=1;tone(180,.5,'sawtooth',.05);setTimeout(()=>tone(120,.6,'sawtooth',.04),120);try{vib([30,20,60]);}catch(e){}}
+ if(a.t>a.T+.9)a.passed=true;if(a.t>a.T+5){if(a.tr)a.tr.forEach(t=>t.orphan=1);OB.ace=null;OB.cam='orbit';}}
+function obAceDraw(){const a=OB.ace;if(!a)return;if(!MESH.ace)MESH.ace=aceJetM();draw(MESH.ace,mdl(a.r,a.u,a.f,a.p,1.05));}
+// ----- カメラ・画面 -----
+function obCam(dt){const f=norm([P.f[0],0,P.f[2]]);
+ if(OB.cam==='orbit'){OB.ca+=dt*.16;const R=27,dir=[Math.cos(OB.ca),0,Math.sin(OB.ca)];eye=add(add(P.p,mul(dir,R)),[0,6.5,0]);ctr=madd(P.p,P.f,4);cup=[0,1,0];fov=.95;}
+ else if(OB.cam==='ace'&&OB.ace){const a=OB.ace,r0=norm(cross(f,[0,1,0]));eye=add(add(madd(P.p,f,-24),[0,6.5,0]),mul(r0,3));const tg=a.t<a.T+.15?add(madd(P.p,f,70),[0,5,0]):a.p;ctr=lerp(ctr,tg,Math.min(1,dt/Math.max(.02,G.ts)*(a.t<a.T+.15?8:3)));cup=[0,1,0];fov=1.0;if(a.t>a.T+1.8)OB.cam='orbit';}}
+function obHud(){const bh=VH*.13;hx.fillStyle='#000';hx.fillRect(0,0,VW,bh);hx.fillRect(0,VH-bh,VW,bh);
+ const t=performance.now()/1000;T((t*2|0)%2?'● REC':'○ REC',10,bh-8,'#ff5a5a',9,'left');T(OB.st==='epi'?'— DEBRIEF —':'— COMM CHECK —',VW/2,bh-8,'#9fb',9,'center');}
+function obInit(){const inp=$('obCn');for(const ev of['keydown','keyup','keypress'])inp.addEventListener(ev,e=>{e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();obSubmit();}});
+ const box=$('obIn');for(const ev of['pointerdown','pointerup','touchstart','click'])box.addEventListener(ev,e=>e.stopPropagation());
+ $('obOk').onclick=obSubmit;$('obS').onclick=e=>{const b=e.target.closest('button');if(b){inp.value=b.textContent;tone(900,.04,'square',.04);}};
+ $('obSkip').onclick=e=>{e.stopPropagation();obSkip();};
+ // 初回起動：タップで無線に応答して始まる（音声の再生には操作が必要なため）
+ const sp=$('obSp');if(!STORE.get('pixsky_ob')&&!STORE.get('pixsky_tut')){sp.classList.add('show');$('obSpT').textContent=JX('画面をタップして応答','TAP TO RESPOND');$('obSpX').textContent=JX('スキップ','SKIP');}
+ sp.onclick=e=>{if(e.target.id==='obSpX')return;sp.classList.remove('show');try{initAudio();acKick&&acKick();}catch(_){}try{radioUnlock();}catch(_){}obStart();};
+ $('obSpX').onclick=e=>{e.stopPropagation();sp.classList.remove('show');STORE.set('pixsky_ob','skip');try{initAudio();}catch(_){}};}
+obInit();
+// ----- 本番中の自機パイロットのセリフ -----
+const PLL={go:[["Pixel One, engaging.",'ピクセル1、交戦する'],["Copy. Time to go to work.",'了解。仕事の時間だ'],["Pixel One, tally. Engaging.",'ピクセル1、目視。交戦する'],["{CN}, weapons free.",'{CN}、交戦開始']],
+ wv:[["More of them. Fine by me.",'まだ来るか。望むところだ'],["Here they come again.",'おかわりが来たな'],["Copy. Engaging.",'了解、交戦する']],
+ clr:[["Sector clear. Too easy.",'空域クリア。楽な仕事だ'],["Copy. Catching my breath.",'了解。一息つかせてもらう'],["That's the lot of them.",'これで全部か']],
+ hp:[["I'm hit! Still flying!",'被弾した！ まだ飛べる！'],["Damn, took a hit... I'm OK.",'くそ、食らった……まだやれる']],
+ big:[["Now that's a big one.",'デカいのが来たな'],["Copy. Going for the weak spot.",'了解。弱点を狙う'],["Big target. Hard to miss.",'的がデカい。外しようがない']],
+ adv:[["Low and fast. My kind of flying.",'低く、速く。俺好みの飛び方だ']],nv:[["Pixel One, airborne. Let's find them.",'ピクセル1、発艦完了。敵を探すぞ']],
+ spot:[["Tally! Strike group, follow me in!",'目視！ 攻撃隊、続け！']],nvwin:[["Scratch one fleet. Pixel One, heading home.",'敵艦隊撃滅。ピクセル1、帰投する']],
+ duel:[["Banshee, huh... Fine. I'll humor you.",'バンシーか……いいだろう、付き合ってやる']],acedn:[["...You weren't bad, Banshee.",'……悪くない腕だったぜ、バンシー']],
+ bsdn:[["Big one's going down. Next.",'デカブツ撃沈。次だ']],cvdn:[["Scratch one flattop.",'空母一隻、撃沈']],bossdn:[["Fortress down. Nice fireworks.",'要塞撃破。派手な花火だ']],
+ kill:[["Splash one!",'一機撃墜！'],["Got him.",'仕留めた'],["Scratch one.",'一機、片付けた'],["Too slow.",'遅いな'],["Splash. Who's next?",'撃墜。次は誰だ？']],
+ sd:[["No end to them, huh. Bring it.",'キリがないな。いくらでも来い']],sink:[["Direct hit. She's going down.",'直撃。沈むぞ'],["That one's done.",'あれは終わりだ']]};
+function plLine(k){const L=PLL[k];if(!L||G.state!=='play'||!P||!P.alive||OB.on)return;const x=L[Math.random()*L.length|0];radio('pl_'+k,x[0],x[1],{who:'PIXEL ONE',cd:k==='kill'?12:18});}
 
 // ===== 撮影モード（ポーズ中にフリーカメラで撮影）／撃墜リプレイ（撃墜の前後4秒をループ再生・自由視点） =====
 const PH={on:false,rp:false,k:{},pos:[0,0,0],yaw:0,pit:0,roll:0,fov:1.1,anc:[0,0,0],R:420,hide:false,mode:'free',ptr:new Map(),stick:null,pinch:null,oa:0,or:60,snap:false,from:'pause',home:null};
@@ -4256,8 +4455,9 @@ function loop(t){const rdt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
  if(PH.on){phFrame(rdt);requestAnimationFrame(loop);return;}
  if(!G.pause&&rdt>0){if(G.kc)kcTick(rdt);const ks=kcScale();
   if(ks!==null)G.ts=ks;else G.ts+=((G.mode==='tut'&&TUT.on&&TUT.slow&&G.state==='play'?TUT.slow:G.slow&&G.state==='play'?CFG.slowScale:1)-G.ts)*Math.min(1,rdt*5);
-  if(rdt*G.ts>1e-5)update(rdt*G.ts);}
- const showT=TOUCH&&G.state==='play'&&!G.pause&&!G.kc;if(tp.style.display!==(showT?'block':'none'))tp.style.display=showT?'block':'none';
+  if(OB.on&&OB.freeze)G.ts=.04;else if(OB.ace&&Math.abs(OB.ace.t-OB.ace.T)<.6)G.ts=Math.min(G.ts,.24);
+  if(rdt*G.ts>1e-5)update(rdt*G.ts);obTick(rdt*G.ts,rdt);}
+ const showT=TOUCH&&G.state==='play'&&!G.pause&&!G.kc&&!(OB.on&&(OB.cine||OB.freeze));if(tp.style.display!==(showT?'block':'none'))tp.style.display=showT?'block':'none';
  if(DK.on){DK.t+=rdt;DK.fx=Math.max(0,DK.fx-rdt);if(!DK.drag){DK.idle+=rdt;if(DK.idle>2.5)DK.yaw+=rdt*.22;}}
  camera(G.pause?0:rdt*G.ts);if(!G.pause)rpRec();radioTick();render();hud();radioHud();tutOverlay();audioTick();requestAnimationFrame(loop);}
 function crText(){if(typeof lockRefresh==='function')lockRefresh();$('crd').textContent=tr('所持クレジット ')+CR+' CR';const n=UPG.filter(u=>(UO[u.id]|0)<u.cost.length&&CR>=u.cost[UO[u.id]|0]).length;$('hgCr').textContent=tr('所持 ')+CR.toLocaleString()+' CR';const b=$('hgBadge');b.textContent=n?tr('強化可 ×')+n:'';b.classList.toggle('on',n>0);$('hgb').classList.toggle('glow',n>0);}
