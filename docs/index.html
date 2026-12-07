@@ -656,7 +656,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 
 /* ===== リザルト：枠を減らしたシンプル表示 ===== */
 .rsvb,.rsv.ng .rsvb{background:none;border:none;box-shadow:none;width:520px;padding:10px 14px}
-.rsv{background:radial-gradient(ellipse at 50% 28%,rgba(22,38,90,.95),rgba(2,4,14,.98) 72%)}#rsRp[style*="none"]+#rsMn{grid-column:1/-1}.rsTop{gap:0}
+.rsv{background:radial-gradient(ellipse at 50% 28%,rgba(22,38,90,.95),rgba(2,4,14,.98) 72%)}.rsTop{gap:0}
 .mdW .mdS{width:84px}
 .rsSt{gap:0 22px;margin:14px 0 6px}
 .rsC,.rsC.rsBig{background:none;border:none;box-shadow:none;padding:0;min-width:0}
@@ -669,8 +669,8 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 .rsW{background:none;border:none;font-size:12px;color:#9ab;padding:0}.rsW b{font-size:16px}
 .rsBtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .rsBtn button{min-width:0;border:none;box-shadow:3px 3px 0 #000;padding:12px 8px}
-#rsRe{grid-column:1/-1;font-size:20px;padding:16px 8px;background:linear-gradient(180deg,#fff3b0,#ffd23f 45%,#e2a400 55%,#ffcf3a);color:#3a2400}
-#rsMn{background:#1c2648;color:#dff;border:none}#rsRp{color:#fff}
+#rsMn{order:-1;grid-column:1/-1;font-size:18px;padding:14px 8px;background:linear-gradient(180deg,#fff3b0,#ffd23f 45%,#e2a400 55%,#ffcf3a);color:#3a2400;border:none}
+#rsRe{background:#1c2648;color:#dff}.rsBtn:has(#rsRp[style*="none"]) #rsRe{grid-column:1/-1}#rsRp{color:#fff}
 /* ===== ポーズ画面（ソシャゲ風） ===== */
 body.pzOn #ov,body.rsOn #ov{display:none!important}
 #pzv{display:none;position:fixed;inset:0;z-index:28;background:rgba(2,6,18,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}
@@ -741,7 +741,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v18.2</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
