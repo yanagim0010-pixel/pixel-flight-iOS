@@ -755,8 +755,8 @@ body.pzOn #pzv{display:flex}
 #zkL button.on{border-color:#5ef0ff;background:rgba(20,60,110,.96)}#zkL button.lk{color:#567;background:rgba(8,12,24,.9)}#zkL button.lk.on{border-color:#789}
 #zkInfo{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:min(420px,46vw);background:rgba(4,10,28,.84);border:2px solid #5ef0ff;box-shadow:4px 4px 0 #000;padding:10px 12px;pointer-events:auto;box-sizing:border-box}
 #zkCx{font-size:10px;color:#7cf;letter-spacing:3px}#zkN{font-size:17px;font-weight:900;color:#fff;margin:2px 0 4px;text-shadow:2px 2px 0 #1a6cff}#zkD{font-size:12px;line-height:1.5;color:#bcd}
-#zkAc{display:flex;gap:6px;margin-top:8px}#zkAc button{flex:1;min-height:42px;background:linear-gradient(180deg,#ffd23f,#e09a10);color:#000;border:none;box-shadow:3px 3px 0 #000;font:inherit;font-weight:900;font-size:13px}#zkAc button:disabled{background:#333;color:#777;box-shadow:none}#zkAc button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-@media (orientation:portrait){#zkSide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));height:30vh}#zkInfo{left:8px;right:8px;width:auto;bottom:calc(30vh + 16px + env(safe-area-inset-bottom))}#zkL{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#zkL button{flex:1 1 40%}}
+#zkAc{display:flex;gap:6px;margin-top:8px}#zkAc button{flex:1 1 0;min-width:0;padding:0 2px;min-height:42px;background:linear-gradient(180deg,#ffd23f,#e09a10);color:#000;border:none;box-shadow:3px 3px 0 #000;font:inherit;font-weight:900;font-size:13px}#zkAc button:disabled{background:#333;color:#777;box-shadow:none}#zkAc button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+@media (orientation:portrait){#zkSide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));height:30vh}#zkInfo{left:8px;right:8px;width:auto;bottom:calc(30vh + 16px + env(safe-area-inset-bottom))}#zkL{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#zkL button{flex:0 0 calc(50% - 2px);box-sizing:border-box;min-width:0;height:46px;line-height:1.2;overflow:hidden;font-size:11px}}
 body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 /* iPad など大きい画面：メニュー類をまとめて拡大（中身の配置はスマホと同じ） */
 @media (min-width:700px) and (min-height:700px){#mmTop,#mmDock,#scp,#mmSet,#coach,#gch,#gx,#tp,#end,#ov,#hg,#gcOv,#brief,#mpk,#msk,#nvk,#dkConf,#pzv,#rsv,#obIn,#phUI,#zk{zoom:1.3}}
@@ -798,7 +798,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v20.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v20.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkX">✕</button></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3208,13 +3208,13 @@ function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);g
  if(P&&P.alive&&!G.intro&&G.state!=='title'&&G.state!=='brief'&&(G.vs>.22||(G.kc&&G.kc.ph==='cam')||(NAV.on&&NAV.cine)||(OB.on&&OB.cam))){draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),P.od>0?new Float32Array([1,.85,.3,.2+.12*Math.sin(G.time*12)]):P.inv>0&&(G.time*20|0)%2?new Float32Array([.5,.9,1,.5]):null);jetAB(P.p,P.r,P.u,P.f,P.abk||0,PJS);drawProp(P.p,P.r,P.u,P.f,PJS);}
  for(const e of E){if(e.type==='fpart'||e.type==='weak'||e.nv)continue;const T=e.flash>0?new Float32Array([1,1,1,e.flash]):null;
   drawEnt(e,T);}
- if(ZK.on)zkDraw();
  if(OB.ace)obAceDraw();drawWrecks();if(ADV.on)drawSams();
  if(G.mode==='adv'&&ADV.ph==='egress'&&ADV.egM)draw(ADV.egM,I4);
  if(G.mode==='adv')for(const b of ADV.bl){const bb=basisF(norm(b.v));draw(MESH.bomb,mdl(bb.r,bb.u,norm(b.v),b.p,2.4));}
  for(const u of G.fn){const bb=basisF(u.f),fl=u.st==='aim'&&u.t<.12?new Float32Array([.6,.85,1,.7]):null;draw(MESH.fu,mdl(bb.r,bb.u,u.f,u.p,1.15),fl);fnRing(bb,u.f,u.p,1.15,G.time*4+(u.side||0)*2,fl);}
  for(const m of MSL){const b=basisF(m.f);draw(m.en?MESH.em:m.fun?MESH.fm:MESH.pm,mdl(b.r,b.u,m.f,m.p,1.3));}
  wi=0;for(const b of BL){if(!b.big){const q=sub(b.p,eye);if(dot(q,q)<200)continue;}if(b.big){if(!MESH.shell)MESH.shell=shellM();const d=norm(b.v),q=basisF(d);draw(MESH.shell,mdl(q.r,q.u,d,b.p,2.2));bcube(madd(b.p,d,-6),1.1,[1,.55,.2],1);continue;}}
+ if(ZK.on)zkDraw(); // bcube を使うので wi=0 の後
  navDraw();
  {const fw=norm(sub(ctr,eye)),R=norm(cross(fw,cup));drawClouds(R,cross(R,fw));}
  const SM=[];for(const t of PT){const k=t.life/t.max,sz=Math.max(.05,t.size+t.grow*(t.max-t.life));let c=t.col;
@@ -5510,13 +5510,13 @@ function zkKill(e){if(!e)return;const t=e.type;if(t==='fighter'&&!e.nv)zkMark(e.
 (()=>{const mw=maxWave(),g=a=>a.forEach(zkMark0),zkMark0=id=>ZKS.add(id);if(mw>=1)g(['efA','efB','efC']);if(mw>=3)g(['bsA','bsB','bsC']);if(mw>=5)g(['cv']);if(mw>=10)g(['bb']);if(STORE.get('pixsky_duel1')==='1')g(['ace']);if(STORE.get('pixsky_adv1')==='1')g(['tur']);
  if(STORE.get('pixsky_nav1')==='1')g(['ncv','akg','nca','ndd','bb']);try{STORE.set('pixsky_zk',JSON.stringify([...ZKS]));}catch(e){}})(); // それまでの戦績から登録しておく
 const ZKC=()=>[['pl','✈',JX('自機','PLAYER')],['ef','🛩',JX('敵機','ENEMY')],['gr','🏯',JX('地上','GROUND')],['bs','👾',JX('ボス','BOSS')],['sh','⚓',JX('艦船','FLEET')]];
-const ZKA={roll:()=>JX('ロール','ROLL'),loop:()=>JX('宙返り','LOOP'),gun:()=>JX('機銃','GUNS'),brake:()=>JX('急減速','HIGH-G BRAKE'),msl:()=>JX('ミサイル','MISSILE'),salvo:()=>JX('ミサイル一斉射','MISSILE SALVO'),main:()=>JX('主砲','MAIN GUNS'),launch:()=>JX('発艦','LAUNCH')};
+const ZKA={roll:()=>JX('ロール','ROLL'),ab:()=>JX('加速','BOOST'),gun:()=>JX('機銃','GUNS'),brake:()=>JX('急減速','HIGH-G BRAKE'),msl:()=>JX('ミサイル','MISSILE'),salvo:()=>JX('ミサイル一斉射','MISSILE SALVO'),main:()=>JX('主砲','MAIN GUNS'),launch:()=>JX('発艦','LAUNCH')};
 function zkList(){const L=[],A=(o)=>L.push(o);
- A({id:'pl_base',cat:'pl',n:JX('PIXEL ONE 標準機','PIXEL ONE Standard'),d:JX('ピクセル1の愛機。癖のない素直な操縦性で、強化しだいでどこまでも伸びる。','Pixel One\'s own jet. Honest handling that grows with every upgrade.'),ctx:'air',k:'pl',sk:null,R:30,act:['roll','loop'],un:()=>true});
- for(const s of SKINS.filter(s=>s.k==='body'))A({id:'pl_'+s.id,cat:'pl',n:s.n,d:'★'.repeat(s.r)+JX('　機体スキン','  Aircraft skin')+(s.mesh?JX('（専用の機体）',' (unique airframe)'):''),ctx:'air',k:'pl',sk:s,R:30,act:['roll','loop'],un:()=>!!SKD.own[s.id]});
+ A({id:'pl_base',cat:'pl',n:JX('PIXEL ONE 標準機','PIXEL ONE Standard'),d:JX('ピクセル1の愛機。癖のない素直な操縦性で、強化しだいでどこまでも伸びる。','Pixel One\'s own jet. Honest handling that grows with every upgrade.'),ctx:'air',k:'pl',sk:null,R:30,act:['roll','gun','msl','ab'],un:()=>true});
+ for(const s of SKINS.filter(s=>s.k==='body'))A({id:'pl_'+s.id,cat:'pl',n:s.n,d:'★'.repeat(s.r)+JX('　機体スキン','  Aircraft skin')+(s.mesh?JX('（専用の機体）',' (unique airframe)'):''),ctx:'air',k:'pl',sk:s,R:30,act:['roll','gun','msl','ab'],un:()=>!!SKD.own[s.id]});
  const EFN={A:'RAZOR',B:'HORNET',C:'MANTA'},EFD={A:JX('菱形断面のステルス戦闘機。編隊を組んで押し寄せる主力機。','A stealth fighter with a diamond-shaped body. The backbone of enemy squadrons.'),B:JX('前進翼とカナードを持つ格闘戦闘機。小回りが利き、背後を取りにくる。','Forward-swept wings and canards. Agile, and loves to get on your tail.'),C:JX('尾翼のない無尾翼機。背中の赤い光が目印。','A tailless flying wing, marked by a glowing red spine.')};
- for(const v of'ABC')A({id:'ef'+v,cat:'ef',n:JX('敵戦闘機','Enemy Fighter ')+'《'+EFN[v]+'》',d:EFD[v],ctx:'air',k:'ef',mv:v,R:22,act:['roll','gun'],un:()=>ZKS.has('ef'+v)});
- A({id:'ace',cat:'ef',n:JX('エース《BANSHEE》','Ace 《BANSHEE》'),d:JX('正体不明のエース。急減速で一瞬にして背後を取る。VS ACE で一騎打ちに挑め。','A mystery ace who can brake hard and slip behind you in an instant. Face her in VS ACE.'),ctx:'air',k:'ace',R:30,act:['brake','roll'],un:()=>ZKS.has('ace')});
+ for(const v of'ABC')A({id:'ef'+v,cat:'ef',n:JX('敵戦闘機','Enemy Fighter ')+'《'+EFN[v]+'》',d:EFD[v],ctx:'air',k:'ef',mv:v,R:22,act:['roll','gun','msl','ab'],un:()=>ZKS.has('ef'+v)});
+ A({id:'ace',cat:'ef',n:JX('エース《BANSHEE》','Ace 《BANSHEE》'),d:JX('正体不明のエース。急減速で一瞬にして背後を取る。VS ACE で一騎打ちに挑め。','A mystery ace who can brake hard and slip behind you in an instant. Face her in VS ACE.'),ctx:'air',k:'ace',R:30,act:['brake','roll','gun','msl'],un:()=>ZKS.has('ace')});
  A({id:'tur',cat:'gr',n:JX('対空砲台','AA Battery'),d:JX('地上に据えられた対空陣地。上空を通る機体にミサイルを撃ち上げる。','A ground air-defense site that fires missiles at anything overhead.'),ctx:'land',k:'tur',R:40,act:['msl'],un:()=>ZKS.has('tur')});
  const BSN={A:'NIGHTFALL',B:'LEVIATHAN',C:'TWIN CROWN'},BSD={A:JX('ステルス全翼の空中戦艦。ノコギリ状の後縁とマゼンタの光。','A stealth flying-wing battleship with a sawtooth trailing edge.'),B:JX('矢じり型の空中戦艦。背骨の上に艦橋の塔、翼にエンジンを抱える。','An arrowhead battleship with a tall bridge tower and wing engines.'),C:JX('2本の船体を中央翼でつないだ双胴の空中要塞。リング状のエンジンが目印。','A twin-hulled sky fortress with ring-shaped engines.')};
  for(const v of'ABC')A({id:'bs'+v,cat:'bs',n:JX('空中戦艦','Sky Battleship ')+'《'+BSN[v]+'》',d:BSD[v]+JX(' 3ウェーブごとに現れる。',' Appears every 3 waves.'),ctx:'air',k:'bs',mv:v,R:150,act:['salvo'],un:()=>ZKS.has('bs'+v)});
@@ -5533,7 +5533,7 @@ function zkFindBase(){const ok=(x,z)=>x*x+z*z<(HALF*.8)**2;let sea=null,land=nul
  try{const S=seaSpot([0,0,0]);if(S)sea={p:[S.p[0],SEAY,S.p[2]],f:S.f};}catch(e){}
  {let bs=1e9;for(let r=0;r<HALF*.8;r+=40)for(let k=0;k<16;k++){const a=k*Math.PI/8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!ok(x,z))continue;const y=ground(x,z);if(y<SEAY+10)continue;let sl=0;for(const[dx,dz]of[[20,0],[-20,0],[0,20],[0,-20],[14,14],[-14,-14]])sl=Math.max(sl,Math.abs(ground(x+dx,z+dz)-y));if(sl<bs){bs=sl;land=[x,y,z];}}}
  if(!sea)sea={p:[0,SEAY,0],f:[0,0,1]};if(!land)land=[0,ground(0,0),0];const ap=sea.p;return{sea,land,air:[ap[0],Math.max(SEAY,ground(ap[0],ap[2]))+260,ap[2]]};}
-function zkOpen(){ZK.on=true;ZK.prev=CURMAP;const D=MAPDEF[CURMAP]||{};if(D.fi||D.st||!(MAPC[CURMAP]&&MAPC[CURMAP].water))setMap('island');ZK.base=zkFindBase();try{nvInit();}catch(e){}
+function zkOpen(){ZK.on=true;ZK.ctx=null;ZK.prev=CURMAP;const D=MAPDEF[CURMAP]||{};if(D.fi||D.st||!(MAPC[CURMAP]&&MAPC[CURMAP].water))setMap('island');ZK.base=zkFindBase();try{nvInit();}catch(e){}
  $('ov').classList.remove('show');$('zk').classList.add('show');document.body.classList.add('zkOn');zkRender();zkSel(ZK.id);tone(700,.05,'square',.04);}
 function zkClose(){ZK.on=false;ZK.fx=[];ZK.act=null;PT=[];$('zk').classList.remove('show');document.body.classList.remove('zkOn');if(ZK.prev&&ZK.prev!==CURMAP)setMap(ZK.prev);$('ov').classList.add('show');tone(600,.04,'square',.04);}
 function zkRender(){const L=zkList(),c=ZK.cat,box=$('zkL'),n=L.filter(e=>e.un()).length;
@@ -5542,7 +5542,7 @@ function zkRender(){const L=zkList(),c=ZK.cat,box=$('zkL'),n=L.filter(e=>e.un())
  box.innerHTML=L.filter(e=>e.cat===c).map(e=>{const u=e.un();return'<button data-i="'+e.id+'" class="'+(e.id===ZK.id?'on ':'')+(u?'':'lk')+'">'+(u?e.n:'？？？')+'</button>';}).join('');
  $('zkT').querySelectorAll('button').forEach(b=>b.onclick=()=>{ZK.cat=b.dataset.c;const f=zkList().find(e=>e.cat===ZK.cat);zkRender();if(f)zkSel(f.id);tone(560,.04,'square',.04);});
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{zkSel(b.dataset.i);tone(800,.03,'square',.03);});}
-function zkSel(id){const e=zkList().find(x=>x.id===id)||zkList()[0];const cc=ZK.cat!==e.cat;ZK.id=e.id;ZK.cat=e.cat;if(cc)zkRender();ZK.cur=e;ZK.lock=!e.un();ZK.act=null;ZK.fx=[];ZK.t=0;ZK.ph=0;ZK.zoom=1;ZK.idle=0;PT=[];LIGHTS.length=0;
+function zkSel(id){const e=zkList().find(x=>x.id===id)||zkList()[0];const cc=ZK.cat!==e.cat;ZK.id=e.id;ZK.cat=e.cat;if(cc)zkRender();ZK.cur=e;const same=ZK.ctx===e.ctx;ZK.ctx=e.ctx;ZK.lock=!e.un();ZK.act=null;ZK.fx=[];if(!same){ZK.ph=0;ZK.zoom=1;ZK.yaw=.6;ZK.pit=.18;PT=[];LIGHTS.length=0;}ZK.idle=Math.min(ZK.idle,1.5);
  $('zkN').textContent=ZK.lock?'？？？':e.n;$('zkD').textContent=ZK.lock?JX('まだ出会っていない。撃墜・撃沈すると登録される。','Not encountered yet. Destroy one to register it.')+(e.cat==='pl'?JX('（ガチャで入手）',' (from the gacha)'):''):e.d;
  $('zkCx').textContent={air:JX('飛行中','IN FLIGHT'),land:JX('地上','ON THE GROUND'),sea:JX('海上','AT SEA')}[e.ctx];
  $('zkAc').innerHTML=e.act.map(a=>'<button data-a="'+a+'"'+(ZK.lock?' disabled':'')+'>▶ '+ZKA[a]()+'</button>').join('');
@@ -5550,17 +5550,18 @@ function zkSel(id){const e=zkList().find(x=>x.id===id)||zkList()[0];const cc=ZK.
  [...$('zkL').children].forEach(b=>b.classList.toggle('on',b.dataset.i===e.id));}
 // --- 表示中の機体／艦の姿勢 ---
 function zkPose(dt){const c=ZK.cur,B=ZK.base,a=ZK.act;if(!c)return null;ZK.t+=dt;const at=a?ZK.t-a.t0:0;
- if(c.ctx==='air'){const Rc=c.k==='bs'?520:420,sp0=c.k==='bs'?24:62;let k=1;if(a&&a.k==='brake')k=at<.5?1-at*1.4:at<1.6?.3:Math.min(1,.3+(at-1.6)*.6);
+ if(c.ctx==='air'){const Rc=c.k==='bs'?520:420,sp0=c.k==='bs'?24:62;let k=1;if(a&&a.k==='ab'){const t=at/2.8;k=t<1?1+1.7*Math.sin(Math.PI*Math.min(1,t*1.6)/2)*(t<.75?1:Math.max(0,1-(t-.75)/.25)):1;}if(a&&a.k==='brake')k=at<.5?1-at*1.4:at<1.6?.3:Math.min(1,.3+(at-1.6)*.6);
   ZK.ph+=dt*sp0*k/Rc;const ph=ZK.ph,C=B.air,p0=[C[0]+Math.cos(ph)*Rc,C[1],C[2]+Math.sin(ph)*Rc],f0=[-Math.sin(ph),0,Math.cos(ph)],r0=norm(cross(f0,UP)),bk=c.k==='bs'?.06:.22;
   let u=norm(add(mul(UP,Math.cos(bk)),mul(r0,-Math.sin(bk)))),f=f0.slice(),p=p0;
   if(a&&a.k==='roll'&&at<1.3){const s=at/1.3,ang=6.2832*s*s*(3-2*s);u=rotV(u,f,ang);}
-  if(a&&a.k==='loop'&&at<3.2){const s=at/3.2,ang=6.2832*(s*s*(3-2*s)),Rl=48,r=norm(cross(f,u));p=add(add(p0,mul(f,Math.sin(ang)*Rl)),mul(u,(1-Math.cos(ang))*Rl));f=rotV(f,r,-ang);u=rotV(u,r,-ang);}
   if(a&&a.k==='brake'&&at<2.4){const s=at<.5?at/.5:at<1.3?1:Math.max(0,1-(at-1.3)/1.1),ang=1.35*s*s*(3-2*s),r=norm(cross(f,u));f=rotV(f,r,-ang);u=rotV(u,r,-ang);}
   return{p,f,u,r:norm(cross(f,u))};}
  if(c.ctx==='land')return{p:B.land.slice(),f:[0,0,1],u:[0,1,0],r:[1,0,0]};
  const S=B.sea,bob=Math.sin(ZK.t*.6)*.4,f=S.f;return{p:[S.p[0],SEAY+bob,S.p[2]],f,u:[0,1,0],r:norm(cross(f,UP))};}
 function zkAct(k){if(ZK.lock||!ZK.cur)return;const c=ZK.cur,o=ZK.o;if(!o)return;ZK.act={k,t0:ZK.t};
- if(k==='roll'||k==='loop'||k==='brake'){try{SFX.roll();}catch(e){}}
+ if(k==='roll'||k==='brake'){try{SFX.roll();}catch(e){}}
+ if(k==='ab'){try{igniteFx();SFX.warp();}catch(e){}}
+ if(k==='msl'&&c.ctx==='air'){const sc=c.k==='pl'?PJS:1;for(const sd of[-1,1])G.sq.push({t:G.time+(sd>0?.25:0),fn:()=>{if(!ZK.on||!ZK.o)return;const q=ZK.o;ZK.fx.push({ty:'m',pm:c.k==='pl',p:add(add(q.p,mul(q.r,sd*3*sc)),mul(q.u,-1.2*sc)),v:mul(q.f,70),a:260,life:2.4});try{SFX.mlaunch(.8);}catch(e){}}});return;}
  if(k==='gun'){ZK.act.gun=0;}
  if(k==='msl'||k==='salvo'){const n=k==='salvo'?6:2;for(let i=0;i<n;i++){const side=i%2?1:-1,j=i>>1;G.sq.push({t:G.time+i*.18,fn:()=>{if(!ZK.on||!ZK.o)return;const q=ZK.o,st=k==='salvo'?add(add(q.p,mul(q.r,side*(14+j*9))),mul(q.u,-3)):add(q.p,[side*1.5,12,0]),
   d=k==='salvo'?norm(add(add(q.f,mul(q.r,side*.55)),[0,-.05,0])):norm([side*.25,1,.35]);ZK.fx.push({ty:'m',p:st,v:mul(d,k==='salvo'?60:45),a:k==='salvo'?190:150,life:k==='salvo'?2.6:2.2});try{SFX.mlaunch(.8);}catch(e){}}});}}
@@ -5573,6 +5574,7 @@ function zkTick(dt){if(!ZK.on)return;const o=zkPose(dt);ZK.o=o;if(!o)return;cons
  if(!ZK.drag){ZK.idle+=dt;if(ZK.idle>2)ZK.yaw+=dt*.18;}
  if(false){const s=c.k==='bs'?1:c.k==='pl'?PJS:1,tail=madd(o.p,o.f,c.k==='bs'?-24:-7*s);part(tail,mul(o.f,-20),.5,c.k==='bs'?3:.8,c.k==='bs'?[.75,.4,1]:[1,.6,.3],1,0,1.5,.5);}
  if(a&&a.k==='gun'){const at=ZK.t-a.t0;if(at<1.2){if((a.gun+=dt)>.06){a.gun=0;const nose=madd(o.p,o.f,6);for(const s of[-1,1])ZK.fx.push({ty:'b',p:add(nose,mul(o.r,s*.8)),v:add(mul(o.f,520),mul(o.f,62)),life:.7});try{SFX.gun(.6);}catch(e){}}}else ZK.act=null;}
+ if(a&&a.k==='ab'){const at=ZK.t-a.t0;if(at>3)ZK.act=null;}
  if(a&&a.k==='brake'){const at=ZK.t-a.t0;if(at>.3&&at<1.6&&Math.random()<dt*40)for(const s of[-1,1])part(add(o.p,mul(o.r,s*5)),mul(o.f,-8),.5,1.4,[.95,.97,1],0,0,2,.8,0,.35);}
  if(a&&a.k==='launch'){const at=ZK.t-a.t0,L=a.L,t1=3.2;let z,y=L.y,pt=0;if(at<.8)z=L.z0;else if(at<t1){const u=at-.8,A=2*(L.z1-L.z0)/((t1-.8)**2);z=L.z0+.5*A*u*u;}else{const u=at-t1,v=2*(L.z1-L.z0)/(t1-.8);z=L.z1+v*u;y=L.y+6*u*u;pt=Math.min(.25,u*.15);}
   a.pp={x:L.x,y,z,pt};if(at>.8&&at<t1&&Math.random()<dt*20&&c.k!=='akg')part(add(add(o.p,mul(o.r,L.x)),add(mul(o.u,13.8),mul(o.f,z-6))),[rnd(-2,2),rnd(2,5),rnd(-2,2)],1.2,1.5,[.95,.97,1],0,-1,2.4,.6,0,.45);if(at>7)ZK.act=null;}
@@ -5595,7 +5597,8 @@ function zkDraw(){if(!ZK.on||!ZK.o)return;const c=ZK.cur,o=ZK.o,T=ZK.lock?ZKSIL:
  else if(c.k==='akg')M(MESH.akagi);
  else if(c.k==='nca'||c.k==='ndd'){const k=c.k.slice(1);M(nvMesh(k,{team:'e'}));const TR=nvTur(k);if(TR)TR[0].forEach((t,i)=>{const wp=add(add(add(o.p,mul(o.r,t[0])),mul(o.u,t[1])),mul(o.f,t[2])),d=ZK.act&&ZK.act.k==='main'?norm(sub(ZK.taT,wp)):mul(o.f,TR[2][i]),b=basisF(d);draw(TR[1],mdl(b.r,b.u,d,wp),T);});}
  if(ZK.act&&ZK.act.k==='launch'&&ZK.act.pp){const q=ZK.act.pp,m=c.k==='akg'?skinMeshM('zero',true):c.k==='ncv'?skinMeshM('mustang',true):MESH.efA,sc=c.k==='cv'?1:PJS,p=add(add(add(o.p,mul(o.r,q.x)),mul(o.u,q.y+(c.k==='cv'?.6:0))),mul(o.f,q.z)),f=norm(add(mul(o.f,Math.cos(q.pt)),mul(o.u,Math.sin(q.pt)))),u=norm(cross(cross(f,o.u),f));draw(m,mdl(norm(cross(f,u)),u,f,p,sc));}
- for(const m of ZK.fx){if(m.ty==='m'){const d=norm(m.v),b=basisF(d);draw(MESH.em,mdl(b.r,b.u,d,m.p,1.6));}else if(m.ty==='s'){if(!MESH.shell)MESH.shell=shellM();const d=norm(m.v),b=basisF(d);draw(MESH.shell,mdl(b.r,b.u,d,m.p,2.2));bcube(madd(m.p,d,-5),1,[1,.55,.2],1);}else if(m.ty==='b')bcube(m.p,.35,[1,.9,.5],1);}}
+ if(ZK.act&&ZK.act.k==='ab'&&(c.k==='pl'||c.k==='ef')){const at=ZK.t-ZK.act.t0,k=at<.3?at/.3:at<2.2?1:Math.max(0,1-(at-2.2)/.6);if(k>0){const sc=c.k==='pl'?PJS:1,z0=c.k==='pl'?-7.2:-4.3,fl=.85+.15*Math.sin(ZK.t*40);for(let i=0;i<5;i++){const q=madd(o.p,o.f,(z0-i*1.5*k)*sc);bcube(q,(1.25-i*.2)*sc*k*fl,i<1?[1,.95,.8]:i<2?[1,.7,.3]:[1,.45,.15],1);}}} // アフターバーナーの炎（機体に付いて動く）
+ for(const m of ZK.fx){if(m.ty==='m'){const d=norm(m.v),b=basisF(d);draw(m.pm?MESH.pm:MESH.em,mdl(b.r,b.u,d,m.p,1.6));}else if(m.ty==='s'){if(!MESH.shell)MESH.shell=shellM();const d=norm(m.v),b=basisF(d);draw(MESH.shell,mdl(b.r,b.u,d,m.p,2.2));bcube(madd(m.p,d,-5),1,[1,.55,.2],1);}else if(m.ty==='b')bcube(m.p,.35,[1,.9,.5],1);}}
 document.body.appendChild($('zk'));$('zkX').onclick=zkClose;
 {const v=$('zkView'),pd=()=>{const a=[...ZK.pts.values()];return a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0;};let pz=0,z0=1;
  v.addEventListener('pointerdown',e=>{ZK.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});ZK.drag=1;ZK.idle=0;if(ZK.pts.size===2){pz=pd();z0=ZK.zoom;}try{v.setPointerCapture(e.pointerId);}catch(_){}});
