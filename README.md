@@ -72,7 +72,7 @@ https://appstoreconnect.apple.com/
 | `pixsky.lb.fort_time` | 要塞攻略 最速撃破 | Fortress — Fastest Clear | 経過時間（秒） | 低い順 |
 | `pixsky.lb.naval_score` | 大規模海戦 スコア | Naval Battle — Score | 整数 | 高い順 |
 
-**実績**（合計 920 / 1000 ポイント。画像は `assets/achievements/` の同名ファイル）
+**実績**（合計 1000 / 1000 ポイント。画像は `assets/achievements/` の同名ファイル）
 
 | ID | 日本語名 | 英語名 | 説明（日 / 英） | ポイント |
 |---|---|---|---|---|
@@ -101,6 +101,8 @@ https://appstoreconnect.apple.com/
 | `pixsky.ach.star5` | ★5獲得 | Jackpot | ★5を手に入れる / Get a ★5 | 50 |
 | `pixsky.ach.maxup` | フルチューン | Fully Tuned | 全ての強化をMAXに / Max out every upgrade | 50 |
 | `pixsky.ach.secret` | 成層圏へ | Edge of Space | 隠しステージを解放 / Unlock the secret stage | 50 |
+| `pixsky.ach.mmkill` | ひと休みの一撃 | Coffee Break Kill | メインメニューで敵機を撃墜 / Shoot down an enemy on the main menu | 35 |
+| `pixsky.ach.mmace` | 背景の亡霊を討つ | Backdrop Ace | メインメニューでBANSHEEを撃墜 / Shoot down BANSHEE on the main menu | 45 |
 
 ## 3. GitHub にアップロード
 このフォルダ一式を GitHub の新しいリポジトリ（非公開で可）にアップロードします。
