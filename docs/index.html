@@ -798,6 +798,44 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 #vrM h3{margin:0 0 10px;color:#ffd23f;font-size:18px;letter-spacing:2px}#vrM video{width:100%;max-height:52vh;background:#000;border:2px solid #000;display:block}
 #vrM .btns{display:flex;gap:8px;margin-top:10px}#vrM .btns button{flex:1;min-height:52px;font:inherit;font-weight:900;font-size:15px;border:none;box-shadow:3px 3px 0 #000;color:#fff;background:linear-gradient(180deg,#3b82ff,#1d4fd6)}#vrM #vrShare{background:linear-gradient(180deg,#ff5a8a,#d62a62)}
 #vrM #vrClose{margin-top:8px;width:100%;min-height:42px;font:inherit;font-weight:900;background:#1f2a4a;color:#cde;border:2px solid #4a5a8a}#vrM p{font-size:11px;color:#9ab;margin:8px 0 0;line-height:1.5}
+
+/* ===== みんなの動画掲示板（CloudKit・アプリ版のみ） ===== */
+#cb,#cbP,#cbF{position:fixed;inset:0;display:none;font-family:"Courier New",monospace;color:#fff}
+#cb{z-index:92;background:linear-gradient(180deg,#071230,#0d1f4d);flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));box-sizing:border-box}
+#cb.show,#cbP.show,#cbF.show{display:flex}
+#cb .hd{display:flex;align-items:center;gap:8px}#cb .hd b{flex:1;color:#ffd23f;font-size:18px;letter-spacing:2px}
+#cb .hd button,#cbP .x{width:44px;height:44px;font:inherit;font-weight:900;font-size:18px;background:#1f2a4a;color:#fff;border:2px solid #5ef0ff;box-shadow:3px 3px 0 #000}
+#cb .tabs{display:flex;gap:6px;margin:8px 0}#cb .tabs button{flex:1;min-height:42px;font:inherit;font-weight:900;font-size:13px;background:#13204a;color:#9ab;border:2px solid #34508a;box-shadow:2px 2px 0 #000}
+#cb .tabs button.on{background:linear-gradient(180deg,#3b82ff,#1d4fd6);color:#fff;border-color:#9fd0ff}
+#cbList{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-content:start;-webkit-overflow-scrolling:touch}
+.cbc{position:relative;background:#0a1430;border:2px solid #34508a;box-shadow:3px 3px 0 #000;padding:0;text-align:left;font:inherit;color:#fff;cursor:pointer;overflow:hidden}
+.cbc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.cbc .t{padding:5px 6px 0;font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbc .m{display:flex;justify-content:space-between;padding:2px 6px 6px;font-size:10px;color:#9ab}.cbc .m i{font-style:normal;color:#ff7aa8;font-weight:900}
+.cbc .d{position:absolute;right:4px;top:4px;background:#000a;font-size:10px;padding:1px 4px}
+.cbc .rk{position:absolute;left:0;top:0;min-width:24px;padding:2px 5px;font-weight:900;font-size:13px;text-align:center;background:#1f2a4a;border-right:2px solid #000;border-bottom:2px solid #000}
+.cbc .rk.r1{background:#ffd23f;color:#3a2a00}.cbc .rk.r2{background:#d8e2f0;color:#223}.cbc .rk.r3{background:#d98a4a;color:#2a1200}
+.cbc.mine{border-color:#ffd23f}.cbc .hid{position:absolute;left:4px;bottom:34px;background:#d62a2a;font-size:10px;padding:1px 4px}
+#cbMore{margin:8px auto 0;min-height:40px;padding:0 18px;font:inherit;font-weight:900;background:#1f2a4a;color:#cde;border:2px solid #4a5a8a;display:none}
+#cbMsg{margin:6px 0 0;font-size:12px;color:#9ab;text-align:center;line-height:1.5}
+#cbP{z-index:93;align-items:center;justify-content:center;background:rgba(0,0,10,.9)}
+#cbP .box,#cbF .box{max-height:94vh;overflow:auto;width:min(92vw,600px);background:#0a1430;border:3px solid #ffd23f;box-shadow:5px 5px 0 #000;padding:12px;box-sizing:border-box;position:relative}
+#cbV{width:100%;max-height:56vh;background:#000;display:block;border:2px solid #000}
+#cbP .meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 0}#cbP .meta b{font-size:16px;color:#ffd23f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbP .meta span{font-size:12px;color:#9ab;white-space:nowrap}
+#cbP .btns,#cbF .btns{display:flex;gap:6px;flex-wrap:wrap}#cbP .btns button,#cbF .btns button{flex:1;min-height:46px;font:inherit;font-weight:900;font-size:13px;border:none;box-shadow:3px 3px 0 #000;color:#fff;background:#1f2a4a}
+#cbLike{background:linear-gradient(180deg,#ff5a8a,#d62a62)!important;flex:1.6!important}#cbLike.on{background:linear-gradient(180deg,#ffd0e0,#ff8ab0)!important;color:#7a0030!important}
+#cbDel{background:#6a1a1a!important}#cbP .x{position:absolute;right:8px;top:8px;z-index:2}
+#cbRR{display:none;margin-top:8px;padding:8px;border:2px solid #d62a2a;background:#2a0a10}#cbRR.show{display:block}#cbRR p{margin:0 0 6px;font-size:12px}#cbRR button{display:block;width:100%;min-height:40px;margin-top:5px;font:inherit;font-weight:900;background:#4a1420;color:#fff;border:2px solid #d62a2a}
+#cbF{z-index:94;align-items:center;justify-content:center;background:rgba(0,0,10,.88)}
+#cbF h3{margin:0 0 8px;color:#ffd23f;font-size:17px;text-align:center}#cbFI{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:2px solid #000;display:block}
+#cbF label{display:block;font-size:12px;color:#9ab;margin:8px 0 3px}#cbF input[type=text]{width:100%;box-sizing:border-box;min-height:42px;font:inherit;font-size:16px;font-weight:900;background:#000;color:#fff;border:2px solid #5ef0ff;padding:4px 8px}
+#cbRules{margin-top:8px;font-size:11px;line-height:1.6;color:#cde;background:#06102a;border:1px solid #34508a;padding:6px 8px}
+#cbF label.ag{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;margin:8px 0}#cbF label.ag input{width:22px;height:22px}
+#cbFE{min-height:16px;margin:4px 0;font-size:12px;color:#ff7a7a;text-align:center}#cbFS{background:linear-gradient(180deg,#3b82ff,#1d4fd6)!important}#cbFS:disabled{opacity:.45}
+#cbT{position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:99;background:#000d;border:2px solid #5ef0ff;padding:8px 14px;font:900 13px "Courier New",monospace;color:#fff;opacity:0;pointer-events:none;max-width:86vw;text-align:center}#cbT.go{animation:phmsg 2.6s ease-out}
+#vrM #vrPost{display:none;margin-top:8px;width:100%;min-height:48px;font:inherit;font-weight:900;font-size:15px;border:none;box-shadow:3px 3px 0 #000;color:#3a2a00;background:linear-gradient(180deg,#ffe27a,#ffb020)}#vrM #vrPost.show{display:block}
+#mmDock.n7 button{width:min(62px,calc((100vw - 70px) / 7));font-size:9px;letter-spacing:-.5px}
+@media (max-height:520px){#cbV{max-height:44vh}#cbList{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 @media (max-height:520px){#vrM video{max-height:40vh}#vrM h3{font-size:15px;margin-bottom:6px}#vrM .btns button{min-height:42px}}
 /* iPad など大きい画面：メニュー類をまとめて拡大（中身の配置はスマホと同じ） */
 @media (min-width:700px) and (min-height:700px){#mmTop,#mmDock,#scp,#mmSet,#coach,#gch,#gx,#tp,#end,#ov,#hg,#gcOv,#brief,#mpk,#msk,#nvk,#dkConf,#pzv,#rsv,#obIn,#phUI,#zk{zoom:1.3}}
@@ -812,12 +850,15 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div id="phAsk"><div class="box"><div id="phAskT"></div><div class="btns"><button id="phAskY"></button><button id="phAskN"></button></div></div></div>
 <div id="phFlash"></div><div id="phMsg"></div>
 <div id="phShot"><div class="box"><img id="phImg" alt=""><div class="btns"><button id="phSave">💾 SAVE</button><button id="phShare">↗ SHARE</button><button id="phClose">✕</button></div></div></div></div>
-<div id="vrRec"><b>● REC</b><span id="vrT"></span><button id="vrStop">■</button></div><div id="vrM"><div class="box"><h3 id="vrH"></h3><video id="vrV" playsinline loop muted controls></video><div class="btns"><button id="vrSave"></button><button id="vrShare"></button></div><button id="vrClose"></button><p id="vrNote"></p></div></div>
+<div id="cb"><div class="hd"><b id="cbH"></b><button id="cbX">✕</button></div><div class="tabs"><button data-s="new"></button><button data-s="top"></button><button data-s="mine"></button></div><div id="cbList"></div><button id="cbMore"></button><p id="cbMsg"></p></div>
+<div id="cbP"><div class="box"><button class="x" id="cbPX">✕</button><video id="cbV" playsinline loop controls></video><div class="meta"><b id="cbPT"></b><span id="cbPC"></span></div><div class="btns"><button id="cbLike"></button><button id="cbRep"></button><button id="cbBlk"></button><button id="cbDel"></button></div><div id="cbRR"></div></div></div>
+<div id="cbF"><div class="box"><h3 id="cbFH"></h3><img id="cbFI" alt=""><label id="cbFL1" for="cbTi"></label><input type="text" id="cbTi" maxlength="24" autocomplete="off"><label id="cbFL2" for="cbCn"></label><input type="text" id="cbCn" maxlength="12" autocomplete="off"><div id="cbRules"></div><label class="ag"><input type="checkbox" id="cbAg"><span id="cbAgT"></span></label><p id="cbFE"></p><div class="btns"><button id="cbFC"></button><button id="cbFS"></button></div></div></div><div id="cbT"></div>
+<div id="vrRec"><b>● REC</b><span id="vrT"></span><button id="vrStop">■</button></div><div id="vrM"><div class="box"><h3 id="vrH"></h3><video id="vrV" playsinline loop muted controls></video><div class="btns"><button id="vrSave"></button><button id="vrShare"></button></div><button id="vrPost"></button><button id="vrClose"></button><p id="vrNote"></p></div></div>
 <div id="obSp"><div class="t1">📡 INCOMING TRANSMISSION</div><div class="t2">SKY CONTROL → PIXEL ONE</div><div class="t3" id="obSpT">TAP TO RESPOND</div><div class="wave"><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.6s"></i></div><button id="obSpX">SKIP</button></div>
 <div id="obIn"><div class="obb"><div class="obh">📻 COMM CHECK — CODENAME</div><div class="obq" id="obQ"></div><input id="obCn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send"><div id="obS"></div><button id="obOk">OK</button></div></div>
 <button id="obSkip" style="display:none">SKIP</button>
 <div id="mmTop"><div id="mmProf"><canvas id="mmPt" width="32" height="32"></canvas><div class="t"><span class="r" id="mmRk"></span><span class="n" id="mmNm"></span></div></div><button id="mmCr"><i>C</i><span id="mmCrV"></span></button></div>
-<div id="mmDock"><button id="mmTut"><span>🎓</span><b id="mmL1"></b></button><button id="mmHlp"><span>❔</span><b id="mmL2"></b></button><button id="mmRk2"><span>🏆</span><b id="mmL3"></b></button><button id="mmScB"><span>🎬</span><b id="mmL5"></b></button><button id="mmZk"><span>📖</span><b id="mmL6"></b></button><button id="mmSetB"><span>⚙</span><b id="mmL4"></b></button></div>
+<div id="mmDock"><button id="mmTut"><span>🎓</span><b id="mmL1"></b></button><button id="mmHlp"><span>❔</span><b id="mmL2"></b></button><button id="mmRk2"><span>🏆</span><b id="mmL3"></b></button><button id="mmScB"><span>🎬</span><b id="mmL5"></b></button><button id="mmZk"><span>📖</span><b id="mmL6"></b></button><button id="mmCb" style="display:none"><span>🌐</span><b id="mmL7"></b></button><button id="mmSetB"><span>⚙</span><b id="mmL4"></b></button></div>
 <div id="scp" class="pk"><div class="pkb" style="width:480px"><div class="pkh" id="scH">🎬 SCENES</div><div class="pks" id="scS"></div><div id="scB"></div><div class="pkr"><button id="scX"></button></div></div></div>
 <div id="mmSet" class="pk"><div class="pkb" style="width:460px"><div class="pkh" id="mmSetH">⚙ SETTINGS</div><div id="mmSetBody"></div><button id="mmShk" style="width:100%;min-height:44px"></button><button id="mmSnd" style="width:100%;min-height:44px;margin-top:8px"></button><div class="pkr"><button id="mmSetX"></button></div></div></div>
 <div id="coach"><div class="hole"></div><div class="arrow">▼</div><div class="bub"><canvas width="32" height="32"></canvas><div class="tt"><div class="nm">SKY CONTROL</div><div class="hd"></div><div class="tx"></div><div class="nx"></div></div></div></div>
@@ -840,7 +881,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.8</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.9</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5720,15 +5761,16 @@ function vrStart(){if(VR.on||!PH.rp||!RP.clip)return;const mime=vrMime();if(mime
  const ar=hc.width/Math.max(1,hc.height),L=1280;let W=ar>=1?L:Math.round(L*ar),H=ar>=1?Math.round(L/ar):L;W-=W%2;H-=H%2;
  const cc=document.createElement('canvas');cc.width=W;cc.height=H;VR.cc=cc;VR.x=cc.getContext('2d');VR.x.imageSmoothingEnabled=false;
  const st=cc.captureStream(30);try{initAudio();if(AC){VR.ad=AC.createMediaStreamDestination();MS.connect(VR.ad);const at=VR.ad.stream.getAudioTracks()[0];if(at)st.addTrack(at);}}catch(e){}
- VR.chunks=[];try{VR.rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});}catch(e){try{VR.rec=new MediaRecorder(st);}catch(e2){phToast(JX('動画の書き出しを開始できませんでした','Could not start recording'));return;}}
+ VR.chunks=[];VR.thumb=null;VR.dur=RP.clip.t1-RP.clip.t0;try{VR.rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});}catch(e){try{VR.rec=new MediaRecorder(st);}catch(e2){phToast(JX('動画の書き出しを開始できませんでした','Could not start recording'));return;}}
  VR.mime=VR.rec.mimeType||mime||'video/webm';VR.ext=/mp4/.test(VR.mime)?'mp4':'webm';VR.rec.ondataavailable=e=>{if(e.data&&e.data.size)VR.chunks.push(e.data);};VR.rec.onstop=vrDone;
  const c=RP.clip;RP.t=c.t0;RP.play=true;VR.prev=RP.t;VR.wasHide=PH.hide;PH.hide=true;$('phUI').classList.add('hid');$('vrRec').classList.add('show');VR.on=true;VR.t0=performance.now();VR.rec.start(250);acKick();}
 function vrFrame(){const c=RP.clip,x=VR.x,W=VR.cc.width,H=VR.cc.height;try{x.drawImage(cv,0,0,W,H);x.drawImage(hc,0,0,W,H);const fs=Math.round(H*.03);x.font='bold '+fs+'px "Courier New",monospace';x.textAlign='right';x.fillStyle='rgba(0,0,0,.45)';x.fillText('PIXEL SKY',W-fs*.8+2,H-fs*.8+2);x.fillStyle='rgba(255,255,255,.85)';x.fillText('PIXEL SKY',W-fs*.8,H-fs*.8);}catch(e){}
+ if(!VR.thumb&&RP.t-c.t0>=(c.t1-c.t0)*.35){try{const tc=document.createElement('canvas'),tw=320;tc.width=tw;tc.height=Math.round(tw*H/W);tc.getContext('2d').drawImage(VR.cc,0,0,tc.width,tc.height);VR.thumb=tc.toDataURL('image/jpeg',.72);}catch(e){}}
  $('vrT').textContent=(RP.t-c.t0).toFixed(1)+' / '+(c.t1-c.t0).toFixed(1)+'s';if(RP.t<VR.prev-.05||RP.t>=c.t1-1e-4||!RP.play)vrStop();VR.prev=RP.t;}
 function vrStop(){if(!VR.on)return;VR.on=false;RP.play=false;$('vrRec').classList.remove('show');PH.hide=VR.wasHide;$('phUI').classList.toggle('hid',!!PH.hide);try{VR.rec.stop();}catch(e){}try{if(VR.ad)MS.disconnect(VR.ad);}catch(e){}VR.ad=null;}
 function vrDone(){VR.blob=new Blob(VR.chunks,{type:VR.mime.split(';')[0]});if(VR.url)URL.revokeObjectURL(VR.url);VR.url=URL.createObjectURL(VR.blob);const v=$('vrV');v.src=VR.url;v.play&&v.play().catch(()=>{});
  $('vrH').textContent=JX('🎬 動画を作成しました','🎬 VIDEO READY');$('vrSave').textContent=JX('💾 動画を保存','💾 SAVE VIDEO');$('vrShare').textContent=JX('↗ 共有する','↗ SHARE');$('vrClose').textContent=JX('閉じる','CLOSE');
- $('vrNote').textContent=JX('共有では X・LINE・Instagram・TikTok など、端末に入っているアプリを選べます','Share to X, LINE, Instagram, TikTok and other apps on your device');$('vrM').classList.add('show');SFX.save();}
+ $('vrNote').textContent=JX('共有では X・LINE・Instagram・TikTok など、端末に入っているアプリを選べます','Share to X, LINE, Instagram, TikTok and other apps on your device');$('vrPost').textContent=JX('🌐 みんなの掲示板に投稿','🌐 POST TO COMMUNITY BOARD');$('vrPost').classList.toggle('show',CBD.ok);$('vrM').classList.add('show');SFX.save();}
 const vrName=()=>phName().replace(/\.png$/,'.'+VR.ext);
 const vrB64=()=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.readAsDataURL(VR.blob);});
 async function vrSave(){if(!VR.blob)return;if(PN){const d=await vrB64();const r=await NBR.call('saveVideo',{data:d,ext:VR.ext});phToast(r&&r.ok?JX('写真アプリに保存しました','Saved to Photos'):JX('保存できませんでした（設定 → PIXEL SKY → 写真 を確認）','Could not save (check Settings → PIXEL SKY → Photos)'));return;}
@@ -5738,6 +5780,70 @@ async function vrShare(){if(!VR.blob)return;const txt=JX('PIXEL SKY で撮影 #P
  try{const f=new File([VR.blob],vrName(),{type:VR.blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:'PIXEL SKY'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
  vrSave();phToast(JX('この環境では直接共有できないため保存しました。保存した動画を各アプリから投稿してください','Saved instead — post it from each app'));}
 function vrClose(){$('vrM').classList.remove('show');const v=$('vrV');try{v.pause();}catch(e){}}
+
+// ===== みんなの動画掲示板（アプリ版のみ・CloudKit 公開DB）。?cbmock でブラウザ上の見た目確認用ダミー =====
+const CBM=/[?&]cbmock/.test(location.search);
+const CBD={ok:!!(PN||CBM),sort:'new',items:[],cur:null,busy:false,blk:new Set(JSON.parse(STORE.get('pixsky_cbblk')||'[]')),REP:6};
+const CB_NG=['fuck','shit','bitch','nigg','fag','cunt','dick','pussy','porn','sex','rape','nazi','kill yourself','kys','しね','ころす','ころせ','ちんこ','ちんぽ','まんこ','せっくす','れいぷ','きちがい','がいじ','かたわ','ぶす','ごみくず','うんこ','おっぱい','えろ','http','www.','.com','.jp','.net','line.me','@'];
+function cbNorm(t){t=String(t||'').normalize('NFKC').toLowerCase();t=t.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));return t.replace(/[\s_\-・。、,!！?？~〜ー]/g,'');}
+function cbNg(t){const n=cbNorm(t),raw=String(t||'').toLowerCase();return CB_NG.some(w=>n.includes(cbNorm(w))||raw.includes(w));}
+function cbToast(t){const e=$('cbT');e.textContent=t;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
+const cbErrTx=e=>({noicloud:JX('iCloud にサインインしてください（設定 → Apple ID → iCloud）','Please sign in to iCloud (Settings → Apple ID → iCloud)'),offline:JX('通信できません。電波の良い所で再度お試しください','No connection. Try again later'),busy:JX('混み合っています。少し待ってから再度お試しください','Server busy. Try again shortly'),quota:JX('保存容量の上限に達しました','Storage quota exceeded'),permission:JX('この操作はできません','Not allowed')}[e]||JX('エラーが発生しました','Something went wrong')+(e?' ('+e+')':''));
+// ---- ブラウザ確認用ダミー ----
+const CBMOCK={me:'u_me',likes:{},rep:{},items:null,init(){if(this.items)return;const T=['空母から緊急発進','バレルロール決めた','夜の大規模海戦','ギリギリ回避','レールガン一閃','雲海を抜けて','ボス撃破の瞬間','編隊飛行','月面すれすれ','初見クリア'],C=['GHOST','MAVERICK','YUKI','SORA','HAYATE','VIPER','KAZE','ACE07','TSUBAME','RAVEN'];
+ this.items=T.map((t,i)=>({id:'c'+i,title:t,codename:C[i],duration:6+i%5*3.5,likes:[3,128,41,7,256,19,88,2,64,11][i],created:Date.now()-i*36e5*5,author:i===2?'u_me':'u'+i,thumb:'',hidden:false}));
+ const cols=[['#5fb4ff','#0d2a6b'],['#ffb36b','#4a1a5a'],['#0a1430','#1d3f8a'],['#9fe0ff','#2a6fe0'],['#2a0a3a','#7a2aa0'],['#ffffff','#5fb4ff'],['#ff7a3c','#2a0a10'],['#a0d8ff','#1d4fd6'],['#000010','#30305a'],['#c8f0ff','#3a7fd6']];
+ this.items.forEach((it,i)=>{const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,180);g.addColorStop(0,cols[i][0]);g.addColorStop(1,cols[i][1]);x.fillStyle=g;x.fillRect(0,0,320,180);x.fillStyle='#fff';for(let k=0;k<5;k++)x.fillRect(30+k*60+i*7,120-k*9,26,6);x.fillStyle='#223';x.fillRect(140,80,40,8);x.fillRect(156,70,8,28);x.fillStyle='#ff7a1e';x.fillRect(128,82,12,4);it.thumb=c.toDataURL('image/jpeg',.7).split(',')[1];});},
+ call(m,a){this.init();const it=this.items.find(v=>v.id===a.id);return new Promise(res=>setTimeout(()=>res((()=>{switch(m){
+  case 'cloudStatus':return{ok:true,status:'available',user:this.me};
+  case 'clipList':{let L=this.items.filter(v=>a.sort==='mine'?v.author===this.me:!v.hidden);L=L.slice().sort(a.sort==='top'?(p,q)=>q.likes-p.likes||q.created-p.created:(p,q)=>q.created-p.created);return{ok:true,items:L.map(v=>({...v,mine:v.author===this.me,liked:!!this.likes[v.id]})),more:false};}
+  case 'clipVideo':return{ok:true,path:'',mock:true};
+  case 'clipLike':if(a.on&&!this.likes[it.id]){this.likes[it.id]=1;it.likes++;}else if(!a.on&&this.likes[it.id]){delete this.likes[it.id];it.likes--;}return{ok:true,liked:!!this.likes[it.id],likes:it.likes};
+  case 'clipReport':if(this.rep[it.id])return{ok:true,dup:true};this.rep[it.id]=1;return{ok:true,reports:1,hidden:false};
+  case 'clipDelete':this.items=this.items.filter(v=>v.id!==a.id);return{ok:true};
+  case 'clipUpload':{const id='n'+Date.now();this.items.unshift({id,title:a.title,codename:a.codename,duration:a.duration,likes:0,created:Date.now(),author:this.me,thumb:a.thumb||'',hidden:false});return{ok:true,id};}}})()),250));}};
+const cbApi=(m,a)=>CBM?CBMOCK.call(m,a||{}):NBR.call(m,a);
+function cbLabels(){$('cbH').textContent=JX('🌐 みんなの動画','🌐 COMMUNITY CLIPS');const tb=$('cb').querySelectorAll('.tabs button');tb[0].textContent=JX('🆕 新着','🆕 NEW');tb[1].textContent=JX('🏆 いいね順','🏆 TOP');tb[2].textContent=JX('👤 自分の投稿','👤 MINE');$('cbMore').textContent=JX('もっと見る','LOAD MORE');
+ $('cbRep').textContent=JX('🚩 通報','🚩 REPORT');$('cbBlk').textContent=JX('🚫 ブロック','🚫 BLOCK');$('cbDel').textContent=JX('🗑 削除','🗑 DELETE');
+ $('cbFH').textContent=JX('🌐 掲示板に投稿','🌐 POST TO BOARD');$('cbFL1').textContent=JX('タイトル（24文字まで）','Title (up to 24 chars)');$('cbFL2').textContent=JX('コードネーム（12文字まで）','Codename (up to 12 chars)');
+ $('cbRules').innerHTML=JX('<b>投稿ルール</b><br>・誰でも見られる場所に公開されます<br>・他人を傷つける言葉、わいせつ・差別的な内容、宣伝や個人情報（URL・連絡先など）は禁止<br>・6人以上から通報された投稿は自動で非表示になり、違反が続くと投稿できなくなることがあります<br>・不適切な投稿は各動画の「通報」、問い合わせはサポートページへ','<b>Posting rules</b><br>• Posts are public to all players<br>• No hateful, sexual or discriminatory content, ads, or personal info (URLs, contacts)<br>• Posts reported by 6+ players are hidden automatically; repeat violations may lose posting access<br>• Use "Report" on any clip, or contact us via the Support page');
+ $('cbAgT').textContent=JX('ルールに同意して投稿する','I agree to the rules');$('cbFC').textContent=JX('やめる','CANCEL');$('cbFS').textContent=JX('投稿する','POST');$('mmL7').textContent=JX('掲示板','BOARD');}
+function cbOpen(){if(!CBD.ok)return;cbLabels();$('cb').classList.add('show');tone(520,.04,'square',.04);cbTab(CBD.sort);}
+function cbClose(){$('cb').classList.remove('show');}
+function cbTab(s){CBD.sort=s;$('cb').querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));CBD.items=[];$('cbList').innerHTML='';cbLoad(false);}
+async function cbLoad(more){if(CBD.busy)return;CBD.busy=true;$('cbMsg').textContent=JX('読み込み中…','Loading…');$('cbMore').style.display='none';
+ const st=more?{ok:true}:await cbApi('cloudStatus');if(!st||!st.ok){CBD.busy=false;$('cbMsg').textContent=st&&st.status==='noAccount'?cbErrTx('noicloud'):cbErrTx(st&&st.err);return;}
+ const r=await cbApi('clipList',{sort:CBD.sort,more});CBD.busy=false;if(!r||!r.ok){$('cbMsg').textContent=cbErrTx(r&&r.err);return;}
+ const L=(r.items||[]).filter(v=>v.mine||!CBD.blk.has(v.author));CBD.items=CBD.items.concat(L);cbRender();$('cbMore').style.display=r.more?'block':'none';
+ $('cbMsg').textContent=CBD.items.length?'':CBD.sort==='mine'?JX('まだ投稿がありません。撮影モードで動画を作って「掲示板に投稿」しよう','No posts yet. Make a video in Photo Mode and post it'):JX('まだ投稿がありません','No clips yet');}
+const cbEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cbRender(){$('cbList').innerHTML=CBD.items.map((v,i)=>`<button class="cbc${v.mine?' mine':''}" data-i="${i}">${CBD.sort==='top'?`<span class="rk${i<3?' r'+(i+1):''}">${i+1}</span>`:''}<img src="${v.thumb?'data:image/jpeg;base64,'+v.thumb:''}" alt=""><span class="d">${(+v.duration||0).toFixed(0)}s</span>${v.hidden?`<span class="hid">${JX('非表示中','HIDDEN')}</span>`:''}<div class="t">${cbEsc(v.title||'NO TITLE')}</div><div class="m"><span>✈ ${cbEsc(v.codename||'---')}</span><i>♥ ${v.likes|0}</i></div></button>`).join('');
+ $('cbList').querySelectorAll('.cbc').forEach(b=>b.onclick=()=>cbPlay(CBD.items[+b.dataset.i]));}
+function cbLikeBtn(){const v=CBD.cur;$('cbLike').textContent=(v.liked?'♥ ':'♡ ')+JX('いいね','LIKE')+' '+(v.likes|0);$('cbLike').classList.toggle('on',!!v.liked);}
+async function cbPlay(v){CBD.cur=v;tone(660,.04,'square',.04);$('cbPT').textContent=v.title||'NO TITLE';$('cbPC').textContent='✈ '+(v.codename||'---');cbLikeBtn();$('cbDel').style.display=v.mine?'':'none';$('cbRep').style.display=$('cbBlk').style.display=v.mine?'none':'';$('cbRR').classList.remove('show');
+ const vd=$('cbV');vd.removeAttribute('src');vd.poster=v.thumb?'data:image/jpeg;base64,'+v.thumb:'';$('cbP').classList.add('show');
+ const r=await cbApi('clipVideo',{id:v.id});if(CBD.cur!==v)return;if(!r||!r.ok){cbToast(cbErrTx(r&&r.err));return;}if(r.mock)return;
+ vd.src=window.Capacitor&&Capacitor.convertFileSrc?Capacitor.convertFileSrc(r.path):r.path;vd.play&&vd.play().catch(()=>{});}
+function cbPClose(){$('cbP').classList.remove('show');const vd=$('cbV');try{vd.pause();}catch(e){}vd.removeAttribute('src');try{vd.load();}catch(e){}CBD.cur=null;}
+async function cbLike(){const v=CBD.cur;if(!v||v.mine&&false)return;const on=!v.liked;v.liked=on;v.likes=(v.likes|0)+(on?1:-1);cbLikeBtn();if(on)SFX.ach&&SFX.ach();
+ const r=await cbApi('clipLike',{id:v.id,on});if(!r||!r.ok){v.liked=!on;v.likes=(v.likes|0)+(on?-1:1);cbToast(cbErrTx(r&&r.err));}else if(r.likes!=null)v.likes=r.likes;if(CBD.cur===v)cbLikeBtn();cbRender();}
+function cbRepOpen(){const R_=[['inapp',JX('不適切な内容（暴力・わいせつ・差別など）','Inappropriate (violence, sexual, hateful)')],['spam',JX('宣伝・スパム','Spam / advertising')],['personal',JX('個人情報が含まれている','Contains personal info')],['other',JX('その他','Other')]];
+ $('cbRR').innerHTML='<p>'+JX('通報の理由を選んでください。','Choose a reason.')+'</p>'+R_.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');$('cbRR').classList.add('show');$('cbRR').querySelectorAll('button').forEach(b=>b.onclick=()=>cbReport(b.dataset.k));}
+async function cbReport(reason){const v=CBD.cur;$('cbRR').classList.remove('show');const r=await cbApi('clipReport',{id:v.id,reason});if(!r||!r.ok){cbToast(cbErrTx(r&&r.err));return;}
+ cbToast(r.dup?JX('この動画は通報済みです','Already reported'):JX('通報しました。ご協力ありがとうございます','Reported. Thank you'));}
+function cbBlock(){const v=CBD.cur;if(!v||!confirm(JX('「'+(v.codename||'---')+'」の投稿を今後表示しません。よろしいですか？\n（設定はこの端末に保存されます）','Hide all posts from "'+(v.codename||'---')+'"?')))return;CBD.blk.add(v.author);STORE.set('pixsky_cbblk',JSON.stringify([...CBD.blk]));cbPClose();CBD.items=CBD.items.filter(q=>q.author!==v.author);cbRender();cbToast(JX('ブロックしました','Blocked'));}
+async function cbDelete(){const v=CBD.cur;if(!v||!confirm(JX('この投稿を削除しますか？','Delete this post?')))return;const r=await cbApi('clipDelete',{id:v.id});if(!r||!r.ok){cbToast(cbErrTx(r&&r.err));return;}cbPClose();CBD.items=CBD.items.filter(q=>q.id!==v.id);cbRender();cbToast(JX('削除しました','Deleted'));}
+function cbPostOpen(){if(!VR.blob||!CBD.ok)return;cbLabels();$('cbFI').src=VR.thumb||'';$('cbTi').value='';$('cbCn').value=(STORE.get('pixsky_cn')||'').slice(0,12);$('cbAg').checked=STORE.get('pixsky_cbag')==='1';$('cbFE').textContent='';$('cbFS').disabled=false;$('cbF').classList.add('show');}
+async function cbPostSend(){const ti=$('cbTi').value.trim().slice(0,24),cn=$('cbCn').value.trim().slice(0,12),E=t=>{$('cbFE').textContent=t;SFX.uiNg&&SFX.uiNg();};
+ if(!ti)return E(JX('タイトルを入力してください','Enter a title'));if(!cn)return E(JX('コードネームを入力してください','Enter a codename'));if(cbNg(ti)||cbNg(cn))return E(JX('使えない言葉（URL・連絡先を含む）が入っています','Contains words that are not allowed (incl. URLs/contacts)'));
+ if(!$('cbAg').checked)return E(JX('投稿ルールへの同意が必要です','Please agree to the rules'));if(VR.blob.size>60e6)return E(JX('動画が大きすぎます','Video is too large'));
+ STORE.set('pixsky_cbag','1');$('cbFS').disabled=true;$('cbFE').textContent='';$('cbFS').textContent=JX('アップロード中…','UPLOADING…');
+ const r=await cbApi('clipUpload',{data:CBM?'':await vrB64(),ext:VR.ext,thumb:(VR.thumb||'').split(',')[1]||'',title:ti,codename:cn,duration:+(VR.dur||0).toFixed(1)});
+ $('cbFS').textContent=JX('投稿する','POST');$('cbFS').disabled=false;if(!r||!r.ok)return E(cbErrTx(r&&r.err));$('cbF').classList.remove('show');SFX.ach&&SFX.ach();cbToast(JX('投稿しました！メニューの「🌐 掲示板」で見られます','Posted! See it from 🌐 BOARD in the menu'));}
+{$('cbX').onclick=cbClose;$('cb').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>cbTab(b.dataset.s));$('cbMore').onclick=()=>cbLoad(true);$('cbPX').onclick=cbPClose;$('cbP').onclick=e=>{if(e.target.id==='cbP')cbPClose();};
+ $('cbLike').onclick=cbLike;$('cbRep').onclick=cbRepOpen;$('cbBlk').onclick=cbBlock;$('cbDel').onclick=cbDelete;$('cbFC').onclick=()=>$('cbF').classList.remove('show');$('cbFS').onclick=cbPostSend;$('vrPost').onclick=cbPostOpen;
+ if(CBD.ok){$('mmCb').style.display='';$('mmDock').classList.add('n7');}$('mmCb').onclick=cbOpen;cbLabels();
+ addEventListener('keydown',e=>{if(e.code!=='Escape')return;if($('cbF').classList.contains('show')){$('cbF').classList.remove('show');e.preventDefault();}else if($('cbP').classList.contains('show')){cbPClose();e.preventDefault();}else if($('cb').classList.contains('show')){cbClose();e.preventDefault();}},true);}
 
 phInit();
 
@@ -6214,6 +6320,31 @@ function gPull(n){if(!gachaOpen())return;if((SKD.pc||0)>=PITY){SFX.uiNg();pityOp
  if(!DBG)CR-=cost;SKD.pc=(SKD.pc||0)+n;ach('gacha');const res=[];for(let i=0;i<n;i++)res.push(gRoll(n===10&&i===9&&!res.some(x=>x.r>=4)));let back=0;
  const out=res.map(s=>{const isNew=!SKD.own[s.id];SKD.own[s.id]=(SKD.own[s.id]||0)+1;if(!isNew)back+=SKR[s.r].dup;return{s,isNew};});CR+=back;skSave();saveUp();if(res.some(x=>x.r===5))ach('star5');gShow(out,back);}
 // 機体以外のスキンの見本イラスト（ドット絵風。実際の見た目に寄せた図解）
+// 機銃スキンの見本：実際の自機（3D）の機首から曳光弾が出る絵。レールガンは特別仕様
+function skGunIllus(s){const W=128,H=96,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),rail=s.gc==='rail';
+ const C={blue:[[60,130,255],[170,220,255]],red:[[255,40,30],[255,150,120]],pink:[[255,70,170],[255,190,230]],rail:[[255,190,20],[255,240,160]]}[s.gc]||[[255,120,30],[255,200,90]],rgb=(c,a=1)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
+ let sd=11;const r2=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
+ const g=x.createLinearGradient(0,0,0,H);if(rail){g.addColorStop(0,'#1c0832');g.addColorStop(1,'#071530');}else{g.addColorStop(0,'#0b1430');g.addColorStop(1,'#22356a');}x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<26;i++){x.fillStyle=rail&&i%3===0?'rgba(255,230,150,.7)':'rgba(255,255,255,.4)';x.fillRect(r2()*W|0,r2()*H|0,1,1);}
+ let tip=[60,62],dir=[.94,-.34];
+ try{const RW=320,RH=200,jc=skRender({k:'gun'},-.8,null,RW,RH),jx=jc.getContext('2d').getImageData(0,0,RW,RH).data;let x0=RW,x1=-1,y0=RH,y1=-1,by=0,cxs=0,cys=0,n=0;
+  for(let y=0;y<RH;y++)for(let X=0;X<RW;X++)if(jx[(y*RW+X)*4+3]>40){cxs+=X;cys+=y;n++;if(X<x0)x0=X;if(X>x1){x1=X;by=y;}if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(n){const sc=170/(x1-x0+1),tx=78,ty=46,ox=tx-x1*sc,oy=ty-by*sc;x.save();x.translate(tx,ty);x.rotate(-.22);x.translate(-tx,-ty);x.drawImage(jc,ox,oy,RW*sc,RH*sc);x.restore(); // 機首を中央やや右上に、尾は左下で見切れ
+   const cx=ox+cxs/n*sc,cy=oy+cys/n*sc;let d=[tx-cx,ty-cy];const L=Math.hypot(d[0],d[1])||1;d=[d[0]/L,d[1]/L];const cr=Math.cos(-.22),sr=Math.sin(-.22);dir=[d[0]*cr-d[1]*sr,d[0]*sr+d[1]*cr];tip=[tx+dir[0]*2,ty+dir[1]*2];}}catch(e){}
+ const nrm=[-dir[1],dir[0]];x.globalCompositeOperation='lighter';
+ if(rail){for(const o of[-3,3]){x.strokeStyle='rgba(120,200,255,.9)';x.lineWidth=1.5;x.beginPath();x.moveTo(tip[0]-dir[0]*14+nrm[0]*o,tip[1]-dir[1]*14+nrm[1]*o);x.lineTo(tip[0]+dir[0]*4+nrm[0]*o,tip[1]+dir[1]*4+nrm[1]*o);x.stroke();} // 電磁レール
+  const L=150;for(const[w,a,col]of[[11,.25,C[0]],[6,.55,C[0]],[3.4,1,C[1]],[1.4,1,[255,255,255]]]){x.strokeStyle=rgb(col,a);x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(tip[0],tip[1]);x.lineTo(tip[0]+dir[0]*L,tip[1]+dir[1]*L);x.stroke();}
+  for(let k=0;k<4;k++){let X=tip[0],Y=tip[1];x.beginPath();x.moveTo(X,Y);for(let j=0;j<12;j++){X+=dir[0]*10;Y+=dir[1]*10;const o=(r2()-.5)*(k?14:8);x.lineTo(X+nrm[0]*o,Y+nrm[1]*o);}x.strokeStyle=k?'rgba(140,200,255,.75)':'rgba(220,240,255,1)';x.lineWidth=k?1:1.5;x.stroke();}
+  for(const[d0,r,a]of[[10,7,.95],[24,11,.6],[42,15,.35]]){x.strokeStyle='rgba(255,226,130,'+a+')';x.lineWidth=1.5;x.beginPath();x.ellipse(tip[0]+dir[0]*d0,tip[1]+dir[1]*d0,r*.35,r,Math.atan2(dir[1],dir[0]),0,7);x.stroke();} // 衝撃波の輪
+  const rg=x.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],16);rg.addColorStop(0,'#fff');rg.addColorStop(.35,'rgba(255,222,90,.95)');rg.addColorStop(1,'rgba(255,150,0,0)');x.fillStyle=rg;x.fillRect(tip[0]-16,tip[1]-16,32,32);
+  for(let i=0;i<14;i++){const t=r2()*120,o=(r2()-.5)*30;x.fillStyle=i%2?'rgba(255,240,170,.9)':'rgba(150,210,255,.9)';x.fillRect(tip[0]+dir[0]*t+nrm[0]*o,tip[1]+dir[1]*t+nrm[1]*o,2,2);}
+  x.globalCompositeOperation='source-over';x.strokeStyle='#ffd23f';x.lineWidth=3;x.strokeRect(1.5,1.5,W-3,H-3);x.strokeStyle='rgba(255,210,63,.45)';x.lineWidth=1;x.strokeRect(5.5,5.5,W-11,H-11);
+  x.fillStyle='#ffd23f';for(const[X,Y]of[[3,3],[W-7,3],[3,H-7],[W-7,H-7]])x.fillRect(X,Y,4,4);}
+ else{const rg=x.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],9);rg.addColorStop(0,'#fff');rg.addColorStop(.4,rgb(C[1],.95));rg.addColorStop(1,rgb(C[0],0));x.fillStyle=rg;x.fillRect(tip[0]-9,tip[1]-9,18,18); // マズルフラッシュ
+  for(let k=0;k<4;k++){const a=Math.atan2(dir[1],dir[0])+k*Math.PI/2+.4;x.strokeStyle=rgb(C[1],.8);x.lineWidth=1.5;x.beginPath();x.moveTo(tip[0],tip[1]);x.lineTo(tip[0]+Math.cos(a)*7,tip[1]+Math.sin(a)*7);x.stroke();}
+  for(const[a0,a1]of[[8,24],[34,50],[60,76],[86,102],[112,128]]){x.lineCap='round';for(const[w,al,col]of[[5,.35,C[0]],[2.5,.9,C[1]]]){x.strokeStyle=rgb(col,al);x.lineWidth=w;x.beginPath();x.moveTo(tip[0]+dir[0]*a0,tip[1]+dir[1]*a0);x.lineTo(tip[0]+dir[0]*a1,tip[1]+dir[1]*a1);x.stroke();}
+   x.fillStyle='#fffbe8';x.fillRect(tip[0]+dir[0]*a1-1,tip[1]+dir[1]*a1-1,2.5,2.5);}}
+ x.globalCompositeOperation='source-over';return c.toDataURL();}
 function skIllus(s){const W=64,H=48,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),px=(X,Y,w,h,col)=>{x.fillStyle=col;x.fillRect(X|0,Y|0,Math.max(1,w|0),Math.max(1,h|0));};
  const rgb=(c,a=1)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';let sd=7;const rnd2=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1430');g.addColorStop(1,'#1b2a55');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<14;i++)px(rnd2()*W,rnd2()*H,1,1,'rgba(255,255,255,.35)');
@@ -6222,24 +6353,7 @@ function skIllus(s){const W=64,H=48,c=document.createElement('canvas');c.width=W
   x.globalCompositeOperation='lighter';const cone=(L,r,col,a)=>{for(let i=0;i<L;i++){const t=i/L,h=r*(1-t*t);px(20+i,24-h,1,h*2,rgb(col,a*(1-t*.7)));}};
   cone(42,8,P[0],.55);cone(34,6,P[0],.7);cone(26,4.2,P[1],.9);cone(14,2.4,[255,255,240],1);for(const d of[10,17,24,31])px(20+d,22,2,4,rgb(P[1],.9)); // 外炎・内炎・白い芯・ショックダイヤモンド
   x.globalCompositeOperation='source-over';}
- else if(s.k==='gun'){const C={blue:[[60,130,255],[170,220,255]],red:[[255,40,30],[255,150,120]],pink:[[255,70,170],[255,190,230]],rail:[[255,190,20],[255,240,160]]}[s.gc]||[[255,120,30],[255,200,90]],ang=-.5,ca=Math.cos(ang),sa=Math.sin(ang);
-  const P_=(u,v)=>[6+u*ca-v*sa,40+u*sa+v*ca]; // 機体の軸に沿った座標（u＝前、v＝横）
-  const poly=(pts,col)=>{x.fillStyle=col;x.beginPath();pts.forEach((p,k)=>{const q=P_(p[0],p[1]);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);});x.closePath();x.fill();};
-  if(s.gc==='rail'){const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#1a0830');bg.addColorStop(1,'#08142e');x.fillStyle=bg;x.fillRect(0,0,W,H);
-   for(let i=0;i<16;i++)px(rnd2()*W,rnd2()*H,1,1,i%3?'rgba(255,240,170,.6)':'rgba(140,200,255,.7)');}
-  poly([[-2,-5],[16,-4],[24,-1.5],[27,0],[24,1.5],[16,4],[-2,5]],'#4a505e');poly([[2,-5],[14,-4],[14,-2],[2,-2]],'#6a7284');poly([[8,-1],[15,-1.6],[17,0],[15,1.6],[8,1]],'#1a2a44'); // 機首（側面）
-  const tip=P_(27,0),dir=[ca,sa];
-  x.globalCompositeOperation='lighter';
-  if(s.gc==='rail'){ // レールガン：機首の電磁レールが光り、極太の黄金の弾道と稲妻・衝撃波の輪
-   for(const v of[-2.2,2.2]){const a=P_(18,v),b=P_(29,v);x.strokeStyle='rgba(120,200,255,.95)';x.lineWidth=1.4;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}
-   const L=60;for(let i=0;i<L;i++){const X=tip[0]+dir[0]*i,Y=tip[1]+dir[1]*i,w=4.5-i*.03;px(X-w/2,Y-w/2,w,w,rgb(C[0],.35));px(X-1.4,Y-1.4,2.8,2.8,rgb(C[1],.9));px(X-.6,Y-.6,1.2,1.2,'#fff');}
-   for(let k=0;k<3;k++){let X=tip[0],Y=tip[1];x.beginPath();x.moveTo(X,Y);for(let j=0;j<10;j++){X+=dir[0]*6+R(-1,1);Y+=dir[1]*6+R(-3.5,3.5);x.lineTo(X,Y);}x.strokeStyle=k?'rgba(150,210,255,.8)':'rgba(220,240,255,1)';x.lineWidth=k?1:1.2;x.stroke();}
-   for(const r of[5,9]){x.strokeStyle='rgba(255,230,140,'+(r===5?.9:.5)+')';x.lineWidth=1;x.beginPath();x.ellipse(tip[0]+dir[0]*4,tip[1]+dir[1]*4,r*.45,r,ang,0,7);x.stroke();}
-   const rg=x.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],8);rg.addColorStop(0,'#fff');rg.addColorStop(.4,'rgba(255,220,90,.9)');rg.addColorStop(1,'rgba(255,160,0,0)');x.fillStyle=rg;x.fillRect(tip[0]-8,tip[1]-8,16,16);
-   x.globalCompositeOperation='source-over';x.strokeStyle='#ffd23f';x.lineWidth=2;x.strokeRect(1,1,W-2,H-2);x.strokeStyle='rgba(255,210,63,.4)';x.strokeRect(3,3,W-6,H-6);}
-  else{const rg=x.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],5);rg.addColorStop(0,'#fff');rg.addColorStop(.5,rgb(C[1],.9));rg.addColorStop(1,rgb(C[0],0));x.fillStyle=rg;x.fillRect(tip[0]-5,tip[1]-5,10,10); // マズルフラッシュ
-   for(const[a0,a1]of[[3,10],[14,21],[25,32],[36,43]])for(let i=a0;i<a1;i++){const X=tip[0]+dir[0]*i,Y=tip[1]+dir[1]*i;px(X-1,Y-1,2.5,2.5,rgb(C[0],.55));px(X,Y,1,1,rgb(i>a1-3?[255,255,230]:C[1],1));}}
-  x.globalCompositeOperation='source-over';}
+ else if(s.k==='gun')return skGunIllus(s);
  else if(s.k==='boom'){const cx=32,cy=24;x.globalCompositeOperation='lighter';
   if(s.bm==='pixel'){for(let i=0;i<34;i++){const a=rnd2()*6.28,d=4+rnd2()*18;px(cx+Math.cos(a)*d-1,cy+Math.sin(a)*d-1,3,3,i%3?'#3dff6a':'#b7ffb0');}px(cx-3,cy-3,6,6,'#eaffea');}
   else if(s.bm==='coin'){for(let i=0;i<16;i++){const X=6+rnd2()*52,Y=4+rnd2()*38;x.fillStyle='#c98a10';x.beginPath();x.ellipse(X,Y,3,3,0,0,7);x.fill();x.fillStyle='#ffe27a';x.beginPath();x.ellipse(X-.5,Y-.5,2,2,0,0,7);x.fill();}for(let i=0;i<6;i++)px(rnd2()*W,rnd2()*H,1,1,'#fff');}

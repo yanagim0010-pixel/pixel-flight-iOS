@@ -8,14 +8,25 @@ cd "$ROOT/ios/App"
 perl -pi -e "s/platform :ios, '[0-9.]+'/platform :ios, '15.0'/" Podfile
 perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' App.xcodeproj/project.pbxproj
 
-# 2) Game Center の権限（entitlements）
-cat > App/App.entitlements <<'PLIST'
+# 2) Game Center と iCloud（CloudKit：動画掲示板）の権限（entitlements）
+#    コンテナ ID は環境変数 CLOUDKIT_CONTAINER で変更可（既定: iCloud.<バンドルID>）。手順は CLOUDKIT_SETUP.md
+BUNDLE_ID="$(node -p "require('$ROOT/capacitor.config.json').appId")"
+CK_CONTAINER="${CLOUDKIT_CONTAINER:-iCloud.$BUNDLE_ID}"
+cat > App/App.entitlements <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<key>com.apple.developer.game-center</key>
 	<true/>
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>$CK_CONTAINER</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>
 </dict>
 </plist>
 PLIST
@@ -31,7 +42,8 @@ plutil -replace UIRequiresFullScreen -bool YES App/Info.plist
 plutil -replace ITSAppUsesNonExemptEncryption -bool NO App/Info.plist
 plutil -replace CFBundleDevelopmentRegion -string "ja" App/Info.plist
 # 撮影モードの画像を「写真」に保存するための説明文（無いと保存時にアプリが落ちる）
-plutil -replace NSPhotoLibraryAddUsageDescription -string "撮影モードで撮った画像を写真に保存します。Saves screenshots from Photo Mode to your Photos." App/Info.plist
+plutil -replace NSPhotoLibraryAddUsageDescription -string "撮影モードで撮った画像や動画を写真に保存します。Saves screenshots and videos from Photo Mode to your Photos." App/Info.plist
+plutil -replace PixskyCloudContainer -string "$CK_CONTAINER" App/Info.plist
 plutil -replace CFBundleLocalizations -json '["ja","en"]' App/Info.plist
 plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
 # iPad 対応（iPhone と iPad の両方で動くユニバーサルアプリ）。iPad は上下逆さの縦向きも許可

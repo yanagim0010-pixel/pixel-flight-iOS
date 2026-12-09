@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIXEL SKY ロゴ案</title>
+<style>
+body{margin:0;background:#0a0d18;color:#cfe;font:13px/1.5 system-ui,sans-serif}
+h1{font-size:16px;margin:14px 16px 4px}
+p.n{margin:0 16px 10px;color:#89a}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:12px;padding:0 12px 16px}
+.c{background:#111829;border:1px solid #223;border-radius:10px;overflow:hidden}
+.c canvas{display:block;width:100%;image-rendering:pixelated}
+.c div{padding:8px 12px}.c b{color:#ffd23f}
+</style></head><body>
+<h1>PIXEL SKY ロゴ 5案</h1>
+<p class="n">各案とも控えめな煌めきアニメ付き（数秒に1回だけ光る）。すべてコード描画なのでフォント不要・アプリにそのまま組み込めます。</p>
+<div class="g" id="g"></div>
+<script>
+const F={P:['11110','10001','10001','11110','10000','10000','10000'],I:['11111','00100','00100','00100','00100','00100','11111'],X:['10001','10001','01010','00100','01010','10001','10001'],E:['11111','10000','10000','11110','10000','10000','11111'],L:['10000','10000','10000','10000','10000','10000','11111'],S:['01111','10000','10000','01110','00001','00001','11110'],K:['10001','10010','10100','11000','10100','10010','10001'],Y:['10001','10001','01010','00100','00100','00100','00100'],' ':['000','000','000','000','000','000','000']};
+// 文字列→セル座標
+function cells(str,gap=1){const out=[];let ox=0;for(const ch of str){const g=F[ch];for(let y=0;y<7;y++)for(let x=0;x<g[y].length;x++)if(g[y][x]==='1')out.push([ox+x,y]);ox+=g[0].length+gap;}return{c:out,w:ox-gap};}
+const W=480,H=220;
+function mk(title,desc,draw){const d=document.createElement('div');d.className='c';const cv=document.createElement('canvas');cv.width=W;cv.height=H;d.appendChild(cv);const t=document.createElement('div');t.innerHTML='<b>'+title+'</b><br>'+desc;d.appendChild(t);document.getElementById('g').appendChild(d);return{x:cv.getContext('2d'),draw};}
+// 煌めき：周期P秒のうち先頭dur秒だけ0→1
+const sh=(t,P,dur,off=0)=>{const u=((t+off)%P)/dur;return u<1?u:-1;};
+function star4(x,X,Y,r,a,col='255,255,255'){x.fillStyle='rgba('+col+','+a+')';x.fillRect(X-r,Y,r*2+1,1);x.fillRect(X,Y-r,1,r*2+1);x.fillRect(X-1,Y-1,3,3);}
+
+const L=[];
+// ===== A: アーケード =====
+L.push(mk('A. ARCADE（王道ドット）','レトロゲームの看板ロゴ。黄→橙→赤のグラデ＋紺の立体押し出し。光の帯が斜めに走る。',(x,t)=>{
+ x.fillStyle='#070b1c';x.fillRect(0,0,W,H);let sd=3;const r=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,'+(.2+r()*.5)+')';x.fillRect(r()*W|0,r()*H|0,2,2);}
+ const lines=[['PIXEL',9,30],['SKY',13,110]];
+ for(const[s,cz,Y]of lines){const{c,w}=cells(s);const X0=(W-w*cz)/2|0;
+  for(let k=6;k>0;k--){x.fillStyle=k>4?'#000':'#1a3c9c';for(const[cx,cy]of c)x.fillRect(X0+cx*cz+k*1.2,Y+cy*cz+k*1.2,cz,cz);} // 押し出し
+  for(const[cx,cy]of c){const X=X0+cx*cz,YY=Y+cy*cz;const g=['#fff27a','#ffe14a','#ffc531','#ffa424','#ff7a1e','#f2501c','#d8321c'][cy];x.fillStyle=g;x.fillRect(X,YY,cz,cz);x.fillStyle='rgba(255,255,255,.45)';x.fillRect(X,YY,cz,2);x.fillRect(X,YY,2,cz);x.fillStyle='rgba(0,0,0,.22)';x.fillRect(X,YY+cz-2,cz,2);x.fillRect(X+cz-2,YY,2,cz);}
+  const u=sh(t,4,.9,Y>50?.12:0);if(u>=0){x.save();x.beginPath();for(const[cx,cy]of c)x.rect(X0+cx*cz,Y+cy*cz,cz,cz);x.clip();const bx=-60+u*(W+120);x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.moveTo(bx,0);x.lineTo(bx+18,0);x.lineTo(bx-30,H);x.lineTo(bx-48,H);x.fill();x.restore();}}
+ const u=sh(t,4,.9,-.7);if(u>=0)star4(x,402,112,Math.round(6*Math.sin(u*Math.PI)),Math.sin(u*Math.PI));
+}));
+// ===== B: 空グラデ＋飛行機 =====
+L.push(mk('B. SKYLINE（空とジェット）','文字の中が空のグラデ、雲が裾にかかり、ドット機が飛行機雲で下線を引く。きらめきが文字上で瞬く。',(x,t)=>{
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0d2a6b');bg.addColorStop(1,'#3a7fd6');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const{c,w}=cells('PIXEL SKY');const cz=8,X0=(W-w*cz)/2|0,Y0=58;
+ for(const[cx,cy]of c){x.fillStyle='#061538';x.fillRect(X0+cx*cz-2,Y0+cy*cz-2,cz+4,cz+4);}
+ for(const[cx,cy]of c){x.fillStyle='#061538';x.fillRect(X0+cx*cz+3,Y0+cy*cz+4,cz,cz);}
+ const sg=x.createLinearGradient(0,Y0,0,Y0+7*cz);sg.addColorStop(0,'#ffffff');sg.addColorStop(.35,'#bfe9ff');sg.addColorStop(.7,'#5fb4ff');sg.addColorStop(1,'#2a6fe0');x.fillStyle=sg;for(const[cx,cy]of c)x.fillRect(X0+cx*cz,Y0+cy*cz,cz,cz);
+ x.fillStyle='rgba(255,255,255,.35)';for(const[cx,cy]of c)x.fillRect(X0+cx*cz,Y0+cy*cz,cz,1);
+ // 雲（ドット）
+ const cloud=(X,Y,s)=>{x.fillStyle='#fff';for(const[a,b,w2,h2]of[[0,2,8,2],[1,1,6,1],[2,0,3,1],[5,0.5,2,1]])x.fillRect(X+a*s,Y+b*s,w2*s,h2*s);x.fillStyle='#cfe3ff';x.fillRect(X,Y+3*s,8*s,s);};
+ cloud(X0-26,Y0+44,4);cloud(X0+w*cz-10,Y0+40,4);cloud(60,24,2);cloud(380,18,2);
+ // 飛行機雲＋ドット機
+ const ly=Y0+7*cz+22;x.fillStyle='rgba(255,255,255,.85)';x.fillRect(X0,ly,w*cz-30,3);x.fillStyle='rgba(255,255,255,.4)';x.fillRect(X0-20,ly+1,20,1);
+ const jx=X0+w*cz-26,jy=ly-4;const J=['....##.....','#...###....','##########.','###########','##########.','.....##....'];x.fillStyle='#fff';J.forEach((r2,j)=>{for(let i=0;i<r2.length;i++)if(r2[i]==='#')x.fillRect(jx+i*2,jy+j*2,2,2);});x.fillStyle='#ff5a3c';x.fillRect(jx-4,jy+5,4,2);x.fillStyle='#2a6fe0';x.fillRect(jx+14,jy+4,4,2);
+ for(let i=0;i<3;i++){const u=sh(t,3.2,.6,i*1.07);if(u>=0){const p=c[(i*37+Math.floor(t/3.2)*11)%c.length];star4(x,X0+p[0]*cz+cz/2|0,Y0+p[1]*cz+cz/2|0,Math.round(7*Math.sin(u*Math.PI)),Math.sin(u*Math.PI));}}
+}));
+// ===== C: エンブレム =====
+L.push(mk('C. SQUADRON（部隊章エンブレム）','航空隊のワッペン風。翼＋自機シルエット＋リボン。リングを光が一周する。アプリアイコンにも転用可。',(x,t)=>{
+ x.fillStyle='#0b1020';x.fillRect(0,0,W,H);const cx=W/2,cy=96;
+ // 翼（ドット羽）
+ for(const sgn of[-1,1])for(let r2=0;r2<5;r2++){const len=70-r2*12;for(let i=0;i<len;i+=4){const X=cx+sgn*(58+i),Y=cy-30+r2*11+i*.28;x.fillStyle=r2%2?'#c9d6ea':'#eef4ff';x.fillRect(X|0,Y|0,4,8);x.fillStyle='#7f8fae';x.fillRect(X|0,(Y+8)|0,4,2);}}
+ // 円章
+ x.fillStyle='#ffd23f';x.beginPath();x.arc(cx,cy,62,0,7);x.fill();x.fillStyle='#8a5a00';x.beginPath();x.arc(cx,cy,57,0,7);x.fill();x.fillStyle='#ffe58a';x.beginPath();x.arc(cx,cy,55,0,7);x.fill();
+ const dg=x.createLinearGradient(0,cy-50,0,cy+50);dg.addColorStop(0,'#1f5fd6');dg.addColorStop(1,'#0a1d55');x.fillStyle=dg;x.beginPath();x.arc(cx,cy,50,0,7);x.fill();
+ for(let i=0;i<5;i++){const a=-Math.PI/2+(i-2)*.42;star4(x,cx+Math.cos(a)*40|0,cy+Math.sin(a)*40|0,2,1,'255,226,120');}
+ // 中央の自機（上面図ドット）
+ const J=['.....##.....','.....##.....','....####....','....####....','...######...','.##########.','############','#####..#####','....####....','...######...','...##..##...'];const s=4,jx=cx-24,jy=cy-18;J.forEach((r2,j)=>{for(let i=0;i<12;i++)if(r2[i]==='#'){x.fillStyle=j<2?'#ff5a3c':'#f4f7ff';x.fillRect(jx+i*s,jy+j*s,s,s);}});x.fillStyle='#5fd0ff';x.fillRect(jx+5*s,jy+3*s,2*s,s*1.5);
+ // リボン
+ const rb=(X,Y,w2,h2,col)=>{x.fillStyle=col;x.fillRect(X,Y,w2,h2);};rb(cx-150,cy+48,24,26,'#9c1f1f');rb(cx+126,cy+48,24,26,'#9c1f1f');x.fillStyle='#0b1020';x.beginPath();x.moveTo(cx-150,cy+48);x.lineTo(cx-140,cy+61);x.lineTo(cx-150,cy+74);x.fill();x.beginPath();x.moveTo(cx+150,cy+48);x.lineTo(cx+140,cy+61);x.lineTo(cx+150,cy+74);x.fill();
+ rb(cx-130,cy+42,260,30,'#d8321c');rb(cx-130,cy+42,260,3,'#ff7a5a');rb(cx-130,cy+69,260,3,'#7a1010');
+ const{c,w}=cells('PIXEL SKY');const cz=3,X0=(cx-w*cz/2)|0,Y0=cy+47;for(const[a,b]of c){x.fillStyle='#5a0a0a';x.fillRect(X0+a*cz+1,Y0+b*cz+1,cz,cz);}x.fillStyle='#fff';for(const[a,b]of c)x.fillRect(X0+a*cz,Y0+b*cz,cz,cz);
+ x.font='bold 10px monospace';x.textAlign='center';x.fillStyle='#8fa3c8';x.fillText('★ 8-BIT AIR COMBAT ★',cx,cy+100);
+ const u=sh(t,4.5,1.2);if(u>=0){const a=-Math.PI/2+u*Math.PI*2;x.save();x.globalCompositeOperation='lighter';for(let k=0;k<10;k++){const b=a-k*.06;x.fillStyle='rgba(255,255,220,'+(1-k/10)*.9+')';x.fillRect(cx+Math.cos(b)*59-2|0,cy+Math.sin(b)*59-2|0,4,4);}x.restore();star4(x,cx+Math.cos(a)*59|0,cy+Math.sin(a)*59|0,5,1);}
+}));
+// ===== D: ミニマル =====
+const SF={P:[[[0,1.4],[0,0],[.55,0],[.75,.12],[.75,.58],[.55,.7],[0,.7]]],I:[[[.35,0],[.35,1.4]]],X:[[[0,0],[.75,1.4]],[[.75,0],[0,1.4]]],E:[[[.7,0],[0,0],[0,1.4],[.7,1.4]],[[0,.7],[.55,.7]]],L:[[[0,0],[0,1.4],[.7,1.4]]],S:[[[.72,.12],[.55,0],[.18,0],[0,.16],[0,.52],[.18,.68],[.57,.72],[.75,.88],[.75,1.24],[.57,1.4],[.18,1.4],[0,1.28]]],K:[[[0,0],[0,1.4]],[[.72,0],[0,.8]],[[.25,.56],[.75,1.4]]],Y:[[[0,0],[.375,.7],[.75,0]],[[.375,.7],[.375,1.4]]]};
+L.push(mk('D. AERO（ミニマル・おしゃれ）','細い直線系のワイド字＋ピクセル1粒のアクセント。シアン/マゼンタの微小な色ズレで「画面感」。光沢が一往復。',(x,t)=>{
+ const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c0f1a');bg.addColorStop(1,'#151a2e');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const sz=42,tr=26,str='PIXEL SKY';let spX=W/2;let tot=0;for(const ch of str)tot+=ch===' '?sz*.5:(ch==='I'?sz*.2:sz*.75)+tr;tot-=tr;
+ const path=(ox,oy)=>{x.beginPath();let X=(W-tot)/2;for(const ch of str){if(ch===' '){spX=X-tr/2+sz*.25;X+=sz*.5;continue;}const off=ch==='I'?-sz*.35*.0-sz*.15:0;for(const pl of SF[ch]){pl.forEach(([a,b],i)=>{const px=X+off+a*sz+ox,py=72+b*sz*.72/1.0+oy;i?x.lineTo(px,py):x.moveTo(px,py);});}X+=(ch==='I'?sz*.2:sz*.75)+tr;}};
+ x.lineWidth=3;x.lineCap='square';x.lineJoin='miter';
+ x.globalCompositeOperation='lighter';x.strokeStyle='rgba(0,220,255,.55)';path(-1.5,0);x.stroke();x.strokeStyle='rgba(255,40,160,.55)';path(1.5,0);x.stroke();x.globalCompositeOperation='source-over';
+ x.strokeStyle='#f2f5ff';path(0,0);x.stroke();
+ const u=sh(t,5,1.4);if(u>=0){x.save();path(0,0);x.lineWidth=3;const gx=-80+u*(W+160);const gg=x.createLinearGradient(gx-40,0,gx+40,0);gg.addColorStop(0,'rgba(120,220,255,0)');gg.addColorStop(.5,'rgba(255,255,255,1)');gg.addColorStop(1,'rgba(120,220,255,0)');x.strokeStyle=gg;x.shadowColor='#7fe0ff';x.shadowBlur=8;x.stroke();x.restore();}
+ // ピクセルアクセント（スペース位置）と下線
+ const midX=spX|0;x.fillStyle='#38e1ff';x.fillRect(midX-2,98,8,8);x.fillStyle='rgba(56,225,255,.35)';x.fillRect(midX+8,100,4,4);x.fillRect(midX+14,101,2,2);
+ x.fillStyle='rgba(242,245,255,.25)';x.fillRect((W-tot)/2,140,tot,1);x.font='11px monospace';x.textAlign='center';x.fillStyle='#7f8bb0';x.fillText('8 - B I T   A I R   C O M B A T',W/2,162);
+ const u2=sh(t,5,1.4,-.8);if(u2>=0)star4(x,midX+2,102,Math.round(8*Math.sin(u2*Math.PI)),Math.sin(u2*Math.PI),'180,240,255');
+}));
+// ===== E: シンセウェーブ =====
+L.push(mk('E. SUNSET CHROME（80sクローム）','夕日とグリッドの上にクローム質感のPIXEL、ネオン管のSKY。角に星のグリント。派手め。',(x,t)=>{
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#12052b');bg.addColorStop(.62,'#4a1059');bg.addColorStop(.62,'#12052b');bg.addColorStop(1,'#1d0a3d');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const hz=136,sx=W/2,sg=x.createLinearGradient(0,40,0,hz);sg.addColorStop(0,'#ffe45c');sg.addColorStop(1,'#ff3d8b');x.fillStyle=sg;x.beginPath();x.arc(sx,hz,78,Math.PI,0);x.fill();
+ x.fillStyle='#4a1059';for(let i=0;i<5;i++){const y=hz-8-i*11;x.fillRect(sx-80,y,160,2+i*.0+(4-i)*.6);}
+ x.strokeStyle='rgba(255,60,200,.7)';x.lineWidth=1;for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(sx+i*14,hz);x.lineTo(sx+i*70,H);x.stroke();}for(let j=1;j<7;j++){const y=hz+Math.pow(j/6,1.8)*(H-hz);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}
+ // クロームPIXEL（斜体ドット）
+ const{c,w}=cells('PIXEL');const cz=9,X0=(W-w*cz)/2+10|0,Y0=34,sk=.25;
+ const cg=x.createLinearGradient(0,Y0,0,Y0+7*cz);cg.addColorStop(0,'#2a7fff');cg.addColorStop(.42,'#e9f6ff');cg.addColorStop(.5,'#ffffff');cg.addColorStop(.52,'#5a2a12');cg.addColorStop(.75,'#c88a4a');cg.addColorStop(1,'#ffe0b0');
+ for(const[a,b]of c){x.fillStyle='#000';x.fillRect(X0+a*cz-(b*cz)*sk-2+3,Y0+b*cz-2+3,cz+4,cz+4);}
+ for(const[a,b]of c){x.fillStyle='#fff';x.fillRect(X0+a*cz-(b*cz)*sk-2,Y0+b*cz-2,cz+4,cz+4);}
+ x.fillStyle=cg;for(const[a,b]of c)x.fillRect(X0+a*cz-(b*cz)*sk,Y0+b*cz,cz,cz);
+ // ネオンSKY
+ const sz=30;let X=W/2+30;x.save();x.translate(0,0);x.lineWidth=3;x.lineCap='round';x.lineJoin='round';const neon=(blur,col,lw)=>{x.shadowColor='#ff2fd0';x.shadowBlur=blur;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();let xx=X;for(const ch of 'SKY'){for(const pl of SF[ch])pl.forEach(([a,b],i)=>{const px=xx+a*sz-(b*sz)*.2,py=104+b*sz*.72;i?x.lineTo(px,py):x.moveTo(px,py);});xx+=sz*.75+12;}x.stroke();};
+ const fl=Math.sin(t*1.7)>.97?.6:1;neon(14,'rgba(255,60,210,'+fl+')',5);neon(0,'#ffd6f6',2);x.restore();
+ const u=sh(t,3.6,.7);if(u>=0)star4(x,X0+4*cz+2|0,Y0-1,Math.round(9*Math.sin(u*Math.PI)),Math.sin(u*Math.PI));
+ const u2=sh(t,3.6,.7,-1.8);if(u2>=0)star4(x,X0+w*cz-14|0,Y0+3*cz,Math.round(6*Math.sin(u2*Math.PI)),Math.sin(u2*Math.PI));
+}));
+let T0=performance.now();const fixed=new URLSearchParams(location.search).get('t');
+function loop(){const t=fixed!=null?+fixed:(performance.now()-T0)/1000;for(const l of L){l.x.save();l.draw(l.x,t);l.x.restore();}if(fixed==null)requestAnimationFrame(loop);}loop();
+</script></body></html>

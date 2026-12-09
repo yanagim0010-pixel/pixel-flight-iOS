@@ -11,6 +11,7 @@ import Photos
 /// - Game Center（サインイン・スコア送信・実績・ランキング取得・ダッシュボード表示）
 /// - App 内課金（StoreKit 2：製品版=非消耗型 / クレジット=消耗型）
 /// - 撮影モードの画像・動画を写真アプリに保存、共有シートで SNS へ共有
+/// - みんなの動画掲示板（CloudKit：PixskyCloud.swift）
 @objc(PixskyNativePlugin)
 public class PixskyNativePlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterControllerDelegate {
     public let identifier = "PixskyNativePlugin"
@@ -30,7 +31,14 @@ public class PixskyNativePlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterContro
         CAPPluginMethod(name: "iapRestore", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveImage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveVideo", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "shareFile", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "shareFile", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "cloudStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clipUpload", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clipList", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clipVideo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clipLike", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clipReport", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clipDelete", returnType: CAPPluginReturnPromise)
     ]
 
     private let kvKey = "pixsky_kv"
