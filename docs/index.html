@@ -959,6 +959,33 @@ body.navOn #mpk.pg #lnb{bottom:calc(76px + env(safe-area-inset-bottom))!importan
 #msk.pg.mb.mbIn .pkc{animation:mbPin .55s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes mbPin{0%{opacity:0;transform:translateY(-14px) rotate(calc(var(--r) * 3)) scale(1.04)}100%{opacity:1;transform:rotate(var(--r))}}
 @media (orientation:landscape) and (max-height:560px){#msk.pg.mb .pkl{display:flex!important;gap:16px!important;padding:20px 14px 12px}#msk.pg.mb .pkc{flex:0 0 calc((100% - 60px) / 4.2)}#msk.pg.mb .mbPh{height:60px}}
+
+/* ===== 出撃のステージ選択：フライトルート＋レーダーの作戦パネル（案5） ===== */
+#mpk.srt .pkb>.sec,#mpk.srt #mpkT,#mpk.srt #mpkL,#mpk.srt .modes,#mpk.srt #frb{display:none!important}
+#srt{display:flex;flex-direction:column;gap:8px}
+#srtR{position:relative;height:max(250px,calc(100vh - 420px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));background:radial-gradient(ellipse at 50% 120%,#0b3a2a,#06201a 60%,#03120e);box-shadow:inset 0 0 0 1px #3fbf86;overflow:hidden}
+#srtR::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(63,191,134,.12) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(63,191,134,.12) 1px,transparent 1px) 0 0/26px 26px;pointer-events:none}
+#srtR svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.srn{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;color:#9fffc8;text-align:left}
+.srn.r{flex-direction:row-reverse;text-align:right}
+.srn .hx{display:block;flex:none;position:relative;width:min(52px,7.2vh);height:min(52px,7.2vh)}
+.srn .hx::before{content:'';position:absolute;inset:0;background:#3fbf86;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.srn .hx i{position:absolute;inset:3px;background-size:cover;background-position:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.srn.on .hx::before{background:#ffd23f}.srn.on .hx::after{content:'';position:absolute;inset:-8px;border:2px solid #ffd23f;border-radius:50%;animation:srPul 1.4s ease-out infinite}
+@keyframes srPul{to{transform:scale(1.5);opacity:0}}
+.srn .t{font:900 12px "Courier New",monospace;text-shadow:1px 1px 0 #000;white-space:nowrap}.srn.on .t{color:#ffd23f}.srn .t small{display:block;font-size:9px;color:#7fbf9a}.srn .t em{display:block;font-style:normal;font-size:10px;color:#ffd23f;letter-spacing:1px}
+.srn.lk .hx{filter:grayscale(1) brightness(.5)}.srn.lk .t{color:#6a8a7a}
+.srn:active .hx{transform:scale(.94)}
+#srtP{border:1px solid #3fbf86;background:rgba(3,18,14,.95);font-family:"Courier New",monospace;color:#9fffc8;padding:8px;display:grid;grid-template-columns:84px 1fr;gap:6px 10px;box-shadow:3px 3px 0 #000}
+.srMini{width:84px;height:84px;border-radius:50%;position:relative;background:radial-gradient(circle,#0b3a2a,#03120e);box-shadow:0 0 0 2px #3fbf86;overflow:hidden}
+.srMini::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,rgba(63,191,134,.35) 14px 15px)}
+.srMini i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 300deg,rgba(80,255,160,0) 0deg,rgba(80,255,160,.5) 50deg,rgba(80,255,160,0) 52deg);animation:gRot 3s linear infinite}
+.srMini b{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;background:#ffd23f;border-radius:50%;box-shadow:0 0 8px #ffd23f}
+#srtP table{width:100%;font-size:11px;border-collapse:collapse;align-self:center}#srtP td{padding:1px 0}#srtP td:last-child{text-align:right;color:#ffd23f}
+#srtP .ctl{grid-column:1/-1;display:flex;flex-direction:column;gap:5px}
+.srTg{display:flex;gap:6px}.srTg button{flex:1;min-height:34px;font:800 12px sans-serif;border:2px solid #2a6a4a;background:#06201a;color:#7fbf9a;cursor:pointer;padding:0}
+.srTg button.on{background:#3fbf86;color:#02140c;border-color:#000}.srTg button:disabled{opacity:.35}.srTg button.lk{opacity:.5}
+@media (orientation:landscape) and (max-height:560px){#srt{display:grid;grid-template-columns:1.3fr 1fr;gap:8px 10px;align-items:start}#srtR{grid-row:1/3;height:calc(100vh - 140px - env(safe-area-inset-bottom))}#mpk.srt.pg #srt #lnb{position:static!important;transform:none!important;width:100%!important;min-height:48px!important;margin:0!important;animation:none;font-size:20px}#srtP{grid-template-columns:64px 1fr}.srMini{width:64px;height:64px}}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -1001,7 +1028,7 @@ body.navOn #mpk.pg #lnb{bottom:calc(76px + env(safe-area-inset-bottom))!importan
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v22.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v22.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6218,6 +6245,26 @@ setTimeout(()=>{const pk=$('msk');pk.classList.add('mb');const R_=[-1.1,.8,.6,-.
   const d=c.querySelector('.dif'),st=c.querySelector('.mbSt');if(st)st.textContent=lk?JX('極秘','SECRET'):d&&/超/.test(d.textContent)?JX('最重要','TOP'):JX('重要','PRIORITY');});};
  new MutationObserver(()=>{if(pk.classList.contains('show')&&!pk._was){pk._was=1;refresh();pk.classList.remove('mbIn');void pk.offsetWidth;pk.classList.add('mbIn');try{SFX.uiTap&&SFX.uiTap();}catch(e){}
    cards().forEach((c,i)=>setTimeout(()=>{if(pk.classList.contains('show'))tone(300+i*40,.03,'square',.025);},80+i*150));}else if(!pk.classList.contains('show'))pk._was=0;}).observe(pk,{attributes:true,attributeFilter:['class']});},0);
+
+
+// ===== ステージ選択（フライトルート＋レーダーの作戦パネル） =====
+setTimeout(()=>{const pk=$('mpk');pk.classList.add('srt');const w=document.createElement('div');w.id='srt';w.innerHTML='<div id="srtR"></div><div id="srtP"></div>';pk.querySelector('.pkb').insertBefore(w,$('lnb'));if(matchMedia('(orientation:landscape) and (max-height:560px)').matches)w.appendChild($('lnb'));addEventListener('resize',()=>{const L=matchMedia('(orientation:landscape) and (max-height:560px)').matches;if(L&&$('lnb').parentElement!==w)w.appendChild($('lnb'));else if(!L&&$('lnb').parentElement===w)pk.querySelector('.pkb').insertBefore($('lnb'),w.nextSibling);});
+ const THR=[2,2,3,4,4,5],W10=()=>+(STORE.get('pixsky_w10')||0);
+ window.srtRender=()=>{if(!pk.classList.contains('show'))return;const g=mgOf(G.map),gi=MGRP.indexOf(g),nt=G.map===g.night,n=MGRP.length,R_=$('srtR');
+  const pos=MGRP.map((m,i)=>[i%2?72:28,88-i*(77/(n-1))]);
+  let d='M'+pos[0].join(' ');for(let i=1;i<n;i++){const a=pos[i-1],b=pos[i],my=(a[1]+b[1])/2;d+=' C'+a[0]+' '+my+' '+b[0]+' '+my+' '+b[0]+' '+b[1];}let h='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+d+'" stroke="#7fffb0" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".7" vector-effect="non-scaling-stroke"/></svg>';
+  MGRP.forEach((m,i)=>{const L=!mapOpen(i),hid=m.hid&&L,st=(W10()>>i)&1?'★★★':(typeof ZKP!=='undefined'&&ZKP.has&&ZKP.has(m.day))?'★':'';
+   h+='<button class="srn'+(i%2?' r':'')+(i===gi?' on':'')+(L?' lk':'')+'" data-i="'+i+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%"><span class="hx"><i style="background-image:'+(hid?'none;background:#0a1410':artUrl(m.art).replace(/"/g,"'"))+'"></i></span><span class="t">'+(L?'🔒 ':'')+(hid?'???':m.n)+'<small>'+(hid?'':'CR×'+MCRMUL[i])+'</small><em>'+st+'</em></span></button>';});
+  R_.innerHTML=h;R_.querySelectorAll('.srn').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,m=MGRP[i];if(!mapOpen(i)){mapLockInfo(i);return;}tone(700,.04,'square',.04);setMapSel(nt&&m.night?m.night:m.day);});
+  const mul=+(MCRMUL[gi]+(nt&&g.night?.15:0)).toFixed(2),thr=Math.min(5,THR[gi]+(nt?1:0)),cl=(W10()>>gi)&1;
+  $('srtP').innerHTML='<div class="srMini"><i></i><b></b></div><table><tr><td>STAGE</td><td>0'+(gi+1)+'</td></tr><tr><td>AREA</td><td>'+g.ic+' '+g.n+(g.night?(nt?JX('・夜','・NIGHT'):JX('・昼','・DAY')):'')+'</td></tr><tr><td>CREDIT</td><td>×'+mul+'</td></tr><tr><td>THREAT</td><td>'+'■'.repeat(thr)+'□'.repeat(5-thr)+'</td></tr><tr><td>BEST</td><td>'+(cl?'WAVE 10 CLEAR ★★★':JX('未クリア','—'))+'</td></tr></table>'
+   +'<div class="ctl"><div class="srTg"><button data-t="0" class="'+(nt?'':'on')+'">'+JX('☀ 昼','☀ DAY')+'</button><button data-t="1" class="'+(nt?'on':'')+'"'+(g.night?'':' disabled')+'>'+JX('🌙 夜','🌙 NIGHT')+'</button></div>'
+   +'<div class="srTg"><button data-m="normal" class="'+(G.selMode==='normal'?'on':'')+'">'+JX('ノーマル','NORMAL')+'</button><button data-m="sd" class="'+(G.selMode==='sd'?'on':'')+(isLocked('sdb')?' lk':'')+'">'+(isLocked('sdb')?'🔒 ':'')+JX('サドンデス','SUDDEN DEATH')+'</button><button data-m="free" class="'+(G.selMode==='free'?'on':'')+'">'+JX('フリー飛行','FREE')+'</button></div></div>';
+  $('srtP').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;setMapSel(t&&g.night?g.night:g.day);});
+  $('srtP').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='sd')$('sdb').click();else if(m==='free')$('frb').click();else selMode('normal');srtRender();});};
+ const _r=renderMapSel;renderMapSel=function(){_r.apply(this,arguments);try{srtRender();}catch(e){}};
+ const _s=selMode;selMode=function(){_s.apply(this,arguments);try{srtRender();}catch(e){}};
+ new MutationObserver(()=>{if(pk.classList.contains('show'))srtRender();}).observe(pk,{attributes:true,attributeFilter:['class']});},0);
 
 phInit();
 
