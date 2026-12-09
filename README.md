@@ -11,6 +11,7 @@ pixelsky-ios/
 ├─ native/                 自作プラグイン（振動・セーブ二重保存・Game Center・課金）
 ├─ scripts/ios-setup.sh    iOS プロジェクトの設定（Game Center権限・全画面・アイコン等）
 ├─ assets/                 アイコン・起動画面・実績画像（差し替え可）
+├─ store/                  App Store の掲載文（listing.md）と審査用スクリーンショット
 ├─ capacitor.config.json   アプリ名・バンドルID
 └─ codemagic.yaml          クラウドビルドの設定
 ```
@@ -28,7 +29,7 @@ pixelsky-ios/
 - [ ] Apple Developer Program 登録・App Store Connect の準備（手順1〜2）
 - [ ] Codemagic の設定とビルド（手順4）→ TestFlight で確認（手順5）
 - [ ] 審査提出（手順6）
-- [ ] 決めること：iPad に対応するか（手順6の「iPad について」）、Web 版の扱い
+- [x] iPad 対応する／Web 版は身内向けにそのまま残す（決定済み）
 
 ## 0. 最初に決めること：バンドルID
 アプリを区別する世界で一つの名前です。例：`jp.あなたの名前.pixelsky`（英小文字・数字・ドット）。
@@ -145,7 +146,7 @@ TestFlight で確認したビルドを選んで「審査へ提出」。
 | 暗号化 | 使用なし（ios-setup.sh で ITSAppUsesNonExemptEncryption = NO を設定済み） |
 
 - サポートページのお問い合わせ先は GitHub Issues です。リポジトリを非公開にすると見られなくなるので、その場合はメールアドレスなど別の窓口に書き換えてください。
-- **iPad について**：今の設定（Capacitor の既定）では iPhone と iPad の両方に対応したアプリになり、審査には **iPad 用（13インチ）のスクリーンショットも必要**です。iPhone 専用にする場合は ios-setup.sh に「対象デバイスを iPhone のみ（TARGETED_DEVICE_FAMILY = 1）」にする1行を足します。
+- **iPad について**：iPhone と iPad の両方に対応（ios-setup.sh で TARGETED_DEVICE_FAMILY = 1,2、iPad は4方向の回転を許可）。審査用スクリーンショットと掲載文の下書きは `store/`（listing.md と screenshots/）。
 - **機体名**：スキンの表示名は架空の名前（《WARPIG》《ALLEYCAT》《SPECTER》など）と、歴史上の機体（零式艦戦・九七式戦）なので、商標の心配は小さいです。見た目は実在機がモチーフです。
 
 ---

@@ -34,6 +34,9 @@ plutil -replace CFBundleDevelopmentRegion -string "ja" App/Info.plist
 plutil -replace NSPhotoLibraryAddUsageDescription -string "撮影モードで撮った画像を写真に保存します。Saves screenshots from Photo Mode to your Photos." App/Info.plist
 plutil -replace CFBundleLocalizations -json '["ja","en"]' App/Info.plist
 plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
+# iPad 対応（iPhone と iPad の両方で動くユニバーサルアプリ）。iPad は上下逆さの縦向きも許可
+plutil -replace "UISupportedInterfaceOrientations~ipad" -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationPortraitUpsideDown","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
+perl -pi -e 's/TARGETED_DEVICE_FAMILY = "?[0-9,]+"?;/TARGETED_DEVICE_FAMILY = "1,2";/g' App.xcodeproj/project.pbxproj
 
 # 4) アプリアイコン・起動画面
 cp "$ROOT/assets/icon-1024.png" App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
