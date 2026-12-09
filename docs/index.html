@@ -1353,7 +1353,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6555,7 +6555,7 @@ $('mmHome').onclick=()=>{if(!navHome())tone(300,.04,'square',.03);};
 $('mmDock').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='mmHome')return;navHome(true);},true);
 setInterval(()=>{const on=navIs();document.body.classList.toggle('navOn',on);},120);
 // ===== メインメニューの背景を時々横切る機体：所持スキンの自機、敵機の編隊、まれにバンシーやボス（遠く）。通過時に飛行音 =====
-const MMF={L:[],next:6,mc:{}};
+const MMF={L:[],next:6,mc:{},M:[]};
 function mmFlyMesh(sk){const k=sk?sk.id:'_cur';if(MMF.mc[k])return MMF.mc[k];if(!sk)return MMF.mc[k]=pjFine();SKOV=sk;try{MMF.mc[k]=dockJetM(UL.frame||0,UL.boost||0,true);}finally{SKOV=null;}return MMF.mc[k];}
 function mmFlyBasis(){const fw=norm(sub(ctr,eye)),fh=norm([fw[0],0,fw[2]]),rt=norm(cross(fh,[0,1,0])),pit=Math.asin(clamp(fw[1],-1,1));return{fh,rt,pit};}
 // 経路はカメラ基準（右・前・高さ）で持つ：メニューのカメラが回っていても必ず画面を横切る
@@ -6593,7 +6593,8 @@ function mmSwarm(A){const g=3+(Math.random()<.5?1:0),side=Math.random()<.5?-1:1;
  mmBanner(JX('⚠ 敵大編隊 接近！','⚠ ENEMY SWARM INBOUND!'));
  for(let k=0;k<g;k++)setTimeout(()=>{try{if(MM.on&&!ZK.on)mmFlySpawn({kind:'enemy',side,n:3+(Math.random()<.5?1:0),D:rnd(150,300),h:rnd(10,90)});}catch(e){}},400+k*rnd(650,950));}
 function mmBanner(t){const el=document.createElement('div');el.className='mmBn';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2600);if(on()){tone(880,.12,'square',.03);setTimeout(()=>tone(660,.16,'square',.03),160);}}
-function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);MMF.L=[];}MMF.ot=[];MMF.pe=null;return;}
+function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);MMF.L=[];}MMF.ot=[];MMF.M=[];MMF.pe=null;return;}
+ try{mmMslTick(dt);}catch(e){MMF.M=[];}
  MMF.next-=dt;if(MMF.next<=0){MMF.next=rnd(9,20);try{mmFlySpawn();}catch(e){}}
  const B=mmFlyBasis(),W2=v=>add(add(mul(B.rt,v[0]),mul(B.fh,v[2])),[0,v[1],0]);
  // 飛行機雲もカメラ基準で動かす（機体はカメラ基準で飛ぶので、世界に置いたままだとカメラの移動で雲が逆向きに伸びて見える）
@@ -6612,7 +6613,8 @@ function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);
   if(o.kind!=='boss'&&o.kind!=='ship'){const sp=o.kind==='ace'?6.5:5.2;trailEmit(o,[madd(o.p,o.r,sp),madd(o.p,o.r,-sp)],o.kind==='ace'?.9:.7);}}
  MMF.L=MMF.L.filter(o=>{if(o.t<o.life)return true;orphan(o);if(o.tr)(MMF.ot=MMF.ot||[]).push(...o.tr);return false;});}
 const MMHT=new Float32Array([1,1,1,.65]);
-function mmFlyDraw(){for(const o of MMF.L){const HT=o.hf>0?MMHT:null;
+function mmFlyDraw(){for(const m of MMF.M){const b=basisF(m.f);draw(MESH.pm,mdl(b.r,b.u,m.f,m.p,1.3));}
+ for(const o of MMF.L){const HT=o.hf>0?MMHT:null;
  if(o.kind==='skin'){draw(mmFlyMesh(o.sk),mdl(o.r,o.u,o.f,o.p,PJS));jetAB(o.p,o.r,o.u,o.f,1,PJS);}
  else if(o.kind==='enemy')draw(MESH['ef'+o.mv],mdl(o.r,o.u,o.f,o.p),HT);
  else if(o.kind==='ace'){if(!MESH.ace)MESH.ace=aceJetM();draw(MESH.ace,mdl(o.r,o.u,o.f,o.p,1.05),HT);jetAB(o.p,o.r,o.u,o.f,1,1);}
@@ -6641,7 +6643,14 @@ addEventListener('pointerdown',e=>{try{if(!MM.on||ZK.on||!mmIs()||!MMF.L.length)
   const rc=cv.getBoundingClientRect(),fy=1/Math.tan(fov/2),m=VP;let best=null,bd=1e9;
   for(const o of MMF.L){if(o.t>=o.life)continue;const q=o.p,x=m[0]*q[0]+m[4]*q[1]+m[8]*q[2]+m[12],y=m[1]*q[0]+m[5]*q[1]+m[9]*q[2]+m[13],w=m[3]*q[0]+m[7]*q[1]+m[11]*q[2]+m[15];if(w<=1)continue;
    const sx=rc.left+(x/w*.5+.5)*rc.width,sy=rc.top+(.5-y/w*.5)*rc.height,R=(o.kind==='ship'?95:o.kind==='boss'?55:o.kind==='ace'||o.kind==='gold'?11:9)*fy*(rc.height/2)/w,rr=Math.max(30,R+16),d=Math.hypot(e.clientX-sx,e.clientY-sy);if(d<rr&&d<bd){bd=d;best={o,sx,sy};}}
-  if(best)mmHit(best.o,best.sx,best.sy);}catch(err){}},{capture:true});
+  if(best)mmFire(best.o);}catch(err){}},{capture:true});
+// タップした機体へ、画面の手前からミサイルを撃ち込む（命中で撃墜）
+function mmFire(o){const fw=norm(sub(ctr,eye)),rt=norm(cross(fw,[0,1,0])),up=cross(rt,fw),sd=(MMF.sd=-(MMF.sd||1));const p=add(add(add(eye,mul(fw,14)),mul(up,-8)),mul(rt,sd*rnd(5,9)));
+ MMF.M.push({p,f:norm(add(fw,mul(up,.12))),o,spd:180,t:0});try{SFX.mlaunch(.45,20000,sd*.4);}catch(e){}}
+function mmMslTick(dt){if(!MMF.M.length)return;for(const m of MMF.M){m.t+=dt;m.spd=Math.min(650,m.spd+dt*1500);const w=sub(m.o.p,m.p),d=len(w),st=m.spd*dt;m.f=norm(rotTo(m.f,norm(w),(8+m.t*40)*dt));
+  if(d<st+(m.o.kind==='ship'?40:m.o.kind==='boss'?20:5)||m.t>2.5){m.done=1;if(m.o.t<m.o.life){const q=mmScr(m.o.p)||[innerWidth/2,innerHeight/2];mmHit(m.o,q[0],q[1]);}else mmExp(m.p,.6);continue;}
+  const n=Math.max(1,Math.ceil(st/6));for(let k=0;k<n;k++){const q=madd(m.p,m.f,st*k/n);part(q,mul(rdir(),1.5),rnd(.45,.8),rnd(.9,1.6),[.78,.78,.8],0,1.5,2.2,.8,0,.6);}part(m.p,mul(m.f,-30),.07,1.3,[1,.75,.35],1);
+  m.p=madd(m.p,m.f,st);}MMF.M=MMF.M.filter(m=>!m.done);}
 // 通過音：ノイズを帯域フィルターで掃き、最接近で一番大きく。左右は通過方向にパン
 function mmFlySnd(kind,D,side,tc){if(!AC||AC.state!=='running'||!NB)return;const t=AC.currentTime+.05,dur=tc*2,far=kind==='boss',v=(far?.22:.55)/(1+D/(far?900:160)),f0=far?140:380,f1=far?320:1500;
  const s=AC.createBufferSource(),bp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain(),pn=AC.createStereoPanner?AC.createStereoPanner():null;LIVE.delete(s);
