@@ -1363,7 +1363,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v28.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v28.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3406,7 +3406,7 @@ e.hp-=d;e.flash=1;if(p)sparks(p);if(!RG.q)SFX.hit();
    const big=G.kills%100===0,lite=!big&&(G.kills<200?G.kills%10===0:G.kills<500?G.kills%50===0:false);
    if(P.alive&&(big||lite)&&G.kills<CFG.sdCapKills){kcTrigger('fighter',c,big?{lv:'strong',stopT:.3,dur:3.6,slow:.16,txt:[G.kills+' KILLS!!','LEGENDARY ACE','#ffd23f']}:{lv:'light',stopT:.07,dur:1.5,slow:.4,txt:[G.kills+' KILLS','KILL STREAK','#5ef0ff']});}sdQueue();if(G.kills%10===0&&G.kills<CFG.sdCapKills){sdQueue();msg('',tr('増援 +1 — 敵 ')+sdTarget()+tr('機'),1.6);}}
   if(G.mode!=='sd'&&G.mode!=='rg'&&G.mode!=='tut'&&e.type!=='fpart'&&!(G.mode==='fort'&&e.type==='fighter')&&G.mode!=='duel'&&G.mode!=='naval'&&G.state==='play'&&P.alive&&!(e.type==='fighter'&&E.some(o=>o.type==='carrier'&&!o.dead))&&!E.some(o=>o!==e&&!o.dead&&o.type===e.type))kcTrigger(e.type,c);}}
-function hurtP(d){if(!P.alive||P.inv>0)return;if(G.mode==='rg')d*=1-.08*rgPL('arm');P.hp-=d;P.lastHit=G.time;G.hurt=Math.min(1,G.hurt+d/25);G.shake=Math.max(G.shake,d/10);SFX.hurt();
+function hurtP(d){if(!P.alive||P.inv>0)return;if(G.mode==='rg')d*=.6*(1-.08*rgPL('arm')); // このモードは被ダメージ控えめP.hp-=d;P.lastHit=G.time;G.hurt=Math.min(1,G.hurt+d/25);G.shake=Math.max(G.shake,d/10);SFX.hurt();
  if(TOUCH&&navigator.vibrate)try{vib(Math.min(80,10+d*3));}catch(e){}if(P.hp<=0)killP();}
 function isWater(p){if(CURMAP==='room'||FI.on||ST.on||ADV.on)return false;return groundRaw(p[0],p[2])<.5&&(!BH||bhAt(p[0],p[2])<=.5);}
 function splashFx(p,k){const x=p[0],z=p[2],bv=mul([P.f[0],0,P.f[2]],P.spd*.35);for(let i=0;i<(k>.8?22:6);i++)part([x+rnd(-3,3),.6,z+rnd(-3,3)],add(bv,[rnd(-9,9)*k,rnd(10,28)*k,rnd(-9,9)*k]),rnd(.5,.9),rnd(1.4,2.6)*k+.6,[.93,.97,1],0,24,2.6,.15,0,.85);}
@@ -6888,11 +6888,11 @@ const RGW={ // 武器（自動攻撃）
  bmr:{ic:'🪃',n:['ブーメラン','Boomerang'],d:['前に投げた刃が弧を描いて戻る。行きも帰りも当たる','Blades fly out and come back, hitting both ways']},
  orb:{ic:'🌟',n:['光柱','Orbital Ray'],d:['敵の真上から光の柱を落とす','Calls down a pillar of light onto enemies']},
  npm:{ic:'🔥',n:['ナパーム','Napalm'],d:['通った跡に燃える雲を残す','Leaves burning clouds along your path']}};
-const RGP={ // パッシブ
+const RGP={ // パッシブ（回収範囲は回復アイテム・コンテナ用）
  arm:{ic:'🧱',n:['装甲','Armor'],d:['受けるダメージ -8%／Lv','Damage taken -8% per level']},
  bst:{ic:'⛽',n:['ブースト容量','Boost Tank'],d:['ブーストの減り -12%／Lv','Boost drains 12% slower per level']},
  thr:{ic:'💨',n:['推力','Thrust'],d:['巡航速度 +5%／Lv','Cruise speed +5% per level']},
- mag:{ic:'🧲',n:['回収範囲','Magnet'],d:['経験値・アイテムを引き寄せる範囲 +30%／Lv','Pickup range +30% per level']},
+ mag:{ic:'🧲',n:['回収範囲','Magnet'],d:['回復アイテム・コンテナを引き寄せる範囲 +30%／Lv','Pickup range for heals and containers +30% per level']},
  cdr:{ic:'⏱',n:['クールタイム短縮','Cooldown'],d:['武器のクールタイム -6%／Lv','Weapon cooldowns -6% per level']},
  are:{ic:'⭕',n:['攻撃範囲','Area'],d:['武器の範囲・大きさ +10%／Lv','Weapon area +10% per level']},
  xpm:{ic:'📈',n:['経験値','Growth'],d:['獲得経験値 +10%／Lv','XP gained +10% per level']},
@@ -6911,17 +6911,17 @@ const rgOpen=()=>DBG||SKINS.filter(s=>!s.ban).every(s=>SKD.own[s.id]); // モー
 const rgN=o=>JX(o.n[0],o.n[1]),rgD=o=>JX(o.d[0],o.d[1]);
 const rgL=k=>(RG.w&&RG.w[k])||0,rgPL=k=>(RG.p&&RG.p[k])||0;
 const rgCdm=()=>1-.06*rgPL('cdr'),rgAm=()=>1+.1*rgPL('are');
-const rgNeed=L=>5+L*3; // Lv L → L+1 に必要な経験値
+const rgNeed=L=>L<4?2+L*2:3+L*3; // 序盤ほど上がりやすい // Lv L → L+1 に必要な経験値
 function rgStart(){const f=RGF.find(x=>x.id===RG.frame)||RGF[0];
  Object.assign(RG,{on:true,sel:false,t:0,xp:0,lvX:0,lv:1,pend:0,w:{},p:{},cd:{},it:[],fx:[],mines:[],boom:[],grv:[],npm:[],orb:[],hitT:new Map(),kills:0,boss:0,nextBoss:180,nextB:100,spT:0,landCd:2,done:false,ang:0,dr:[],cntT:0,pk:[]});
  if(f.w)RG.w[f.w]=1;
  DUEL.ul=Object.assign({},UL);for(const k in UL)UL[k]=0; // 格納庫の強化は使わない（このモードは機体の初期装備＋拾った強化だけ）
  SKOV=f.sk?(SKINS.find(s=>s.id===f.sk)||{k:'none'}):{k:'none'};
  try{nvInit();}catch(e){}P.ms=0;P.hp=100;P.p=[0,260,-HALF*.55];P.f=[0,0,1];P.u=[0,1,0];P.r=[-1,0,0];P.spd=UV.cruise();
- msg('SKY ROGUE',JX('10分間 生き延びろ ― 経験値は空母で強化に換える','Survive 10 minutes. Trade XP for upgrades at the carrier'),4);}
+ msg('SKY ROGUE',JX('10分間 生き延びろ','Survive 10 minutes'),3);}
 function rgEnd(){RG.on=false;RG.sel=false;SKOV=null;$('rgSel')&&$('rgSel').classList.remove('show');}
 // ---- 敵の出現 ----
-function rgSpawnF(){spawnFighter();const e=E[E.length-1];const m=RG.t/60;e.hp=e.max=Math.round(CFG.fHp+m*1.6);e.cd=rnd(6,11);e.rg=1;e.sc=100;e.p[1]=rnd(200,430);}
+function rgSpawnF(){spawnFighter();const e=E[E.length-1];const m=RG.t/60;e.hp=e.max=Math.round(CFG.fHp*.7+m*1.5);e.cd=rnd(9,15)-Math.min(5,m*.6);e.rg=1;e.sc=100;e.p[1]=rnd(200,430);}
 function rgSpawnB(){spawnFighter();const e=E[E.length-1],m=RG.t/60,a=rnd(0,6.28),R=HALF*.8;e.p=[Math.cos(a)*R,rnd(700,860),Math.sin(a)*R];e.f=norm([-Math.cos(a)+rnd(-.3,.3),0,-Math.sin(a)+rnd(-.3,.3)]);ebasis(e);
  e.rgB=1;e.mv='C';e.hp=e.max=Math.round(30+m*8);e.spd=42;e.passive=true;e.sc=400;e.rad=9;
  if(!G._rgbMsg||G.time>G._rgbMsg){G._rgbMsg=G.time+25;msg('',JX('▲ 高空に重爆撃機 ― 経験値が多い','▲ Heavy bomber high above ― lots of XP'),2.4);}}
@@ -6937,7 +6937,8 @@ function rgDrop(k,p,v){if(k==='xp'&&RG.it.length>220){let b=null,bd=1e9;for(cons
 function rgTick(dt){if(!RG.on||G.state!=='play')return;RG.t+=dt;G.wave=1+Math.floor(RG.t/60);P.ms=0;
  if(P.alive&&P.boosting&&rgPL('ram'))P.inv=Math.max(P.inv,.12);
  // 出現：時間とともに増える（上限 RG_CAP）
- const want=Math.min(RG_CAP,Math.round(8+RG.t*.135)),nf=E.filter(e=>!e.dead&&e.type==='fighter').length;RG.spT-=dt;
+ const m_=RG.t/60,want=Math.min(RG_CAP,Math.round(3+m_*1.8+m_*m_*.9)),nf=E.filter(e=>!e.dead&&e.type==='fighter').length;RG.spT-=dt; // 敵の数：序盤は少なく、後半ほど急に増える
+ 
  if(nf<want&&RG.spT<=0){RG.spT=RG.t<60?.5:.22;rgSpawnF();}
  if(RG.t>=RG.nextB){RG.nextB=RG.t+rnd(22,34);rgSpawnB();}
  if(RG.t>=RG.nextBoss&&RG.nextBoss<RG_RUN){RG.nextBoss+=180;spawnBoss();msg('WARNING',JX('⚠ 空中要塞 接近 ― 撃破でコンテナ','⚠ AIR FORTRESS ― drops a container'),3);SFX.wave();}
@@ -6945,13 +6946,13 @@ function rgTick(dt){if(!RG.on||G.state!=='play')return;RG.t+=dt;G.wave=1+Math.fl
  if(RG.t>=RG_RUN&&!RG.done&&P.alive){RG.done=true;rgFinish(true);return;}
  rgItems(dt);rgWeapons(dt);
  // 着艦：空母上空のリングに入ると強化を選ぶ
- RG.landCd=Math.max(0,RG.landCd-dt);const hd=Math.hypot(P.p[0]-RG_RING[0],P.p[2]-RG_RING[2]);
- if(RG.pend>0&&RG.landCd<=0&&P.alive&&hd<95&&Math.abs(P.p[1]-RG_RING[1])<70)rgLand();
+ RG.landCd=Math.max(0,RG.landCd-dt);if(RG.pend>0&&RG.landCd<=0&&P.alive)rgLand(); // その場で強化を選ぶ
  RG.fx=RG.fx.filter(f=>(f.life-=dt)>0);}
 function rgItems(dt){const M=(55+(RG.pend>0?0:0))*(1+.3*rgPL('mag'));
  for(const o of RG.it){o.t+=dt;const d=dist(o.p,P.p),R=o.k==='box'?M*1.3:M;
-  if(P.alive&&d<R){o.p=madd(o.p,norm(sub(P.p,o.p)),Math.min(d,(160+o.t*10)*dt*(d<R*.5?2:1)));}
-  if(P.alive&&d<16){o.got=1;
+  if(o.k==='xp'&&P.alive){if(o.t<.25)o.p[1]+=dt*12;else{o.vs=Math.min(1400,(o.vs||P.spd*.5)+dt*1500);o.p=madd(o.p,norm(sub(P.p,o.p)),Math.min(d,o.vs*dt));}} // 経験値ジェム：どこからでも自機へ吸い込まれる
+  else if(P.alive&&d<R){o.p=madd(o.p,norm(sub(P.p,o.p)),Math.min(d,(160+o.t*10)*dt*(d<R*.5?2:1)));}
+  if(P.alive&&d<(o.k==='xp'?10:16)){o.got=1;
    if(o.k==='xp'){RG.xp+=o.v*(1+.1*rgPL('xpm'));while(RG.xp>=rgNeed(RG.lv+RG.pend)){RG.xp-=rgNeed(RG.lv+RG.pend);RG.pend++;G.pops.push({p:madd(P.p,P.u,10),t:1.2,s:'LEVEL UP!'});SFX.save&&SFX.save();}}
    else if(o.k==='hp'){P.hp=Math.min(100,P.hp+o.v);G.pops.push({p:madd(P.p,P.u,10),t:1.2,s:'+'+o.v+' HP'});tone(880,.08,'square',.05);}
    else if(o.k==='box')rgBox();}}
@@ -6960,7 +6961,7 @@ function rgBox(){P.hp=Math.min(100,P.hp+35);const own=[...Object.keys(RG.w).filt
  for(let i=0;i<2&&own.length;i++){const j=Math.random()*own.length|0,[t,k]=own[j];(t==='w'?RG.w:RG.p)[k]++;got.push((t==='w'?RGW:RGP)[k].ic+' '+rgN((t==='w'?RGW:RGP)[k]));if(((t==='w'?RG.w:RG.p)[k])>=5)own.splice(j,1);}
  if(!got.length)RG.pend++;msg('📦 CONTAINER',(got.length?got.join('・')+JX(' 強化！ ',' upgraded! '):JX('強化 +1 ','Upgrade +1 '))+'+35 HP',3.2);SFX.clear&&SFX.clear();}
 // ---- 着艦して強化を選ぶ ----
-function rgLand(){RG.sel=true;G.pops=[];for(const k in K)K[k]=0;try{tcReset();}catch(e){}msg('',JX('着艦 ― 強化を選べ','Landed ― choose upgrades'),1.5);tone(660,.08,'square',.05);rgOffer();}
+function rgLand(){RG.sel=true;for(const k in K)K[k]=0;try{tcReset();}catch(e){}tone(660,.08,'square',.05);setTimeout(()=>tone(990,.1,'square',.05),90);rgOffer();}
 function rgOffer(){const ws=Object.keys(RG.w).length,ps=Object.keys(RG.p).length,C=[];
  for(const k in RGW){const l=rgL(k);if(l?l<5:ws<6)C.push(['w',k]);}for(const k in RGP){const l=rgPL(k);if(l?l<5:ps<4)C.push(['p',k]);}
  for(let i=C.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[C[i],C[j]]=[C[j],C[i]];}
@@ -6970,7 +6971,7 @@ function rgOffer(){const ws=Object.keys(RG.w).length,ps=Object.keys(RG.p).length
 function rgPick(i){const c=RG.pk[i];if(!c)return;if(c[0]==='w')RG.w[c[1]]=rgL(c[1])+1;else if(c[0]==='p')RG.p[c[1]]=rgPL(c[1])+1;else P.hp=Math.min(100,P.hp+30);
  RG.pend--;RG.lv++;tone(990,.06,'square',.05);setTimeout(()=>tone(1320,.08,'square',.05),70);
  if(RG.pend>0)rgOffer();else rgLaunch();}
-function rgLaunch(){$('rgSel').classList.remove('show');RG.sel=false;RG.landCd=5;P.p=madd(add(RG_RING,[0,20,0]),RG_CVF,60);P.f=RG_CVF.slice();P.u=[0,1,0];P.r=[-1,0,0];P.spd=Math.max(P.spd,UV.cruise());P.inv=Math.max(P.inv,3);last=performance.now();msg('',JX('発艦！','Launch!'),1.2);}
+function rgLaunch(){$('rgSel').classList.remove('show');RG.sel=false;RG.landCd=.3;P.inv=Math.max(P.inv,1.2);last=performance.now();}
 function rgSelUI(){let el=$('rgSel');if(!el){el=document.createElement('div');el.id='rgSel';document.body.appendChild(el);}
  const cards=RG.pk.map((c,i)=>{if(c[0]==='h')return '<button data-i="'+i+'"><i>❤</i><b>'+JX('修理','Repair')+'</b><em>+30 HP</em><small>'+JX('全て最大。機体を修理する','Everything is maxed. Repair the airframe')+'</small></button>';
   const o=(c[0]==='w'?RGW:RGP)[c[1]],l=c[0]==='w'?rgL(c[1]):rgPL(c[1]);
@@ -7056,7 +7057,7 @@ function rgMeshes(){if(MESH.rgSh)return;let m=new MB();m.box(0,0,0,.7,.25,7,[.45
 function rgDraw(){if(G.mode!=='rg'||!RG.on)return;rgMeshes();
  // 空母（味方）と着艦リング
  if(MESH.fcvN)draw(MESH.fcvN,mdl([-1,0,0],[0,1,0],RG_CVF,RG_CV));
- {const on=RG.pend>0,n=28,R=95,pul=on?.6+.4*Math.sin(G.time*5):.25;for(let i=0;i<n;i++){const a=i/n*6.2832+G.time*.4;bcube([RG_RING[0]+Math.cos(a)*R,RG_RING[1]+Math.sin(G.time*2+i)*2,RG_RING[2]+Math.sin(a)*R],on?2.4:1.4,on?[.4,1,.55]:[.35,.5,.6],pul);}}
+ if(0){const on=RG.pend>0,n=28,R=95,pul=on?.6+.4*Math.sin(G.time*5):.25;for(let i=0;i<n;i++){const a=i/n*6.2832+G.time*.4;bcube([RG_RING[0]+Math.cos(a)*R,RG_RING[1]+Math.sin(G.time*2+i)*2,RG_RING[2]+Math.sin(a)*R],on?2.4:1.4,on?[.4,1,.55]:[.35,.5,.6],pul);}}
  // アイテム
  for(const o of RG.it){const y=Math.sin(G.time*3+o.b)*1.2,p=add(o.p,[0,y,0]);if(o.k==='xp')bcube(p,o.v>=5?2.2:1.3,o.v>=5?[.4,.8,1]:[.35,1,.6],.9);else if(o.k==='hp'){bcube(p,2.2,[1,.3,.35],.9);bcube(add(p,[0,2.4,0]),.9,[1,1,1],1);}else{bcube(p,4.5,[.85,.65,.25],.4);bcube(add(p,[0,4,0]),1.4,[1,.95,.5],1);}}
  for(const g of RG.gd||[]){const b=basisF(g.f);draw(MESH.rgSh,mdl(b.r,b.u,g.f,g.p));}
@@ -7074,11 +7075,11 @@ function rgHud(VW,VH,portrait){if(!RG.on)return;
    for(const[w,c,k]of[[4,'150,190,255',.35],[1.4,'240,245,255',1]]){hx.strokeStyle='rgba('+c+','+(a*k)+')';hx.lineWidth=w;hx.beginPath();let st=0;for(const p of pts){if(p.w<=.5){st=0;continue;}if(!st){hx.moveTo(p.x,p.y);st=1;}else hx.lineTo(p.x,p.y);}hx.stroke();}}
   else if(f.k==='pill'){const A=proj(add(f.a,[0,400,0])),B=proj(f.a);if(A.w>.5&&B.w>.5)for(const[w,c,k]of[[14,'255,240,160',.3],[5,'255,255,220',.9]]){hx.strokeStyle='rgba('+c+','+(a*k)+')';hx.lineWidth=w;hx.beginPath();hx.moveTo(A.x,A.y);hx.lineTo(B.x,B.y);hx.stroke();}}}
  // タイマー／レベル／経験値
- const cx=VW/2,y0=portrait?178:64,left=Math.max(0,RG_RUN-RG.t),mm=Math.floor(left/60),ss=Math.floor(left%60);
+ const cx=VW/2,y0=portrait?246:64,left=Math.max(0,RG_RUN-RG.t),mm=Math.floor(left/60),ss=Math.floor(left%60);
  T(mm+':'+String(ss).padStart(2,'0'),cx,y0,left<60?'#ff8a7a':'#fff',18,'center');
  const need=rgNeed(RG.lv+RG.pend),bw=Math.min(200,VW*.5);hx.fillStyle='#000a';hx.fillRect(cx-bw/2-1,y0+7,bw+2,7);hx.fillStyle='#1b2442';hx.fillRect(cx-bw/2,y0+8,bw,5);hx.fillStyle='#5effa0';hx.fillRect(cx-bw/2,y0+8,bw*clamp(RG.xp/need,0,1),5);
  T('LV '+RG.lv+(RG.pend?'  (+'+RG.pend+')':''),cx,y0+26,RG.pend?'#5effa0':'#cde',11,'center');
- if(RG.pend>0&&(G.time*2%2<1.4)){T(JX('▲ 空母上空のリングで強化','▲ Fly through the ring over the carrier'),cx,y0+42,'#5effa0',11,'center');
+ if(0){T(JX('▲ 空母上空のリングで強化','▲ Fly through the ring over the carrier'),cx,y0+42,'#5effa0',11,'center');
   const q=proj(RG_RING);let x=q.x,y=q.y;const off=q.w<=.5||x<20||x>VW-20||y<20||y>VH-20;if(off){let dx=q.w>.5?x-cx:-(x-cx),dy=q.w>.5?y-VH/2:-(y-VH/2);const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;x=cx+dx*Math.min(VW,VH)*.38;y=VH/2+dy*Math.min(VW,VH)*.38;
    hx.save();hx.translate(x,y);hx.rotate(Math.atan2(dy,dx));hx.fillStyle='#5effa0';hx.beginPath();hx.moveTo(12,0);hx.lineTo(-6,-7);hx.lineTo(-6,7);hx.closePath();hx.fill();hx.restore();}
   else{hx.strokeStyle='#5effa0';hx.lineWidth=2;hx.strokeRect(x-14,y-14,28,28);}}
@@ -7919,7 +7920,7 @@ function rgCard(){const c=document.querySelector('#msk .pkc.soon');if(!c||$('rgb
 function rgkOpen(){let el=$('rgk');if(!el){el=document.createElement('div');el.id='rgk';el.className='pk';document.body.appendChild(el);}
  if(!RGF.find(f=>f.id===RG.frame&&f.ok(RGS)))RG.frame='std';
  const W=k=>k?RGW[k].ic+' '+rgN(RGW[k]):JX('機銃のみ','Gun only');
- el.innerHTML='<div class="pkb"><div class="pkh">🛩 SKY ROGUE <small>β</small></div><div class="rgI">'+JX('10分間 生き延びろ。敵を倒して経験値を集め、<b>空母上空のリング</b>を通ると強化を選べる。武器6枠・パッシブ4枠。体力は自然回復しない。','Survive 10 minutes. Collect XP from kills and fly through the <b>ring above the carrier</b> to pick upgrades. 6 weapons, 4 passives. No natural HP regen.')+'</div>'
+ el.innerHTML='<div class="pkb"><div class="pkh">🛩 SKY ROGUE <small>β</small></div><div class="rgI">'+JX('10分間 生き延びろ。敵を倒すと<b>経験値ジェム</b>が自機に吸い込まれ、レベルが上がるとその場で強化を選べる。武器6枠・パッシブ4枠。体力は自然回復しない。','Survive 10 minutes. Kills turn into <b>XP gems</b> that fly to you; level up to pick an upgrade on the spot. 6 weapons, 4 passives. No natural HP regen.')+'</div>'
   +'<div class="rgF">'+RGF.map(f=>{const ok=f.ok(RGS);return '<button data-id="'+f.id+'" class="'+(ok?'':'lk')+(RG.frame===f.id?' on':'')+'"><b>'+f.n()+'</b><small>'+(ok?JX('初期装備：','Starts with: ')+W(f.w):'🔒 '+f.c())+'</small></button>';}).join('')+'</div>'
   +(RGS.best?'<div class="rgB">BEST '+Math.floor(RGS.best.t/60)+':'+String(Math.floor(RGS.best.t%60)).padStart(2,'0')+'　KILLS '+RGS.best.k+'　CLEAR '+(RGS.clr||0)+'</div>':'')
   +'<div class="pkr"><button id="rgkX">'+JX('戻る','BACK')+'</button><button id="rgkGo" class="gbig gold"><span>▶ '+JX('出撃','LAUNCH')+'</span></button></div></div>';
