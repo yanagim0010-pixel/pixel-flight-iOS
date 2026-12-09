@@ -1353,7 +1353,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v26.9</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v27.0</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -1531,10 +1531,11 @@ void main(){vec2 uv=vUV;float r=length(uv);float n=n2(uv*1.7+vS)*.5+n2(uv*3.6-vS
  float dist=length(uCam-vW);c=mix(c,uFog,clamp(1.-exp(-dist*dist*uFD),0.,1.));c=floor(c*24.+d)/24.;gl_FragColor=vec4(c,a);}`;
 const cprog=mkProg(SVS,CFS,['aP','aQ','aC','aS']);const CU={};['uVP','uR','uU','uCam','uFog','uFD','uN'].forEach(n=>CU[n]=gl.getUniformLocation(cprog,n));
 const CB=new Float32Array(1400*6*12),CDB=gl.createBuffer();let CMIST=0;
-function drawClouds(R,Uv){const M=MAPC[CURMAP],L=M&&M.clouds;CMIST=0;if(!L||!L.length)return;const V=[];
+function drawClouds(R,Uv){const M=MAPC[CURMAP],L=M&&M.clouds;CMIST=0;if(!L||!L.length)return;const V=[],fw=cross(Uv,R);
  for(const q of L){const dx=q.p[0]-eye[0],dy=q.p[1]-eye[1],dz=q.p[2]-eye[2],d2=dx*dx+dy*dy+dz*dz;if(d2>3.6e7)continue;const d=Math.sqrt(d2);
   const near=clamp((d-q.sz*.35)/(q.sz*1.1),0,1);CMIST=Math.max(CMIST,1-d/(q.sz*.9));if(near<=0)continue; // 近づくと透けて、雲の中は画面全体の霧で表す
-  const lc=add(sub(q.p,q.c),[0,0,0]),ll=len(lc)||1,sun=dot(mul(lc,1/ll),ENV.L);V.push({q,d2,a:.8*near,l:clamp(.35+q.h*.45+sun*.25,0,1)});}
+  if(dx*fw[0]+dy*fw[1]+dz*fw[2]<-q.sz*1.2)continue; // 軽量化：カメラの後ろの雲は描かない（画面に映らない）
+  if(q._L!==ENV.L){const lc=sub(q.p,q.c),ll=len(lc)||1;q._l=clamp(.35+q.h*.45+dot(lc,ENV.L)/ll*.25,0,1);q._L=ENV.L;}V.push({q,d2,a:.8*near,l:q._l});}
  V.sort((a,b)=>b.d2-a.d2);let o=0;
  for(const v of V){if(o+72>CB.length)break;const q=v.q;for(let k=0;k<6;k++){CB[o++]=q.p[0];CB[o++]=q.p[1];CB[o++]=q.p[2];CB[o++]=SCN[k*2];CB[o++]=SCN[k*2+1];CB[o++]=q.sz;CB[o++]=0;CB[o++]=v.l;CB[o++]=0;CB[o++]=0;CB[o++]=v.a;CB[o++]=q.seed;}}
  if(!o)return;gl.useProgram(cprog);gl.uniformMatrix4fv(CU.uVP,false,VP);gl.uniform3fv(CU.uR,R);gl.uniform3fv(CU.uU,Uv);gl.uniform3fv(CU.uCam,eye);gl.uniform1f(CU.uFD,G.fogD);gl.uniform3fv(CU.uFog,ENV.fog);gl.uniform1f(CU.uN,ENV.night?1:0);
@@ -3874,7 +3875,12 @@ function tcButtons(all){const[VW,VH]=tcArea();const o=[
 // ===== タッチ操作のボタン配置：縦・横画面それぞれに、位置（初期位置からのずれ）と大きさを保存 =====
 let TLY={};try{TLY=JSON.parse(STORE.get('pixsky_tly')||'{}')||{};}catch(e){TLY={};}
 const tlyOri=()=>VH>VW?'p':'l',tlyCur=()=>TLY[tlyOri()]||{};function tlySave(){STORE.set('pixsky_tly',JSON.stringify(TLY));}
-function icon(id,x,y,s,c){const h=hx;h.save();h.translate(x,y);h.fillStyle=c;h.strokeStyle=c;h.lineWidth=Math.max(1.3,s*.17);h.lineCap='round';h.lineJoin='round';
+// 軽量化：ボタンのアイコンは一度だけ描いて画像として使い回す（見た目は同じ）
+const ICC=new Map();
+function icon(id,x,y,s,c){const t=hx.getTransform();if(t.b||t.c||!(t.a>0)){iconRaw(hx,id,x,y,s,c);return;}const S=t.a,key=id+'|'+(s*S).toFixed(2)+'|'+c+'|'+(id==='msl'?UL.msl:0)+'|'+S.toFixed(3);let C=ICC.get(key);
+ if(!C){const N=Math.ceil(s*2.8*S)+4;C=document.createElement('canvas');C.width=C.height=N;const g=C.getContext('2d');g.setTransform(S,0,0,S,N/2,N/2);iconRaw(g,id,0,0,s,c);C._h=N/(2*S);if(ICC.size>200)ICC.clear();ICC.set(key,C);}
+ hx.drawImage(C,x-C._h,y-C._h,C._h*2,C._h*2);}
+function iconRaw(h,id,x,y,s,c){h.save();h.translate(x,y);h.fillStyle=c;h.strokeStyle=c;h.lineWidth=Math.max(1.3,s*.17);h.lineCap='round';h.lineJoin='round';
  const P_=(pts,fill)=>{h.beginPath();pts.forEach(([a,b],i)=>i?h.lineTo(a*s,b*s):h.moveTo(a*s,b*s));if(fill){h.closePath();h.fill();}else h.stroke();};
  if(id==='fire'){for(const dx of[-.42,0,.42])P_([[dx-.13,.55],[dx-.13,-.2],[dx,-.52],[dx+.13,-.2],[dx+.13,.55]],1);}
  else if(id==='msl'){const lv=UL.msl;
@@ -6604,7 +6610,7 @@ function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);
  const B=mmFlyBasis(),W2=v=>add(add(mul(B.rt,v[0]),mul(B.fh,v[2])),[0,v[1],0]);
  // 飛行機雲もカメラ基準で動かす（機体はカメラ基準で飛ぶので、世界に置いたままだとカメラの移動で雲が逆向きに伸びて見える）
  if(MMF.pe){const pe=MMF.pe,pb=MMF.pb,mv=t=>{for(const q of t.pts)if(q.p){const d=sub(q.p,pe),x=dot(d,pb.rt),z=dot(d,pb.fh);q.p=[eye[0]+B.rt[0]*x+B.fh[0]*z,q.p[1],eye[2]+B.rt[2]*x+B.fh[2]*z];}};
-  for(const o of MMF.L)if(o.tr)o.tr.forEach(mv);for(const m of MMF.M){if(m.tr)m.tr.forEach(mv);for(const k of['p0','c','p','e']){const d=sub(m[k],pe),x=dot(d,pb.rt),z=dot(d,pb.fh);m[k]=[eye[0]+B.rt[0]*x+B.fh[0]*z,m[k][1],eye[2]+B.rt[2]*x+B.fh[2]*z];}}MMF.ot=(MMF.ot||[]).filter(t=>t.pts.length&&TRAILS.includes(t));MMF.ot.forEach(mv);}
+  for(const o of MMF.L)if(o.tr)o.tr.forEach(mv);for(const m of MMF.M){if(m.tr)m.tr.forEach(mv);for(const k of['p0','c','p','e','dc']){if(!m[k])continue;const d=sub(m[k],pe),x=dot(d,pb.rt),z=dot(d,pb.fh);m[k]=[eye[0]+B.rt[0]*x+B.fh[0]*z,m[k][1],eye[2]+B.rt[2]*x+B.fh[2]*z];}}MMF.ot=(MMF.ot||[]).filter(t=>t.pts.length&&TRAILS.includes(t));MMF.ot.forEach(mv);}
  MMF.pe=eye.slice();MMF.pb={rt:B.rt.slice(),fh:B.fh.slice()};
  for(const o of MMF.L){o.t+=dt;o.lp=madd(o.lp,o.ld,o.spd*dt);const w=W2(o.lp);o.p=[eye[0]+w[0],o.y0+o.lp[1]-o.lp0y,eye[2]+w[2]];
   o.f=norm(W2(o.ld));
@@ -6658,13 +6664,15 @@ function mmFire(o){const fw=norm(sub(ctr,eye)),rt=norm(cross(fw,[0,1,0])),up=cro
  const p0=add(add(add(eye,mul(fw,d0)),mul(up,-hy*.3)),mul(rt,sd*hx*.9)),D=dist(p0,o.p),c=add(add(add(p0,mul(fw,D*.25)),mul(up,D*.1)),mul(rt,-sd*D*.02)); // カメラのすぐ脇から：最初は大きく見え、遠ざかって小さくなる
  MMF.M.push({p0,c,p:p0.slice(),f:fw.slice(),e:o.p.slice(),o,t:0,T:clamp(D/210,.85,1.7),tr:null});try{SFX.mlaunch(.4,20000,sd*.4);}catch(e){}}
 // 発射点→制御点→目標の2次ベジェで、なめらかな弧を描いて向かう（目標が動けば終点も追従）。徐々に加速
-function mmMslTick(dt){if(!MMF.M.length)return;for(const m of MMF.M){m.t+=dt;const u=Math.min(1,m.t/m.T),k=u*(.35+.65*u);if(m.o.t<m.o.life)m.e=m.o.p.slice();
+function mmMslTick(dt){if(!MMF.M.length)return;for(const m of MMF.M){m.t+=dt;const u=Math.min(1,m.t/m.T),k=u*(.35+.65*u);
+  if(!m.dc&&m.o.kind==='ace'&&!m.o.flared&&u>=.4&&m.o.t<m.o.life){const q=mmScr(m.o.p)||[innerWidth/2,innerHeight/2];m.dc=mmFlare(m.o,m,q);} // BANSHEE は早めにフレア → ミサイルはフレアへそれる
+  if(m.dc)m.e=m.dc.slice();else if(m.o.t<m.o.life)m.e=m.o.p.slice();
   const a=1-k,P=add(add(mul(m.p0,a*a),mul(m.c,2*a*k)),mul(m.e,k*k)),dv=add(mul(sub(m.c,m.p0),2*a),mul(sub(m.e,m.c),2*k));m.p=P;if(len(dv)>1e-4)m.f=norm(dv);
   trailEmit(m,[madd(m.p,m.f,-1.2)],.8);if(m.tr&&!m.tr[0].wm){Object.assign(m.tr[0],{wm:.35,gw:.35,tl:1.1,sp:.6});}
-  if(u>=1){m.done=1;orphan(m);if(m.tr)(MMF.ot=MMF.ot||[]).push(...m.tr);if(m.o.t<m.o.life){const q=mmScr(m.o.p)||[innerWidth/2,innerHeight/2];if(m.o.kind==='ace'&&!m.o.flared)mmFlare(m.o,m,q);else mmHit(m.o,q[0],q[1]);}else mmExp(m.p,.5);}}
+  if(u>=1){m.done=1;orphan(m);if(m.tr)(MMF.ot=MMF.ot||[]).push(...m.tr);if(m.dc){mmExp(m.p,.7);mmBoomSnd(0,(mmScr(m.p)||[innerWidth/2])[0],dist(m.p,eye));}else if(m.o.t<m.o.life){const q=mmScr(m.o.p)||[innerWidth/2,innerHeight/2];if(m.o.kind==='ace'&&!m.o.flared){mmFlare(m.o,m,q);mmExp(m.p,.6);}else mmHit(m.o,q[0],q[1]);}else mmExp(m.p,.5);}}
 // BANSHEE は1発目をフレアでかわす（ミサイルはそれて空中で爆発）
 function mmFlare(o,m,q){o.flared=1;const b=basisF(o.f);for(let k=0;k<8;k++){const v=add(add(mul(o.f,-rnd(20,45)),mul(b.r,rnd(-25,25))),[0,-rnd(6,22),0]);part(madd(o.p,o.f,-4),v,rnd(1,1.6),rnd(1.2,2),[1,.95,.7],1,8,0,.6,0,0,1);}
- mmExp(madd(madd(o.p,o.f,-30),b.u,-10),.7);mmBoomSnd(0,q[0],dist(o.p,eye));try{SFX.flare();}catch(e){}mmLabel(q[0],q[1],'FLARE!');o.ev=o.t;}
+ try{SFX.flare();}catch(e){}mmLabel(q[0],q[1],'FLARE!');o.ev=o.t;return madd(madd(o.p,o.f,-28),b.u,-12);}
  MMF.M=MMF.M.filter(m=>!m.done);}
 // 通過音：ノイズを帯域フィルターで掃き、最接近で一番大きく。左右は通過方向にパン
 function mmFlySnd(kind,D,side,tc){if(!AC||AC.state!=='running'||!NB)return;const t=AC.currentTime+.05,dur=tc*2,far=kind==='boss',v=(far?.22:.55)/(1+D/(far?900:160)),f0=far?140:380,f1=far?320:1500;
