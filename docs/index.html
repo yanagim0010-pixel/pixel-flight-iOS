@@ -123,7 +123,14 @@ body.mmode #mmDock{display:flex;position:fixed;z-index:13;left:50%;transform:tra
 #mmDock button{position:relative;width:min(66px,15vw);height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(10,20,48,.92);border:2px solid #5ef0ff;color:#dff;font-family:inherit;font-weight:900;font-size:10px;box-shadow:3px 3px 0 #000;cursor:pointer;padding:0}
 #mmDock button span{font-size:22px;line-height:1}
 #mmDock button:active,#mmCr:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-#mmSet .sub3g{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#mmSetBody{position:absolute!important;left:-9999px;top:0;width:300px;visibility:hidden}#mmSet .sub3g{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#mmSet .msSec{font:900 10px "Courier New",monospace;letter-spacing:3px;color:#7f8fb8;margin:12px 2px 6px;display:flex;align-items:center;gap:8px}#mmSet .msSec::after{content:"";flex:1;height:1px;background:#2c3d66}
+#mmSet .msGrp{background:#121b40;box-shadow:inset 0 0 0 1.5px #2a3a6a}#mmSet .msR{display:flex;align-items:center;min-height:40px;padding:0 12px;font-size:13px;border-top:1px solid #22305a;cursor:pointer;color:#e6ecf8}#mmSet .msR:first-child{border-top:0}#mmSet .msR:active{background:#1a2656}
+#mmSet .msR i{font-style:normal;width:22px;margin-right:10px;text-align:center}#mmSet .msR b{flex:1;font-weight:700;text-align:left}#mmSet .msV{color:#4ae6ff;font-weight:900;font-size:12px;white-space:nowrap}
+#mmSet .msSw{width:38px;height:20px;background:#2a3554;position:relative;box-shadow:inset 0 0 0 2px #000;flex:none}#mmSet .msSw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;background:#6a7898;transition:left .15s}#mmSet .msSw.on{background:#1a7a4a}#mmSet .msSw.on::after{left:21px;background:#5effa0}
+#mmSet .msSeg{display:flex;box-shadow:inset 0 0 0 2px #000;flex:none}#mmSet .msSeg span{padding:4px 8px;font-size:10px;font-weight:900;color:#8a98bf;background:#1a2340}#mmSet .msSeg span.o{background:#4ae6ff;color:#06202a}
+#mmSet .msFx{margin-left:8px;min-height:0;width:26px;height:26px;padding:0;font-size:13px;background:#1a2340;color:#9ab;border:0;box-shadow:inset 0 0 0 1.5px #2a3a6a}
+#mmSet .msMini{display:flex;gap:8px;margin-top:2px}#mmSet .msMini button{flex:1;min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:12px;font-weight:900;background:#16204a;box-shadow:inset 0 0 0 2px #3a5aa0;color:#fff;border:0}
 #mmSet .sub3g #rkb,#mmSet .sub3g #hlpb{display:none}
 #mmSet .sub3g button{min-height:44px}
 @media (orientation:landscape) and (max-height:560px){
@@ -1325,7 +1332,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div id="mmTop"><div id="mmProf"><canvas id="mmPt" width="32" height="32"></canvas><div class="t"><span class="r" id="mmRk"></span><span class="n" id="mmNm"></span></div></div><button id="mmCr"><i>C</i><span id="mmCrV"></span></button></div>
 <div id="mmDock"><button id="mmHome"><img alt=""><b id="mmLH"></b></button><button id="mmUp"><img alt=""><b id="mmLU"></b></button><button id="mmSk"><img alt=""><b id="mmLS"></b></button><button id="mmGc"><img alt=""><b id="mmLG"></b></button><button id="mmZk"><img alt=""><b id="mmL6"></b></button><button id="mmSetB"><img alt=""><b id="mmL4"></b></button></div><div id="mmSide"><button id="mmScB"><img alt=""><b id="mmL5"></b></button><button id="mmAch"><img alt=""><b id="mmL9"></b></button><button id="mmRk2"><img alt=""><b id="mmL3"></b></button><button id="mmTH"><img alt=""><b id="mmLT"></b></button><button id="mmCb" style="display:none"><span>🌐</span><b id="mmL7"></b></button><button id="mmTut" hidden><b id="mmL1"></b></button><button id="mmHlp" hidden><b id="mmL2"></b></button></div><div id="thk" class="pk"><div class="pkb" style="width:380px"><div class="pkh" id="thkH"></div><div class="thkG"><button id="thkT"><span>🎓</span><b id="thkTb"></b><small id="thkTs"></small></button><button id="thkC"><span>❔</span><b id="thkCb"></b><small id="thkCs"></small></button></div><div class="pkr"><button id="thkX"></button></div></div></div>
 <div id="scp" class="pk"><div class="pkb" style="width:480px"><div class="pkh" id="scH">🎬 SCENES</div><div class="pks" id="scS"></div><div id="scB"></div><div class="pkr"><button id="scX"></button></div></div></div>
-<div id="mmSet" class="pk"><div class="pkb" style="width:460px"><div class="pkh" id="mmSetH">⚙ MENU</div><div class="thkG" id="mmSetTr"><button id="mmSetT"><span>🎓</span><b id="mmSetTb"></b><small id="mmSetTs"></small></button><button id="mmSetC"><span>❔</span><b id="mmSetCb"></b><small id="mmSetCs"></small></button></div><div id="mmSetBody"></div><button id="mmShk" style="width:100%;min-height:44px"></button><button id="mmSnd" style="width:100%;min-height:44px;margin-top:8px"></button><div class="pkr"><button id="mmSetX"></button></div></div></div>
+<div id="mmSet" class="pk"><div class="pkb" style="width:460px"><div class="pkh" id="mmSetH">⚙ MENU</div><div id="mmSetG"></div><div class="msSec" id="mmSetHl"></div><div class="msMini"><button id="mmSetT"><span>🎓</span><b id="mmSetTb"></b></button><button id="mmSetC"><span>❔</span><b id="mmSetCb"></b></button></div><span id="mmSetTs" hidden></span><span id="mmSetCs" hidden></span><div id="mmSetBody"><button id="mmShk"></button><button id="mmSnd"></button></div><div class="pkr"><button id="mmSetX"></button></div></div></div>
 <div id="coach"><div class="hole"></div><div class="arrow">▼</div><div class="bub"><canvas width="32" height="32"></canvas><div class="tt"><div class="nm">SKY CONTROL</div><div class="hd"></div><div class="tx"></div><div class="nx"></div></div></div></div>
 <div id="gch"><div class="pgH"><button class="bk" id="gchX"></button><div class="tt">SKY GALLERY<small>GACHA</small></div><div class="cr"><i>C</i><span id="gchCr"></span></div></div><div class="gchB" id="gchB"></div></div>
 <div id="gx"><div class="gxBg"></div><div class="gxRays"></div><div class="gxBeam"></div><div class="gxPod"><i></i></div><div class="gxFlash"></div><div class="gxSp"></div><div class="gxStamp"></div><div class="gxTap"></div><div class="gxRes"><div class="gxBal"></div><div class="gxCards"></div><div class="gxSum"></div><div class="gxBt"></div></div><button class="gxSkip">SKIP ▶▶</button></div>
@@ -1346,7 +1353,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.6</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5093,6 +5100,29 @@ function rkRender(){try{$('rkp').querySelector('.rkt').style.display='none';$('r
   NBR.call('gcLoad',{board:'pixsky.lb.'+L.id,scope:'global',count:10}).then(r=>{if(!r||r.err||!r.entries){box.textContent=JX('取得できませんでした','Could not load');return;}
    let x=r.entries.map(e=>'<div class="'+(e.me?'me':'')+'"><span>#'+e.rank+' '+String(e.name).replace(/[<>&]/g,'')+'</span><span>'+lbFmt(L,e.value)+'</span></div>').join('')||'<div>'+JX('まだ記録がありません','No records yet')+'</div>';
    if(r.me&&!r.entries.some(e=>e.me))x+='<div class="me"><span>#'+r.me.rank+' '+JX('あなた','You')+'</span><span>'+lbFmt(L,r.me.value)+'</span></div>';box.innerHTML=x;});});}
+// ===== メニュー（設定）：グループ型。元のボタンは裏に置いたまま、その状態を読んで行を描く =====
+function mmSetRender(){const G=$('mmSetG');if(!G)return;const V=id=>{const b=$(id);return b?b.textContent.split(/[：:]\s*/).slice(1).join(':').trim():'';},vis=id=>{const b=$(id);return b&&getComputedStyle(b).display!=='none';};
+ const grp=(t,rows)=>'<div class="msSec">'+t+'</div><div class="msGrp">'+rows.filter(Boolean).join('')+'</div>';
+ const row=(id,ic,lab,right)=>vis(id)?'<div class="msR" data-id="'+id+'"><i>'+ic+'</i><b>'+lab+'</b>'+right+'</div>':'';
+ const seg=(id,opts)=>'<div class="msSeg">'+opts.map(o=>'<span data-v="'+o[0]+'" class="'+(V(id)===o[0]?'o':'')+'">'+o[1]+'</span>').join('')+'</div>';
+ const sw=id=>'<div class="msSw'+(V(id)==='ON'?' on':'')+'"></div>',go=(v)=>'<span class="msV">'+(v||'')+' ›</span>';
+ const ja=LANG!=='en';
+ G.innerHTML=grp(JX('操作','CONTROLS'),[
+   row('vwb','👁',JX('視点','View'),seg('vwb',ja?[['三人称','三人称'],['一人称','一人称']]:[['Third person','3rd'],['First person','1st']])),
+   row('invb','⇅',JX('上下反転','Invert Y'),sw('invb')),
+   row('gyb','📱',JX('ジャイロ操作','Gyro'),sw('gyb')),
+   row('tlb','🕹',JX('ボタン配置','Button Layout'),go('')),
+   row('kyb','⌨',JX('キー設定','Key Bindings'),go(''))])
+  +grp(JX('表示・サウンド','DISPLAY & SOUND'),[
+   row('fxb','🎬',JX('演出','Cutscenes'),'<span class="msV">'+V('fxb')+' ›</span><button class="msFx" data-fx="1">⚙</button>'),
+   row('mmShk','📳',JX('画面揺れ','Shake'),seg('mmShk',ja?[['なし','なし'],['微小','微小'],['控えめ','弱'],['通常','通常']]:[['OFF','Off'],['MINIMAL','Min'],['LOW','Low'],['NORMAL','Norm']])),
+   row('rdo','📻',JX('無線','Radio'),go(V('rdo'))),
+   row('lgb','🌐',JX('言語','Language'),go(V('lgb'))),
+   row('mmSnd','🔊',JX('サウンド一覧・試聴','Sound List'),go(''))]);
+ $('mmSetHl').textContent=JX('ヘルプ','HELP');
+ G.querySelectorAll('.msR').forEach(r=>r.onclick=e=>{const id=r.dataset.id,b=$(id);if(!b)return;if(e.target.closest('.msFx')){$('fxd').click();return;}
+  const sp=e.target.closest('.msSeg span');if(sp){for(let k=0;k<6&&V(id)!==sp.dataset.v;k++)b.click();}else if(!r.querySelector('.msSeg'))b.click();else{b.click();}
+  setTimeout(mmSetRender,30);});}
 function rkOpen(t){RKT=t||1;rkRender();$('rkp').classList.add('show');tone(700,.04,'square',.04);}
 $('rkb').onclick=()=>rkOpen(1);$('rkX').onclick=()=>$('rkp').classList.remove('show');$('rkT1').onclick=()=>{RKT=1;rkRender();};$('rkT2').onclick=()=>{RKT=2;rkRender();};$('rkGC').onclick=()=>NBR.call('gcShow',{});
 setTimeout(lockBadges,0);
@@ -5922,7 +5952,7 @@ function mmInit(){const pc=$('mmPt').getContext('2d');pc.imageSmoothingEnabled=f
   mk('gcbM','gacha',JX('スキンガチャ','SKIN GACHA'),'SKY GALLERY','PICK UP').onclick=()=>gchOpen();$('advWrap').append($('gcbM'),$('skbM'));
   const hi=$('hgb').querySelector('.hgi');if(hi)hi.innerHTML=pxImg('frame',44);},0);
  $('mmTut').onclick=()=>$('tub').click();$('mmHlp').onclick=()=>$('hlpb').click();$('mmRk2').onclick=()=>$('rkb').click();$('mmAch').onclick=()=>rkOpen(2);
- $('mmSetB').onclick=()=>{mmRefresh();$('mmSet').classList.add('show');tone(520,.04,'square',.04);};$('mmSetX').onclick=()=>$('mmSet').classList.remove('show');$('mmSnd').textContent=JX('🔊 サウンド一覧・試聴','🔊 SOUND LIST & PREVIEW');$('mmSnd').onclick=()=>{$('mmSet').classList.remove('show');sndOpen();};$('mmZk').onclick=()=>zkOpen();$('mmSet').onclick=e=>{if(e.target.id==='mmSet')$('mmSet').classList.remove('show');};
+ $('mmSetB').onclick=()=>{mmRefresh();try{mmSetRender();}catch(e){}$('mmSet').classList.add('show');tone(520,.04,'square',.04);};$('mmSetX').onclick=()=>$('mmSet').classList.remove('show');$('mmSnd').textContent=JX('🔊 サウンド一覧・試聴','🔊 SOUND LIST & PREVIEW');$('mmSnd').onclick=()=>{$('mmSet').classList.remove('show');sndOpen();};$('mmZk').onclick=()=>zkOpen();$('mmSet').onclick=e=>{if(e.target.id==='mmSet')$('mmSet').classList.remove('show');};
  $('mmShk').onclick=()=>{shkCycle();mmRefresh();};$('mmScB').onclick=()=>{mmRefresh();$('scp').classList.add('show');scList();tone(520,.04,'square',.04);};$('scX').onclick=()=>$('scp').classList.remove('show');$('scp').onclick=e=>{if(e.target.id==='scp')$('scp').classList.remove('show');};$('mmCr').onclick=()=>$('hgb').click();
  $('coach').onclick=()=>chNext();setInterval(mmTick,120);}
 // ----- スポットライト付きの案内 -----
@@ -6730,7 +6760,7 @@ const NAVI={};try{for(const k of['home','skin','gacha','rank','set','scene','tut
 {const S=(id,k)=>{const im=$(id)&&$(id).querySelector('img');if(im&&NAVI[k])im.src=NAVI[k];};
  S('mmHome','home');S('mmUp','up');S('mmSk','skin');S('mmGc','gacha');S('mmRk2','rank');S('mmAch','ach');S('mmSetB','set');S('mmScB','scene');S('mmZk','book');S('mmTH','tut');
  const L=()=>{$('mmLH').textContent=JX('ホーム','HOME');$('mmLU').textContent=JX('強化','UPGRADE');$('mmLS').textContent=JX('スキン','SKINS');$('mmLG').textContent=JX('ガチャ','GACHA');$('mmLT').textContent=JX('訓練・操作','TRAINING');
-  $('thkH').textContent=JX('🎓 訓練・操作方法','🎓 TRAINING & CONTROLS');$('thkTb').textContent=JX('訓練（チュートリアル）','TRAINING');$('thkTs').textContent=JX('基本操作を実際に飛んで覚える','Learn the basics by flying');$('thkCb').textContent=JX('操作方法','CONTROLS');$('thkCs').textContent=JX('ボタンとキーの一覧','List of buttons and keys');$('mmSetTb').textContent=JX('訓練（チュートリアル）','TRAINING');$('mmSetTs').textContent=JX('基本操作を実際に飛んで覚える','Learn the basics by flying');$('mmSetCb').textContent=JX('操作方法','CONTROLS');$('mmSetCs').textContent=JX('ボタンとキーの一覧','List of buttons and keys');$('thkX').textContent=JX('閉じる','CLOSE');};L();
+  $('thkH').textContent=JX('🎓 訓練・操作方法','🎓 TRAINING & CONTROLS');$('thkTb').textContent=JX('訓練（チュートリアル）','TRAINING');$('thkTs').textContent=JX('基本操作を実際に飛んで覚える','Learn the basics by flying');$('thkCb').textContent=JX('操作方法','CONTROLS');$('thkCs').textContent=JX('ボタンとキーの一覧','List of buttons and keys');$('mmSetTb').textContent=JX('訓練','TRAINING');$('mmSetTs').textContent=JX('基本操作を実際に飛んで覚える','Learn the basics by flying');$('mmSetCb').textContent=JX('操作方法','CONTROLS');$('mmSetCs').textContent=JX('ボタンとキーの一覧','List of buttons and keys');$('thkX').textContent=JX('閉じる','CLOSE');};L();
  $('mmUp').onclick=()=>{DK.mode='up';DK.modeSet=1;$('hgb').click();tone(560,.04,'square',.04);};
  $('mmSk').onclick=()=>{DK.mode='skin';DK.modeSet=1;$('hgb').click();tone(560,.04,'square',.04);};
  $('mmGc').onclick=()=>gchOpen();
@@ -7557,6 +7587,13 @@ const ARTS={
   <path d="M0 104 Q40 96 80 104 Q120 94 160 104 Q200 96 240 104 Q270 98 300 104 L300 120 L0 120Z" fill="#eef4fc"/>
   <path d="M90 50 L190 50 L160 80 L140 98 L120 78Z" fill="#6a5a4a"/><path d="M90 50 Q140 38 190 50Z" fill="#4aa04a"/><rect x="186" y="50" width="4" height="40" fill="#cfe8ff" opacity=".8"/>
   <path d="M220 34 L270 34 L250 54Z" fill="#5a4a3a"/><path d="M220 34 Q245 28 270 34Z" fill="#4aa04a"/><path d="M20 70 L56 70 L40 86Z" fill="#5a4a3a"/><path d="M20 70 Q38 64 56 70Z" fill="#4aa04a"/>${JET(240,72,1,'#1a2a50',-10)}`};
+ARTS.naval=`<defs><linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3d6a"/><stop offset=".55" stop-color="#c87a52"/><stop offset=".62" stop-color="#e8a868"/></linearGradient><linearGradient id="ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a6e"/><stop offset="1" stop-color="#0f1e36"/></linearGradient></defs><rect width="300" height="120" fill="url(#nv)"/>
+  <circle cx="232" cy="70" r="14" fill="#ffe0a0" opacity=".85"/><rect y="72" width="300" height="48" fill="url(#ns)"/><rect x="200" y="74" width="64" height="2" fill="#ffd8a0" opacity=".6"/><rect x="214" y="79" width="40" height="2" fill="#ffd8a0" opacity=".4"/>
+  <path d="M18 74 L112 74 L106 82 L26 82Z" fill="#1a2436"/><rect x="14" y="71" width="102" height="4" fill="#232f45"/><rect x="88" y="62" width="8" height="10" fill="#1a2436"/><rect x="90" y="58" width="3" height="5" fill="#1a2436"/>
+  <path d="M182 76 L262 76 L256 83 L190 83Z" fill="#141c2c"/><rect x="204" y="70" width="12" height="7" fill="#141c2c"/><rect x="220" y="66" width="10" height="11" fill="#141c2c"/><rect x="224" y="60" width="3" height="7" fill="#141c2c"/><rect x="234" y="71" width="12" height="6" fill="#141c2c"/><rect x="196" y="72" width="14" height="1.5" fill="#141c2c"/><rect x="238" y="72" width="16" height="1.5" fill="#141c2c"/>
+  <rect x="150" y="62" width="3" height="18" fill="#dfe8f2" opacity=".8"/><rect x="146" y="68" width="11" height="12" fill="#dfe8f2" opacity=".45"/><rect x="128" y="70" width="2" height="10" fill="#dfe8f2" opacity=".7"/>
+  <path d="M60 100 L150 86" stroke="#cfe6ff" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/><path d="M90 112 L170 92" stroke="#cfe6ff" stroke-width="1.5" stroke-dasharray="4 3" opacity=".55"/>
+  ${JET(70,30,1.8,'#1c2638',-8)}${JET(110,20,1.3,'#26324a',-6)}${JET(160,42,1.5,'#1c2638',10)}<circle cx="196" cy="34" r="2.5" fill="#ffb347"/><circle cx="186" cy="40" r="2" fill="#ffd27a"/>`;
 const artUrl=k=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">'+ARTS[k]+'</svg>')+'")';
 function artBg(el,k,night,ctr){el.classList.add('art');el.style.backgroundImage=ctr?'radial-gradient(ellipse 60% 70% at 50% 50%,rgba(6,10,26,.82),rgba(6,10,26,.55) 70%,rgba(6,10,26,.25)),'+artUrl(k):(night?'linear-gradient(90deg,rgba(4,8,28,.85),rgba(10,16,60,.5)),':'linear-gradient(90deg,rgba(6,10,26,.8),rgba(6,10,26,.25)),')+artUrl(k);}
 const MGRP=[{n:tr('島'),art:'island',ic:'🏝',d:tr('海と山の島。基本のマップ'),day:'island',night:'islandN'},{n:tr('市街地'),art:'city',ic:'🏙',d:tr('ビル街・高速道路・海に架かる大橋'),day:'city',night:'cityN'},{n:tr('古代遺跡'),art:'ruins',ic:'🏛',d:tr('巨大な神殿・尖塔・凱旋門・水道橋'),day:'ruins',night:'ruinsN'},{n:tr('台風の目'),art:'ty',ic:'🌀',d:tr('雲の壁と暴風域・落雷'),day:'ty',night:'tyN'},{n:tr('浮島'),art:'sky',ic:'☁️',d:tr('雲海に浮かぶ島々と天空湖'),day:'sky',night:'skyN'},{n:tr('成層圏'),art:'strato',ic:'🛰',d:tr('宇宙との境界。BANSHEEと共闘'),day:'strato',night:null,hid:1}];
