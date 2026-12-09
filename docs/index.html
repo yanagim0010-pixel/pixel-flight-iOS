@@ -762,7 +762,7 @@ body.pzOn #pzv{display:flex}
 @media (orientation:portrait){#zkSide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));height:30vh}#zkInfo{left:8px;right:8px;width:auto;bottom:calc(30vh + 16px + env(safe-area-inset-bottom))}#zkL{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#zkL button{flex:0 0 calc(50% - 2px);box-sizing:border-box;min-width:0;height:46px;line-height:1.2;overflow:hidden;font-size:11px}}
 body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 
-/* ガチャ結果：3つのデザイン案（#gx.gvA / gvB / gvC。pixsky_gxv で切り替え） */
+/* ガチャ結果（案C）：入手済みはグレー＋OWNEDスタンプ、初入手はレア度色の枠＋角リボン、残高は上の見出し */
 .gxc.r3{--rc:#5ea8ff}.gxc.r4{--rc:#c58bff}.gxc.r5{--rc:#ffd23f}
 .gxBal{display:none}.gxRes .gxBal{display:flex;align-items:center;gap:6px;font-weight:900}
 .gxBal i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#c98a10 80%);border:2px solid #7a4e00;color:#7a4e00;font-style:normal;font-size:12px}
@@ -776,34 +776,27 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 .gxc.big .fr i.sw{display:block}.gxc.big .dp i{display:inline-block}
 .gxc.big .fr .sw:not(.th){height:150px;width:80%;max-height:none;border-radius:4px} /* 単発：エフェクト系の見本も大きく */
 .gxc.big .nw,.gxc.big .dp{font-size:14px!important;padding:3px 12px!important}
-#gx.gvA .gxc.big .gcoin{width:16%}#gx.gvA .gxc.big .gcoin b{font-size:16px}#gx.gvB .gxc.big .gcoin{width:40%;top:34%}#gx.gvB .gxc.big.dup .nm{margin-top:40%;font-size:13px}#gx.gvC .gxc.big .gown{font-size:18px;padding:4px 12px}
-/* 案A：上部の残高バー／初入手はレア度色の太枠＋光、入手済みはほぼ黒＋角に小さなコイン */
-#gx.gvA .gxBal{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(6,10,26,.92);border:2px solid #ffd23f;box-shadow:3px 3px 0 #000;padding:6px 14px;z-index:3}
-#gx.gvA .gxc:not(.dup) .fr{border:3px solid var(--rc);box-shadow:0 0 12px var(--rc),3px 3px 0 #000}
-#gx.gvA .gxc.dup .fr>*:not(.dp):not(.gcoin){filter:brightness(.22) grayscale(.8)}
-#gx.gvA .gxc.dup .fr{border-color:#222}
-#gx.gvA .gcoin{display:flex;position:absolute;right:4px;top:4px;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#c98a10 80%);border:2px solid #7a4e00;align-items:center;justify-content:center;font-style:normal;box-shadow:2px 2px 0 #000}
-#gx.gvA .gcoin b{color:#7a4e00;font-size:11px}
-/* 案B：入手済みはカードごとコインに変わる、初入手は太枠＋流れる光、残高は大きな札をボタンの上に */
-#gx.gvB .gxBal{order:3;background:linear-gradient(180deg,#2a2208,#120d02);border:2px solid #ffd23f;padding:8px 18px;box-shadow:0 0 14px rgba(255,210,63,.35),3px 3px 0 #000}#gx.gvB .gxBal b{font-size:26px}
-#gx.gvB .gxCards{order:1}#gx.gvB .gxSum{order:2}#gx.gvB .gxBt{order:4}
-#gx.gvB .gxc:not(.dup) .fr{border:4px solid var(--rc);box-shadow:0 0 16px var(--rc),3px 3px 0 #000;overflow:hidden}
-#gx.gvB .gxc:not(.dup) .fr::after{content:'';position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:gxShine 2.4s ease-in-out infinite;pointer-events:none}
-#gx.gvB .gxc.dup .fr{background:#070a14!important;border-color:#2a2f40}
-#gx.gvB .gxc.dup .fr>*:not(.dp):not(.gcoin):not(.nm){display:none}#gx.gvB .gxc.dup .nm{color:#566;font-size:8px;margin-top:62%}
-#gx.gvB .gcoin{display:flex;position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#c98a10 80%);border:3px solid #7a4e00;box-shadow:0 0 12px rgba(255,210,63,.6),2px 2px 0 #000;align-items:center;justify-content:center;font-style:normal;animation:gcoinIn .5s cubic-bezier(.3,1.6,.5,1) both}
-#gx.gvB .gcoin b{color:#7a4e00;font-size:min(24px,5.5vw)}
 /* 案C：入手済みはグレーに沈めて「OWNED」のスタンプ、初入手は色の枠＋角のレア度リボン、残高は上の見出し */
 #gx.gvC .gxBal{order:0;flex-direction:column;gap:0;margin-bottom:4px}#gx.gvC .gxBal span{font-size:11px}#gx.gvC .gxBal b{font-size:30px}#gx.gvC .gxBal i,#gx.gvC .gxBal small{display:none}#gx.gvC .gxBal b::before{content:'Ⓒ ';color:#ffd23f}#gx.gvC .gxBal b::after{content:' CR';font-size:13px;color:#cfa}
 #gx.gvC .gxc:not(.dup) .fr{border:3px solid var(--rc);box-shadow:3px 3px 0 #000}
 #gx.gvC .gxc:not(.dup) .fr::before{content:'';position:absolute;left:-3px;top:-3px;border-style:solid;border-width:22px 22px 0 0;border-color:var(--rc) transparent transparent transparent;z-index:2}
 #gx.gvC .gxc.dup .fr>*:not(.dp):not(.gown){filter:brightness(.3) grayscale(1)}#gx.gvC .gxc.dup .fr{border-color:#333}
 #gx.gvC .gown{display:block;position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-18deg);border:2px solid #ff5a5a;color:#ff7a7a;font-weight:900;font-size:11px;letter-spacing:2px;padding:2px 6px;background:rgba(40,0,0,.5);z-index:2;white-space:nowrap}
+
+/* 撮影モード：動画書き出し */
+#vrRec{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;display:none;align-items:center;gap:10px;background:rgba(0,0,0,.6);border:2px solid #ff3d3d;padding:4px 6px 4px 12px;font-family:"Courier New",monospace;color:#fff;font-weight:900}#vrRec.show{display:flex}
+#vrRec b{color:#ff4a4a;animation:obbl 1s steps(2) infinite}#vrRec button{width:36px;height:32px;background:#ff3d3d;color:#fff;border:none;font-size:14px}
+#vrM{position:fixed;inset:0;z-index:91;display:none;align-items:center;justify-content:center;background:rgba(0,0,10,.82);font-family:"Courier New",monospace;color:#fff}#vrM.show{display:flex}
+#vrM .box{max-height:94vh;overflow:auto;width:min(92vw,560px);background:#0a1430;border:3px solid #ffd23f;box-shadow:5px 5px 0 #000;padding:14px;text-align:center;box-sizing:border-box}
+#vrM h3{margin:0 0 10px;color:#ffd23f;font-size:18px;letter-spacing:2px}#vrM video{width:100%;max-height:52vh;background:#000;border:2px solid #000;display:block}
+#vrM .btns{display:flex;gap:8px;margin-top:10px}#vrM .btns button{flex:1;min-height:52px;font:inherit;font-weight:900;font-size:15px;border:none;box-shadow:3px 3px 0 #000;color:#fff;background:linear-gradient(180deg,#3b82ff,#1d4fd6)}#vrM #vrShare{background:linear-gradient(180deg,#ff5a8a,#d62a62)}
+#vrM #vrClose{margin-top:8px;width:100%;min-height:42px;font:inherit;font-weight:900;background:#1f2a4a;color:#cde;border:2px solid #4a5a8a}#vrM p{font-size:11px;color:#9ab;margin:8px 0 0;line-height:1.5}
+@media (max-height:520px){#vrM video{max-height:40vh}#vrM h3{font-size:15px;margin-bottom:6px}#vrM .btns button{min-height:42px}}
 /* iPad など大きい画面：メニュー類をまとめて拡大（中身の配置はスマホと同じ） */
 @media (min-width:700px) and (min-height:700px){#mmTop,#mmDock,#scp,#mmSet,#coach,#gch,#gx,#tp,#end,#ov,#hg,#gcOv,#brief,#mpk,#msk,#nvk,#dkConf,#pzv,#rsv,#obIn,#phUI,#zk{zoom:1.3}}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
-<div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
+<div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
 <div class="help" id="phHelp"></div>
 <div class="ptc"><button id="phUp">▲</button><button id="phDn">▼</button></div>
 <div class="pbot"><div class="row rprow"><button id="phPl">❚❚</button><button id="phSp">1×</button><div class="tlw"><input type="range" id="phTl" min="0" max="1000" value="0"><div id="phKm"></div><div id="phKs"></div></div><button id="phKey">＋KEY</button><button id="phTlOn">🎞</button><div id="phCams"></div></div>
@@ -812,6 +805,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div id="phAsk"><div class="box"><div id="phAskT"></div><div class="btns"><button id="phAskY"></button><button id="phAskN"></button></div></div></div>
 <div id="phFlash"></div><div id="phMsg"></div>
 <div id="phShot"><div class="box"><img id="phImg" alt=""><div class="btns"><button id="phSave">💾 SAVE</button><button id="phShare">↗ SHARE</button><button id="phClose">✕</button></div></div></div></div>
+<div id="vrRec"><b>● REC</b><span id="vrT"></span><button id="vrStop">■</button></div><div id="vrM"><div class="box"><h3 id="vrH"></h3><video id="vrV" playsinline loop muted controls></video><div class="btns"><button id="vrSave"></button><button id="vrShare"></button></div><button id="vrClose"></button><p id="vrNote"></p></div></div>
 <div id="obSp"><div class="t1">📡 INCOMING TRANSMISSION</div><div class="t2">SKY CONTROL → PIXEL ONE</div><div class="t3" id="obSpT">TAP TO RESPOND</div><div class="wave"><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.6s"></i></div><button id="obSpX">SKIP</button></div>
 <div id="obIn"><div class="obb"><div class="obh">📻 COMM CHECK — CODENAME</div><div class="obq" id="obQ"></div><input id="obCn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send"><div id="obS"></div><button id="obOk">OK</button></div></div>
 <button id="obSkip" style="display:none">SKIP</button>
@@ -839,7 +833,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5214,7 +5208,7 @@ function gxDeal(){if(GX.ph>=4)return;GX.ph=4;const out=GX.out,gx=$('gx'),single=
 function gxDone(){if(GX.ph>=5)return;GX.ph=5;const out=GX.out,back=GX.back,gx=$('gx');gxClear();if(out.length===1){const sc=gx.querySelector('.gspin');if(sc){const s=out[0].s;let a=-2.4;const loop=()=>{a+=.025;try{skRender(s,a,sc,320,200);}catch(e){}GX.raf=requestAnimationFrame(loop);};loop();}}
  gx.querySelectorAll('.gxc').forEach(c=>c.classList.add('flip'));gx.classList.add('done');
  const nb=out.find(o=>o.isNew&&o.s.r>=4)||out.find(o=>o.isNew);
- gx.querySelector('.gxBal').innerHTML='<span>'+JX('所持クレジット','CREDITS')+'</span><i>C</i><b>'+CR.toLocaleString()+'</b><small>CR</small>';gx.className=gx.className.replace(/\bgv[ABC]\b/g,'')+' gv'+((()=>{try{return new URLSearchParams(location.search).get('gxv');}catch(e){return null;}})()||STORE.get('pixsky_gxv')||'A');
+ gx.querySelector('.gxBal').innerHTML='<span>'+JX('所持クレジット','CREDITS')+'</span><i>C</i><b>'+CR.toLocaleString()+'</b><small>CR</small>';gx.className=gx.className.replace(/\bgv[ABC]\b/g,'')+' gvC';
  gx.querySelector('.gxSum').innerHTML=(back?JX('被り分 ','Duplicates ')+'<b>+'+back.toLocaleString()+' CR</b>　':'')+JX('所持 ','Credits ')+'<b>'+CR.toLocaleString()+' CR</b>　'+JX('天井 ','Pity ')+'<b>'+Math.min(SKD.pc||0,PITY)+'/'+PITY+'</b>';
  gx.querySelector('.gxBt').innerHTML=(nb?'<button class="gmini hot" id="gxEq">'+JX('「'+nb.s.n+'」を装備','Equip "'+nb.s.n+'"')+'</button>':'')+'<div class="gxAg"><button class="gpull g1 sm'+((!DBG&&CR<GC1)||(SKD.pc||0)>=PITY?' dis':'')+'" data-n="1"><b>'+JX('もう1回','×1 AGAIN')+'</b>'+(CR<GC1&&!DBG?'<em class="gNeed">'+JX('あと ','NEED ')+(GC1-CR).toLocaleString()+'</em>':'')+'<span><i>C</i>'+GC1.toLocaleString()+'</span></button><button class="gpull g10 sm'+((!DBG&&CR<GC10)||(SKD.pc||0)>=PITY?' dis':'')+'" data-n="10"><b>'+JX('もう10回','×10 AGAIN')+'</b>'+(CR<GC10&&!DBG?'<em class="gNeed">'+JX('あと ','NEED ')+(GC10-CR).toLocaleString()+'</em>':'')+'<span><i>C</i>'+GC10.toLocaleString()+'</span></button></div><button class="gbig" id="gxX"><span>'+JX('閉じる','CLOSE')+'</span></button>';
  const eq=$('gxEq');if(eq)eq.onclick=()=>{SKD.eq[nb.s.k]=nb.s.id;skSave();tone(880,.06,'square',.05);eq.textContent=JX('装備しました ✔','Equipped ✔');eq.disabled=true;};
@@ -5481,6 +5475,7 @@ function phFrame(rdt){const c=RP.clip;
   render();hud();if(tlFade>0){hx.fillStyle='rgba(0,0,0,'+Math.min(1,tlFade)+')';hx.fillRect(0,0,VW,VH);}
   if(PH.wantThumb){PH.wantThumb=false;PH.thumb=scThumb();scSave();}
   if(PH.snap){PH.snap=false;phCapture();}
+  if(VR.on)vrFrame();
  }finally{if(PH.rp&&c)rpRestore();else if(RPS){G.vs=RPS.vs;RPS=null;}}}
 
 // ----- 撮影 -----
@@ -5513,7 +5508,7 @@ function phEnter(rp,from){if(PH.on)return;if(rp&&!RP.clip)return;PH.from=from||(
  else{PH.anc=P&&P.p?P.p.slice():eye.slice();PH.R=1600;phFrom(eye,ctr,fov);PH.mode='free';}
  PH.home={pos:PH.pos.slice(),yaw:PH.yaw,pit:PH.pit,fov:PH.fov};
  const ui=$('phUI');ui.classList.remove('hid');ui.classList.add('show');ui.classList.toggle('rp',PH.rp);$('phShot').classList.remove('show');phLabels();tone(880,.05,'square',.04);}
-function phExit(){if(!PH.on)return;PH.on=false;if(PH.photo){PH.photo=0;RP.clip=PH.kc2||null;PH.kc2=null;$('phKm').style.display='';}PH.k={};PH.stick=null;$('phStick').style.display='none';$('phUI').classList.remove('show');$('phShot').classList.remove('show');document.body.classList.remove('phm');
+function phExit(){if(!PH.on)return;if(VR.on)vrStop();PH.on=false;if(PH.photo){PH.photo=0;RP.clip=PH.kc2||null;PH.kc2=null;$('phKm').style.display='';}PH.k={};PH.stick=null;$('phStick').style.display='none';$('phUI').classList.remove('show');$('phShot').classList.remove('show');document.body.classList.remove('phm');
  rpVoicesStop();if(EBG&&AC)EBG.gain.setTargetAtTime(1,AC.currentTime,.05);if(PH.rp&&PH.from==='pause'&&AC&&G.pause)AC.suspend();
  if(PH.from==='menu'){RP.clip=PH.keepClip||null;PH.keepClip=null;PH.scene=false;if(PH.prevMap&&PH.prevMap!==CURMAP)setMap(PH.prevMap);$('ov').classList.add('show');last=performance.now();return;}
  if(PH.from==='rs')$('rsv').classList.add('show');else $('ov').classList.add('show');last=performance.now();}
@@ -5530,7 +5525,7 @@ function phLabels(){$('phT').textContent=PH.rp?JX('🎬 撃墜リプレイ','�
  const ib=(i,t)=>'<i>'+i+'</i><small>'+t+'</small>';$('phSnap').innerHTML='<i></i>';$('phSnap').title=JX('撮影','SHOT');$('phHide').innerHTML=ib('👁',JX('UI非表示','HIDE'));$('phRst').innerHTML=ib('⟲',JX('リセット','RESET'));$('phX').innerHTML=ib('✕',JX('戻る','BACK'));
  $('phPl').textContent=RP.play?'❚❚':'▶';if(PH.rp&&RP.clip)tlUI();$('phSp').textContent=(RP.sp===1?'1':RP.sp===.5?'½':'¼')+'×';
  $('phCams').innerHTML=PHM.filter(m=>!(PH.photo&&m[0]==='tgt')).map(m=>'<button data-m="'+m[0]+'" class="'+(PH.mode===m[0]?'on':'')+'">'+m[1]+' '+m[2]()+'</button>').join('');
- $('phLf').textContent=JX('ズーム','ZOOM');$('phShk').textContent=JX('📳 揺れ：','📳 SHAKE: ')+SHKL();$('phMn').innerHTML=ib('🏠',JX('メニュー','MENU'));$('phSv').innerHTML=ib('💾',JX('保存','SAVE'));$('phSv').style.display=PH.rp&&!PH.scene?'':'none';$('phAskN').textContent=JX('キャンセル','CANCEL');$('phLr').textContent=JX('傾き','TILT');
+ $('phLf').textContent=JX('ズーム','ZOOM');$('phShk').textContent=JX('📳 揺れ：','📳 SHAKE: ')+SHKL();$('phMn').innerHTML=ib('🏠',JX('メニュー','MENU'));$('phSv').innerHTML=ib('💾',JX('保存','SAVE'));$('phSv').style.display=PH.rp&&!PH.scene?'':'none';$('phRec').innerHTML=ib('🎬',JX('動画','VIDEO'));$('phRec').style.display=PH.rp?'':'none';$('phAskN').textContent=JX('キャンセル','CANCEL');$('phLr').textContent=JX('傾き','TILT');
  $('phHelp').textContent=TOUCH?JX('左側ドラッグ：移動　右側ドラッグ：視点　2本指：ズーム　▲▼：上下','Left drag: move   Right drag: look   Pinch: zoom   ▲▼: up/down')+(PH.rp?JX('\n🎥✈👁 では視点だけ回ります（移動するとフリーに）','\n🎥✈👁 rotate the view around the plane (moving switches to FREE)'):'')
   :JX('WASD：移動　Space/Shift：上下　ドラッグ・矢印：視点　Z/C：傾き　ホイール：ズーム　Ctrl：高速\nF：撮影　H：UI非表示　R：リセット　Esc：戻る','WASD: move   Space/Shift: up/down   Drag/arrows: look   Z/C: tilt   Wheel: zoom   Ctrl: fast\nF: shot   H: hide UI   R: reset   Esc: back')
   +(PH.rp?JX('\nV：再生/停止　B：速度　N：カメラ切替　🎥✈👁 ではドラッグで機体のまわりを見回す','\nV: play/pause   B: speed   N: camera   In 🎥✈👁 drag looks around the plane'):'');}
@@ -5549,7 +5544,7 @@ addEventListener('keyup',e=>{if(!PH.on)return;e.stopPropagation();PH.k[e.code]=0
 addEventListener('blur',()=>{PH.k={};});
 function phInit(){const ui=$('phUI'),pl=$('phPad');
  const stop=e=>e.stopPropagation();['pointerdown','pointerup','pointermove','click','wheel','touchstart','touchmove'].forEach(ev=>ui.addEventListener(ev,stop));
- $('phX').onclick=phExit;$('phSnap').onclick=()=>{PH.snap=true;};$('phHide').onclick=()=>phHide(true);$('phRst').onclick=phReset;
+ $('phX').onclick=phExit;$('phRec').onclick=vrStart;$('vrStop').onclick=vrStop;$('vrSave').onclick=vrSave;$('vrShare').onclick=vrShare;$('vrClose').onclick=vrClose;$('phSnap').onclick=()=>{PH.snap=true;};$('phHide').onclick=()=>phHide(true);$('phRst').onclick=phReset;
  $('phPl').onclick=()=>{rpToggle();phLabels();};$('phSp').onclick=()=>{RP.sp=RPSP[(RPSP.indexOf(RP.sp)+1)%3];phLabels();};
  $('phCams').onclick=e=>{const b=e.target.closest('button');if(!b)return;phSetMode(b.dataset.m);};
  $('phShk').onclick=()=>{shkCycle();phLabels();};$('phMn').onclick=phQuitMenu;$('phSv').onclick=()=>{PH.wantThumb=true;};$('phKey').onclick=tlAdd;$('phTlOn').onclick=()=>{RP.tlOn=!RP.tlOn;tlUI();};
@@ -5710,6 +5705,32 @@ document.body.appendChild($('zk'));$('zkX').onclick=zkClose;$('zkLoc').onclick=z
  const up=e=>{ZK.pts.delete(e.pointerId);if(!ZK.pts.size)ZK.drag=0;pz=0;};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
  v.addEventListener('wheel',e=>{e.preventDefault();ZK.zoom=clamp(ZK.zoom*Math.exp(e.deltaY*.0012),.55,2.4);},{passive:false});
  addEventListener('keydown',e=>{if(ZK.on&&e.code==='Escape'){e.preventDefault();zkClose();}},true);}
+
+// ===== 撮影モード：リプレイを動画（UIなし）に書き出す → 保存・共有 =====
+const VR={on:false,blob:null,url:null,ext:'mp4'};
+function vrMime(){if(!window.MediaRecorder)return null;for(const m of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])try{if(MediaRecorder.isTypeSupported(m))return m;}catch(e){}return '';}
+function vrStart(){if(VR.on||!PH.rp||!RP.clip)return;const mime=vrMime();if(mime===null||!HTMLCanvasElement.prototype.captureStream){phToast(JX('この端末では動画の書き出しに対応していません','Video export is not supported on this device'));return;}
+ const ar=hc.width/Math.max(1,hc.height),L=1280;let W=ar>=1?L:Math.round(L*ar),H=ar>=1?Math.round(L/ar):L;W-=W%2;H-=H%2;
+ const cc=document.createElement('canvas');cc.width=W;cc.height=H;VR.cc=cc;VR.x=cc.getContext('2d');VR.x.imageSmoothingEnabled=false;
+ const st=cc.captureStream(30);try{initAudio();if(AC){VR.ad=AC.createMediaStreamDestination();MS.connect(VR.ad);const at=VR.ad.stream.getAudioTracks()[0];if(at)st.addTrack(at);}}catch(e){}
+ VR.chunks=[];try{VR.rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});}catch(e){try{VR.rec=new MediaRecorder(st);}catch(e2){phToast(JX('動画の書き出しを開始できませんでした','Could not start recording'));return;}}
+ VR.mime=VR.rec.mimeType||mime||'video/webm';VR.ext=/mp4/.test(VR.mime)?'mp4':'webm';VR.rec.ondataavailable=e=>{if(e.data&&e.data.size)VR.chunks.push(e.data);};VR.rec.onstop=vrDone;
+ const c=RP.clip;RP.t=c.t0;RP.play=true;VR.prev=RP.t;VR.wasHide=PH.hide;PH.hide=true;$('phUI').classList.add('hid');$('vrRec').classList.add('show');VR.on=true;VR.t0=performance.now();VR.rec.start(250);acKick();}
+function vrFrame(){const c=RP.clip,x=VR.x,W=VR.cc.width,H=VR.cc.height;try{x.drawImage(cv,0,0,W,H);x.drawImage(hc,0,0,W,H);const fs=Math.round(H*.03);x.font='bold '+fs+'px "Courier New",monospace';x.textAlign='right';x.fillStyle='rgba(0,0,0,.45)';x.fillText('PIXEL SKY',W-fs*.8+2,H-fs*.8+2);x.fillStyle='rgba(255,255,255,.85)';x.fillText('PIXEL SKY',W-fs*.8,H-fs*.8);}catch(e){}
+ $('vrT').textContent=(RP.t-c.t0).toFixed(1)+' / '+(c.t1-c.t0).toFixed(1)+'s';if(RP.t<VR.prev-.05||RP.t>=c.t1-1e-4||!RP.play)vrStop();VR.prev=RP.t;}
+function vrStop(){if(!VR.on)return;VR.on=false;RP.play=false;$('vrRec').classList.remove('show');PH.hide=VR.wasHide;$('phUI').classList.toggle('hid',!!PH.hide);try{VR.rec.stop();}catch(e){}try{if(VR.ad)MS.disconnect(VR.ad);}catch(e){}VR.ad=null;}
+function vrDone(){VR.blob=new Blob(VR.chunks,{type:VR.mime.split(';')[0]});if(VR.url)URL.revokeObjectURL(VR.url);VR.url=URL.createObjectURL(VR.blob);const v=$('vrV');v.src=VR.url;v.play&&v.play().catch(()=>{});
+ $('vrH').textContent=JX('🎬 動画を作成しました','🎬 VIDEO READY');$('vrSave').textContent=JX('💾 動画を保存','💾 SAVE VIDEO');$('vrShare').textContent=JX('↗ 共有する','↗ SHARE');$('vrClose').textContent=JX('閉じる','CLOSE');
+ $('vrNote').textContent=JX('共有では X・LINE・Instagram・TikTok など、端末に入っているアプリを選べます','Share to X, LINE, Instagram, TikTok and other apps on your device');$('vrM').classList.add('show');SFX.save();}
+const vrName=()=>phName().replace(/\.png$/,'.'+VR.ext);
+const vrB64=()=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.readAsDataURL(VR.blob);});
+async function vrSave(){if(!VR.blob)return;if(PN){const d=await vrB64();const r=await NBR.call('saveVideo',{data:d,ext:VR.ext});phToast(r&&r.ok?JX('写真アプリに保存しました','Saved to Photos'):JX('保存できませんでした（設定 → PIXEL SKY → 写真 を確認）','Could not save (check Settings → PIXEL SKY → Photos)'));return;}
+ const a=document.createElement('a');a.href=VR.url;a.download=vrName();document.body.appendChild(a);a.click();a.remove();phToast(JX('動画を保存しました','Video saved'));}
+async function vrShare(){if(!VR.blob)return;const txt=JX('PIXEL SKY で撮影 #PIXELSKY','Shot in PIXEL SKY #PIXELSKY');
+ if(PN){const d=await vrB64();NBR.call('shareFile',{data:d,name:vrName(),text:txt});return;} // iOS の共有シート（X・LINE・Instagram・TikTok など）
+ try{const f=new File([VR.blob],vrName(),{type:VR.blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:'PIXEL SKY'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+ vrSave();phToast(JX('この環境では直接共有できないため保存しました。保存した動画を各アプリから投稿してください','Saved instead — post it from each app'));}
+function vrClose(){$('vrM').classList.remove('show');const v=$('vrV');try{v.pause();}catch(e){}}
 
 phInit();
 
@@ -6177,7 +6198,7 @@ function skRender(s,ang,cv2,W,H){W=W||240;H=H||150;if(!THF||THF.W!==W||THF.H!==H
  const c2=cv2||document.createElement('canvas');c2.width=W;c2.height=H;const x=c2.getContext('2d'),im=x.createImageData(W,H),px=THF.px;
  for(let y=0;y<H;y++)for(let i=0;i<W;i++){const s_=((H-1-y)*W+i)*4,d=(y*W+i)*4;const key=px[s_]===255&&px[s_+1]===0&&px[s_+2]===255;im.data[d]=px[s_];im.data[d+1]=px[s_+1];im.data[d+2]=px[s_+2];im.data[d+3]=key?0:255;}
  x.putImageData(im,0,0);return c2;}
-function skThumb(s){if(s.k!=='body')return '';if(!THC[s.id])try{THC[s.id]=skRender(s,-2.35).toDataURL();}catch(e){THC[s.id]='';}return THC[s.id];}
+function skThumb(s){if(s.k!=='body'){if(!THC[s.id])try{THC[s.id]=skIllus(s);}catch(e){THC[s.id]='';}return THC[s.id];}if(!THC[s.id])try{THC[s.id]=skRender(s,-2.35).toDataURL();}catch(e){THC[s.id]='';}return THC[s.id];}
 function skVis(s,cls){const t=skThumb(s);return t?'<i class="sw th '+(cls||'')+'" style="'+skBg(s)+'"><img src="'+t+'"></i>':'<i class="sw '+(cls||'')+'" style="'+skSw(s)+'"></i>';}
 const skBg=s=>'background:radial-gradient(ellipse at 50% 60%,'+({3:'#24406a',4:'#3d2466',5:'#5a4310'})[s.r]+',#0b0f1c 75%)';
 // ---- ガチャ本体 ----
@@ -6185,6 +6206,30 @@ function gRoll(guar){let r=Math.random()*100,rr=r<SKR[5].w?5:r<SKR[5].w+SKR[4].w
 function gPull(n){if(!gachaOpen())return;if((SKD.pc||0)>=PITY){SFX.uiNg();pityOpen();return;}const cost=n===10?GC10:GC1;if(!DBG&&CR<cost){SFX.uiNg();askBox('NOT ENOUGH CR',tr('<div class="ds" style="text-align:center">クレジットが足りません（あと <b style="color:#ffd23f">')+(cost-CR)+tr('</b> CR）。<br>出撃してクレジットを稼ごう。</div>'),'OK',()=>{});$('dkcNo').style.display='none';return;}
  if(!DBG)CR-=cost;SKD.pc=(SKD.pc||0)+n;ach('gacha');const res=[];for(let i=0;i<n;i++)res.push(gRoll(n===10&&i===9&&!res.some(x=>x.r>=4)));let back=0;
  const out=res.map(s=>{const isNew=!SKD.own[s.id];SKD.own[s.id]=(SKD.own[s.id]||0)+1;if(!isNew)back+=SKR[s.r].dup;return{s,isNew};});CR+=back;skSave();saveUp();if(res.some(x=>x.r===5))ach('star5');gShow(out,back);}
+// 機体以外のスキンの見本イラスト（ドット絵風。実際の見た目に寄せた図解）
+function skIllus(s){const W=64,H=48,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),px=(X,Y,w,h,col)=>{x.fillStyle=col;x.fillRect(X|0,Y|0,Math.max(1,w|0),Math.max(1,h|0));};
+ const rgb=(c,a=1)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';let sd=7;const rnd2=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1430');g.addColorStop(1,'#1b2a55');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<14;i++)px(rnd2()*W,rnd2()*H,1,1,'rgba(255,255,255,.35)');
+ if(s.k==='flame'){const P={red:[[255,70,40],[255,160,70]],blue:[[50,110,255],[140,200,255]],green:[[30,210,100],[150,255,180]],gold:[[255,180,30],[255,232,130]],purple:[[150,60,255],[215,160,255]],white:[[200,215,255],[255,255,255]],pink:[[255,80,180],[255,175,225]]}[s.fl]||[[255,120,40],[255,200,90]];
+  px(2,17,16,14,'#3a3f4a');px(4,15,12,2,'#555c6a');px(4,31,12,2,'#262a33');px(16,18,4,12,'#1d2027');px(17,20,2,8,'#0c0d10'); // 機体の尾部とノズル
+  x.globalCompositeOperation='lighter';const cone=(L,r,col,a)=>{for(let i=0;i<L;i++){const t=i/L,h=r*(1-t*t);px(20+i,24-h,1,h*2,rgb(col,a*(1-t*.7)));}};
+  cone(42,8,P[0],.55);cone(34,6,P[0],.7);cone(26,4.2,P[1],.9);cone(14,2.4,[255,255,240],1);for(const d of[10,17,24,31])px(20+d,22,2,4,rgb(P[1],.9)); // 外炎・内炎・白い芯・ショックダイヤモンド
+  x.globalCompositeOperation='source-over';}
+ else if(s.k==='gun'){const C={blue:[[60,130,255],[170,220,255]],red:[[255,40,30],[255,150,120]],pink:[[255,70,170],[255,190,230]],rail:[[255,190,20],[255,240,160]]}[s.gc]||[[255,120,30],[255,200,90]];
+  px(2,36,14,5,'#3a3f4a');px(14,37,6,3,'#22262e');px(4,34,8,2,'#555c6a'); // 機首
+  x.globalCompositeOperation='lighter';
+  if(s.gc==='rail'){for(let i=0;i<46;i++){const X=20+i,Y=38-i*.62;px(X,Y-2,1,5,rgb(C[0],.45));px(X,Y-1,1,3,rgb(C[1],1));}let X=22,Y=37;for(let k=0;k<9;k++){const nx=X+5,ny=Y-3.1+R(-3,3);x.strokeStyle='rgba(110,180,255,1)';x.lineWidth=1;x.beginPath();x.moveTo(X,Y+R(-3,3));x.lineTo(nx,ny+R(-3,3));x.stroke();X=nx;Y=ny-.2;}}
+  else for(let k=0;k<4;k++){const o=k*11;for(let i=0;i<7;i++){const X=22+o+i,Y=36-(o+i)*.6;px(X,Y-1,1,3,rgb(C[0],.55));px(X,Y,1,1,rgb(i>4?[255,255,230]:C[1],1));}}
+  x.globalCompositeOperation='source-over';}
+ else if(s.k==='boom'){const cx=32,cy=24;x.globalCompositeOperation='lighter';
+  if(s.bm==='pixel'){for(let i=0;i<34;i++){const a=rnd2()*6.28,d=4+rnd2()*18;px(cx+Math.cos(a)*d-1,cy+Math.sin(a)*d-1,3,3,i%3?'#3dff6a':'#b7ffb0');}px(cx-3,cy-3,6,6,'#eaffea');}
+  else if(s.bm==='coin'){for(let i=0;i<16;i++){const X=6+rnd2()*52,Y=4+rnd2()*38;x.fillStyle='#c98a10';x.beginPath();x.ellipse(X,Y,3,3,0,0,7);x.fill();x.fillStyle='#ffe27a';x.beginPath();x.ellipse(X-.5,Y-.5,2,2,0,0,7);x.fill();}for(let i=0;i<6;i++)px(rnd2()*W,rnd2()*H,1,1,'#fff');}
+  else if(s.bm==='firework'){const cs=['#ff5a5a','#5ac8ff','#ffe25a','#7dff6a','#ff7ae8'];for(let k=0;k<3;k++){const X=[22,42,32][k],Y=[18,20,30][k],col=cs[k*2%5];for(let i=0;i<14;i++){const a=i/14*6.28;for(let d=3;d<11;d+=2)px(X+Math.cos(a)*d,Y+Math.sin(a)*d,1,1,col);}px(X-1,Y-1,2,2,'#fff');}}
+  else if(s.bm==='plasma'){x.strokeStyle='rgba(120,200,255,.9)';x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,18,12,0,0,7);x.stroke();x.lineWidth=1;for(let k=0;k<7;k++){let X=cx,Y=cy;x.beginPath();x.moveTo(X,Y);const a=k/7*6.28;for(let j=1;j<5;j++){X=cx+Math.cos(a)*j*5+R(-2,2);Y=cy+Math.sin(a)*j*4+R(-2,2);x.lineTo(X,Y);}x.strokeStyle='rgba(200,235,255,.95)';x.stroke();}const rg=x.createRadialGradient(cx,cy,0,cx,cy,9);rg.addColorStop(0,'#fff');rg.addColorStop(1,'rgba(80,160,255,0)');x.fillStyle=rg;x.fillRect(cx-9,cy-9,18,18);}
+  else if(s.bm==='sakura'){const rg=x.createRadialGradient(cx,cy,0,cx,cy,12);rg.addColorStop(0,'#fff3c0');rg.addColorStop(.5,'#ff9a3a');rg.addColorStop(1,'rgba(255,60,20,0)');x.fillStyle=rg;x.fillRect(cx-12,cy-12,24,24);x.globalCompositeOperation='source-over';for(let i=0;i<18;i++){const a=rnd2()*6.28,d=8+rnd2()*18,X=cx+Math.cos(a)*d,Y=cy+Math.sin(a)*d*.8;x.fillStyle=i%2?'#ffb7d5':'#ff8fc0';x.beginPath();x.ellipse(X,Y,2.4,1.4,a,0,7);x.fill();}}
+  else if(s.bm==='void'){x.globalCompositeOperation='source-over';const rg=x.createRadialGradient(cx,cy,2,cx,cy,16);rg.addColorStop(0,'#000');rg.addColorStop(.55,'#12001f');rg.addColorStop(.75,'rgba(170,80,255,.9)');rg.addColorStop(1,'rgba(90,20,160,0)');x.fillStyle=rg;x.beginPath();x.arc(cx,cy,16,0,7);x.fill();for(let i=0;i<22;i++){const a=rnd2()*6.28,d=17+rnd2()*8;px(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.8,1,1,i%2?'#d9a8ff':'#8a4dff');}}
+  x.globalCompositeOperation='source-over';}
+ const o=document.createElement('canvas');o.width=W*2;o.height=H*2;const ox=o.getContext('2d');ox.imageSmoothingEnabled=false;ox.drawImage(c,0,0,W*2,H*2);return o.toDataURL();}
 function skSw(s){const g=c=>'rgb('+c.map(v=>Math.min(255,v*255|0))+')';
  if(s.c)return 'background:linear-gradient(135deg,'+g(s.c[0])+' 0 30%,'+g(s.c[1])+' 30% 62%,'+g(s.c[2])+' 62%);box-shadow:inset 0 -5px 0 '+g(s.a);
  if(s.tc)return 'background:linear-gradient(90deg,transparent,'+g(s.tc)+' 40%,#fff 50%,'+g(s.tc)+' 60%,transparent)'+(s.petals?',radial-gradient(circle at 30% 30%,#ffc0d4 0 8%,transparent 9%) ,#2a1a24':',#141826')+';';

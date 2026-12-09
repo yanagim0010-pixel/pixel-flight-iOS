@@ -10,7 +10,7 @@ import Photos
 /// - セーブの二重保存（UserDefaults）
 /// - Game Center（サインイン・スコア送信・実績・ランキング取得・ダッシュボード表示）
 /// - App 内課金（StoreKit 2：製品版=非消耗型 / クレジット=消耗型）
-/// - 撮影モードの画像を写真アプリに保存
+/// - 撮影モードの画像・動画を写真アプリに保存、共有シートで SNS へ共有
 @objc(PixskyNativePlugin)
 public class PixskyNativePlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterControllerDelegate {
     public let identifier = "PixskyNativePlugin"
@@ -28,7 +28,9 @@ public class PixskyNativePlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterContro
         CAPPluginMethod(name: "iapOwned", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "iapBuy", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "iapRestore", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "saveImage", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "saveImage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "saveVideo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareFile", returnType: CAPPluginReturnPromise)
     ]
 
     private let kvKey = "pixsky_kv"
@@ -71,6 +73,57 @@ public class PixskyNativePlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterContro
             PHPhotoLibrary.requestAuthorization { st in
                 if st == .authorized { save() } else { call.resolve(["ok": false, "err": "denied"]) }
             }
+        }
+    }
+
+    // MARK: - 撮影モード：動画を写真アプリに保存（mp4。追加のみの権限）
+    @objc func saveVideo(_ call: CAPPluginCall) {
+        guard let b64 = call.getString("data"), let data = Data(base64Encoded: b64) else {
+            call.resolve(["ok": false, "err": "bad data"]); return
+        }
+        let ext = call.getString("ext") ?? "mp4"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("pixelsky_\(Int(Date().timeIntervalSince1970)).\(ext)")
+        do { try data.write(to: url) } catch { call.resolve(["ok": false, "err": error.localizedDescription]); return }
+        let save = {
+            PHPhotoLibrary.shared().performChanges({
+                PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
+            }) { ok, err in
+                try? FileManager.default.removeItem(at: url)
+                call.resolve(["ok": ok, "err": err?.localizedDescription ?? ""])
+            }
+        }
+        if #available(iOS 14, *) {
+            PHPhotoLibrary.requestAuthorization(for: .addOnly) { st in
+                if st == .authorized || st == .limited { save() } else { call.resolve(["ok": false, "err": "denied"]) }
+            }
+        } else {
+            PHPhotoLibrary.requestAuthorization { st in
+                if st == .authorized { save() } else { call.resolve(["ok": false, "err": "denied"]) }
+            }
+        }
+    }
+
+    // MARK: - 共有シート（X・LINE・Instagram・TikTok など、端末に入っているアプリへ）
+    @objc func shareFile(_ call: CAPPluginCall) {
+        guard let b64 = call.getString("data"), let data = Data(base64Encoded: b64) else {
+            call.resolve(["ok": false, "err": "bad data"]); return
+        }
+        let name = call.getString("name") ?? "pixelsky.mp4"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        do { try data.write(to: url) } catch { call.resolve(["ok": false, "err": error.localizedDescription]); return }
+        var items: [Any] = [url]
+        if let text = call.getString("text") { items.append(text) }
+        DispatchQueue.main.async {
+            guard let vc = self.bridge?.viewController else { call.resolve(["ok": false, "err": "no view"]); return }
+            let av = UIActivityViewController(activityItems: items, applicationActivities: nil)
+            if let pop = av.popoverPresentationController { // iPad はポップオーバーで表示
+                pop.sourceView = vc.view
+                pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.maxY - 80, width: 1, height: 1)
+            }
+            av.completionWithItemsHandler = { type, done, _, _ in
+                call.resolve(["ok": done, "app": type?.rawValue ?? ""])
+            }
+            vc.present(av, animated: true)
         }
     }
 
