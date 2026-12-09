@@ -777,7 +777,7 @@ body.pzOn #pzv{display:flex}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v20.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v20.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="rsv" class="rsv"><div class="rsvb"><div id="rsC"></div><div class="rsBtn"><button id="rsRe">↻ リトライ<small>Enter</small></button><button id="rsRp" style="display:none"></button><button id="rsMn">≡ メニューへ<small>Esc</small></button></div></div></div>
@@ -1859,11 +1859,61 @@ function jet(body,dark,acc,glow){const m=new MB();m.box(0,0,0,1.6,1.3,6,body);
  m.mir(s=>{m.q([.8*s,-.1,1.2],[5.6*s,-.1,-1.7],[5.6*s,-.1,-2.5],[.8*s,-.1,-2.5],body);m.box(5.6*s,-.1,-2.1,.3,.35,1.3,acc);
   m.q([.8*s,0,-2.2],[2.7*s,0,-3.4],[2.7*s,0,-3.95],[.8*s,0,-3.95],body);m.q([.5*s,.6,-1.8],[1*s,2.6,-3.4],[1*s,2.6,-4],[.5*s,.6,-3.6],acc);
   m.box(.45*s,0,-3.15,.7,.75,.3,glow,1);m.box(.45*s,-.3,1.5,.5,.5,2.5,dark);});return m.build();}
-function efighter(){const m=new MB(),bd=[.22,.22,.26],rd=[.85,.18,.15];m.box(0,0,0,1.5,1.1,5.5,bd);
- const t=[0,0,5],a=[-.75,-.55,2.75],b=[.75,-.55,2.75],c=[.75,.55,2.75],d=[-.75,.55,2.75];m.t(a,b,t,rd).t(b,c,t,bd).t(c,d,t,rd).t(d,a,t,bd);
- m.box(0,.7,1.2,.8,.5,1.6,[1,.3,.2],.9);
- m.mir(s=>{m.t([.7*s,0,1.8],[5*s,0,-2.7],[.7*s,0,-2.7],rd);m.t([.7*s,0,3.2],[2*s,0,2.2],[.7*s,0,2.2],bd);m.box(5*s,0,-2.4,.3,1.4,.9,bd);});
- m.q([0,.5,-1],[0,2.8,-2.9],[0,2.8,-3.3],[0,.5,-2.7],rd);m.box(0,0,-2.85,1.1,.8,.3,[1,.35,.2],1);return m.build();}
+// ===== 敵戦闘機（精密版）：グレーの機体・赤のデルタ翼・赤い単垂直尾翼・橙のキャノピー＝初期デザインを踏襲 =====
+function efighter(){const m=new MB(),bd=[.22,.22,.26],bl=[.34,.34,.4],dk=[.11,.11,.13],rd=[.85,.18,.15],rdk=[.55,.09,.08],gl=[1,.35,.2];
+ // 胴体：機首からノズルまで滑らかに
+ loft(m,[[5.4,.02,.02,0],[4.6,.3,.26,0],[3.6,.55,.45,.02],[2.5,.72,.58,.05],[1.2,.78,.62,.05],[-.6,.78,.6,0],[-2.2,.7,.55,0],[-3.0,.6,.5,0]],8,bd,(i,k)=>i<2?(k%2?rd:rdk):(k===2||k===3)?bl:k>=6?dk:bd);
+ m.box(0,.62,1.0,.7,.42,1.9,gl,.9);m.box(0,.48,2.3,.5,.3,.7,gl,.7);m.box(0,.45,-.3,.62,.28,1.1,dk); // キャノピーと背の盛り上がり
+ m.mir(s=>{
+  // 主翼：赤のデルタ、前縁は暗い赤、後縁にフラップの溝
+  m.t([.7*s,0,2.0],[5*s,0,-2.7],[.7*s,0,-2.7],rd);m.t([.7*s,-.06,2.0],[.7*s,-.06,-2.7],[5*s,-.06,-2.7],rdk);
+  m.t([.72*s,.02,2.0],[1.5*s,.02,1.3],[4.6*s,.02,-2.2],rdk);
+  for(const x of[2.2,3.4])m.box(x*s,.03,-2.45,.08,.04,.5,dk);
+  // カナード
+  m.t([.7*s,.05,3.3],[2*s,.05,2.3],[.7*s,.05,2.3],bd);
+  // 翼端の小さな垂直板（初期と同じ位置）と航法灯
+  m.box(5*s,0,-2.4,.24,1.4,.9,bd);m.box(5*s,.72,-2.1,.12,.12,.25,s>0?[.2,1,.4]:[1,.2,.2],1);
+  // 胴体横のインテーク
+  m.box(.82*s,-.12,1.4,.34,.5,1.8,dk);m.box(.82*s,-.12,2.35,.3,.42,.1,[.02,.02,.03]);
+  // 翼下のミサイル
+  m.box(2.6*s,-.32,-.6,.22,.22,2.1,[.85,.85,.88]);m.box(2.6*s,-.32,.5,.18,.18,.2,[1,.2,.2]);m.box(2.6*s,-.15,-.6,.08,.2,1.2,dk);
+  // 水平尾翼
+  m.t([.6*s,.05,-1.6],[2.3*s,.05,-3.1],[.6*s,.05,-3.0],bd);
+  // ノズル（2つ並び）
+  cylA(m,[.33*s,0,-2.6],[.33*s,0,-3.3],.3,dk,8,0,[.08,.08,.09]);m.box(.33*s,0,-3.31,.4,.4,.04,[1,.35,.2],1);});
+ // 赤い単垂直尾翼（前縁を暗く、先端に白い帯）
+ m.q([0,.5,-.9],[0,2.8,-2.9],[0,2.8,-3.3],[0,.5,-2.7],rd);m.q([.02,.5,-.9],[.02,2.8,-2.9],[.02,2.5,-2.75],[.02,.5,-1.2],rdk);
+ m.box(0,2.62,-3.0,.08,.22,.5,[.92,.92,.9]);m.box(0,2.85,-3.25,.1,.1,.1,[1,.2,.2],1);
+ m.box(0,0,-2.85,1.1,.8,.3,[1,.35,.2],1); // 排気の光（初期と同じ）
+ return m.build();}
+// ===== 空中要塞ボス（精密版）：全翼の灰色船体・マゼンタの帯・シアンの艦橋・紫の噴射＝初期デザインを踏襲 =====
+function bossM(){const m=new MB(),hb=[.32,.3,.36],hl=[.4,.38,.45],dk=[.15,.15,.2],mg=[.8,.15,.6],mgd=[.5,.08,.38],cy=[.4,.9,1],pu=[.7,.3,1];
+ // 中央船体（段付き）
+ m.box(0,0,0,12,7,44,hb);m.box(0,-4.2,2,8,1.6,34,dk);m.box(0,4.5,6,8,3,18,dk);m.box(0,6.3,6,5,.6,12,hl);
+ m.box(0,5.2,14,6,2,4,cy,.8);m.box(0,5.6,15.9,5,1,.2,cy,1);for(let i=-2;i<=2;i++)m.box(i*1.1,5.25,16.05,.6,.5,.1,[.9,1,1],1); // 艦橋の窓
+ m.box(0,7.4,3,.4,3.4,.4,dk);m.box(0,9,3,2.6,.25,.25,dk);m.box(0,8,1.5,1.4,1.4,.2,[.6,.65,.7]); // マストとレーダー
+ m.t([-6,-3.5,22],[6,-3.5,22],[0,0,30],mg);m.t([-6,3.5,22],[6,3.5,22],[0,0,30],hb);m.t([-6,3.5,22],[-6,-3.5,22],[0,0,30],mgd);m.t([6,-3.5,22],[6,3.5,22],[0,0,30],mgd);
+ m.box(0,0,29.4,1.2,1.2,1.2,[1,.25,.25],1); // 艦首の赤い眼
+ for(let z=-18;z<=18;z+=6)m.box(0,3.55,z,11.6,.08,.3,dk); // 背面のパネル線
+ m.mir(s=>{
+  // 主翼（全翼）：上面マゼンタの帯は初期と同じ位置
+  m.q([6*s,0,12],[44*s,0,-10],[44*s,0,-18],[6*s,0,-14],hb);m.q([6*s,1,8],[30*s,1,-6],[30*s,1,-9],[6*s,1,-6],mg);
+  m.q([6*s,1.6,12],[44*s,1.6,-10],[44*s,-1.6,-10],[6*s,-1.6,12],hl); // 翼前縁の厚み
+  m.q([6*s,-1.6,12],[44*s,-1.6,-10],[44*s,-1.6,-18],[6*s,-1.6,-14],dk);
+  for(let k=1;k<5;k++){const x=6+k*7.6,z=12-(x-6)*.579;m.q([x*s,1.62,z-1],[(x+.3)*s,1.62,z-1],[(x+.3)*s,1.62,z-7.5],[x*s,1.62,z-7.5],dk);}
+  // 翼端ポッドと航法灯
+  m.box(44*s,0,-14,2,6,9,dk);m.box(44*s,3.5,-14,1,1,1,[1,.2,.2],1);m.box(44*s,0,-9.3,1.4,1.4,.3,s>0?[.2,1,.4]:[1,.2,.2],1);
+  // 推進ポッド3基：円筒＋紫の噴射口（初期の箱型を丸く）
+  for(let k=0;k<3;k++){const x=(12+k*9)*s;cylA(m,[x,-1.5,-9.5],[x,-1.5,-16.4],2.2,dk,10,0,dk);cylA(m,[x,-1.5,-16.4],[x,-1.5,-16.7],1.6,pu,10,1,pu);m.box(x,1,-12,1.2,1.2,5,hl);}
+  // 砲塔（上下）
+  m.box(8*s,4,4,2.5,2.5,2.5,dk);m.box(8*s,5.4,4,1.8,.4,1.8,hl);m.box(8*s,4,6.2,.8,.8,4,[.1,.1,.1]);m.box(8.7*s,4,6.2,.4,.4,3.4,[.1,.1,.1]);
+  m.box(16*s,-4,-2,2.5,2.5,2.5,dk);m.box(16*s,-4,0,.8,.8,4,[.1,.1,.1]);m.box(16*s,-5.4,-2,1.8,.4,1.8,hl);
+  // 尾翼（マゼンタ）
+  m.q([3*s,3.5,-14],[9*s,14,-22],[9*s,14,-25],[3*s,3.5,-22],mg);m.box(9*s,14.2,-23.5,.5,.5,2.2,dk);m.box(9*s,14.6,-23.5,.4,.4,.4,[1,.2,.2],1);
+  // 舷側の窓列
+  for(let z=-16;z<=16;z+=4)m.box(6.02*s,1.4,z,.06,.5,1.4,[1,.75,.4],.8);});
+ m.box(0,0,-22.2,8,5,.4,pu,1);m.box(0,0,-22.5,6,3.6,.2,[.95,.75,1],1); // 中央の主噴射口
+ return m.build();}
 function missileM(c,glow){const m=new MB();m.box(0,0,0,.45,.45,2.6,[.9,.9,.92]);m.box(0,0,1.35,.35,.35,.3,c);
  m.mir(s=>{m.t([.2*s,0,-.6],[.8*s,0,-1.3],[.2*s,0,-1.3],[.6,.6,.65]);m.t([0,.2*s,-.6],[0,.8*s,-1.3],[0,.2*s,-1.3],[.6,.6,.65]);});
  m.box(0,0,-1.35,.4,.4,.2,glow,1);return m.build();}
@@ -1871,14 +1921,6 @@ function turretBase(){const m=new MB();m.box(0,3,0,12,6,12,[.45,.45,.42]);m.box(
  [[5,5],[-5,5],[5,-5],[-5,-5]].forEach(([x,z])=>m.box(x,6.4,z,1,1,1,[1,.2,.1],1));return m.build();}
 function turretHead(){const m=new MB();m.box(0,0,0,6,3.6,6,[.55,.3,.22]);m.box(0,2,-.5,3,1,3,[.3,.18,.14]);
  m.mir(s=>m.box(1.2*s,0,4.5,.8,.8,6,[.18,.18,.2]));m.box(0,1.9,2.2,1.4,.6,.6,[1,.85,.2],1);return m.build();}
-function bossM(){const m=new MB(),hb=[.32,.3,.36],dk=[.15,.15,.2],mg=[.8,.15,.6];m.box(0,0,0,12,7,44,hb);m.box(0,4.5,6,8,3,18,dk);
- m.box(0,5.2,14,6,2,4,[.4,.9,1],.8);m.t([-6,-3.5,22],[6,-3.5,22],[0,0,30],mg);m.t([-6,3.5,22],[6,3.5,22],[0,0,30],hb);
- m.mir(s=>{m.q([6*s,0,12],[44*s,0,-10],[44*s,0,-18],[6*s,0,-14],hb);m.q([6*s,1,8],[30*s,1,-6],[30*s,1,-9],[6*s,1,-6],mg);
-  m.box(44*s,0,-14,2,6,9,dk);m.box(44*s,3.5,-14,1,1,1,[1,.2,.2],1);
-  for(let k=0;k<3;k++){m.box((12+k*9)*s,-1.5,-13,4,4,7,dk);m.box((12+k*9)*s,-1.5,-16.6,3,3,.3,[.7,.3,1],1);}
-  m.box(8*s,4,4,2.5,2.5,2.5,dk);m.box(8*s,4,6,.8,.8,4,[.1,.1,.1]);m.box(16*s,-4,-2,2.5,2.5,2.5,dk);m.box(16*s,-4,0,.8,.8,4,[.1,.1,.1]);
-  m.q([3*s,3.5,-14],[9*s,14,-22],[9*s,14,-25],[3*s,3.5,-22],mg);});
- m.box(0,0,-22.2,8,5,.4,[.75,.35,1],1);return m.build();}
 const MESH={pj:jet([.9,.92,.96],[.15,.25,.45],[.15,.5,1],[.4,.9,1]),ef:efighter(),pm:missileM([.2,.6,1],[1,.8,.4]),em:missileM([1,.2,.2],[1,.5,.3]),
  tb:turretBase(),th:turretHead(),boss:bossM()};
 const PJC=[null,[[.2,.45,.95],[.08,.12,.3],[.85,.92,1],[.4,.9,1]],[[.85,.12,.12],[.22,.05,.05],[1,.8,.2],[1,.5,.3]],[[.1,.1,.12],[.02,.02,.03],[.7,.2,1],[.85,.45,1]]],PJM=[];
@@ -1984,7 +2026,7 @@ function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitA
  const fs=AC.createBufferSource();fs.buffer=NB;fs.loop=true;fs.start(0,.7);const ff=AC.createBiquadFilter();ff.type='bandpass';ff.Q.value=1.1;ff.frequency.value=900;
  const fg=AC.createGain();fg.gain.value=0;const fp=mkPan();fs.connect(ff);ff.connect(fg);fg.connect(fp.in);fp.out.connect(MS);FB={f:ff,g:fg,p:fp};
  {const R=AC,cb=R.createBufferSource.bind(R),co=R.createOscillator.bind(R),tr=n=>{LIVE.add(n);n.addEventListener('ended',()=>LIVE.delete(n));return n;};R.createBufferSource=()=>tr(cb());R.createOscillator=()=>tr(co());} // 以降に鳴らす効果音を記録（全停止用）
-}catch(e){console.warn('audio off',e);AC=null;}}
+audLoad();}catch(e){console.warn('audio off',e);AC=null;}}
 function bus(vol,pan=0,wet=.15,lp=20000){if(RPOV){vol*=RPOV.k;pan=RPOV.pan;lp=Math.min(lp,RPOV.lp);}const g=AC.createGain();g.gain.value=vol;let n=g;
  if(lp<19000){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;f.Q.value=.5;n.connect(f);n=f;}
  if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=clamp(pan,-1,1);n.connect(p);n=p;}
@@ -2065,6 +2107,88 @@ SFX.mlaunch=(v=1,lp=20000,pan=0)=>{if(!pb('mlaunch',v,lp,pan,.3))SFX0.mlaunch(v,
 SFX.boom=(s,v,lp,pan,far)=>{const c=BOOMC.reduce((a,b)=>Math.abs(b-s)<Math.abs(a-s)?b:a),big=Math.min(2.2,.8+s*.4);
  if(pb('boom'+c,v,lp,pan,.3+.6*far,rnd(.94,1.06)))duck(v*big);else if(!BK.ready)SFX0.boom(s,v,lp,pan,far);};
 SFX.warn=()=>{if(!on())return;for(let i=0;i<3;i++){osc('square',760,760,.17,.08,MS,i*.42);osc('square',560,560,.17,.08,MS,i*.42+.21);}};
+// ================= 音源の差し替え（mp3等）とBGM =================
+// 差し替え方法：docs/audio/ にファイルを置き、下の AUD_FILES に「id:'audio/ファイル名'」を1行足すだけ。
+//   [ファイル名, 音量倍率] の形でも書ける。読み込めなければ従来どおりコード合成の音が鳴る（フォールバック）。
+//   一覧と試聴： https://…/pixel-flight-iOS/#sound
+const AUD_FILES={
+ // bgm_menu:'audio/bgm_menu.mp3',
+ // boom:['audio/boom.mp3',0.9],
+};
+const AUD={buf:{},vol:{},ld:0,inS:0};
+function audLoad(){if(!AC||AUD.ld)return;AUD.ld=1;for(const[id,u]of Object.entries(AUD_FILES)){const e=Array.isArray(u)?u:[u,1];
+ fetch(e[0]).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).then(a=>new Promise((res,rej)=>AC.decodeAudioData(a,res,rej)))
+  .then(b=>{AUD.buf[id]=b;AUD.vol[id]=e[1];if(id==='bgm_menu'&&BGM.on){bgmStop(0);}}).catch(err=>console.warn('audio file',id,err));}}
+function audPlay(id,v=1,lp=20000,pan=0,wet=.15,rate=1){const b=AUD.buf[id];if(!b||!on())return false;const g=bus(v*(AUD.vol[id]||1),pan,wet,lp),s=AC.createBufferSource();
+ s.buffer=b;s.playbackRate.value=PF*rate;s.connect(g);s.start();return true;}
+const N_=(x,d)=>typeof x==='number'?x:d;
+// 各効果音の引数 → 差し替え音の（音量・こもり・左右・残響）
+const AUD_ARG={boom:a=>[N_(a[1],1)*Math.min(2.2,.8+N_(a[0],1)*.4)*.55,N_(a[2],2e4),N_(a[3],0),.3+.6*N_(a[4],0)],finisher:a=>[a[0]?1.3:1,2e4,0,.5],
+ splash:a=>[N_(a[0],1)],slow:()=>[1],squelch:()=>[.6,2e4,0,0]};
+function audWrap(id,f){return function(...a){if(AUD.buf[id]){const p=(AUD_ARG[id]||(a=>[N_(a[0],1),N_(a[1],2e4),N_(a[2],0)]))(a);if(audPlay(id,...p)){if(id==='boom')duck(p[0]);return;}}
+ AUD.inS++;try{return f.apply(this,a);}finally{AUD.inS--;}};}
+for(const k of Object.keys(SFX))SFX[k]=audWrap(k,SFX[k]);
+railFx=audWrap('railFx',railFx);torpClunk=audWrap('torpClunk',torpClunk);squelch=audWrap('squelch',squelch);igniteFx=audWrap('igniteFx',igniteFx);catFx=audWrap('catFx',catFx);sonicFx=audWrap('sonicFx',sonicFx);
+cvHatchFx=audWrap('cvHatchFx',cvHatchFx);cvElevFx=audWrap('cvElevFx',cvElevFx);cvClankFx=audWrap('cvClankFx',cvClankFx);cvSpoolFx=audWrap('cvSpoolFx',cvSpoolFx);cvIgnFx=audWrap('cvIgnFx',cvIgnFx);cvWindFx=audWrap('cvWindFx',cvWindFx);
+{const _t=tone;tone=function(f,d,ty='square',v=.1){if(!AUD.inS&&d<=.06&&AUD.buf.ui_click&&audPlay('ui_click',v/.04*.6,2e4,0,0))return;_t(f,d,ty,v);};} // 短い電子音（UIのクリック音）はまとめて ui_click で差し替え可
+// 一覧（試聴ページと docs/audio/README.md の元）
+const SND_CAT=[
+ ['bgm_menu','メニューBGM','メイン画面で流れるループ曲（今はコード合成のシンセウェーブ）',()=>bgmTest()],
+ ['gun','機銃（標準機）','自機の機銃1発',()=>SFX.gun()],['gunR','機銃（レトロ機）','低く重い連射音',()=>SFX.gunR()],['gunM','機銃（最新機）','甲高いバルカン',()=>SFX.gunM()],
+ ['railFx','レールガン','重い砲声＋電磁の唸り',()=>railFx()],['mlaunch','ミサイル発射','発射の破裂＋噴射',()=>SFX.mlaunch()],
+ ['lock','ロックオン完了','ピー',()=>SFX.lock()],['seek','ロック捕捉中','ピピピ（0.12秒ごとに連打）',()=>SFX.seek()],['alert','被ロック警告','敵ミサイル接近（0.22秒ごとに連打）',()=>SFX.alert()],
+ ['warn','警報','空中戦艦接近などの大きな警報',()=>SFX.warn()],['hit','命中','弾が敵に当たる',()=>SFX.hit()],['hurt','被弾','自機が撃たれた',()=>SFX.hurt()],
+ ['boom','爆発','撃墜・破壊（大きさで音量が変わる）',()=>SFX.boom(2,1,2e4,0,0)],['finisher','とどめの大爆発','ボス・大型艦の撃破',()=>SFX.finisher(true)],
+ ['splash','水しぶき','海面すれすれ／着水',()=>SFX.splash(1)],['roll','ロール回避','風切りのシュッ',()=>SFX.roll()],['warp','とんぼがえり','宙返りの効果音',()=>SFX.warp()],
+ ['slow','スローモーション','切り替え音',()=>SFX.slow(true)],['wave','ウェーブ開始','短いジングル',()=>SFX.wave()],['od','オーバードライブ','発動のジングル＋低音',()=>SFX.od()],
+ ['laser','EXレーザー','EX兵装のレーザー発射',()=>SFX.laser()],['funnel','スウォームミサイル','EX兵装の一斉発射',()=>SFX.funnel()],['exLaunch','オービター展開','EX兵装の射出',()=>SFX.exLaunch()],
+ ['exShot','オービターのビーム','小さなビーム1発',()=>SFX.exShot()],['fnLock','オービター ロック','ターゲット捕捉の唸り',()=>SFX.fnLock()],
+ ['torpClunk','魚雷投下','ガコン',()=>torpClunk()],['squelch','無線ノイズ','無線の開始ノイズ',()=>squelch(false)],['sonicFx','ソニックブーム','ドドン',()=>sonicFx()],['igniteFx','エンジン点火','ボッ',()=>igniteFx()],
+ ['cvHatchFx','空母：ハッチ開放','油圧＋警告ブザー',()=>cvHatchFx()],['cvElevFx','空母：エレベーター','上昇のモーター音',()=>cvElevFx()],['cvClankFx','空母：固定','上がりきってガコン',()=>cvClankFx()],
+ ['cvSpoolFx','空母：エンジン始動','回転が上がっていく',()=>cvSpoolFx()],['cvIgnFx','空母：アフターバーナー','点火の轟音',()=>cvIgnFx()],['catFx','空母：カタパルト','射出の衝撃',()=>catFx()],['cvWindFx','空母：風切り','発艦直後の風',()=>cvWindFx()],
+ ['ui_click','UIクリック','ボタンを押したときの短い電子音（全画面共通）',()=>tone(600,.04,'square',.04)]];
+const SND_LOOP=[['エンジン音','自機の推力に合わせて連続変化（合成のまま）'],['ミサイル飛翔音','飛んでいるミサイルの音（連続）'],['フライバイ','すれ違いの風切り（連続）'],['無線の声','読み上げ／字幕']];
+// ===== メニューBGM（コード合成）：Aマイナー、96BPM、16小節ループのシンセウェーブ =====
+const BGM={on:false,g:null,fx:null,step:0,t:0,iv:0,src:null,vol:.22,test:false};
+const MID=n=>440*Math.pow(2,(n-69)/12);
+const BGC=[[45,[57,60,64]],[41,[53,57,60]],[48,[55,60,64]],[43,[55,59,62]],[45,[57,60,64]],[41,[53,57,60]],[43,[55,59,62]],[40,[52,56,59]]]; // Am F C G Am F G E
+const BGL=[[[0,76,6],[6,74,2],[8,72,4],[12,69,4]],[[0,72,6],[6,74,2],[8,76,8]],[[0,79,4],[4,76,4],[8,74,4],[12,72,4]],[[0,74,12],[12,71,4]],
+ [[0,76,6],[6,74,2],[8,72,4],[12,76,4]],[[0,77,6],[6,76,2],[8,72,8]],[[0,74,4],[4,72,4],[8,71,4],[12,74,4]],[[0,68,8],[8,71,8]]];
+function bgV(type,f,t,d,v,dst,at=.01,rel=.08,det=0){const o=AC.createOscillator(),g=AC.createGain();LIVE.delete(o);o.type=type;o.frequency.value=f;if(det)o.detune.value=det;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,t+Math.max(at,d-rel));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(dst);o.start(t);o.stop(t+d+.05);return o;}
+function bgN(t,d,v,type,f,q,dst){const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();LIVE.delete(s);s.buffer=NB;fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl);fl.connect(g);g.connect(dst);s.start(t,Math.random()*1.5);s.stop(t+d+.05);}
+function bgmStep(st,t){const sp=60/96/4,bar=(st>>4)%16,s=st&15,c=BGC[bar%8],X=BGM.fx,lead=bar>=8,drum=bar>=4;
+ if(s===0){for(const n of c[1]){bgV('sawtooth',MID(n),t,sp*16,.035,X.pad,.5,.7,-7);bgV('sawtooth',MID(n),t,sp*16,.035,X.pad,.5,.7,7);}} // パッド
+ if(s%2===0){const n=c[0]+((s%8===6)?12:0);bgV('sawtooth',MID(n),t,sp*1.7,.11,X.bass,.005,.05);bgV('sine',MID(n-12),t,sp*1.8,.12,X.bass,.005,.05);} // ベース
+ {const tones=[c[1][0],c[1][1],c[1][2],c[1][0]+12],pat=[0,1,2,3,2,1,2,3];bgV('square',MID(tones[pat[s%8]]+12),t,sp*.9,.028,X.arp,.003,.05);} // アルペジオ
+ if(lead){for(const[k,n,l]of BGL[bar-8])if(k===s){const o=bgV('triangle',MID(n),t,sp*l,.075,X.lead,.02,.12);bgV('square',MID(n),t,sp*l,.012,X.lead,.02,.12);
+  const lf=AC.createOscillator(),lg=AC.createGain();LIVE.delete(lf);lf.frequency.value=5.5;lg.gain.value=4;lf.connect(lg);lg.connect(o.frequency);lf.start(t+.15);lf.stop(t+sp*l);}}
+ if(drum){if(s===0||s===8||(s===10&&bar%2)){const k=AC.createOscillator(),g=AC.createGain();LIVE.delete(k);k.frequency.setValueAtTime(130,t);k.frequency.exponentialRampToValueAtTime(42,t+.16);
+   g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);k.connect(g);g.connect(X.dr);k.start(t);k.stop(t+.25);}
+  if(s===4||s===12)bgN(t,.16,.13,'bandpass',1900,.8,X.dr);if(s%4===2)bgN(t,.04,.05,'highpass',7500,.7,X.dr);}}
+function bgmPump(){if(!AC||!BGM.on||BGM.src)return;const now=AC.currentTime;if(BGM.t<now-.1)BGM.t=now+.05;while(BGM.t<now+.3){bgmStep(BGM.step,BGM.t);BGM.t+=60/96/4;BGM.step=(BGM.step+1)%256;}}
+function bgmStart(){if(!AC||BGM.on)return;BGM.on=true;const g=AC.createGain();g.gain.value=0;g.connect(MS);g.gain.linearRampToValueAtTime(BGM.vol,AC.currentTime+1.6);BGM.g=g;
+ if(AUD.buf.bgm_menu){const s=AC.createBufferSource();LIVE.delete(s);s.buffer=AUD.buf.bgm_menu;s.loop=true;const v=AC.createGain();v.gain.value=(AUD.vol.bgm_menu||1)/BGM.vol*.9;s.connect(v);v.connect(g);s.start();BGM.src=s;return;}
+ const L=(type,f,q)=>{const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;fl.connect(g);return fl;};
+ const arp=L('lowpass',2600),dl=AC.createDelay(1),fb=AC.createGain(),wg=AC.createGain();dl.delayTime.value=60/96*.75;fb.gain.value=.32;wg.gain.value=.5;arp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wg);wg.connect(g);
+ const lead=L('lowpass',3200);const lw=AC.createGain();lw.gain.value=.25;lead.connect(lw);lw.connect(dl);
+ const rv=AC.createGain();rv.gain.value=.35;rv.connect(REVIN);const pad=L('lowpass',1300);pad.connect(rv);lead.connect(rv);
+ BGM.fx={arp,lead,pad,bass:L('lowpass',520,1.2),dr:L('lowpass',9000)};BGM.step=0;BGM.t=AC.currentTime+.08;bgmPump();BGM.iv=setInterval(bgmPump,50);}
+function bgmStop(fade=.7){if(!BGM.on)return;BGM.on=false;clearInterval(BGM.iv);const g=BGM.g,s=BGM.src;BGM.g=BGM.src=null;BGM.fx=null;
+ try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValueAtTime(g.gain.value,AC.currentTime);g.gain.linearRampToValueAtTime(0,AC.currentTime+fade+.01);}catch(e){}
+ setTimeout(()=>{try{s&&s.stop();}catch(e){}try{g.disconnect();}catch(e){}},(fade+.1)*1000);}
+function bgmTick(){const want=(BGM.test||(MM.on&&!document.hidden))&&!!AC&&AC.state==='running';if(want&&!BGM.on)bgmStart();else if(!want&&BGM.on)bgmStop();}
+function bgmTest(){BGM.test=!BGM.test;bgmTick();return BGM.test;}
+setInterval(()=>{try{bgmTick();}catch(e){}},250);
+// ===== 試聴ページ（URLの末尾に #sound） =====
+function sndOpen(){let d=$('sndT');if(!d){d=document.createElement('div');d.id='sndT';document.body.appendChild(d);
+  const st=document.createElement('style');st.textContent='#sndT{position:fixed;inset:0;z-index:100000;background:#0b0f1e;color:#dfe8ff;overflow:auto;font:13px/1.45 monospace;padding:14px 14px 40px;-webkit-overflow-scrolling:touch}#sndT h2{margin:4px 0 4px;color:#ffd84a;font-size:17px}#sndT p{margin:0 0 10px;color:#9fb0d8;font-size:12px}#sndT table{width:100%;border-collapse:collapse}#sndT td{padding:7px 5px;border-bottom:1px solid #1f2747;vertical-align:middle}#sndT .id{color:#7fe3ff;font-weight:bold}#sndT .ds{color:#9fb0d8;font-size:11px}#sndT button{font:inherit;background:#22305c;color:#fff;border:1px solid #4b63a8;border-radius:8px;padding:7px 12px;min-width:44px}#sndT button.on{background:#ffd84a;color:#000}#sndT .st{font-size:11px;white-space:nowrap}#sndT .x{position:fixed;top:10px;right:12px}';d.appendChild(st);}
+ const row=([id,n,ds],i)=>`<tr><td><div class="id">${id}</div><div>${n}</div><div class="ds">${ds}</div></td><td class="st">${AUD.buf[id]?'<span style="color:#7dff9a">差し替え済</span>':AUD_FILES[id]?'<span style="color:#ff9a7d">読込失敗</span>':'合成'}</td><td><button data-i="${i}">▶</button></td></tr>`;
+ d.innerHTML=d.querySelector('style').outerHTML+`<button class="x" id="sndX">✕</button><h2>PIXEL SKY サウンド一覧</h2><p>▶で試聴。差し替えたい id とファイル（mp3/m4a/wav）を渡してくれれば組み込みます。「合成」はコードで鳴らしている音、「差し替え済」は音源ファイル。</p><table>${SND_CAT.map(row).join('')}</table><h2 style="margin-top:18px">連続音（今は合成のみ）</h2><table>${SND_LOOP.map(([n,ds])=>`<tr><td><div>${n}</div><div class="ds">${ds}</div></td></tr>`).join('')}</table>`;
+ d.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{try{initAudio();acKick();}catch(e){}const c=SND_CAT[+b.dataset.i];const r=c[3]();if(c[0]==='bgm_menu')b.classList.toggle('on',!!r);});
+ $('sndX').onclick=()=>{d.remove();if(BGM.test)bgmTest();if(location.hash==='#sound')history.replaceState(null,'',location.pathname+location.search);};}
+if(location.hash==='#sound')setTimeout(sndOpen,300);addEventListener('hashchange',()=>{if(location.hash==='#sound')sndOpen();});
 function spatial(pos,play,maxD=4000,ref=80,dk=1){const rev=rpSndRec(pos,play,maxD,ref);if(!on())return;const d=dist(pos,eye);if(d>maxD)return;const v=1/(1+Math.pow(d/ref,1.3));if(v<.012)return;
  const lp=clamp(20000*Math.exp(-d/240),280,20000),far=clamp(d/700,0,1),pp=pos.slice();
  const fn=()=>{if(on()){RP.inSp=1;if(rev){rev.v0=v;rev.lp0=lp;RP.curEv=rev;}try{play(v,lp,dot(norm(sub(pp,eye)),camR)*.85,far);}finally{RP.inSp=0;RP.curEv=null;}}};
@@ -5026,27 +5150,28 @@ function phMove(dt){const k=PH.k,d=phDir(),rt=norm(cross(d,[0,1,0]));let mv=[0,0
  let F=fw,S=sd;if(PH.stick){F+=PH.stick.f;S+=PH.stick.s;}
  if(F||S||up){mv=add(add(mul(d,F),mul(rt,S)),[0,up,0]);m=1;}
  const ry=(k.ArrowRight?1:0)-(k.ArrowLeft?1:0),rp=(k.ArrowUp?1:0)-(k.ArrowDown?1:0),rr=(k.KeyC?1:0)-(k.KeyZ?1:0);
- if(rr||(m&&(fw||sd||up||Math.hypot(F,S)>.2))){tlBreak();phToFree();PH.vd=1;}
+ if(rr||(m&&(fw||sd||up||Math.hypot(F,S)>.2))){tlBreak();if(PH.mode!=='pin'||rr)phToFree();PH.vd=1;}
  if(ry||rp)phLook(-ry*dt*2.25,-rp*dt*1.8);if(rr){PH.roll=clamp(PH.roll+rr*dt*.9,-.8,.8);phSync();}
  if(m){const sp=(k.ControlLeft||k.AltLeft?240:85);PH.pos=madd(PH.pos,mv,dt*sp);}
  const off=sub(PH.pos,PH.anc),L=len(off);if(L>PH.R)PH.pos=madd(PH.anc,off,PH.R/L); // 被写体から離れすぎない
  const gy=ground(PH.pos[0],PH.pos[2])+1.5;if(PH.pos[1]<gy)PH.pos[1]=gy;tlAuto();}
 
 
-// ===== タイムライン：最大5つのキー（モード・視点・座標）。次のキーへの移り方＝直線／フェード／瞬間（モードが変わるときは瞬間） =====
+// ===== タイムライン：最大8つのキー（モード・視点・座標）。次のキーへの移り方＝等速直線／直線（減速あり）／フェード／瞬間（モードが変わるときは瞬間） =====
 function tlCap(){return{mode:PH.mode,pos:PH.pos.slice(),yaw:PH.yaw,pit:PH.pit,roll:PH.roll,fov:PH.fov,ly:PH.ly,lp:PH.lp,zf:PH.zf,oa:PH.oa,oh:PH.oh};}
 function tlSet(s){Object.assign(PH,{mode:s.mode,pos:s.pos.slice(),yaw:s.yaw,pit:s.pit,roll:s.roll,fov:s.fov,ly:s.ly,lp:s.lp,zf:s.zf,oa:s.oa,oh:s.oh});PH.oaT=performance.now();}
 const angL=(a,b,u)=>a+((((b-a)%6.2832)+9.4248)%6.2832-3.1416)*u,nL=(a,b,u)=>a+(b-a)*u;
 function tlMix(a,b,u){return{mode:a.mode,pos:lerp(a.pos,b.pos,u),yaw:angL(a.yaw,b.yaw,u),pit:nL(a.pit,b.pit,u),roll:nL(a.roll,b.roll,u),fov:nL(a.fov,b.fov,u),ly:angL(a.ly,b.ly,u),lp:nL(a.lp,b.lp,u),zf:nL(a.zf,b.zf,u),oa:angL(a.oa,b.oa,u),oh:nL(a.oh,b.oh,u)};}
-const TLW=.35,TLTR=['lin','fade','cut'];
+const TLW=.35,TLTR=['lin','ease','fade','cut'];
 function tlTr(a,b){return a.s.mode!==b.s.mode?'cut':b.tr;}
 // 戻り値：フェードの黒の濃さ
 function tlApply(t){const K=RP.clip&&RP.clip.tl;if(!K||!K.length)return 0;let i=-1;for(let k=0;k<K.length;k++)if(K[k].t<=t)i=k;
  if(i<0){tlSet(K[0].s);return 0;}const a=K[i],b=K[i+1];let fa=0;if(i>0&&tlTr(K[i-1],a)==='fade'&&t-a.t<TLW)fa=1-(t-a.t)/TLW;
  if(!b){tlSet(a.s);return fa;}const tr=tlTr(a,b),u=clamp((t-a.t)/Math.max(.001,b.t-a.t),0,1);
- if(tr==='lin'){tlSet(tlMix(a.s,b.s,u*u*(3-2*u)));return fa;}
+ if(tr==='lin'){tlSet(tlMix(a.s,b.s,u));return fa;} // 等速直線
+ if(tr==='ease'){tlSet(tlMix(a.s,b.s,u*u*(3-2*u)));return fa;} // 直線（始めと終わりで減速）
  tlSet(a.s);if(tr==='fade'&&b.t-t<TLW)fa=Math.max(fa,1-(b.t-t)/TLW);return fa;}
-const TLN=()=>({lin:JX('直線','LINEAR'),fade:JX('フェード','FADE'),cut:JX('瞬間','CUT')});
+const TLN=()=>({lin:JX('等速直線','LINEAR'),ease:JX('直線（減速あり）','EASE IN/OUT'),fade:JX('フェード','FADE'),cut:JX('瞬間','CUT')});
 const TLMAX=8;
 function tlAdd(){const c=RP.clip;if(!c)return;c.tl=c.tl||[];const near=c.tl.findIndex(k=>Math.abs(k.t-RP.t)<.06);
  if(near>=0){c.tl[near].s=tlCap();PH.ksel=near;phToast(JX('キーを上書きしました','Key updated'));}
@@ -5116,9 +5241,10 @@ function phFrame(rdt){const c=RP.clip;
   else if(orig&&A){eye=A.cam[0].slice();ctr=A.cam[1].slice();cup=A.cam[2].slice();fov=clamp(A.cam[3]*PH.zf,.3,2);phOrbit(P.p,PH.ly,PH.lp);}
   else if(PH.mode==='me'&&P){const fh=P.f;eye=add(madd(P.p,fh,-26),mul(P.u,7));ctr=madd(P.p,fh,30);cup=P.u.slice();fov=clamp(1.1*PH.zf,.3,2);phOrbit(P.p,PH.ly,PH.lp);}
   else if(PH.mode==='fol'&&P){const Rr=30*PH.zf,pt=clamp(.22+PH.lp,-1.35,1.35),yw=PH.ly;eye=add(P.p,[Math.cos(pt)*Math.sin(yw)*Rr,Math.sin(pt)*Rr,Math.cos(pt)*Math.cos(yw)*Rr]);ctr=P.p.slice();cup=[0,1,0];fov=1.1;} // 追従：中心は自機、向きはマップ基準で固定
+  else if(PH.mode==='pin'&&P){eye=PH.pos.slice();let d=sub(P.p,eye);if(len(d)<.5)d=P.f.slice();d=norm(d);d=rotV(d,[0,1,0],PH.ly*.5);const r=norm(cross(d,[0,1,0]));if(len(cross(d,[0,1,0]))>1e-3)d=rotV(d,r,PH.lp*.5);ctr=add(eye,d);cup=[0,1,0];fov=clamp(1.1*PH.zf,.3,2);PH.yaw=Math.atan2(d[0],d[2]);PH.pit=Math.asin(clamp(d[1],-1,1));} // 定点追従：今いる場所に据えたまま自機を追い続ける（ズーム＝画角）
   else if(PH.mode==='fps'&&P){eye=add(madd(P.p,P.f,3.5),mul(P.u,1.6));let d=rotV(P.f,P.u,PH.ly);const r=norm(cross(d,P.u));d=rotV(d,r,PH.lp);ctr=add(eye,d);cup=rotV(P.u,r,PH.lp);fov=clamp(1.2*PH.zf,.3,2);}
   else if(PH.mode==='tgt'){if(!PH.oaT||performance.now()-PH.oaT>1500)PH.oa+=rdt*.32;const tp=rpTgt(),ch=Math.cos(PH.oh),R_=PH.or;eye=add(tp,[Math.cos(PH.oa)*ch*R_,Math.sin(PH.oh)*R_,Math.sin(PH.oa)*ch*R_]);const gy=ground(eye[0],eye[2])+3;if(eye[1]<gy)eye[1]=gy;ctr=tp.slice();cup=[0,1,0];fov=clamp(1.1*PH.zf,.3,2);}
-  if(A&&PH.mode!=='free'&&PH.mode!=='tgt'){const sh=(A._sh||0)*.6*SHKF();if(sh>.01)eye=madd(eye,rdir(),sh);} // 画面揺れ（設定に従う）
+  if(A&&PH.mode!=='free'&&PH.mode!=='tgt'&&PH.mode!=='pin'){const sh=(A._sh||0)*.6*SHKF();if(sh>.01)eye=madd(eye,rdir(),sh);} // 画面揺れ（設定に従う）
   {const cr=cross(sub(ctr,eye),cup);if(len(cr)>1e-6)camR=norm(cr);}
   G.fogD=FOGD*(ENV.fd||1);
   if(PH.rp&&A){if(snd)for(const ev of snd)rpSndPlay(ev);G.ts=RP.sp;audioTick();if(EBG&&P){const d=dist(eye,P.p);EBG.gain.setTargetAtTime(RP.play?clamp(1/(1+Math.pow(d/45,1.2)),0,1):0,AC.currentTime,.05);}if(!RP.play&&AC)for(const v of RP.vo.values()){try{v.g.gain.setTargetAtTime(0,AC.currentTime,.03);}catch(_){}}} // 今のカメラ位置で聞こえる音
@@ -5168,7 +5294,7 @@ function phQuitDo(){$('phAsk').classList.remove('show');phExit();if(G.mode==='tu
 function phReset(){const h=PH.home;if(!h)return;PH.ly=PH.lp=0;PH.zf=1;PH.oh=.36;if(PH.rp&&PH.mode!=='free'){phSync();return;}PH.pos=h.pos.slice();PH.yaw=h.yaw;PH.pit=h.pit;PH.fov=h.fov;PH.roll=0;phSync();phLabels();}
 function phSync(){PH.vd=1;const f=$('phFov'),r=$('phRoll');if(f)f.value=Math.round((PH.mode==='free'?PH.fov:PH.zf*1.1)*57.3);if(r)r.value=Math.round(PH.roll*57.3);}
 function phHide(h){PH.hide=h;$('phUI').classList.toggle('hid',h);if(h)phToast(JX('画面をタップでUIを再表示','Tap to show the UI'));}
-const RPSP=[1,.5,.25],PHM=[['orig','🎥',()=>JX('ゲーム','GAME')],['me','✈',()=>JX('自機','PLAYER')],['fol','📌',()=>JX('追従','FOLLOW')],['fps','👁',()=>'FPS'],['tgt','🎯',()=>JX('撃墜機','TARGET')],['free','🕹',()=>JX('フリー','FREE')]];
+const RPSP=[1,.5,.25],PHM=[['orig','🎥',()=>JX('ゲーム','GAME')],['me','✈',()=>JX('自機','PLAYER')],['fol','📌',()=>JX('追従','FOLLOW')],['pin','📍',()=>JX('定点','FIXED')],['fps','👁',()=>'FPS'],['tgt','🎯',()=>JX('撃墜機','TARGET')],['free','🕹',()=>JX('フリー','FREE')]];
 const SHKL=()=>({n:JX('通常','NORMAL'),l:JX('控えめ','LOW'),o:JX('なし','OFF')})[SHK.m];
 function phLabels(){$('phT').textContent=PH.rp?JX('🎬 撃墜リプレイ','🎬 KILL REPLAY'):JX('📷 撮影モード','📷 PHOTO MODE');
  const ib=(i,t)=>'<i>'+i+'</i><small>'+t+'</small>';$('phSnap').innerHTML='<i></i>';$('phSnap').title=JX('撮影','SHOT');$('phHide').innerHTML=ib('👁',JX('UI非表示','HIDE'));$('phRst').innerHTML=ib('⟲',JX('リセット','RESET'));$('phX').innerHTML=ib('✕',JX('戻る','BACK'));
@@ -5188,7 +5314,7 @@ addEventListener('keydown',e=>{if(!PH.on){if(e.code==='KeyR'&&!e.repeat&&$('rsv'
  if(e.code==='Escape'||e.code==='KeyP')phExit();else if(e.code==='KeyF'||e.code==='Enter')PH.snap=true;else if(e.code==='KeyH')phHide(true);else if(e.code==='KeyR')phReset();
  else if(PH.rp&&e.code==='KeyV'){rpToggle();phLabels();}else if(PH.rp&&e.code==='KeyK')tlAdd();else if(PH.rp&&e.code==='KeyB'){RP.sp=RPSP[(RPSP.indexOf(RP.sp)+1)%3];phLabels();}
  else if(PH.rp&&e.code==='KeyN'){const i=PHM.findIndex(m=>m[0]===PH.mode);phSetMode(PHM[(i+1)%PHM.length][0]);}},true);
-function phSetMode(m){tlBreak();if(m==='free')phFrom(eye,ctr,fov);PH.mode=m;PH.ly=PH.lp=0;PH.zf=1;if(m==='fol'&&P&&P.f){PH.ly=Math.atan2(-P.f[0],-P.f[2]);PH.lp=0;}phSync();phLabels();}
+function phSetMode(m){tlBreak();if(m==='free')phFrom(eye,ctr,fov);if(m==='pin'){PH.pos=eye.slice();PH.roll=0;}PH.mode=m;PH.ly=PH.lp=0;PH.zf=1;if(m==='fol'&&P&&P.f){PH.ly=Math.atan2(-P.f[0],-P.f[2]);PH.lp=0;}phSync();phLabels();}
 addEventListener('keyup',e=>{if(!PH.on)return;e.stopPropagation();PH.k[e.code]=0;},true);
 addEventListener('blur',()=>{PH.k={};});
 function phInit(){const ui=$('phUI'),pl=$('phPad');
@@ -5197,7 +5323,7 @@ function phInit(){const ui=$('phUI'),pl=$('phPad');
  $('phPl').onclick=()=>{rpToggle();phLabels();};$('phSp').onclick=()=>{RP.sp=RPSP[(RPSP.indexOf(RP.sp)+1)%3];phLabels();};
  $('phCams').onclick=e=>{const b=e.target.closest('button');if(!b)return;phSetMode(b.dataset.m);};
  $('phShk').onclick=()=>{shkCycle();phLabels();};$('phMn').onclick=phQuitMenu;$('phSv').onclick=()=>{PH.wantThumb=true;};$('phKey').onclick=tlAdd;$('phTlOn').onclick=()=>{RP.tlOn=!RP.tlOn;tlUI();};
- $('phKeTr').onclick=()=>{const k=RP.clip.tl[PH.ksel];if(!k)return;k.tr=TLTR[(TLTR.indexOf(k.tr)+1)%3];tlUI();};$('phKeSet').onclick=()=>{const k=RP.clip.tl[PH.ksel];if(!k)return;k.s=tlCap();phToast(JX('キーを上書きしました','Key updated'));tlUI();};$('phKeDel').onclick=()=>{RP.clip.tl.splice(PH.ksel,1);PH.ksel=-1;tlUI();};$('phKeX').onclick=()=>{PH.ksel=-1;tlUI();};$('phUI').appendChild($('phKe'));$('phUI').appendChild($('phKe'));$('phAskY').onclick=()=>{$('phAsk').classList.remove('show');const f=PH.askFn;PH.askFn=null;if(f)f();};$('phAskN').onclick=()=>$('phAsk').classList.remove('show');
+ $('phKeTr').onclick=()=>{const k=RP.clip.tl[PH.ksel];if(!k)return;k.tr=TLTR[(TLTR.indexOf(k.tr)+1)%TLTR.length];tlUI();};$('phKeSet').onclick=()=>{const k=RP.clip.tl[PH.ksel];if(!k)return;k.s=tlCap();phToast(JX('キーを上書きしました','Key updated'));tlUI();};$('phKeDel').onclick=()=>{RP.clip.tl.splice(PH.ksel,1);PH.ksel=-1;tlUI();};$('phKeX').onclick=()=>{PH.ksel=-1;tlUI();};$('phUI').appendChild($('phKe'));$('phUI').appendChild($('phKe'));$('phAskY').onclick=()=>{$('phAsk').classList.remove('show');const f=PH.askFn;PH.askFn=null;if(f)f();};$('phAskN').onclick=()=>$('phAsk').classList.remove('show');
  const tl=$('phTl');tl.oninput=()=>{const c=RP.clip;if(!c)return;PH.scrub=1;RP.t=c.t0+(c.t1-c.t0)*tl.value/1000;};tl.onchange=()=>{PH.scrub=0;};['pointerup','pointercancel','touchend','touchcancel','mouseup'].forEach(ev=>tl.addEventListener(ev,()=>{PH.scrub=0;}));
  $('phFov').oninput=e=>{if(PH.mode==='free')PH.fov=e.target.value/57.3;else PH.zf=e.target.value/57.3/1.1;};$('phRoll').oninput=e=>{phToFree();PH.roll=e.target.value/57.3;};
  $('phSave').onclick=phSave;$('phShare').onclick=phShare;$('phClose').onclick=()=>$('phShot').classList.remove('show');
