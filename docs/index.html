@@ -1166,6 +1166,8 @@ body.stpShk #lo{animation:stpShk .28s linear}
 #nvk.pg.nvB #nvGo.us{background:linear-gradient(180deg,#3f72d8,#1d3f88)!important;color:#fff!important;text-shadow:2px 2px 0 rgba(0,0,0,.4);animation:nvGoB 1.8s ease-in-out infinite}
 @keyframes nvGoR{50%{filter:brightness(1.15) drop-shadow(0 0 14px rgba(255,80,60,.7))}}
 @keyframes nvGoB{50%{filter:brightness(1.15) drop-shadow(0 0 14px rgba(90,150,255,.7))}}
+
+body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.show) #nvk .pks{visibility:hidden}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -1208,7 +1210,7 @@ body.stpShk #lo{animation:stpShk .28s linear}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4618,7 +4620,7 @@ function navRadar(rp){if(!NAV.on||!NAV.S)return;for(const s of NAV.S)if(s.team==
 function nvBtnRefresh(){const b=$('nvb');if(!b)return;const ok=navOpen();b.classList.toggle('locked',!ok);b.querySelector('small').innerHTML=ok?tr('NAVAL BATTLE<br>遊撃×2 → 艦隊決戦。空母を守り敵艦隊を殲滅せよ'):tr('🔒 《ZEKE》《NATE》《STALLION》のいずれかを入手で解放');}
 function nvMenu(){if(NAV.pick&&!nvOwn((NVP.find(p=>p.k===NAV.pick)||{}).id))NAV.pick='';
  const pk=$('nvk');pk.classList.add('nvB');const L=$('nvL');
- if(!$('nvGrid')){L.insertAdjacentHTML('beforebegin','<div id="nvGrid"></div>');const gd=$('nvGrid');gd.appendChild(L);gd.insertAdjacentHTML('afterbegin','<div id="nvOrd"><i class="mbMag"></i><div class="oT"></div><div class="oF"></div><div class="oR"></div></div>');gd.insertAdjacentHTML('beforeend','<div id="nvSum"></div>');gd.appendChild($('nvSk'));gd.appendChild($('nvGo'));}
+ if(!$('nvGrid')){L.insertAdjacentHTML('beforebegin','<div id="nvGrid"></div>');const gd=$('nvGrid');gd.appendChild(L);gd.insertAdjacentHTML('afterbegin','<div id="nvOrd"><i class="mbMag"></i><div class="oT"></div><div class="oF"></div><div class="oR"></div></div>');gd.insertAdjacentHTML('beforeend','<div id="nvSum"></div>');gd.appendChild($('nvSk'));gd.after($('nvGo'));}
  $('nvOrd').querySelector('.oT').innerHTML='⚓ '+JX('作戦命令書 ― 大規模海戦','OPERATION ORDER — NAVAL BATTLE');
  $('nvOrd').querySelector('.oF').innerHTML=JX('二つの艦隊がぶつかる総力戦だ。<br>君は艦載機のパイロット。空母から飛び立ち、敵艦隊を探して叩き、母艦へ戻る――これを繰り返し、敵の戦力を削れ。<br>敵はこちらの倍以上の戦力を擁している。圧倒的不利な状況をひっくり返せるかどうかは、君の手にかかっている。<br><b>旗艦を守り抜き、敵艦隊を海に沈めて英雄となるのだ。</b>','Two fleets collide in an all-out battle.<br>You are a carrier pilot: launch, hunt down the enemy fleet, strike, and return to your carrier — again and again, wearing them down.<br>They outnumber us more than two to one. Whether this hopeless fight can be turned around is in your hands.<br><b>Keep the flagship afloat, send their fleet to the bottom, and become a hero.</b>');
  $('nvOrd').querySelector('.oR').innerHTML=JX('どちらの艦隊に付くかは、乗る機体で決まる。','Which fleet you fight for depends on the plane you fly.');
