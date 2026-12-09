@@ -1109,7 +1109,7 @@ body.navOn #nvk.pg.nvB #nvGo{bottom:calc(78px + env(safe-area-inset-bottom))}
 @keyframes srNzL{0%{opacity:1;background-position:0 0,0 0}50%{opacity:.8;background-position:0 7px,11px 0}100%{opacity:0;background-position:0 14px,3px 0}}
 
 /* 強化・スキン画面：機体を見やすく */
-@media (orientation:portrait){#hg .dk-panel{height:auto!important;max-height:58vh}#hg.skin .dk-panel{max-height:46vh}}
+@media (orientation:portrait){#hg .dk-panel,#hg.skin .dk-panel{height:46vh!important;max-height:none}}
 #hg #toGacha{position:fixed;right:0;top:calc(34vh - 40px);z-index:6;width:62px;height:auto;min-height:0;margin:0;padding:8px 0 8px 6px;border-radius:24px 0 0 24px;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:skewY(-8deg);transform-origin:right center;box-shadow:inset 3px 0 0 #000,0 0 0 1.5px rgba(255,200,250,.6),0 0 12px rgba(220,120,255,.45),-3px 4px 10px rgba(0,0,0,.55)}
 #hg #toGacha span{font-size:22px}#hg #toGacha b{font-size:9px;letter-spacing:0;line-height:1.2;text-align:center;white-space:normal;width:52px}#hg #toGacha small{display:none}
 @media (orientation:landscape) and (max-height:560px){#hg #toGacha{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));right:auto;left:calc(12px + env(safe-area-inset-left));border-radius:12px;transform:none;padding:6px 4px}}
@@ -1324,7 +1324,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.4</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6736,7 +6736,7 @@ function statHTML(prev){const L={};UPG.forEach(u=>L[u.id]=UL[u.id]|0);const pw=p
  return '<div class="stc"><div class="stp"><span>'+JX('戦闘力','POWER')+'</span><b id="pwN" data-v="'+pw+'">'+pw.toLocaleString()+'</b>'+(nx&&pw2>pw?'<em>▲ '+(pw2-pw).toLocaleString()+'</em>':'')+'</div><div class="stg">'
   +UPG.map(u=>{const l=L[u.id],mx=u.cost.length,n=nx&&nx[u.id]>l?nx[u.id]:l;return '<div class="sti'+(prev&&prev.id===u.id?' hl':'')+'"><span>'+pxImg(u.id,14)+lb[u.id]+'</span><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<l?'on':k<n?'nx':k<(UO[u.id]|0)?'own':'')+'"></s>').join('')+'</i><b>'+STV[u.id](l)+'</b></div>';}).join('')+'</div></div>';}
 // ===== ハンガー本体：強化（DK.mode='up'）／スキン変更（DK.mode='skin'） =====
-function renderHangar(){$('hg').classList.toggle('skin',DK.mode==='skin');DK.vw=null;if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin'||DK.sel==='gacha')DK.sel=DK.lastUp||'frame';if(DK.sel!=='skin')G.sePrev=null;try{if(exUnlocked())ach('maxup');}catch(e){}
+function renderHangar(){$('hg').classList.toggle('skin',DK.mode==='skin');DK.vw=null;document.querySelectorAll('#hg>#toGacha').forEach(e=>e.remove());if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin'||DK.sel==='gacha')DK.sel=DK.lastUp||'frame';if(DK.sel!=='skin')G.sePrev=null;try{if(exUnlocked())ach('maxup');}catch(e){}
  $('hgcr').innerHTML=(DBG?'<span style="color:#ff3d6e">DEBUG </span>':'')+'<i class="coin">C</i><b>'+CR.toLocaleString()+'</b> CR';$('hgx').textContent=JX('◀ メニュー','◀ MENU');
  $('hg').classList.toggle('skm',DK.mode==='skin');document.querySelector('#hg .dk-title').innerHTML=DK.mode==='skin'?JX('スキン変更','SKINS')+'<span>COLLECTION</span>':'HANGAR<span>'+JX('機体強化','UPGRADE')+'</span>';
  $('dkTabs').innerHTML='';let h='';
@@ -6749,7 +6749,7 @@ function renderHangar(){$('hg').classList.toggle('skin',DK.mode==='skin');DK.vw=
  $('hgl').innerHTML=h;
  const fx=big=>{saveUp();initAudio();if(AC&&AC.state!=='running')acKick();if(big)SFX.wave();else tone(880,.06,'square',.05);renderHangar();crText();if(UPS.u)upSheet(UPS.u,true);};
  $('hgl').querySelectorAll('.upt').forEach(b=>b.onclick=()=>{const id=b.dataset.u;tone(660,.04,'square',.04);if(id==='ex'){exSheet();return;}upSheet(UPG.find(x=>x.id===id));});
- const tg=$('toGacha');if(tg)tg.onclick=()=>{$('hgx').click();gchOpen();};
+ const tg=$('toGacha');if(tg){$('hg').appendChild(tg);tg.onclick=()=>{$('hgx').click();gchOpen();};}
  $('hgl').querySelectorAll('.cpb').forEach(b=>b.onclick=()=>{STORE.set('pixsky_camo',b.dataset.c);fx(b.dataset.c==='ace');});
  $('hgl').querySelectorAll('.allb').forEach(b=>b.onclick=()=>{UPG.forEach(u=>{if(b.dataset.all==='max'){UL[u.id]=UO[u.id]=u.cost.length;}else UL[u.id]=0;});fx(1);});
  skinBind();DK.fxf=fx;}
