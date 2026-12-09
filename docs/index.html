@@ -939,6 +939,26 @@ body.navOn #mpk.pg #lnb{bottom:calc(76px + env(safe-area-inset-bottom))!importan
 .stc{padding:5px 8px!important;margin-bottom:6px!important}.stp{padding-bottom:3px!important;margin-bottom:4px!important}.stp b{font-size:20px!important}.stp span{font-size:10px!important}
 .stg{grid-template-columns:repeat(4,1fr)!important;gap:2px 8px!important}.sti{grid-template-columns:1fr!important;gap:1px!important;font-size:9px!important;padding:0!important}.sti span{font-size:9px}.sti span .pxi{width:11px!important;height:11px!important}.sti i{height:5px!important}
 .upg{gap:6px!important}.upt{padding:6px 3px 5px!important;gap:1px!important}.upt .pxi{width:26px!important;height:26px!important}.upt b{font-size:11px!important}.upt small{font-size:9px!important}.upt i{height:4px!important}
+
+/* ===== ミッション：作戦ブリーフィングの掲示板（案B）。押すとファイルが1枚ずつ貼られる ===== */
+#msk.pg.mb .pkb{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+#msk.pg.mb .pks{color:#c8c09a!important}
+#msk.pg.mb .pkl{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px 14px!important;align-content:start;padding:22px 12px 18px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),linear-gradient(180deg,#3a4232,#262c20);box-shadow:inset 0 0 0 8px #1a1e16,inset 0 0 0 10px #555c4a,0 4px 0 #000;min-height:calc(100% - 40px);box-sizing:border-box}
+#msk.pg.mb .pkc{--r:0deg;min-width:0;min-height:0!important;display:flex;flex-direction:column;justify-content:flex-start!important;align-items:stretch;gap:0!important;padding:16px 10px 10px!important;border:none!important;border-radius:0 6px 2px 2px;background:linear-gradient(180deg,#e2c891,#d3b678)!important;color:#3a2c12!important;text-shadow:none!important;box-shadow:3px 5px 0 rgba(0,0,0,.35)!important;overflow:visible!important;transform:rotate(var(--r));text-align:left}
+#msk.pg.mb .pkc::before{content:attr(data-tab);position:absolute;top:-13px;left:0;background:#e2c891;padding:1px 10px 0;font:900 9px "Courier New",monospace;border-radius:4px 4px 0 0;color:#5a4420;letter-spacing:1px;display:block!important;right:auto;bottom:auto;height:auto;width:auto;opacity:1;z-index:3;background-image:none!important}
+#msk.pg.mb .pkc::after{content:none!important}
+#msk.pg.mb .pkc b{font-size:17px!important;color:#3a2c12!important;line-height:1.2!important;margin-top:2px}#msk.pg.mb .pkc b .ic,#msk.pg.mb .pkc .dif{display:none!important}
+#msk.pg.mb .pkc small{font-size:11px!important;line-height:1.45!important;color:#4a3a1a!important;margin-top:3px;white-space:normal!important;overflow-wrap:anywhere}
+#msk.pg.mb .mbPh{height:78px;margin:0 4px 6px;border:2px solid #fff;box-shadow:1px 2px 2px rgba(0,0,0,.4);transform:rotate(2deg);background-size:cover;background-position:center}
+#msk.pg.mb .mbMag{position:absolute;top:-8px;right:-6px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#888,#111 70%);box-shadow:1px 2px 3px rgba(0,0,0,.6);z-index:2}
+#msk.pg.mb .mbClip{position:absolute;top:6px;right:18px;width:9px;height:26px;border:2px solid #b8bcc4;border-radius:5px;z-index:2}
+#msk.pg.mb .mbSt{position:absolute;left:12px;top:48px;border:2px solid #c21;color:#c21;font:900 12px "Courier New",monospace;padding:1px 6px;transform:rotate(-8deg);letter-spacing:2px;background:rgba(255,240,220,.55);z-index:1}
+#msk.pg.mb .pkc.lk{filter:saturate(.3) brightness(.82)}
+#msk.pg.mb .pkc.soon{background:linear-gradient(180deg,#bfa877,#ad9460)!important;min-height:120px!important;justify-content:center!important;align-items:center;text-align:center}#msk.pg.mb .pkc.soon b,#msk.pg.mb .pkc.soon small{color:#5a4420!important;font-family:"Courier New",monospace}
+#msk.pg.mb .pkc:active{transform:rotate(var(--r)) translate(2px,2px)}
+#msk.pg.mb.mbIn .pkc{animation:mbPin .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes mbPin{0%{opacity:0;transform:translateY(-14px) rotate(calc(var(--r) * 3)) scale(1.04)}100%{opacity:1;transform:rotate(var(--r))}}
+@media (orientation:landscape) and (max-height:560px){#msk.pg.mb .pkl{display:flex!important;gap:16px!important;padding:20px 14px 12px}#msk.pg.mb .pkc{flex:0 0 calc((100% - 60px) / 4.2)}#msk.pg.mb .mbPh{height:60px}}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -981,7 +1001,7 @@ body.navOn #mpk.pg #lnb{bottom:calc(76px + env(safe-area-inset-bottom))!importan
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v22.6</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v22.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5038,7 +5058,7 @@ $('endC').onclick=()=>endClose(true);$('endT').onclick=()=>endClose(false);
 function tutAsk(mode,go){if(STORE.get('pixsky_tut')){go();return;}askBox('TUTORIAL',tr('<div class="nm">🎓 はじめてのプレイ</div><div class="ds" style="text-align:center">チュートリアルをしますか？<br>操作をスローモーションで1つずつ練習できます<br><small>（あとから左上の 🎓 でいつでもプレイ可能）</small></div>'),tr('チュートリアルへ'),()=>{G.mode='tut';start();},tr('スキップ'),()=>{STORE.set('pixsky_tut','skip');go();});}
 G.selMode='normal';function selMode(m){G.selMode=m;$('go').classList.toggle('msel',m==='normal');$('sdb').classList.toggle('msel',m==='sd');$('frb').classList.toggle('msel',m==='free');tone(560,.04,'square',.04);}
 $('go').onclick=()=>{if(G.pause){setPause(false);return;}selMode('normal');};$('frb').onclick=()=>selMode('free');
-$('lnb').onclick=()=>{if(G.selMode==='sd'&&isLocked('sdb'))G.selMode='normal';const m=G.selMode;$('mpk').classList.remove('show');if(m==='free'){G.mode='free';start();return;}tutAsk(m,()=>{G.mode=m;start();});}; // 初回はチュートリアルをするか選べる
+$('lnb').onclick=()=>{if(G.selMode==='sd'&&isLocked('sdb'))G.selMode='normal';const m=G.selMode;$('mpk').classList.remove('show');if(m==='free'){loOpen('free',()=>{G.mode='free';start();});return;}tutAsk(m,()=>loOpen(m,()=>{G.mode=m;start();}));}; // 初回はチュートリアルをするか選べる
 function modeBtn(){}
 // ===== 解放条件：ミッション＝ノーマルでWAVE5を1度クリア、サドンデス＝WAVE10を1度クリア =====
 const maxWave=()=>Math.max(+(STORE.get('pixsky_maxw')||0),STORE.get('pixsky_clear')==='1'?10:0,['pixsky_adv1','pixsky_fort1','pixsky_duel1'].some(k=>STORE.get(k)==='1')?5:0); // 既にミッションをクリア済みの人は解放扱い
@@ -5406,13 +5426,13 @@ gxInit();
 // ===== 出撃準備（ミッション各モード）：強化段階・スキンを選んで出撃 =====
 const LO={mode:null,go:null,fx:{}};
 const LOFIX={duel:{frame:0,boost:0,fcs:0,msl:0,gun:0,warp:0,flare:0,od:0},naval:{msl:1,warp:0,od:0}}; // このモードで固定される強化（これより下は「縛り」で選べる）
-const LONM=()=>({adv:JX('アドベンチャー','ADVENTURE'),fort:JX('要塞攻略','AIR FORTRESS'),duel:'VS ACE',naval:JX('大規模海戦','NAVAL BATTLE')});
+const LONM=()=>({adv:JX('アドベンチャー','ADVENTURE'),fort:JX('要塞攻略','AIR FORTRESS'),duel:'VS ACE',naval:JX('大規模海戦','NAVAL BATTLE'),normal:JX('ノーマル','NORMAL'),sd:JX('サドンデス','SUDDEN DEATH'),free:JX('フリー飛行','FREE FLIGHT')});
 const loFix=(id,def)=>LO.mode===G.mode&&LO.fx[id]!=null?LO.fx[id]:def;
-function loOpen(mode,go){LO.mode=mode;LO.go=go;LO.fx={};const F=LOFIX[mode]||{};for(const k in F)LO.fx[k]=F[k];
+function loOpen(mode,go){LO.mode=mode;LO.go=go;LO.fx={};LO.back=['normal','sd','free'].includes(mode)?'mpk':'msk';const F=LOFIX[mode]||{};for(const k in F)LO.fx[k]=F[k];
  if(!$('lo')){const d=document.createElement('div');d.id='lo';d.innerHTML='<div class="pgH"><button class="bk" id="loX"></button><div class="tt" id="loT"></div><div class="cr"><i>C</i><span id="loCr"></span></div></div><div class="lob" id="loB"></div><div class="lof"><div class="lop"><span id="loPL"></span><b id="loPw"></b></div><button class="gbig gold" id="loGo"><span></span></button></div>';document.body.appendChild(d);
-  $('loX').onclick=()=>{d.classList.remove('show');tone(500,.04,'square',.04);$('msk').classList.add('show');};
+  $('loX').onclick=()=>{d.classList.remove('show');tone(500,.04,'square',.04);$(LO.back||'msk').classList.add('show');};
   $('loGo').onclick=()=>{d.classList.remove('show');saveUp();skSave();initAudio();SFX.wave&&SFX.wave();const g=LO.go;LO.go=null;if(g)g();};}
- $('msk').classList.remove('show');$('lo').classList.add('show');loRender();tone(700,.05,'square',.04);}
+ $('msk').classList.remove('show');$('mpk').classList.remove('show');$('lo').classList.add('show');loRender();tone(700,.05,'square',.04);}
 function loRender(){const m=LO.mode,F=LOFIX[m]||{},B=$('loB');$('loX').textContent=JX('◀ 戻る','◀ BACK');$('loT').innerHTML=JX('出撃準備','LOADOUT')+'<small>'+LONM()[m]+'</small>';$('loCr').textContent=CR.toLocaleString()+' CR';
  $('loGo').querySelector('span').textContent=JX('出撃！','LAUNCH!');
  const L={};UPG.forEach(u=>L[u.id]=F[u.id]!=null?LO.fx[u.id]:UL[u.id]|0);$('loPL').textContent=JX('戦闘力','POWER');$('loPw').textContent=powerOf(L).toLocaleString();
@@ -6186,6 +6206,18 @@ const NAVI={};try{for(const k of['home','skin','gacha','rank','set','scene','tut
 function navTab(){if(!document.body.classList.contains('navOn'))return '';if($('mmSet').classList.contains('show'))return 'set';if($('rkp').classList.contains('show'))return 'rank';if($('gch').classList.contains('show'))return 'gacha';
  if(typeof DK!=='undefined'&&DK.on)return DK.mode==='skin'?'skin':'up';if(MM.on&&!document.querySelector('.pk.show'))return 'home';return '';}
 setInterval(()=>{const t=navTab(),M={home:'mmHome',up:'mmUp',skin:'mmSk',gacha:'mmGc',rank:'mmRk2',set:'mmSetB'};for(const k in M)$(M[k]).classList.toggle('on',t===k);document.body.classList.toggle('navHome',t==='home');},120);
+
+
+// ===== ミッション画面：作戦ファイルの掲示板 =====
+setTimeout(()=>{const pk=$('msk');pk.classList.add('mb');const R_=[-1.1,.8,.6,-.9,1.2,-.6],TAB=['MISSION 01','MISSION 02','MISSION 03','MISSION 04','MISSION 05','MISSION 06'],ARTK={advb:'adv',dlb:'duel',ftb:'fort',nvb:'naval'};
+ const cards=()=>[...pk.querySelectorAll('.pkc')];
+ cards().forEach((c,i)=>{c.style.setProperty('--r',R_[i%6]+'deg');c.dataset.tab=TAB[i]||'';c.style.animationDelay=(.08+i*.15)+'s';
+  if(c.classList.contains('soon')){const b=c.querySelector('b');if(b)b.innerHTML=JX('準備中','IN PREP');const sm=c.querySelector('small');if(sm)sm.textContent='CLASSIFIED';c.insertAdjacentHTML('afterbegin','<i class="mbMag"></i>');return;}
+  let u='';try{u=ARTS[ARTK[c.id]]?artUrl(ARTK[c.id]):'';}catch(e){}c.insertAdjacentHTML('afterbegin','<i class="mbMag"></i><i class="mbClip"></i><div class="mbPh" style="background-image:'+u.replace(/"/g,"'")+'"></div><span class="mbSt"></span>');});
+ const refresh=()=>{cards().forEach(c=>{if(c.classList.contains('soon'))return;let lk=false;try{lk=c.id==='nvb'?!navOpen():c.classList.contains('locked');}catch(e){}c.classList.toggle('lk',!!lk);
+  const d=c.querySelector('.dif'),st=c.querySelector('.mbSt');if(st)st.textContent=lk?JX('極秘','SECRET'):d&&/超/.test(d.textContent)?JX('最重要','TOP'):JX('重要','PRIORITY');});};
+ new MutationObserver(()=>{if(pk.classList.contains('show')&&!pk._was){pk._was=1;refresh();pk.classList.remove('mbIn');void pk.offsetWidth;pk.classList.add('mbIn');try{SFX.uiTap&&SFX.uiTap();}catch(e){}
+   cards().forEach((c,i)=>setTimeout(()=>{if(pk.classList.contains('show'))tone(300+i*40,.03,'square',.025);},80+i*150));}else if(!pk.classList.contains('show'))pk._was=0;}).observe(pk,{attributes:true,attributeFilter:['class']});},0);
 
 phInit();
 
