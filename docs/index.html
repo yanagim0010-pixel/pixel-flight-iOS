@@ -761,6 +761,13 @@ body.pzOn #pzv{display:flex}
 #zkAc{display:flex;gap:6px;margin-top:8px}#zkAc button{flex:1 1 0;min-width:0;padding:0 2px;min-height:42px;background:linear-gradient(180deg,#ffd23f,#e09a10);color:#000;border:none;box-shadow:3px 3px 0 #000;font:inherit;font-weight:900;font-size:13px}#zkAc button:disabled{background:#333;color:#777;box-shadow:none}#zkAc button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
 @media (orientation:portrait){#zkSide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));height:30vh}#zkInfo{left:8px;right:8px;width:auto;bottom:calc(30vh + 16px + env(safe-area-inset-bottom))}#zkL{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#zkL button{flex:0 0 calc(50% - 2px);box-sizing:border-box;min-width:0;height:46px;line-height:1.2;overflow:hidden;font-size:11px}}
 body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
+@media (orientation:landscape) and (max-height:520px){ /* iPhone 横：小さくまとめて機体を見せる */
+#zkTop{padding:calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left))}#zkH{font-size:14px}#zkH small{font-size:10px}
+#zkX{width:34px;height:34px;font-size:14px}#zkLoc{height:32px;font-size:11px;max-width:34vw}#zkLp{top:calc(44px + env(safe-area-inset-top))}
+#zkSide{top:calc(44px + env(safe-area-inset-top));width:min(230px,27vw);gap:4px;left:calc(8px + env(safe-area-inset-left))}#zkT button{font-size:8px;padding:2px 1px}#zkT button span{font-size:12px}#zkT button i{font-size:8px}
+#zkL{padding:4px;gap:3px}#zkL button{min-height:30px;padding:4px 8px;font-size:10px}
+#zkInfo{width:min(330px,38vw);padding:6px 8px;right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom))}#zkCx{font-size:9px}#zkN{font-size:13px;margin:1px 0 2px}#zkD{font-size:10px;line-height:1.35;max-height:2.7em;overflow:hidden}
+#zkAc{gap:4px;margin-top:5px}#zkAc button{min-height:30px;font-size:10px;box-shadow:2px 2px 0 #000}}
 
 /* ガチャ結果（案C）：入手済みはグレー＋OWNEDスタンプ、初入手はレア度色の枠＋角リボン、残高は上の見出し */
 .gxc.r3{--rc:#5ea8ff}.gxc.r4{--rc:#c58bff}.gxc.r5{--rc:#ffd23f}
@@ -833,7 +840,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5678,7 +5685,7 @@ function zkTick(dt){if(!ZK.on)return;const o=zkPose(dt);ZK.o=o;if(!o)return;cons
   m.p=madd(m.p,m.v,dt);}ZK.fx=ZK.fx.filter(m=>m.life>0);
  // カメラ（見回し・ズーム）。横画面は右側、縦画面は上側に寄せて表示
  const R=c.R*ZK.zoom,tg=o.p,e=add(tg,[Math.sin(ZK.yaw)*Math.cos(ZK.pit)*R,Math.sin(ZK.pit)*R,Math.cos(ZK.yaw)*Math.cos(ZK.pit)*R]),fw=norm(sub(tg,e)),rt=norm(cross(fw,UP)),uv=cross(rt,fw),land=innerWidth>=innerHeight;
- ZK.cam=[e,land?madd(tg,rt,-R*.3):madd(tg,uv,-R*.28)];if(c.ctx!=='air'){const gy=Math.max(SEAY+2,ground(e[0],e[2])+3);if(ZK.cam[0][1]<gy)ZK.cam[0][1]=gy;}}
+ ZK.cam=[e,land?(innerHeight<=520?madd(madd(tg,rt,-R*.08),uv,-R*.14):madd(tg,rt,-R*.3)):madd(tg,uv,-R*.28)];if(c.ctx!=='air'){const gy=Math.max(SEAY+2,ground(e[0],e[2])+3);if(ZK.cam[0][1]<gy)ZK.cam[0][1]=gy;}}
 function zkCam(){if(!ZK.cam)return;eye=ZK.cam[0].slice();ctr=ZK.cam[1].slice();cup=[0,1,0];fov=.9;}
 function zkSE(){const c=ZK.cur;if(!c||c.k!=='pl')return'';const sv=SKOV;SKOV=c.sk||{k:'none'};try{return skinSE();}finally{SKOV=sv;}}
 function zkSkin(c){const id=c.id;if(!ZK.mesh[id]){const sv=SKOV;SKOV=c.sk||{k:'none'};try{ZK.mesh[id]=dockJetM(0,0,true);}finally{SKOV=sv;}}return ZK.mesh[id];}
@@ -5701,7 +5708,7 @@ document.body.appendChild($('zk'));$('zkX').onclick=zkClose;$('zkLoc').onclick=z
 {const v=$('zkView'),pd=()=>{const a=[...ZK.pts.values()];return a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0;};let pz=0,z0=1;
  v.addEventListener('pointerdown',e=>{ZK.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});ZK.drag=1;ZK.idle=0;if(ZK.pts.size===2){pz=pd();z0=ZK.zoom;}try{v.setPointerCapture(e.pointerId);}catch(_){}});
  v.addEventListener('pointermove',e=>{const q=ZK.pts.get(e.pointerId);if(!q)return;if(ZK.pts.size===2){q.x=e.clientX;q.y=e.clientY;const d=pd();if(pz>0)ZK.zoom=clamp(z0*pz/Math.max(20,d),.55,2.4);return;}
-  ZK.yaw-=(e.clientX-q.x)*.008;ZK.pit=clamp(ZK.pit+(e.clientY-q.y)*.006,-.25,1.3);q.x=e.clientX;q.y=e.clientY;ZK.idle=0;});
+  ZK.yaw-=(e.clientX-q.x)*.008;ZK.pit=clamp(ZK.pit+(e.clientY-q.y)*.006,ZK.cur&&ZK.cur.ctx==='air'?-1.35:-.25,1.35);q.x=e.clientX;q.y=e.clientY;ZK.idle=0;});
  const up=e=>{ZK.pts.delete(e.pointerId);if(!ZK.pts.size)ZK.drag=0;pz=0;};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
  v.addEventListener('wheel',e=>{e.preventDefault();ZK.zoom=clamp(ZK.zoom*Math.exp(e.deltaY*.0012),.55,2.4);},{passive:false});
  addEventListener('keydown',e=>{if(ZK.on&&e.code==='Escape'){e.preventDefault();zkClose();}},true);}
@@ -6215,11 +6222,23 @@ function skIllus(s){const W=64,H=48,c=document.createElement('canvas');c.width=W
   x.globalCompositeOperation='lighter';const cone=(L,r,col,a)=>{for(let i=0;i<L;i++){const t=i/L,h=r*(1-t*t);px(20+i,24-h,1,h*2,rgb(col,a*(1-t*.7)));}};
   cone(42,8,P[0],.55);cone(34,6,P[0],.7);cone(26,4.2,P[1],.9);cone(14,2.4,[255,255,240],1);for(const d of[10,17,24,31])px(20+d,22,2,4,rgb(P[1],.9)); // 外炎・内炎・白い芯・ショックダイヤモンド
   x.globalCompositeOperation='source-over';}
- else if(s.k==='gun'){const C={blue:[[60,130,255],[170,220,255]],red:[[255,40,30],[255,150,120]],pink:[[255,70,170],[255,190,230]],rail:[[255,190,20],[255,240,160]]}[s.gc]||[[255,120,30],[255,200,90]];
-  px(2,36,14,5,'#3a3f4a');px(14,37,6,3,'#22262e');px(4,34,8,2,'#555c6a'); // 機首
+ else if(s.k==='gun'){const C={blue:[[60,130,255],[170,220,255]],red:[[255,40,30],[255,150,120]],pink:[[255,70,170],[255,190,230]],rail:[[255,190,20],[255,240,160]]}[s.gc]||[[255,120,30],[255,200,90]],ang=-.5,ca=Math.cos(ang),sa=Math.sin(ang);
+  const P_=(u,v)=>[6+u*ca-v*sa,40+u*sa+v*ca]; // 機体の軸に沿った座標（u＝前、v＝横）
+  const poly=(pts,col)=>{x.fillStyle=col;x.beginPath();pts.forEach((p,k)=>{const q=P_(p[0],p[1]);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);});x.closePath();x.fill();};
+  if(s.gc==='rail'){const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#1a0830');bg.addColorStop(1,'#08142e');x.fillStyle=bg;x.fillRect(0,0,W,H);
+   for(let i=0;i<16;i++)px(rnd2()*W,rnd2()*H,1,1,i%3?'rgba(255,240,170,.6)':'rgba(140,200,255,.7)');}
+  poly([[-2,-5],[16,-4],[24,-1.5],[27,0],[24,1.5],[16,4],[-2,5]],'#4a505e');poly([[2,-5],[14,-4],[14,-2],[2,-2]],'#6a7284');poly([[8,-1],[15,-1.6],[17,0],[15,1.6],[8,1]],'#1a2a44'); // 機首（側面）
+  const tip=P_(27,0),dir=[ca,sa];
   x.globalCompositeOperation='lighter';
-  if(s.gc==='rail'){for(let i=0;i<46;i++){const X=20+i,Y=38-i*.62;px(X,Y-2,1,5,rgb(C[0],.45));px(X,Y-1,1,3,rgb(C[1],1));}let X=22,Y=37;for(let k=0;k<9;k++){const nx=X+5,ny=Y-3.1+R(-3,3);x.strokeStyle='rgba(110,180,255,1)';x.lineWidth=1;x.beginPath();x.moveTo(X,Y+R(-3,3));x.lineTo(nx,ny+R(-3,3));x.stroke();X=nx;Y=ny-.2;}}
-  else for(let k=0;k<4;k++){const o=k*11;for(let i=0;i<7;i++){const X=22+o+i,Y=36-(o+i)*.6;px(X,Y-1,1,3,rgb(C[0],.55));px(X,Y,1,1,rgb(i>4?[255,255,230]:C[1],1));}}
+  if(s.gc==='rail'){ // レールガン：機首の電磁レールが光り、極太の黄金の弾道と稲妻・衝撃波の輪
+   for(const v of[-2.2,2.2]){const a=P_(18,v),b=P_(29,v);x.strokeStyle='rgba(120,200,255,.95)';x.lineWidth=1.4;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}
+   const L=60;for(let i=0;i<L;i++){const X=tip[0]+dir[0]*i,Y=tip[1]+dir[1]*i,w=4.5-i*.03;px(X-w/2,Y-w/2,w,w,rgb(C[0],.35));px(X-1.4,Y-1.4,2.8,2.8,rgb(C[1],.9));px(X-.6,Y-.6,1.2,1.2,'#fff');}
+   for(let k=0;k<3;k++){let X=tip[0],Y=tip[1];x.beginPath();x.moveTo(X,Y);for(let j=0;j<10;j++){X+=dir[0]*6+R(-1,1);Y+=dir[1]*6+R(-3.5,3.5);x.lineTo(X,Y);}x.strokeStyle=k?'rgba(150,210,255,.8)':'rgba(220,240,255,1)';x.lineWidth=k?1:1.2;x.stroke();}
+   for(const r of[5,9]){x.strokeStyle='rgba(255,230,140,'+(r===5?.9:.5)+')';x.lineWidth=1;x.beginPath();x.ellipse(tip[0]+dir[0]*4,tip[1]+dir[1]*4,r*.45,r,ang,0,7);x.stroke();}
+   const rg=x.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],8);rg.addColorStop(0,'#fff');rg.addColorStop(.4,'rgba(255,220,90,.9)');rg.addColorStop(1,'rgba(255,160,0,0)');x.fillStyle=rg;x.fillRect(tip[0]-8,tip[1]-8,16,16);
+   x.globalCompositeOperation='source-over';x.strokeStyle='#ffd23f';x.lineWidth=2;x.strokeRect(1,1,W-2,H-2);x.strokeStyle='rgba(255,210,63,.4)';x.strokeRect(3,3,W-6,H-6);}
+  else{const rg=x.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],5);rg.addColorStop(0,'#fff');rg.addColorStop(.5,rgb(C[1],.9));rg.addColorStop(1,rgb(C[0],0));x.fillStyle=rg;x.fillRect(tip[0]-5,tip[1]-5,10,10); // マズルフラッシュ
+   for(const[a0,a1]of[[3,10],[14,21],[25,32],[36,43]])for(let i=a0;i<a1;i++){const X=tip[0]+dir[0]*i,Y=tip[1]+dir[1]*i;px(X-1,Y-1,2.5,2.5,rgb(C[0],.55));px(X,Y,1,1,rgb(i>a1-3?[255,255,230]:C[1],1));}}
   x.globalCompositeOperation='source-over';}
  else if(s.k==='boom'){const cx=32,cy=24;x.globalCompositeOperation='lighter';
   if(s.bm==='pixel'){for(let i=0;i<34;i++){const a=rnd2()*6.28,d=4+rnd2()*18;px(cx+Math.cos(a)*d-1,cy+Math.sin(a)*d-1,3,3,i%3?'#3dff6a':'#b7ffb0');}px(cx-3,cy-3,6,6,'#eaffea');}
