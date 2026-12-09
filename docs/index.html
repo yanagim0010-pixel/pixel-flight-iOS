@@ -801,7 +801,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5546,7 +5546,7 @@ function zkKill(e){if(!e)return;const t=e.type;if(t==='fighter'&&!e.nv)zkMark(e.
 (()=>{const mw=maxWave(),g=a=>a.forEach(zkMark0),zkMark0=id=>ZKS.add(id);if(mw>=1)g(['efA','efB','efC']);if(mw>=3)g(['bsA','bsB','bsC']);if(mw>=5)g(['cv']);if(mw>=10)g(['bb']);if(STORE.get('pixsky_duel1')==='1')g(['ace']);if(STORE.get('pixsky_adv1')==='1')g(['tur']);
  if(STORE.get('pixsky_nav1')==='1')g(['ncv','akg','nca','ndd','bb']);if(ZKP.has('strato')){if(mw>=5)g(['scv']);if(mw>=10)g(['sbb']);}try{STORE.set('pixsky_zk',JSON.stringify([...ZKS]));}catch(e){}})(); // それまでの戦績から登録しておく
 const ZKC=()=>[['pl','✈',JX('自機','PLAYER')],['ef','🛩',JX('敵機','ENEMY')],['gr','🏯',JX('地上','GROUND')],['bs','👾',JX('ボス','BOSS')],['sh','⚓',JX('艦船','FLEET')]];
-const ZKA={roll:()=>JX('ロール','ROLL'),ab:()=>JX('加速','BOOST'),gun:()=>JX('機銃','GUNS'),brake:()=>JX('急減速','HIGH-G BRAKE'),msl:()=>JX('ミサイル','MISSILE'),salvo:()=>JX('ミサイル一斉射','MISSILE SALVO'),main:()=>JX('主砲','MAIN GUNS'),launch:()=>JX('発艦','LAUNCH')};
+const ZKA={roll:()=>JX('ロール','ROLL'),ab:()=>JX('加速','BOOST'),gun:()=>JX('機銃','GUNS'),brake:()=>JX('急減速','HIGH-G BRAKE'),msl:()=>JX('ミサイル','MISSILE'),salvo:()=>JX('ミサイル一斉射','MISSILE SALVO'),main:()=>JX('主砲','MAIN GUNS'),launch:()=>JX('発艦','LAUNCH'),flak:()=>JX('炸裂弾','FLAK'),aa:()=>JX('対空機銃','AA GUNS')};
 function zkList(){const L=[],A=(o)=>L.push(o);
  A({id:'pl_base',cat:'pl',n:JX('PIXEL ONE 標準機','PIXEL ONE Standard'),d:JX('ピクセル1の愛機。癖のない素直な操縦性で、強化しだいでどこまでも伸びる。','Pixel One\'s own jet. Honest handling that grows with every upgrade.'),ctx:'air',k:'pl',sk:null,R:30,act:['roll','gun','msl','ab'],un:()=>true});
  for(const s of SKINS.filter(s=>s.k==='body'))A({id:'pl_'+s.id,cat:'pl',n:s.n,d:'★'.repeat(s.r)+JX('　機体スキン','  Aircraft skin')+(s.mesh?JX('（専用の機体）',' (unique airframe)'):''),ctx:'air',k:'pl',sk:s,R:30,act:['roll','gun','msl','ab'],un:()=>!!SKD.own[s.id]});
@@ -5557,13 +5557,13 @@ function zkList(){const L=[],A=(o)=>L.push(o);
  const BSN={A:'NIGHTFALL',B:'LEVIATHAN',C:'TWIN CROWN'},BSD={A:JX('ステルス全翼の空中戦艦。ノコギリ状の後縁とマゼンタの光。','A stealth flying-wing battleship with a sawtooth trailing edge.'),B:JX('矢じり型の空中戦艦。背骨の上に艦橋の塔、翼にエンジンを抱える。','An arrowhead battleship with a tall bridge tower and wing engines.'),C:JX('2本の船体を中央翼でつないだ双胴の空中要塞。リング状のエンジンが目印。','A twin-hulled sky fortress with ring-shaped engines.')};
  for(const v of'ABC')A({id:'bs'+v,cat:'bs',n:JX('空中戦艦','Sky Battleship ')+'《'+BSN[v]+'》',d:BSD[v]+JX(' 3ウェーブごとに現れる。',' Appears every 3 waves.'),ctx:'air',k:'bs',mv:v,R:150,act:['salvo'],un:()=>ZKS.has('bs'+v)});
  A({id:'cv',cat:'sh',n:JX('大型海上空母','Supercarrier'),d:JX('艦載機を次々に発進させる。弱点は甲板の艦橋。','Launches fighter after fighter. Its weak point is the island tower.'),ctx:'sea',k:'cv',R:260,act:['launch'],un:()=>ZKS.has('cv')});
- A({id:'bb',cat:'sh',n:JX('戦艦','Battleship'),d:JX('長い船体に3基の主砲。重い砲弾を遠くまで撃ち込む。','Three main turrets on a long hull, throwing heavy shells far out.'),ctx:'sea',k:'bb',R:260,act:['main'],un:()=>ZKS.has('bb')});
+ A({id:'bb',cat:'sh',n:JX('戦艦','Battleship'),d:JX('長い船体に3基の主砲。重い砲弾を遠くまで撃ち込む。','Three main turrets on a long hull, throwing heavy shells far out.'),ctx:'sea',k:'bb',R:260,act:['main','flak','aa'],un:()=>ZKS.has('bb')});
  A({id:'ncv',cat:'sh',n:JX('米空母（大規模海戦）','US Carrier (Naval Battle)'),d:JX('斜め甲板と2基のカタパルトを持つ空母。','An angled-deck carrier with two catapults.'),ctx:'sea',k:'ncv',R:260,act:['launch'],un:()=>ZKS.has('ncv')});
  A({id:'akg',cat:'sh',n:JX('空母 赤城','Carrier AKAGI'),d:JX('木の甲板と左舷の艦橋、下向きの煙突が特徴の空母。','A wooden-decked carrier with a port-side island and a downturned funnel.'),ctx:'sea',k:'akg',R:260,act:['launch'],un:()=>ZKS.has('akg')});
- A({id:'nca',cat:'sh',n:JX('重巡洋艦','Heavy Cruiser'),d:JX('主砲4基を持つ艦隊の盾。対空砲火も厚い。','Four main turrets and heavy flak. The fleet\'s shield.'),ctx:'sea',k:'nca',R:260,act:['main'],un:()=>ZKS.has('nca')});
- A({id:'ndd',cat:'sh',n:JX('駆逐艦','Destroyer'),d:JX('小さく速い護衛艦。炸裂弾で空を守る。','Small, fast escort that guards the sky with flak.'),ctx:'sea',k:'ndd',R:260,act:['main'],un:()=>ZKS.has('ndd')});
+ A({id:'nca',cat:'sh',n:JX('重巡洋艦','Heavy Cruiser'),d:JX('主砲4基を持つ艦隊の盾。対空砲火も厚い。','Four main turrets and heavy flak. The fleet\'s shield.'),ctx:'sea',k:'nca',R:260,act:['main','flak','aa'],un:()=>ZKS.has('nca')});
+ A({id:'ndd',cat:'sh',n:JX('駆逐艦','Destroyer'),d:JX('小さく速い護衛艦。炸裂弾で空を守る。','Small, fast escort that guards the sky with flak.'),ctx:'sea',k:'ndd',R:260,act:['main','flak','aa'],un:()=>ZKS.has('ndd')});
  A({id:'scv',cat:'sh',n:JX('宇宙空母','Space Carrier'),d:JX('成層圏に浮かぶ空母。艦尾のスラスターで宇宙を進み、艦載機を送り出す。','A carrier afloat at the edge of space, driven by stern thrusters.'),ctx:'sea',lb:'space',loc:'strato',k:'cv',R:260,act:['launch'],un:()=>ZKS.has('scv')});
- A({id:'sbb',cat:'sh',n:JX('宇宙戦艦','Space Battleship'),d:JX('スラスターを備えた宇宙仕様の戦艦。主砲で宇宙空間を撃ち抜く。','A battleship refitted with thrusters, firing its main guns into space.'),ctx:'sea',lb:'space',loc:'strato',k:'bb',R:260,act:['main'],un:()=>ZKS.has('sbb')});
+ A({id:'sbb',cat:'sh',n:JX('宇宙戦艦','Space Battleship'),d:JX('スラスターを備えた宇宙仕様の戦艦。主砲で宇宙空間を撃ち抜く。','A battleship refitted with thrusters, firing its main guns into space.'),ctx:'sea',lb:'space',loc:'strato',k:'bb',R:260,act:['main','flak','aa'],un:()=>ZKS.has('sbb')});
  return L;}
 const ZK={on:false,cat:'pl',id:'pl_base',cur:null,t:0,yaw:.6,pit:.18,zoom:1,idle:0,pts:new Map(),act:null,fx:[],ph:0,base:null,prev:null,e:null,mesh:{}};
 const ZKSIL=new Float32Array([.01,.01,.03,.94]);
@@ -5621,6 +5621,7 @@ function zkAct(k){if(ZK.lock||!ZK.cur)return;const c=ZK.cur,o=ZK.o;if(!o)return;
   G.sq.push({t:G.time+1.1,fn:()=>{if(!ZK.on||!ZK.o)return;const q=ZK.o;tur.forEach((t,i)=>{const wp=add(add(add(q.p,mul(q.r,t[0])),mul(q.u,t[1])),mul(q.f,t[2])),d=norm(sub(ZK.taT,wp)),mz=madd(wp,d,c.k==='bb'?16:9);
    explode(mz,c.k==='bb'?1.3:.8);for(let j=0;j<8;j++)part(mz,add(mul(d,rnd(20,60)),[rnd(-6,6),rnd(2,10),rnd(-6,6)]),rnd(1.2,2.2),rnd(3,6),[.62,.62,.6],0,-2,3,.6,0,.5);
    ZK.fx.push({ty:'s',p:mz,v:add(mul(d,340),[0,70,0]),life:2.8});});try{railFx();SFX.boom(1.2,.9,6000,0,.3);}catch(e){}G.shake=Math.max(G.shake||0,.4);}});}
+ if(k==='flak'||k==='aa'){const K=NVK[c.k==='nca'?'ca':c.k==='ndd'?'dd':'bb'];ZK.act.K=K;ZK.act.n=0;ZK.act.cd=0;}
  if(k==='launch'){const D=c.k==='akg'?CVD.jp:c.k==='ncv'?CVD.us:null;ZK.act.L=D?{x:D.cx[0],z0:D.hz[0],z1:D.end,y:15.2}:{x:6.4,z0:-32,z1:94,y:12.3};try{catFx();}catch(e){}}}
 function zkTick(dt){if(!ZK.on)return;const o=zkPose(dt);ZK.o=o;if(!o)return;const c=ZK.cur,a=ZK.act;{const tg=a&&a.k==='ab'&&ZK.t-a.t0<2.4?1.19:.35;ZK.tsw=(ZK.tsw||.35)+(tg-(ZK.tsw||.35))*Math.min(1,dt*2.4);} // F-1X の可変翼：加速で後退
  if(!ZK.drag){ZK.idle+=dt;if(ZK.idle>2)ZK.yaw+=dt*.18;}
@@ -5628,10 +5629,17 @@ function zkTick(dt){if(!ZK.on)return;const o=zkPose(dt);ZK.o=o;if(!o)return;cons
  if(a&&a.k==='gun'){const at=ZK.t-a.t0;if(at<1.2){if((a.gun+=dt)>.07){a.gun=0;let ml=[0,0,6];if(c.k==='pl'){const sv=SKOV;SKOV=c.sk||{k:'none'};try{const gm=gunMesh(),z=gm&&MZL[gm];ZK.gs=-(ZK.gs||1);ml=z?[z[0]*PJS*(z[3]?ZK.gs:1),z[1]*PJS,z[2]*PJS]:[ZK.gs*1.6,-.4,5];}catch(e){ml=[0,-.4,5];}finally{SKOV=sv;}}else if(c.k==='ace')ml=[0,-.2,8.6];const mo=add(o.p,add(add(mul(o.r,ml[0]),mul(o.u,ml[1])),mul(o.f,ml[2]))),sp=o.spd||62;
    BL.push({p:mo,o:mo.slice(),v:madd(mul(norm(add(o.f,mul(rdir(),.006))),540),o.f,sp),life:1.4,en:c.k!=='pl',zk:1});if(c.k==='pl'){MF.push({lo:ml,t0:G.time,life:.055,ang:rnd(0,6.283),sz:rnd(.85,1.15)});if(MF.length>12)MF.shift();}if(Math.random()<.5)part(madd(mo,o.f,1.5),add(mul(o.f,sp*.35),mul(rdir(),2)),rnd(.35,.55),rnd(.35,.55),[.78,.78,.8],0,0,2.2,2,0,.22);try{c.k==='pl'?SFX.gun(.7):SFX.gun(.6,9000);}catch(e){}}}else ZK.act=null;}
  if(a&&a.k==='ab'){const at=ZK.t-a.t0;if(at>3)ZK.act=null;}
+ if(a&&(a.k==='flak'||a.k==='aa')){const at=ZK.t-a.t0,K=a.K,dur=a.k==='flak'?2.4:1.8;a.cd-=dt;
+  if(at<dur&&a.cd<=0){const loc=(z,x,y)=>add(add(add(o.p,mul(o.r,x)),mul(o.u,y)),mul(o.f,z));
+   if(a.k==='flak'){a.cd=rnd(.28,.45);const mz=loc(rnd(K.sz[0]*.3,K.sz[1]*.3),0,K.hy+10),tg=add(add(add(o.p,mul(o.f,rnd(-160,200))),mul(o.r,rnd(-160,160))),mul(o.u,rnd(60,150))),T=dist(tg,mz)/330;ZK.fx.push({ty:'fk',p:mz,v:mul(sub(tg,mz),1/T),t:0,T,life:T+.2});} // 実戦と同じ炸裂弾
+   else{a.cd=.06;const sd=Math.random()<.5?1:-1,mz=loc(rnd(K.sz[0]*.5,K.sz[1]*.5),K.sz[2]*.7*sd,K.hy+7),el=rnd(.45,1.1),az=rnd(-.9,.9),d=norm(add(add(mul(o.u,Math.sin(el)),mul(o.r,sd*Math.cos(el)*Math.cos(az))),mul(o.f,Math.cos(el)*Math.sin(az))));
+    BL.push({p:mz,v:mul(norm(add(d,mul(rdir(),.05))),430),life:1.8,en:true,zk:1});if((a.n=(a.n||0)+1)%3===0)try{SFX.gun(.45,9000,0);}catch(e){}}} // 実戦と同じ対空機銃の曳光弾
+  if(at>dur+3)ZK.act=null;}
  if(a&&a.k==='brake'){const at=ZK.t-a.t0;if(at>.3&&at<1.6&&Math.random()<dt*40)for(const s of[-1,1])part(add(o.p,mul(o.r,s*5)),mul(o.f,-8),.5,1.4,[.95,.97,1],0,0,2,.8,0,.35);}
  if(a&&a.k==='launch'){const at=ZK.t-a.t0,L=a.L,t1=3.2;let z,y=L.y,pt=0;if(at<.8)z=L.z0;else if(at<t1){const u=at-.8,A=2*(L.z1-L.z0)/((t1-.8)**2);z=L.z0+.5*A*u*u;}else{const u=at-t1,v=2*(L.z1-L.z0)/(t1-.8);z=L.z1+v*u;y=L.y+6*u*u;pt=Math.min(.25,u*.15);}
   a.pp={x:L.x,y,z,pt};if(at>.8&&at<t1&&Math.random()<dt*20&&c.k!=='akg')part(add(add(o.p,mul(o.r,L.x)),add(mul(o.u,13.8),mul(o.f,z-6))),[rnd(-2,2),rnd(2,5),rnd(-2,2)],1.2,1.5,[.95,.97,1],0,-1,2.4,.6,0,.45);if(at>7)ZK.act=null;}
  for(const m of ZK.fx){m.life-=dt;if(m.ty==='m'){const sp=len(m.v),d=norm(m.v);m.v=mul(d,Math.min(m.a*1.6,sp+m.a*dt));if(Math.random()<.9)part(m.p,mul(d,-10),.9,1.2,[.85,.85,.88],0,-1,2.5,.5,0,.5);if(m.life<=0)explode(m.p,1.4);}
+  else if(m.ty==='fk'){m.t+=dt;if(m.t>=m.T){m.life=0;const p=m.p,de=dist(p,eye);if(de>25)part(p,[0,0,0],.16,de<60?.9:2.2,[1,.82,.4],1);addLight(p,.8);for(let i=0;i<5;i++)part(p,mul(rdir(),rnd(20,45)),rnd(.2,.4),.5,[1,.7,.3],1,10);for(let i=0;i<3;i++)part(madd(p,rdir(),rnd(0,4)),mul(rdir(),rnd(1,3)),rnd(2.6,3.6),rnd(3.5,5),[.09,.09,.1],0,-.5,3,.6,0,.85);try{SFX.boom(.45,.45,8000,0,.4);}catch(e){}}}
   else if(m.ty==='s'){m.v[1]-=30*dt;if(m.p[1]<=SEAY&&m.v[1]<0){m.life=0;try{nvSplash(m.p,1.6);}catch(e){}}}
   m.p=madd(m.p,m.v,dt);}ZK.fx=ZK.fx.filter(m=>m.life>0);
  // カメラ（見回し・ズーム）。横画面は右側、縦画面は上側に寄せて表示
@@ -5654,7 +5662,7 @@ function zkDraw(){if(!ZK.on||!ZK.o)return;const c=ZK.cur,o=ZK.o,T=ZK.lock?ZKSIL:
  if(!ZK.lock&&(c.k==='pl'||c.k==='ef'||c.k==='ace')){let k=c.k==='pl'?.3:0;if(ZK.act&&ZK.act.k==='ab'){const at=ZK.t-ZK.act.t0;k=at<1?.3+.85*Math.min(1,at*(.6+at)):at<2.2?1.15:Math.max(.3,1.15-(at-2.2)*.8);}
   if(k>.02){if(c.k==='pl'){const sv=SKOV,bl=UL.boost;SKOV=c.sk||{k:'none'};UL.boost=0;try{jetAB(o.p,o.r,o.u,o.f,k,PJS);}finally{SKOV=sv;UL.boost=bl;}} // 実戦の自機と同じ炎
    else{const NZ=c.k==='ace'?[[.68,-8.1,.42],[-.68,-8.1,.42]]:c.mv==='B'?[[0,-4.66,.42]]:c.mv==='C'?[[.55,-3.46,.28],[-.55,-3.46,.28]]:[[.48,-4.38,.27],[-.48,-4.38,.27]];for(const[x,z,r]of NZ)drawAB(add(madd(o.p,o.r,x),mul(o.f,z)),o.r,o.u,o.f,k*.9,r);}}}
- for(const m of ZK.fx){if(m.ty==='m'){const d=norm(m.v),b=basisF(d);draw(m.pm?MESH.pm:MESH.em,mdl(b.r,b.u,d,m.p,1.6));}else if(m.ty==='s'){if(!MESH.shell)MESH.shell=shellM();const d=norm(m.v),b=basisF(d);draw(MESH.shell,mdl(b.r,b.u,d,m.p,2.2));bcube(madd(m.p,d,-5),1,[1,.55,.2],1);}else if(m.ty==='b')bcube(m.p,.35,[1,.9,.5],1);}}
+ for(const m of ZK.fx){if(m.ty==='m'){const d=norm(m.v),b=basisF(d);draw(m.pm?MESH.pm:MESH.em,mdl(b.r,b.u,d,m.p,1.6));}else if(m.ty==='s'){if(!MESH.shell)MESH.shell=shellM();const d=norm(m.v),b=basisF(d);draw(MESH.shell,mdl(b.r,b.u,d,m.p,2.2));bcube(madd(m.p,d,-5),1,[1,.55,.2],1);}else if(m.ty==='b')bcube(m.p,.35,[1,.9,.5],1);else if(m.ty==='fk')bcube(m.p,.5,[1,.85,.5],1);}}
 document.body.appendChild($('zk'));$('zkX').onclick=zkClose;$('zkLoc').onclick=zkLocOpen;
 {const v=$('zkView'),pd=()=>{const a=[...ZK.pts.values()];return a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0;};let pz=0,z0=1;
  v.addEventListener('pointerdown',e=>{ZK.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});ZK.drag=1;ZK.idle=0;if(ZK.pts.size===2){pz=pd();z0=ZK.zoom;}try{v.setPointerCapture(e.pointerId);}catch(_){}});
