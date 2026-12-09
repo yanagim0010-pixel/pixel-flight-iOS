@@ -1345,7 +1345,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6532,24 +6532,26 @@ function mmAvail(){const own=SKINS.filter(s=>s.k==='body'&&!s.ban&&SKD.own[s.id]
 // 経路はカメラ基準（画面を必ず左右に横切る）。高さだけは世界座標で固定
 // メニューに出るのは：図鑑に登録済みの敵／持っているスキン（BANSHEE と黄金機は例外）
 function mmFlySpawn(O){O=O||{};const B=mmFlyBasis(),A=mmAvail(),side=O.side||(Math.random()<.5?-1:1),pk=a=>a[Math.random()*a.length|0];
- let kind=O.kind,D,h,n=1,sk=null,mv='A',ct;
+ let kind=O.kind,D,h,n=1,sk=null,mv='A',ct,fm=false;
  if(!kind){const r=Math.random();
   if(r<.02)kind='gold';else if(r<.05&&A.sp.length)kind='ship';else if(r<.08&&A.ef.length){mmSwarm(A);return;}else if(r<.17&&A.bs.length)kind='boss';else if(r<.25)kind='ace';else if(r<.34&&A.nv.length)kind='nv';else if(r<.62||!A.ef.length)kind='skin';else kind='enemy';}
  if(kind==='boss'){D=rnd(440,620);h=rnd(60,150);mv=pk(A.bs.length?A.bs:['A']);ct=rnd(10,14);}
  else if(kind==='ship'){D=rnd(760,980);h=rnd(90,200);mv=pk(A.sp.length?A.sp:['scv']);ct=rnd(16,20);}
  else if(kind==='ace'){D=rnd(200,300);h=rnd(30,90);ct=rnd(3,4);}
  else if(kind==='gold'){D=rnd(170,240);h=rnd(25,60);ct=rnd(2.6,3.2);}
- else if(kind==='nv'){kind='skin';sk=pk(A.nv);n=3;D=rnd(160,230);h=rnd(25,55);ct=rnd(3,3.8);}
+ else if(kind==='nv'){kind='skin';sk=pk(A.nv);n=3;fm=true;D=rnd(160,230);h=rnd(25,55);ct=rnd(3,3.8);}
  else if(kind==='skin'){D=rnd(150,230);h=rnd(25,55);ct=rnd(2.4,3.4);sk=A.own.length?pk(A.own):null;}
  else{kind='enemy';D=O.D||rnd(140,230);h=O.h!=null?O.h:rnd(15,50);n=O.n||(Math.random()<.5?2:3);mv=O.mv||pk(A.ef.length?A.ef:['A']);ct=rnd(2.4,3.4);}
  const as=innerWidth/Math.max(1,innerHeight),FY=as<1?2*Math.atan(Math.tan(fov/2)/Math.max(as,.62)):fov,hw=Math.tan(FY/2)*Math.max(as,.3)*D,W=hw+(kind==='ship'?160:40);
  const spd=clamp(2*hw/ct,25,320); // 画面を横切る時間で速さを決める
  const y=Math.tan(B.pit)*D+h,ld=norm([side,kind==='ship'?0:rnd(-.03,.05),rnd(-.25,.18)*(kind==='ship'?.3:1)]),life=(2*W)/spd+1.5,bank=kind==='ship'?0:rnd(-.3,.3);
  const W2=v=>add(add(mul(B.rt,v[0]),mul(B.fh,v[2])),[0,v[1],0]);
- for(let i=0;i<n;i++){const lp=[-side*W-(i?26*Math.ceil(i/2):0)*side,y,D+(i?(i%2?1:-1)*22:0)];
+ for(let i=0;i<n;i++){const lp=[-side*W-(i?(fm?17:26)*Math.ceil(i/2):0)*side,y,D+(i?(i%2?1:-1)*(fm?13:22):0)];
   let lift=0;for(let k=0;k<=12;k++){const v=madd(lp,ld,spd*life*k/12),q=add(eye,W2(v));try{lift=Math.max(lift,ground(q[0],q[2])+40-q[1]);if(FI.on)for(let j=0;j<20&&fiHit([q[0],q[1]+lift,q[2]],kind==='ship'?120:40);j++)lift+=40;}catch(e){}} // コース上の山・ビル・浮島より上を飛ぶ
-  MMF.L.push({kind,sk,mv,lp,ld,spd,bank,y0:eye[1]+y+lift,lp0y:lp[1],t:0,life:life+(i?1:0),tr:null,p:[0,0,0],f:[1,0,0],u:[0,1,0],r:[0,0,1]});}
- mmFlySnd(kind==='ship'?'boss':kind,D,side,W/spd);}
+  MMF.L.push({kind,sk,mv,lp,ld,spd,bank,fm:fm?i+1:0,y0:eye[1]+y+lift,lp0y:lp[1],t:0,life:life+(i?1:0),tr:null,p:[0,0,0],f:[1,0,0],u:[0,1,0],r:[0,0,1]});}
+ mmFlySnd(kind==='ship'?'boss':kind,D,side,W/spd);if(kind==='gold')mmGoldSnd();}
+// 黄金機の登場音：きらきらと上がっていく鈴の音
+function mmGoldSnd(){if(!on())return;const N=[1568,1760,2093,2349,2637,3136,3520,4186];for(let k=0;k<10;k++){const f=N[Math.min(N.length-1,(k*.8|0)+(Math.random()*2|0))];setTimeout(()=>{try{osc('sine',f,f,.35,.03,MS);osc('triangle',f*2,f*2,.12,.012,MS);}catch(e){}},k*70+rnd(0,25));}setTimeout(()=>{try{nz(.5,.02,'highpass',6000,9000,1,MS);}catch(e){}},300);}
 // まれなイベント：敵の大編隊（3〜4群が続けて横切る）
 function mmSwarm(A){const g=3+(Math.random()<.5?1:0),side=Math.random()<.5?-1:1;MMF.next=Math.max(MMF.next,22);
  mmBanner(JX('⚠ 敵大編隊 接近！','⚠ ENEMY SWARM INBOUND!'));
@@ -6563,7 +6565,10 @@ function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);
   for(const o of MMF.L)if(o.tr)o.tr.forEach(mv);MMF.ot=(MMF.ot||[]).filter(t=>t.pts.length&&TRAILS.includes(t));MMF.ot.forEach(mv);}
  MMF.pe=eye.slice();MMF.pb={rt:B.rt.slice(),fh:B.fh.slice()};
  for(const o of MMF.L){o.t+=dt;o.lp=madd(o.lp,o.ld,o.spd*dt);const w=W2(o.lp);o.p=[eye[0]+w[0],o.y0+o.lp[1]-o.lp0y,eye[2]+w[2]];
-  o.f=norm(W2(o.ld));const b=basisF(o.f);let rl=0;if(o.rl!=null){o.rl+=dt;const k=Math.min(1,o.rl/.9);rl=k*k*(3-2*k)*Math.PI*2*(o.rd||1);if(k>=1)o.rl=null;}o.u=rotV(b.u,o.f,o.bank+rl);o.r=rotV(b.r,o.f,o.bank+rl);if(o.hf)o.hf=Math.max(0,o.hf-dt);
+  o.f=norm(W2(o.ld));
+  if(o.kind==='ace'){const w=4.4,ph=o.t*w+(o.ph0||(o.ph0=rnd(0,6))),r=10,b0=basisF(o.f);o.p=add(o.p,add(mul(b0.r,Math.cos(ph)*r),mul(b0.u,Math.sin(ph)*r)));o.f=norm(add(mul(o.f,o.spd),add(mul(b0.r,-Math.sin(ph)*r*w),mul(b0.u,Math.cos(ph)*r*w))));o.cork=ph;} // BANSHEE：らせんを描くきりもみ飛行
+  if(o.fm){const ph=o.t*1.15+o.fm*.45,A=6;o.p[1]+=Math.sin(ph)*A;o.f=norm(add(mul(o.f,o.spd),[0,Math.cos(ph)*A*1.15,0]));} // 編隊：そろって緩やかに上下
+  const b=basisF(o.f);let rl=0;if(o.rl!=null){o.rl+=dt;const k=Math.min(1,o.rl/.9);rl=k*k*(3-2*k)*Math.PI*2*(o.rd||1);if(k>=1)o.rl=null;}const cr=o.bank+rl+(o.cork||0);o.u=rotV(b.u,o.f,cr);o.r=rotV(b.r,o.f,cr);if(o.hf)o.hf=Math.max(0,o.hf-dt);
   if(o.gun>0){o.gun-=dt;o.gt=(o.gt||0)-dt;if(o.gt<=0){o.gt=.06;for(const sd of[-1,1])BL.push({p:madd(madd(o.p,o.f,8),o.r,sd*2.2),v:mul(norm(add(o.f,mul(rdir(),.01))),o.spd+620),life:.7,en:false});if(on())nz(.05,.03,'bandpass',1800,900,2,MS);}}
   if(o.kind==='gold'&&Math.random()<dt*60)for(let k=0;k<2;k++)part(madd(madd(o.p,o.f,-rnd(2,9)),rdir(),rnd(0,4)),mul(rdir(),rnd(1,5)),rnd(.7,1.4),rnd(.45,1),Math.random()<.3?[1,1,.85]:[1,.8,.25],1,-3,-.2,.6);
   if(o.kind==='ship'&&Math.random()<dt*30){const L=o.mv==='scv'?-92:-117,xs=o.mv==='scv'?[-16,0,16]:[-7,7];for(const x of xs)part(add(add(o.p,mul(o.r,x)),mul(o.f,L)),add(mul(o.f,-rnd(60,90)),mul(rdir(),2)),rnd(.3,.5),rnd(3,5),[.55,.85,1],1);}
