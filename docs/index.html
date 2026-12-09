@@ -130,7 +130,7 @@ body.mmode #mmDock{display:flex;position:fixed;z-index:13;left:50%;transform:tra
 #mmSet .msSw{width:38px;height:20px;background:#2a3554;position:relative;box-shadow:inset 0 0 0 2px #000;flex:none}#mmSet .msSw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;background:#6a7898;transition:left .15s}#mmSet .msSw.on{background:#1a7a4a}#mmSet .msSw.on::after{left:21px;background:#5effa0}
 #mmSet .msSeg{display:flex;box-shadow:inset 0 0 0 2px #000;flex:none}#mmSet .msSeg span{padding:4px 8px;font-size:10px;font-weight:900;color:#8a98bf;background:#1a2340}#mmSet .msSeg span.o{background:#4ae6ff;color:#06202a}
 #mmSet .msFx{margin-left:8px;min-height:0;width:26px;height:26px;padding:0;font-size:13px;background:#1a2340;color:#9ab;border:0;box-shadow:inset 0 0 0 1.5px #2a3a6a}
-#mmSet .msMini{display:flex;gap:8px;margin-top:2px}#mmSet .msMini button{flex:1;min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:12px;font-weight:900;background:#16204a;box-shadow:inset 0 0 0 2px #3a5aa0;color:#fff;border:0}
+body.pzOn #mmSetHl,body.pzOn #mmSet .msMini{display:none!important}#mmSet .msMini{display:flex;gap:8px;margin-top:2px}#mmSet .msMini button{flex:1;min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:12px;font-weight:900;background:#16204a;box-shadow:inset 0 0 0 2px #3a5aa0;color:#fff;border:0}
 #mmSet .sub3g #rkb,#mmSet .sub3g #hlpb{display:none}
 #mmSet .sub3g button{min-height:44px}
 @media (orientation:landscape) and (max-height:560px){
@@ -707,7 +707,7 @@ body.touch #hlpb{grid-column:1/-1}body.touch .nkt{display:none}
 #rsMn{order:-1;grid-column:1/-1;font-size:18px;padding:14px 8px;background:linear-gradient(180deg,#fff3b0,#ffd23f 45%,#e2a400 55%,#ffcf3a);color:#3a2400;border:none}
 #rsRe{background:#1c2648;color:#dff}.rsBtn:has(#rsRp[style*="none"]) #rsRe{grid-column:1/-1}#rsRp{color:#fff}
 /* ===== ポーズ画面（ソシャゲ風） ===== */
-body.pzOn #ov,body.rsOn #ov{display:none!important}
+body.pzOn #ov,body.rsOn #ov{display:none!important}body.phm #rsv{visibility:hidden!important} /* 撮影モード中はリザルトの紙を隠す（リザルトから撮影に入ると紙が残っていた） */
 #pzv{display:none;position:fixed;inset:0;z-index:28;background:rgba(2,6,18,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}
 body.pzOn #pzv{display:flex}
 .pzc{width:min(380px,100%);display:flex;flex-direction:column;gap:12px;animation:rsIn .25s both}
@@ -1353,7 +1353,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v27.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v27.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2903,7 +2903,8 @@ function bgmTick(){const dk=typeof DK!=='undefined'&&DK.on,gc=$('gch').classList
  if(want&&!BGM.on)bgmStart();else if(!want&&BGM.on)bgmStop();}
 // Safari 対策：画面のどこを触っても音を有効化（最初の1回は無音を鳴らして iOS の制限を解除）→ メニューの BGM をすぐ開始
 {let un=0;const ua=()=>{try{initAudio();if(!AC)return;if(!un){un=1;try{const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0);}catch(e){}}
-  if(AC.state!=='running'){const p=AC.resume();if(p&&p.then)p.then(()=>{try{bgmTick();}catch(e){}}).catch(()=>{});}else bgmTick();}catch(e){}};
+  if(AC.state!=='running'){if(G.pause||PH.on)return; // ポーズ中は音を止めたまま（タップで再開させない）
+   const p=AC.resume();if(p&&p.then)p.then(()=>{try{bgmTick();}catch(e){}}).catch(()=>{});}else bgmTick();}catch(e){}};
  for(const ev of['touchend','pointerup','click','keydown'])addEventListener(ev,ua,{capture:true,passive:true});}
 function bgmTest(song){song=song||'menu';if(BGM.test&&BGM.song===song){BGM.test=false;}else{BGM.test=true;BGM.song=song;}bgmTick();return BGM.test;}
 setInterval(()=>{try{bgmTick();}catch(e){}},250);
@@ -6498,7 +6499,7 @@ function pxWM(x,W,H,fs){fs=Math.round(fs*1.15);x.save();x.font='700 '+fs+'px "Pi
  x.restore();}
 try{document.fonts&&document.fonts.load('700 20px PixskyLogo');}catch(e){}
 for(const id of['tle','kyp','mmSet']){const e=$(id);if(e&&e.parentElement!==document.body)document.body.appendChild(e);}
-$('pzSet').textContent=JX('⚙ 設定','⚙ SETTINGS');$('pzSet').onclick=()=>{mmRefresh();$('mmSet').classList.add('show');tone(520,.04,'square',.04);};
+$('pzSet').textContent=JX('⚙ 設定','⚙ SETTINGS');$('pzSet').onclick=()=>{mmRefresh();try{mmSetRender();}catch(e){}$('mmSet').classList.add('show');tone(520,.04,'square',.04);};
 // 強化シート：外側タップ・下スワイプで閉じる
 {const sh=$('upS');const close=()=>{const b=$('upBk');if(b)b.click();else sh.classList.remove('show');};
  sh.addEventListener('click',e=>{if(e.target===sh)close();});
