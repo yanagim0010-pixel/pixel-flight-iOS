@@ -1222,7 +1222,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 .sfBh{position:absolute;left:8px;right:-6px;top:10px;bottom:-8px;background:#1a2350;transform:rotate(2.2deg);box-shadow:4px 6px 0 rgba(0,0,0,.4)}
 .sf{position:relative;background:#0b1026;box-shadow:5px 8px 0 rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);transform:rotate(.6deg);color:#e8ecf6;text-align:left;padding-bottom:14px}
 .sf::before{content:"FILE — SORTIE RECORD";position:absolute;top:-17px;left:14px;background:#0b1026;padding:3px 12px 0;font:900 10px "Courier New",monospace;letter-spacing:1px;color:#ffd23f;border-radius:4px 4px 0 0}
-.sfClip{position:absolute;right:120px;top:-12px;width:12px;height:38px;border:3px solid #c8ccd6;border-radius:7px;z-index:7}
+.sfClip{position:absolute;right:26px;top:-14px;width:12px;height:38px;border:3px solid #c8ccd6;border-radius:7px;z-index:7}
 .sfBand{position:relative;height:190px;background-size:cover;background-position:center 60%;clip-path:polygon(0 0,100% 0,100% 80%,0 100%)}
 .sfBand::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,16,38,.92) 0 44%,rgba(11,16,38,.3))}
 .sfEdge{position:absolute;left:0;right:0;top:150px;height:40px;background:#000;clip-path:polygon(0 100%,100% 0,100% 5px,0 calc(100% + 5px))}
@@ -1251,6 +1251,37 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 #rsv.fl .rsBtn button{background:#1c2550!important;color:#e8ecf6!important;box-shadow:0 0 0 3px #000,4px 4px 0 3px #000!important;border:none!important}
 #rsv.fl .rsBtn #rsMn{background:#ffd23f!important;color:#111!important;box-shadow:0 0 0 3px #000,5px 5px 0 3px #000!important}
 #rsv.fl .rsBtn #rsRp{background:#d8463a!important;color:#fff!important}
+
+/* ===== リザルト（紙）の横画面レイアウト ===== */
+@media (orientation:landscape) and (max-height:560px){
+ #rsv.fl .rsvb,#rsv.pp .rsvb{width:min(800px,94vw)!important;max-height:100vh;padding:24px 10px 10px!important}
+ #rsv.fl .rsBtn,#rsv.pp .rsBtn{display:flex;margin-top:14px}
+ #rsv.fl .rsBtn button,#rsv.pp .rsBtn button{flex:1;grid-column:auto!important}
+ #rsv.fl .rsBtn #rsMn,#rsv.pp .rsBtn #rsMn{flex:2;order:-1;font-size:16px;padding:10px 8px}
+ #rsv.fl .rsBtn button,#rsv.pp .rsBtn button{padding:10px 8px}
+ /* 通常戦闘：左に絵と勲章、右にデータ */
+ .sf{display:grid;grid-template-columns:44% 1fr;min-height:252px;padding-bottom:0}
+ .sfBand{grid-column:1;grid-row:1;height:auto;min-height:252px;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
+ .sfEdge{display:block;left:auto;top:0;bottom:0;right:56%;width:0;height:auto;clip-path:none;background:none;border-right:5px solid #000;transform:skewX(-7.6deg);transform-origin:top}
+ .sfMd{right:auto;left:calc(44% - 132px);top:66px}.sfMd .mdS{width:118px}
+ .sfStk{top:auto;bottom:16px;left:12px}.sfStk b{font-size:40px}
+ .sfTx{max-width:40%}
+ .sfBody{grid-column:2;grid-row:1;padding:14px 16px 12px 10px}
+ .sfBest{min-height:0;padding-top:0;padding-right:34px;display:flex;justify-content:flex-end;gap:6px;align-items:baseline}.sfBest br{display:none}
+ .sfBk{margin-top:6px}.sfSub{margin-top:6px}.sfRow{margin-top:8px}.sfRow b{font-size:16px}
+ .sfCr{margin-top:8px}.sfCr b{font-size:32px}.sfNx{margin-top:6px;padding-top:6px}.sfN{margin-top:4px}
+ .sfClip{right:22px}
+ /* ミッション：左に結果と勲章、右にスコアと支給額 */
+ .rp{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start;padding:14px 16px 14px}
+ .rpHd{grid-column:1/-1;grid-row:1}
+ .rpRes{grid-column:1;grid-row:2}
+ .rpRow{grid-column:1;grid-row:3/7;margin-top:8px}
+ .rpSc{grid-column:2;grid-row:2;margin-top:6px;min-height:0}
+ .rpSc b{font-size:34px}
+ .rpRc{grid-column:2;grid-row:3;width:auto;margin:8px 0 0}
+ .rpN{grid-column:2}
+ .rpPol .in{height:92px}.rpPol .in .mdS{width:64px}
+}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -1293,7 +1324,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
