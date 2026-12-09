@@ -1179,13 +1179,13 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 /* ===== ミッションのリザルト：作戦報告書（紙） ===== */
 #rsv.pp{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),linear-gradient(180deg,#3a4232,#262c20)!important}
 #rsv.pp .rsvb{width:440px;max-width:94vw;padding:26px 12px 14px!important;background:none!important;border:none!important;box-shadow:none!important}
-.rp{position:relative;background:linear-gradient(180deg,#efe3c2,#e0d0a4);box-shadow:5px 8px 0 rgba(0,0,0,.45);transform:rotate(-.7deg);padding:18px 16px 16px;color:#2a2010;text-align:left;animation:pprIn .45s cubic-bezier(.2,1.15,.4,1) both}
-.rp::before{content:"FILE — AFTER ACTION REPORT";position:absolute;top:-15px;left:12px;background:#efe3c2;padding:2px 12px 0;font:900 10px "Courier New",monospace;letter-spacing:1px;color:#5a4420;border-radius:4px 4px 0 0}
-.rp.thud{animation:thud .3s ease-out}
+#rsv .rp{position:relative;background:linear-gradient(180deg,#efe3c2,#e0d0a4);box-shadow:5px 8px 0 rgba(0,0,0,.45);transform:rotate(-.7deg);padding:18px 16px 16px;color:#2a2010;text-align:left;animation:pprIn .45s cubic-bezier(.2,1.15,.4,1) both}
+#rsv .rp::before{content:"FILE — AFTER ACTION REPORT";position:absolute;top:-15px;left:12px;background:#efe3c2;padding:2px 12px 0;font:900 10px "Courier New",monospace;letter-spacing:1px;color:#5a4420;border-radius:4px 4px 0 0}
+#rsv .rp.thud{animation:thud .3s ease-out}
 .rpHd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #3a2c12;padding-bottom:6px}
 .rpHd small{display:block;font:700 10px "Courier New",monospace;color:#6a5a3a;letter-spacing:1px}.rpHd b{font-weight:900;font-size:21px;letter-spacing:3px}
 .rpMd{font:900 11px/1.4 "Courier New",monospace;text-align:right;color:#3a2c12}
-.rpRes{margin-top:8px;padding-bottom:6px;border-bottom:1px dashed #b8a47a}.rpRes span{font:900 10px "Courier New",monospace;color:#6a5a3a;letter-spacing:2px;margin-right:8px}.rpRes b{font:900 18px "Courier New",monospace;letter-spacing:1px}.rp.ng .rpRes b{color:#9a2a10}
+.rpRes{margin-top:8px;padding-bottom:6px;border-bottom:1px dashed #b8a47a}.rpRes span{font:900 10px "Courier New",monospace;color:#6a5a3a;letter-spacing:2px;margin-right:8px}.rpRes b{font:900 18px "Courier New",monospace;letter-spacing:1px}#rsv .rp.ng .rpRes b{color:#9a2a10}
 .rpRes small{display:block;font-size:12px;color:#4a3a1a;margin-top:2px}
 .rpRes .rsPg i{background:#cbb98c;box-shadow:inset 0 0 0 1px #8a7448}.rpRes .rsPg i.on{background:#3a2c12}.rpRes .rsPgL{color:#4a3a1a}
 .rpRow{display:grid;grid-template-columns:1fr 118px;gap:12px;margin-top:10px;align-items:start}
@@ -1212,14 +1212,14 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 #rsv.pp .rsBtn #rsRp{background:#d8463a!important;color:#fff!important}
 
 /* 報告書：成功は緑がかった紙、失敗は赤がかった紙 */
-.rp:not(.ng){background:linear-gradient(180deg,#e3ecc8,#c9d9a4)}
-.rp:not(.ng)::before{background:#e3ecc8;color:#2f4a1a}
-.rp:not(.ng) .rpHd{border-bottom-color:#2f4a1a}.rp:not(.ng) .rpRes b{color:#2f5a1a}
-.rp:not(.ng) .rpRow td,.rp:not(.ng) .rpRes{border-bottom-color:#9ab07a}
-.rp.ng{background:linear-gradient(180deg,#f0d8cc,#dcb4a4)}
-.rp.ng::before{background:#f0d8cc;color:#7a2a1a}
-.rp.ng .rpHd{border-bottom-color:#6a1a10}.rp.ng .rpRow td,.rp.ng .rpRes{border-bottom-color:#c08a7a}
-.rp.ng .rpStp{color:#1a1a1a}
+#rsv .rp:not(.ng){background:linear-gradient(180deg,#e3ecc8,#c9d9a4)}
+#rsv .rp:not(.ng)::before{background:#e3ecc8;color:#2f4a1a}
+#rsv .rp:not(.ng) .rpHd{border-bottom-color:#2f4a1a}#rsv .rp:not(.ng) .rpRes b{color:#2f5a1a}
+#rsv .rp:not(.ng) .rpRow td,#rsv .rp:not(.ng) .rpRes{border-bottom-color:#9ab07a}
+#rsv .rp.ng{background:linear-gradient(180deg,#f0d8cc,#dcb4a4)}
+#rsv .rp.ng::before{background:#f0d8cc;color:#7a2a1a}
+#rsv .rp.ng .rpHd{border-bottom-color:#6a1a10}#rsv .rp.ng .rpRow td,#rsv .rp.ng .rpRes{border-bottom-color:#c08a7a}
+#rsv .rp.ng .rpStp{color:#1a1a1a}
 #rsv.pp.ng{background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 6px),linear-gradient(180deg,#3a2a28,#241a18)!important}
 
 /* ===== 通常戦闘のリザルト：紺の出撃記録ファイル ===== */
@@ -1279,7 +1279,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
  .sfCr{margin-top:8px}.sfCr b{font-size:32px}.sfNx{margin-top:6px;padding-top:6px}.sfN{margin-top:4px}
  .sfClip{right:22px}
  /* ミッション：左に結果と勲章、右にスコアと支給額 */
- .rp{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start;padding:14px 16px 14px}
+ #rsv .rp{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start;padding:14px 16px 14px}
  .rpHd{grid-column:1/-1;grid-row:1}
  .rpRes{grid-column:1;grid-row:2}
  .rpRow{grid-column:1;grid-row:3/7;margin-top:8px}
@@ -1353,7 +1353,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v27.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v27.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
