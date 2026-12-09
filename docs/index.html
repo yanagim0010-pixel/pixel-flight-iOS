@@ -892,18 +892,53 @@ body.navOn #mmDock{display:flex;position:fixed;z-index:35;left:0;right:0;transfo
 body.navOn #mmDock button{pointer-events:auto;width:min(58px,calc((100vw - 132px) / 6));height:52px;font-size:9px}
 body.navOn #mmDock button span{font-size:20px}
 #mmDock.n7 button{width:min(54px,calc((100vw - 132px) / 7))!important;letter-spacing:-.5px}
-#mmDock #mmHome{width:90px!important;height:62px!important;margin:0 4px;border:none;background:none;box-shadow:none;overflow:hidden;color:#fff;justify-content:flex-start;padding-top:9px;gap:0}
-#mmDock #mmHome::before{content:'';position:absolute;left:0;top:0;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#5aa0ff 0,#2357d8 45%,#0d2470 100%);box-shadow:inset 0 0 0 3px #5ef0ff,inset 0 0 0 6px #0a1430,inset 0 6px 14px rgba(255,255,255,.35)}
-#mmDock #mmHome::after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:3px;background:#5ef0ff;box-shadow:0 0 8px #5ef0ff}
-#mmDock #mmHome span,#mmDock #mmHome b{position:relative;z-index:1}#mmDock #mmHome span{font-size:24px}#mmDock #mmHome b{font-size:10px;letter-spacing:2px;text-shadow:1px 1px 0 #000}
-#mmDock #mmHome:active{transform:translateY(2px)}
-#mmDock #mmHome.on{filter:brightness(.5) saturate(.6);transform:translateY(3px);cursor:default}#mmDock #mmHome.on::after{box-shadow:none}
 body.navOn #hg,body.navOn #gch,body.navOn #zk,body.navOn .pk.pg{bottom:calc(68px + env(safe-area-inset-bottom))}
-@media (orientation:landscape) and (max-height:560px){body.navOn #mmDock{padding-top:8px}body.navOn #mmDock button{height:44px}#mmDock #mmHome{height:52px!important;width:78px!important}#mmDock #mmHome::before{width:78px;height:78px}body.navOn #hg,body.navOn #gch,body.navOn #zk,body.navOn .pk.pg{bottom:calc(56px + env(safe-area-inset-bottom))}}
-@media (max-height:520px){#cbV{max-height:44vh}#cbList{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+
 @media (max-height:520px){#vrM video{max-height:40vh}#vrM h3{font-size:15px;margin-bottom:6px}#vrM .btns button{min-height:42px}}
 /* iPad など大きい画面：メニュー類をまとめて拡大（中身の配置はスマホと同じ） */
 @media (min-width:700px) and (min-height:700px){#mmTop,#mmDock,#scp,#mmSet,#coach,#gch,#gx,#tp,#end,#ov,#hg,#gcOv,#brief,#mpk,#msk,#nvk,#dkConf,#pzv,#rsv,#obIn,#phUI,#zk{zoom:1.3}}
+
+/* ===== メインメニュー v22.6：下部ナビ（選択中は橙のタブがせり上がる）・右のサイドボタン・大ボタンは出撃とミッションだけ ===== */
+body.navOn #mmDock{display:flex!important;position:fixed;z-index:35;left:0;right:0;bottom:0;transform:none;height:auto;padding:0 4px calc(6px + env(safe-area-inset-bottom));gap:0;align-items:flex-end;background:linear-gradient(180deg,#1a1f2e,#0b0e16);border-radius:16px 16px 0 0;box-shadow:0 -1px 0 #34405c,0 -8px 22px rgba(0,0,0,.55);pointer-events:auto}
+#mmDock button{flex:1;width:auto!important;min-width:0;height:58px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:0 0 5px!important;background:none!important;border:none!important;box-shadow:none!important;color:#b9c4dc;font:800 10px sans-serif!important;letter-spacing:0!important;position:relative;border-radius:12px 12px 0 0;margin:0!important;overflow:visible!important}
+#mmDock button img{width:30px;height:30px;image-rendering:pixelated;filter:saturate(.75) brightness(.9)}
+#mmDock button.on{height:72px!important;margin-top:-14px!important;background:linear-gradient(180deg,#ff8a3a,#c4501a)!important;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 -4px 16px rgba(255,138,58,.5)!important;text-shadow:1px 1px 0 #000}
+#mmDock button.on img{width:36px;height:36px;filter:none}
+#mmDock button.on::before{content:'';position:absolute;top:-11px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #ff8a3a}
+#mmDock button::after,#mmDock button::before{display:none}#mmDock button.on::before{display:block}
+#mmDock button:active{transform:translateY(2px)}
+#mmSide{display:none;position:fixed;z-index:14;right:0;top:calc(46vh - 100px);flex-direction:column;gap:10px}
+body.mmode.navHome #mmSide{display:flex}
+#mmSide button{width:66px;height:60px;border-radius:30px 0 0 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 9px sans-serif;color:#e6ecf8;padding:0 0 0 6px;box-sizing:border-box;border:none;background:linear-gradient(180deg,#1f2536,#0e121c);box-shadow:inset 3px 0 0 #000,inset 0 0 0 1px rgba(255,255,255,.12),-3px 4px 10px rgba(0,0,0,.55);cursor:pointer}
+#mmSide button img{width:28px;height:28px;image-rendering:pixelated}#mmSide button span{font-size:22px;line-height:1}
+#mmSide button:active{transform:translateX(2px)}#mmSide button[hidden]{display:none!important}
+.thkG{display:grid;gap:10px;margin:8px 0}.thkG button{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:0 10px;padding:12px;font-family:inherit;background:linear-gradient(180deg,#1f2f5c,#111a38);color:#fff;border:none;box-shadow:inset 0 0 0 2px #2f4a86,3px 3px 0 #000;cursor:pointer}
+.thkG span{grid-row:1/3;font-size:30px;text-align:center}.thkG b{font-size:16px}.thkG small{font-size:11px;color:#9ab}
+body.mmode #hgb,body.mmode #gcbM,body.mmode #skbM{display:none!important}
+body.mmode #advWrap{grid-template-columns:1fr!important;gap:12px!important}
+body.mmode #msb.big,body.mmode #srb.big{grid-column:1/-1!important;margin:0!important;--cut:26px;clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)!important;padding:8px calc(var(--cut) + 14px)!important;justify-content:center}
+body.mmode #msb.big::before,body.mmode #srb.big::before{clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,calc(100% - var(--cut) - 1px) 100%,0 100%)!important;background:var(--art2) center/cover!important}
+body.mmode #msb.big{order:1;min-height:80px!important}body.mmode #srb.big{order:2;min-height:112px!important}
+body.mmode #msb .bt b{font-size:24px;letter-spacing:5px;color:#eaf6ff}body.mmode #msb .bt i{color:#5ef0ff;letter-spacing:4px}body.mmode #msb small{display:block!important;font-size:10px;color:#9fd0ff}
+body.mmode #srb .bt b{font-size:40px;letter-spacing:8px}body.mmode #srb .bt i{letter-spacing:4px}body.mmode #srb small{display:block!important;font-size:11px}
+body.mmode #ov .panel{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+body.navOn #hg,body.navOn #gch,body.navOn #zk,body.navOn .pk.pg{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+body.navOn #mpk.pg #lnb{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+@media (orientation:landscape) and (max-height:560px){
+ body.navOn #mmDock{left:50%;right:auto;transform:translateX(-50%);width:min(560px,70vw);padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+ #mmDock button{height:48px!important}#mmDock button img{width:24px;height:24px}#mmDock button.on{height:58px!important;margin-top:-10px!important}#mmDock button.on img{width:28px;height:28px}
+ #mmSide{top:auto;bottom:calc(86px + env(safe-area-inset-bottom));right:auto;left:calc(12px + env(safe-area-inset-left));flex-direction:row;gap:8px}
+ #mmSide button{width:62px;height:50px;border-radius:12px;padding:0}
+ body.mmode #msb.big{min-height:min(70px,18vh)!important}body.mmode #srb.big{min-height:min(96px,24vh)!important}body.mmode #srb .bt b{font-size:30px}
+ body.navOn #hg,body.navOn #gch,body.navOn #zk,body.navOn .pk.pg{bottom:calc(54px + env(safe-area-inset-bottom))!important}body.navOn #mpk.pg #lnb{bottom:calc(60px + env(safe-area-inset-bottom))!important}}
+/* 図鑑：機体を見やすく（見出しを詰める） */
+#zkCx{display:none!important}
+@media (orientation:portrait){#zkInfo{padding:7px 10px!important;bottom:calc(25vh + 12px + env(safe-area-inset-bottom))!important}#zkSide{height:25vh!important}#zkN{font-size:15px!important;margin:0 0 2px!important}#zkD{font-size:11px!important;line-height:1.4!important;max-height:2.8em;overflow:hidden}
+ #zkAc{margin-top:6px!important;gap:5px!important}#zkAc button{min-height:34px!important;font-size:12px!important}#zkT button{padding:2px 1px!important;font-size:9px!important}#zkT button span{font-size:14px!important}#zkL button{height:38px!important;font-size:11px!important;padding:4px 8px!important}}
+/* 強化画面：戦闘力と性能を2段に圧縮し、強化ボタンも小さく */
+.stc{padding:5px 8px!important;margin-bottom:6px!important}.stp{padding-bottom:3px!important;margin-bottom:4px!important}.stp b{font-size:20px!important}.stp span{font-size:10px!important}
+.stg{grid-template-columns:repeat(4,1fr)!important;gap:2px 8px!important}.sti{grid-template-columns:1fr!important;gap:1px!important;font-size:9px!important;padding:0!important}.sti span{font-size:9px}.sti span .pxi{width:11px!important;height:11px!important}.sti i{height:5px!important}
+.upg{gap:6px!important}.upt{padding:6px 3px 5px!important;gap:1px!important}.upt .pxi{width:26px!important;height:26px!important}.upt b{font-size:11px!important}.upt small{font-size:9px!important}.upt i{height:4px!important}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -923,7 +958,7 @@ body.navOn #hg,body.navOn #gch,body.navOn #zk,body.navOn .pk.pg{bottom:calc(68px
 <div id="obIn"><div class="obb"><div class="obh">📻 COMM CHECK — CODENAME</div><div class="obq" id="obQ"></div><input id="obCn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send"><div id="obS"></div><button id="obOk">OK</button></div></div>
 <button id="obSkip" style="display:none">SKIP</button>
 <div id="mmTop"><div id="mmProf"><canvas id="mmPt" width="32" height="32"></canvas><div class="t"><span class="r" id="mmRk"></span><span class="n" id="mmNm"></span></div></div><button id="mmCr"><i>C</i><span id="mmCrV"></span></button></div>
-<div id="mmDock"><button id="mmTut"><span>🎓</span><b id="mmL1"></b></button><button id="mmHlp"><span>❔</span><b id="mmL2"></b></button><button id="mmRk2"><span>🏆</span><b id="mmL3"></b></button><button id="mmHome" aria-label="HOME"><span>🏠</span><b>HOME</b></button><button id="mmScB"><span>🎬</span><b id="mmL5"></b></button><button id="mmZk"><span>📖</span><b id="mmL6"></b></button><button id="mmCb" style="display:none"><span>🌐</span><b id="mmL7"></b></button><button id="mmSetB"><span>⚙</span><b id="mmL4"></b></button></div>
+<div id="mmDock"><button id="mmHome"><img alt=""><b id="mmLH"></b></button><button id="mmUp"><img alt=""><b id="mmLU"></b></button><button id="mmSk"><img alt=""><b id="mmLS"></b></button><button id="mmGc"><img alt=""><b id="mmLG"></b></button><button id="mmRk2"><img alt=""><b id="mmL3"></b></button><button id="mmSetB"><img alt=""><b id="mmL4"></b></button></div><div id="mmSide"><button id="mmScB"><img alt=""><b id="mmL5"></b></button><button id="mmZk"><img alt=""><b id="mmL6"></b></button><button id="mmTH"><img alt=""><b id="mmLT"></b></button><button id="mmCb" style="display:none"><span>🌐</span><b id="mmL7"></b></button><button id="mmTut" hidden><b id="mmL1"></b></button><button id="mmHlp" hidden><b id="mmL2"></b></button></div><div id="thk" class="pk"><div class="pkb" style="width:380px"><div class="pkh" id="thkH"></div><div class="thkG"><button id="thkT"><span>🎓</span><b id="thkTb"></b><small id="thkTs"></small></button><button id="thkC"><span>❔</span><b id="thkCb"></b><small id="thkCs"></small></button></div><div class="pkr"><button id="thkX"></button></div></div></div>
 <div id="scp" class="pk"><div class="pkb" style="width:480px"><div class="pkh" id="scH">🎬 SCENES</div><div class="pks" id="scS"></div><div id="scB"></div><div class="pkr"><button id="scX"></button></div></div></div>
 <div id="mmSet" class="pk"><div class="pkb" style="width:460px"><div class="pkh" id="mmSetH">⚙ SETTINGS</div><div id="mmSetBody"></div><button id="mmShk" style="width:100%;min-height:44px"></button><button id="mmSnd" style="width:100%;min-height:44px;margin-top:8px"></button><div class="pkr"><button id="mmSetX"></button></div></div></div>
 <div id="coach"><div class="hole"></div><div class="arrow">▼</div><div class="bub"><canvas width="32" height="32"></canvas><div class="tt"><div class="nm">SKY CONTROL</div><div class="hd"></div><div class="tx"></div><div class="nx"></div></div></div></div>
@@ -946,7 +981,7 @@ body.navOn #hg,body.navOn #gch,body.navOn #zk,body.navOn .pk.pg{bottom:calc(68px
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v22.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v22.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6011,10 +6046,10 @@ function navHome(silent){let did=0;
  document.querySelectorAll('.pk.show').forEach(p=>{p.classList.remove('show');did=1;});
  if(did&&!silent)tone(500,.05,'square',.04);return did;}
 function navIs(){if(PH.on||G.state==='play'||$('rsv').classList.contains('show')||$('gx').classList.contains('show')||$('cb').classList.contains('show'))return false;
- return MM.on||(typeof DK!=='undefined'&&DK.on)||$('gch').classList.contains('show')||ZK.on||!!document.querySelector('.pk.pg.show');}
+ return MM.on||(typeof DK!=='undefined'&&DK.on)||$('gch').classList.contains('show')||ZK.on||!!document.querySelector('.pk.pg.show')||$('rkp').classList.contains('show');}
 $('mmHome').onclick=()=>{if(!navHome())tone(300,.04,'square',.03);};
 $('mmDock').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='mmHome')return;navHome(true);},true);
-setInterval(()=>{const on=navIs();document.body.classList.toggle('navOn',on);$('mmHome').classList.toggle('on',on&&MM.on&&!document.querySelector('.pk.pg.show'));},120);
+setInterval(()=>{const on=navIs();document.body.classList.toggle('navOn',on);},120);
 // ===== メインメニューの背景を時々横切る機体：所持スキンの自機、敵機の編隊、まれにバンシーやボス（遠く）。通過時に飛行音 =====
 const MMF={L:[],next:6,mc:{}};
 function mmFlyMesh(sk){const k=sk?sk.id:'_cur';if(MMF.mc[k])return MMF.mc[k];if(!sk)return MMF.mc[k]=pjFine();SKOV=sk;try{MMF.mc[k]=dockJetM(UL.frame||0,UL.boost||0,true);}finally{SKOV=null;}return MMF.mc[k];}
@@ -6051,6 +6086,107 @@ function mmFlySnd(kind,D,side,tc){if(!AC||AC.state!=='running'||!NB)return;const
  lp.type='lowpass';lp.frequency.value=far?900:4200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.25,t+tc*.5);g.gain.exponentialRampToValueAtTime(v,t+tc);g.gain.exponentialRampToValueAtTime(Math.max(.0005,v*.15),t+tc*1.5);g.gain.linearRampToValueAtTime(0,t+dur);
  s.connect(bp);bp.connect(lp);lp.connect(g);let out=g;if(pn){pn.pan.setValueAtTime(-side*.85,t);pn.pan.linearRampToValueAtTime(side*.85,t+dur);g.connect(pn);out=pn;}out.connect(MS);s.start(t);s.stop(t+dur+.1);
  if(!far){const o=AC.createOscillator(),og=AC.createGain();LIVE.delete(o);o.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(175,t+tc);o.frequency.linearRampToValueAtTime(118,t+dur);og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(v*.18,t+tc);og.gain.linearRampToValueAtTime(0,t+dur);const ol=AC.createBiquadFilter();ol.type='lowpass';ol.frequency.value=700;o.connect(ol);ol.connect(og);og.connect(pn||MS);o.start(t);o.stop(t+dur+.1);}} // エンジンのうなり（ドップラー風）
+function mmArtGo(){const W=720,H=216,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14234f');g.addColorStop(.55,'#2c4f9a');g.addColorStop(.82,'#c86a48');g.addColorStop(1,'#ffb35a');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const sun=x.createRadialGradient(560,178,4,560,178,90);sun.addColorStop(0,'rgba(255,240,180,.95)');sun.addColorStop(.25,'rgba(255,190,110,.5)');sun.addColorStop(1,'rgba(255,150,80,0)');x.fillStyle=sun;x.fillRect(400,60,320,156);
+ x.fillStyle='rgba(255,255,255,.12)';for(const[a,b,w]of[[60,60,180],[300,40,220],[480,90,160],[120,120,240]])x.fillRect(a,b,w,4);
+ x.fillStyle='#1b2a4a';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=24)x.lineTo(i,190-Math.abs(Math.sin(i*.013)*26)-(i%72?0:8));x.lineTo(W,H);x.fill();
+ x.fillStyle='#101a30';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=30)x.lineTo(i,205-Math.abs(Math.sin(i*.02+1)*14));x.lineTo(W,H);x.fill();
+ const jet=(X,Y,s,a,col,ab)=>{x.save();x.translate(X,Y);x.rotate(a);x.scale(s,s);if(ab){x.fillStyle='rgba(255,170,60,.9)';x.beginPath();x.moveTo(-20,-2);x.lineTo(-38,0);x.lineTo(-20,2);x.fill();}
+  x.fillStyle=col;x.beginPath();x.moveTo(26,0);x.lineTo(8,-3);x.lineTo(-2,-16);x.lineTo(-8,-16);x.lineTo(-4,-3);x.lineTo(-18,-3);x.lineTo(-24,-9);x.lineTo(-27,-9);x.lineTo(-22,0);x.lineTo(-27,9);x.lineTo(-24,9);x.lineTo(-18,3);x.lineTo(-4,3);x.lineTo(-8,16);x.lineTo(-2,16);x.lineTo(8,3);x.fill();x.restore();};
+ // 曳光弾・ミサイルの煙
+ x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;x.beginPath();x.moveTo(705,170);x.bezierCurveTo(640,160,600,60,530,58);x.stroke();
+ x.strokeStyle='#ffe27a';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(628-i*20,112-i*9);x.lineTo(618-i*20,108-i*9);x.stroke();}
+ jet(660,122,1.6,-.36,'#eef3fb',1); // 自機
+ jet(470,118,1.1,-.12,'#4a1628',1);jet(570,30,.8,-.3,'#4a1628',1);jet(420,70,.75,-.05,'#4a1628',0);
+ // 撃墜の爆発
+ const bx=532,by=58;const eg=x.createRadialGradient(bx,by,2,bx,by,30);eg.addColorStop(0,'#fff');eg.addColorStop(.3,'#ffd23f');eg.addColorStop(.7,'rgba(255,90,40,.7)');eg.addColorStop(1,'rgba(255,90,40,0)');x.fillStyle=eg;x.beginPath();x.arc(bx,by,30,0,7);x.fill();
+ x.fillStyle='#ffd23f';for(let i=0;i<10;i++){const a=i*.63;x.fillRect(bx+Math.cos(a)*34,by+Math.sin(a)*34,3,3);}
+ // 左側は文字のため暗く
+  return c.toDataURL();}
+function mmArtMs(){const W=720,H=156,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0c1a3c');g.addColorStop(1,'#14305e');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(94,240,255,.12)';x.lineWidth=1;for(let i=0;i<W;i+=24){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=0;j<H;j+=24){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}
+ // レーダー
+ const rx=600,ry=80;x.strokeStyle='rgba(94,240,255,.45)';for(const r of[20,42,64]){x.beginPath();x.arc(rx,ry,r,0,7);x.stroke();}
+ const sw=x.createRadialGradient(rx,ry,0,rx,ry,64);sw.addColorStop(0,'rgba(94,240,255,.0)');sw.addColorStop(1,'rgba(94,240,255,.35)');x.fillStyle=sw;x.beginPath();x.moveTo(rx,ry);x.arc(rx,ry,64,-1.1,-.4);x.fill();
+ x.fillStyle='#ff5048';for(const[a,b]of[[630,58],[575,104],[648,96]])x.fillRect(a-2,b-2,5,5);
+ // 作戦ルート
+ x.setLineDash([8,6]);x.strokeStyle='#ffd23f';x.lineWidth=2.5;x.beginPath();x.moveTo(300,130);x.lineTo(380,70);x.lineTo(470,96);x.lineTo(560,40);x.stroke();x.setLineDash([]);
+ x.fillStyle='#ffd23f';for(const[a,b]of[[300,130],[380,70],[470,96]]){x.beginPath();x.arc(a,b,5,0,7);x.fill();}
+ x.strokeStyle='#ff5048';x.lineWidth=2.5;x.beginPath();x.arc(560,40,10,0,7);x.stroke();x.beginPath();x.moveTo(546,40);x.lineTo(574,40);x.moveTo(560,26);x.lineTo(560,54);x.stroke();
+ // 艦影
+ x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.moveTo(380,150);x.lineTo(520,150);x.lineTo(508,138);x.lineTo(470,138);x.lineTo(466,128);x.lineTo(456,128);x.lineTo(452,138);x.lineTo(390,138);x.fill();
+ return c.toDataURL();}
+const NPC={k:'#141a2c',w:'#ffffff',l:'#c8d2e4',g:'#7f8ca8',y:'#ffd23f',Y:'#c99412',o:'#ff9a2a',r:'#ff5048',d:'#a8222e',c:'#5ef0ff',C:'#1f9ec4',b:'#4a86ff',n:'#1d3f8a',p:'#ff5fb0',P:'#b8307a',e:'#5fe07a',E:'#2a9a4a',t:'#9a6a32',s:'#ffe9a0'};
+const NIC={
+home:['................','.......kk.......','......krrk......','.....krrrrk.....','....krrrrrrk....','...krrddrrrrk...','..krrrrrrrrrrk..','.kkkkkkkkkkkkkk.','..kwwwwwwwwwwk..','..kwbbwwwwttwk..','..kwbbwwwwttwk..','..kwwwwwwwttwk..','..klllllllttlk..','..kkkkkkkkkkkk..','................','................'],
+up:['................','.kkkk...........','kllllk.....k....','kl..lk....kek...','kl..lk...keeek..','klllllk..kkekk..','.kkllllk..kek...','....kllllkkkk...','.....kllllk.....','......kllllk....','.......kllllk...','........kllllk..','.........klllgk.','..........klggk.','...........kkk..','................'],
+skin:['.......kk.......','......kcck......','......kwwk......','......kwwk......','.....kwwwwk.....','...kkkwppwkkk...','.kkbbbwppwbbbkk.','kbbbbbwppwbbbbbk','kkkkkkwwwwkkkkkk','......kwwk......','......kwwk......','.....kwwwwk.....','....kccwwcck....','....kkkkkkkk....','.p..............','pPp.............'],
+gacha:['.....kkkkkk.....','...kkppppppkk...','..kppwwppppppk..','.kppwwpppppppPk.','.kpppppppppppPk.','kkkkkkkkkkkkkkkk','kllllllkkllllllk','.klllllkykllllk.','.kwwwwwwkwwwwwwk','..kwwwwwwwwwwk..','...kkwwwwwwkk...','.....kkkkkk.....','..y..........y..','.yyy........yyy.','..y..........y..','................'],
+rank:['..kkkkkkkkkkkk..','.kyyyyyyyyyyyYk.','kkysyyyyyyyyYkkk','kykswyyyyyyyYkyk','kyksyyywyyyyYkyk','.kkyyywwwyyyYkk.','...kyyywyyyYk...','....kyyyyyYk....','.....kkyyYk.....','.......kyk......','.......kyk......','.....kkkkkkk....','....kttttttk....','....kttttttk....','....kkkkkkkk....','................'],
+set:['......kkkk......','..kk..kllk..kk..','.kllkklllkkllk..','.klllllllllllk..','..klllgkkglllk..','kkllgk....kgllkk','kllllk.cc.kllllk','kllllk.cc.kllllk','kkllgk....kgllkk','..klllgkkglllk..','.klllllllllllk..','.kllkklllkkllk..','..kk..kllk..kk..','......kkkk......','................','................'],
+scene:['................','kwkkwkkwkkwkkwk.','kkwkkwkkwkkwkkwk','.kkkkkkkkkkkkkkk','kkkkkkkkkkkkkkkk','kllllllllllllllk','klrrrlllllllllgk','kllllllllllllllk','klllllllyyyyllgk','kllllllllllllllk','kllllllllllllllk','klllllllllllllgk','kkkkkkkkkkkkkkkk','................','................','................'],
+book:['................','.kkkkkkk.kkkkkkk','kbbbbbbbkbbbbbbbk','kbbyybbbkbbbbbbk','kbyyyybbkbbbbbbk','kbbyybbbkbbbbbbk','kbbbbbbbkbbbbbbk','kbbbbbbbkbbbbbbk','kbbbbbbbkbbbbbbk','knnnnnnnknnnnnnk','kwwwwwwwkwwwwwwk','kkkkkkkkkkkkkkkk','................','................','................','................'],
+tut:['.......kk.......','.....kknnkk.....','...kknnnnnnkk...','.kknnnnnnnnnnkk.','..kkknnnnnnkkky.','....knnnnnnk.ky.','....kkkkkkkk.kyy','..............y.','.....kkkkk......','....kwwwwwk.....','....kwkkkwk.....','.......kwwk.....','......kwwk......','......kkk.......','......kwk.......','......kkk.......']};
+
+function NPXP(N){const G=Array.from({length:N},()=>Array(N).fill(null)),c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+ const stamp=(fn,col)=>{x.clearRect(0,0,N,N);x.fillStyle=x.strokeStyle='#000';fn(x);const d=x.getImageData(0,0,N,N).data;for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(d[(j*N+i)*4+3]>110)G[j][i]=typeof col==='function'?col(i,j):col;};
+ return{G,N,stamp,poly:(pts,col)=>stamp(x=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();},col),
+  line:(a,b,w,col)=>stamp(x=>{x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();},col),
+  circ:(cx,cy,r,col)=>stamp(x=>{x.beginPath();x.arc(cx,cy,r,0,7);x.fill();},col),
+  clear:(fn)=>{x.clearRect(0,0,N,N);fn(x);const d=x.getImageData(0,0,N,N).data;for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(d[(j*N+i)*4+3]>110)G[j][i]=null;},
+  set:(i,j,col)=>{if(i>=0&&j>=0&&i<N&&j<N)G[j][i]=col;}};}
+// 縁取り＋左上を明るく・右下を暗く（素材ごとの3段階）
+function pxShade(P,ramp){const{G,N}=P,O=G.map(r=>r.slice());for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=G[j][i];if(!c||!ramp[c])continue;const e=(a,b)=>!(G[b]&&G[b][a]);
+ if(e(i,j-1)||e(i-1,j))O[j][i]=ramp[c][0];else if(e(i,j+1)||e(i+1,j))O[j][i]=ramp[c][2];else O[j][i]=ramp[c][1];}
+ const R=O.map(r=>r.slice());for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(!O[j][i]){for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(O[j+b]&&O[j+b][i+a]){R[j][i]='#10131f';break;}}return R;}
+function npxImg(R,sc){const N=R.length,c=document.createElement('canvas');c.width=c.height=N*sc;const x=c.getContext('2d');for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(R[j][i]){x.fillStyle=R[j][i];x.fillRect(i*sc,j*sc,sc,sc);}return c.toDataURL();}
+// 強化：スパナ（開いた口・柄の穴・金属の陰影）＋緑の上矢印
+function icoUp(){const P=NPXP(24);
+ P.line([9,9],[19.6,19.6],3.8,'S');P.circ(6.4,6.4,5.6,'S');
+ P.clear(x=>{x.save();x.translate(6.4,6.4);x.rotate(-Math.PI/4);x.fillRect(-1.6,-9,3.2,7.2);x.restore();}); // 口（左上に開く）
+ P.clear(x=>{x.beginPath();x.arc(6.4,6.4,1.5,0,7);x.fill();});
+ P.clear(x=>{x.beginPath();x.arc(19.3,19.3,.9,0,7);x.fill();}); // 柄の穴
+ P.line([11.2,11.2],[17,17],.8,'D'); // 柄の溝
+ P.poly([[18,0.5],[23.5,6.5],[20.6,6.5],[20.6,11],[15.4,11],[15.4,6.5],[12.5,6.5]],'A');
+ return pxShade(P,{S:['#f4f8ff','#b8c4d8','#66748f'],D:['#5a6680','#5a6680','#5a6680'],A:['#b8ffc8','#45d26a','#1f8a3c']});}
+function icoBook(){const P=NPXP(32);
+ P.poly([[2,14],[15,21.5],[15,28],[2,20.5]],'B'); // 背（厚み）
+ P.poly([[15,21.5],[30,13],[30,19],[15,27.4]],'W'); // ページ
+ P.poly([[15,27],[30,18.6],[30,20.6],[15,29.2]],'B'); // 裏表紙のふち
+ P.poly([[2,14],[16.6,5.4],[30,13],[15,21.5]],'R'); // 表紙
+ const sh=pxShade(P,{R:['#ff7a5a','#e0302a','#b41e1e'],B:['#c8262a','#9a1418','#6a0c10'],W:['#fffaf0','#f0e2c0','#cdb88c']});
+ const put=(i,j,c)=>{if(sh[j]&&sh[j][i])sh[j][i]=c;},L=(a,b,c)=>{const n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])));for(let t=0;t<=n;t++)put(Math.round(a[0]+(b[0]-a[0])*t/n),Math.round(a[1]+(b[1]-a[1])*t/n),c);};
+ const g='#ffd23f',gd='#c98a12';
+ L([6,14],[16.6,8],g);L([16.6,8],[26,13],g);L([26,13],[15.2,19],gd);L([15.2,19],[6,14],gd); // 表紙の金の縁取り
+ for(const[i,j]of[[16,13],[15,13],[17,13],[16,12],[16,14],[14,13],[18,13]])put(i,j,j===13&&(i===14||i===18)?gd:g); // 中央の紋章
+ put(9,13,g);put(23,13,g); // 角の飾り
+ L([3,16.6],[14,22.9],g);L([3,19],[14,25.3],gd); // 背の金帯
+ for(let k=0;k<3;k++){L([16,23.6+k*1.3],[29,16.4+k*1.3],k%2?'#e6d4ac':'#d8c49a');} // ページの線
+ for(let t=0;t<6;t++){put(20,24+t,t===5?'#10131f':'#ff3a3a');put(21,24+t,t===5?'#10131f':(t%2?'#c81e1e':'#ff3a3a'));} // しおり
+ return sh;}
+function npx16(n,sc=3){const g=NIC[n],c=document.createElement('canvas');c.width=c.height=16*sc;const x=c.getContext('2d');for(let j=0;j<16;j++)for(let i=0;i<16;i++){const ch=(g[j]||'')[i];if(!ch||ch==='.')continue;x.fillStyle=NPC[ch];x.fillRect(i*sc,j*sc,sc,sc);}return c.toDataURL();}
+const NAVI={};try{for(const k of['home','skin','gacha','rank','set','scene','tut'])NAVI[k]=npx16(k);NAVI.up=npxImg(icoUp(),2);NAVI.book=npxImg(icoBook(),3);}catch(e){}
+
+// ===== 下部ナビ／サイドボタンの中身と動作 =====
+{const S=(id,k)=>{const im=$(id)&&$(id).querySelector('img');if(im&&NAVI[k])im.src=NAVI[k];};
+ S('mmHome','home');S('mmUp','up');S('mmSk','skin');S('mmGc','gacha');S('mmRk2','rank');S('mmSetB','set');S('mmScB','scene');S('mmZk','book');S('mmTH','tut');
+ const L=()=>{$('mmLH').textContent=JX('ホーム','HOME');$('mmLU').textContent=JX('強化','UPGRADE');$('mmLS').textContent=JX('スキン','SKINS');$('mmLG').textContent=JX('ガチャ','GACHA');$('mmLT').textContent=JX('訓練・操作','TRAINING');
+  $('thkH').textContent=JX('🎓 訓練・操作方法','🎓 TRAINING & CONTROLS');$('thkTb').textContent=JX('訓練（チュートリアル）','TRAINING');$('thkTs').textContent=JX('基本操作を実際に飛んで覚える','Learn the basics by flying');$('thkCb').textContent=JX('操作方法','CONTROLS');$('thkCs').textContent=JX('ボタンとキーの一覧','List of buttons and keys');$('thkX').textContent=JX('閉じる','CLOSE');};L();
+ $('mmUp').onclick=()=>{DK.mode='up';DK.modeSet=1;$('hgb').click();tone(560,.04,'square',.04);};
+ $('mmSk').onclick=()=>{DK.mode='skin';DK.modeSet=1;$('hgb').click();tone(560,.04,'square',.04);};
+ $('mmGc').onclick=()=>gchOpen();
+ $('mmTH').onclick=()=>{$('thk').classList.add('show');tone(520,.04,'square',.04);};$('thkX').onclick=()=>$('thk').classList.remove('show');$('thk').onclick=e=>{if(e.target.id==='thk')$('thk').classList.remove('show');};
+ $('thkT').onclick=()=>{$('thk').classList.remove('show');$('tub').click();};$('thkC').onclick=()=>{$('thk').classList.remove('show');$('hlpb').click();};
+ $('mmSide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navHome(true);},true);
+ if(CBD.ok){$('mmCb').style.display='';}
+ // 大ボタンの背景イラスト（描き直し）
+ try{$('srb').style.setProperty('--art2','linear-gradient(90deg,rgba(5,10,28,.7),rgba(5,10,28,.1) 42%,rgba(5,10,28,0)),url('+mmArtGo()+')');$('msb').style.setProperty('--art2','linear-gradient(90deg,rgba(5,10,28,.8),rgba(5,10,28,.2) 45%,rgba(5,10,28,0)),url('+mmArtMs()+')');}catch(e){}}
+function navTab(){if(!document.body.classList.contains('navOn'))return '';if($('mmSet').classList.contains('show'))return 'set';if($('rkp').classList.contains('show'))return 'rank';if($('gch').classList.contains('show'))return 'gacha';
+ if(typeof DK!=='undefined'&&DK.on)return DK.mode==='skin'?'skin':'up';if(MM.on&&!document.querySelector('.pk.show'))return 'home';return '';}
+setInterval(()=>{const t=navTab(),M={home:'mmHome',up:'mmUp',skin:'mmSk',gacha:'mmGc',rank:'mmRk2',set:'mmSetB'};for(const k in M)$(M[k]).classList.toggle('on',t===k);document.body.classList.toggle('navHome',t==='home');},120);
+
 phInit();
 
 function loop(t){try{loop0(t);}catch(e){console.error(e);requestAnimationFrame(loop);}}
