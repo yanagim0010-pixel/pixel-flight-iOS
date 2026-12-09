@@ -1208,7 +1208,7 @@ body.stpShk #lo{animation:stpShk .28s linear}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.6</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3607,7 +3607,10 @@ function audioTick(){if(!AC)return;const t=AC.currentTime,st=(n,v,k=.06)=>n.setT
 // ================= camera / render =================
 const LOOK={yaw:0,pit:0};function lookClamp(){if(G.vs<.5){LOOK.yaw=clamp(LOOK.yaw,-2.36,2.36);LOOK.pit=clamp(LOOK.pit,-.26,1.3);}else{LOOK.yaw=((LOOK.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;LOOK.pit=clamp(LOOK.pit,-.9,1.2);}} // FPSは左右±135°（計270°）・下はコックピットで見えない
 function camera(dt){if(ZK.on){zkCam();return;}if(G.state==='brief'){advBriefCam(dt);return;}if(G.intro){introCam();return;}
- if(G.state==='title'){const a=G.time*.05,R=tyMap()?650:HALF*.75;eye=[Math.cos(a)*R,330,Math.sin(a)*R];ctr=[0,40,0];cup=[0,1,0];fov=1.05;}
+ if(G.state==='title'){const a=G.time*.05,R=tyMap()?650:HALF*.75,ex=Math.cos(a)*R,ez=Math.sin(a)*R;
+  // メニューの背景カメラ：地形やビルにめり込まないよう、視線上の一番高い所より上を飛ぶ
+  let hm=-1e9;for(let k=0;k<=10;k++){const t=k/10*.45,x=ex*(1-t),z=ez*(1-t);let h=-60;try{h=ground(x,z);}catch(e){}if(BOXES&&BOXES.length)for(const B of BOXES)if(x>B[0]-20&&x<B[3]+20&&z>B[2]-20&&z<B[5]+20)h=Math.max(h,B[4]);hm=Math.max(hm,h+290*t+(k?35:70));}
+  const ty=Math.max(330,hm);MM.ey=MM.ey==null||Math.abs(MM.ey-ty)>400?ty:MM.ey+(ty-MM.ey)*.04;eye=[ex,MM.ey,ez];ctr=[0,Math.max(40,MM.ey-290),0];cup=[0,1,0];fov=1.05;}
  else if(!P.alive&&G.wallFire&&G.wallFire.wall){const w=G.wallFire;ctr=lerp(w.p,P.p,.45);eye=w.eye.slice();cup=[0,1,0];}
  else if(!P.alive){G.orb+=dt*(P.landed?.25:.5);const R=P.landed?46:60,H=P.landed?16:20;eye=[P.p[0]+Math.cos(G.orb)*R,0,P.p[2]+Math.sin(G.orb)*R];eye[1]=Math.max(P.p[1]+H,ground(eye[0],eye[2])+6);ctr=add(P.p,[0,P.landed?1:0,0]);cup=[0,1,0];}
  else{G.vs+=clamp(G.view-G.vs,-dt*2,dt*2);const s=G.vs*G.vs*(3-2*G.vs);
