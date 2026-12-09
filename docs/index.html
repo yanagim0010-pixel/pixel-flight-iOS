@@ -1119,11 +1119,11 @@ body.navOn #nvk.pg.nvB #nvGo{bottom:calc(78px + env(safe-area-inset-bottom))}
 @media (orientation:landscape) and (max-height:560px){#dkTh{top:calc(54px + env(safe-area-inset-top))}}
 
 /* 出撃ハンコ */
-.loStp{position:fixed;z-index:80;pointer-events:none;color:#d21f18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:.94;animation:stpSlam .5s cubic-bezier(.3,0,.3,1) both;}
+.loStp{position:fixed;z-index:80;animation-duration:.33s!important;animation-timing-function:cubic-bezier(.55,0,.9,.4)!important;pointer-events:none;color:#d21f18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:.94;animation:stpSlam .5s cubic-bezier(.3,0,.3,1) both;}
 .loStp.jp{--rt:-14deg}.loStp.en{--rt:-8deg}
 .loStp svg{display:block;max-width:86vw;height:auto;filter:drop-shadow(0 0 1px rgba(255,90,70,.5))}
 #lo.ppr~.loStp,.loStp{color:#d8231a}
-@keyframes stpSlam{0%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--rt) - 10deg)) scale(2.8)}45%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--rt) - 6deg)) scale(2.2)}72%{opacity:.95;transform:translate(-50%,-50%) rotate(var(--rt)) scale(.9)}86%{transform:translate(-50%,-50%) rotate(var(--rt)) scale(1.04)}100%{opacity:.92;transform:translate(-50%,-50%) rotate(var(--rt)) scale(1)}}
+@keyframes stpSlam{0%{opacity:0;transform:translate(-50%,-62%) rotate(calc(var(--rt) - 12deg)) scale(2.3)}35%{opacity:.55;transform:translate(-50%,-58%) rotate(calc(var(--rt) - 8deg)) scale(1.9)}78%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rt)) scale(.86,.8)}88%{transform:translate(-50%,-50%) rotate(var(--rt)) scale(1.05)}100%{opacity:.94;transform:translate(-50%,-50%) rotate(var(--rt)) scale(1)}}
 #lo.ppr .lob.thud{animation:thud .3s ease-out}
 @keyframes thud{0%{translate:0 0;scale:1}25%{translate:0 4px;scale:.985}60%{translate:0 -1px;scale:1.003}100%{translate:0 0;scale:1}}
 
@@ -1154,6 +1154,13 @@ body:has(#lo.show) #nvGo{visibility:hidden}
 
 #mmUp{position:relative}#mmDock #mmUp.can::after{display:block;content:"!";position:absolute;top:-2px;right:calc(50% - 32px);width:16px;height:16px;border-radius:50%;background:#ff3b2f;color:#fff;font:900 11px/16px sans-serif;text-align:center;box-shadow:0 0 0 2px #111,0 0 8px rgba(255,60,40,.8);animation:upBd 1.6s ease-in-out infinite}
 @keyframes upBd{50%{transform:scale(1.2)}}
+
+.loStp::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;transform:translate(-50%,-50%) scale(.6);border:6px solid rgba(255,80,60,.55);opacity:0;pointer-events:none}
+.loStp.en::after{border-radius:10px}
+.loStp.hit::after{animation:stpRing .45s ease-out}
+@keyframes stpRing{0%{opacity:.8;transform:translate(-50%,-50%) scale(.85)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+body.stpShk #lo{animation:stpShk .28s linear}
+@keyframes stpShk{0%{translate:0 0}20%{translate:-5px 4px}40%{translate:4px -3px}60%{translate:-3px 2px}80%{translate:2px -1px}100%{translate:0 0}}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -1196,7 +1203,7 @@ body:has(#lo.show) #nvGo{visibility:hidden}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4185,7 +4192,7 @@ function nvInit(){if(!MESH.fcvN){MESH.fcvN=fcarrierM(1,1);MESH.akagi=akagiM();}i
 const nvNat=s=>((s.team==='a')===(NAV.side==='jp'))?'jp':'us'; // 艦の所属国
 const nvMesh=(k,s)=>k==='cv'?(s&&nvNat(s)==='jp'?MESH.akagi:MESH.fcvN):k==='bb'?MESH.bs:k==='ca'?MESH.nca:MESH.ndd;
 // 空母ごとの甲板の使い方：発艦レーン(x)・待機z・発艦位置z・甲板の先端z／着艦ライン(x0,k=傾き)・接地z・制動索z
-const CVD={us:{cx:[8,-10],wz:[-46,-61],hz:[-40,-55],end:118,lx0:24,lz0:-45,lk:-.22,td:-102,wire:-89},jp:{cx:[3.5,-3.5],wz:[-96,-96],hz:[-76,-76],end:112,lx0:0,lz0:0,lk:0,td:-96,wire:-84}};
+const CVD={us:{cx:[8,-10],wz:[-46,-61],hz:[-40,-55],end:118,lx0:24,lz0:-45,lk:-.22,td:-102,wire:-89},jp:{cx:[3.5,-3.5],wz:[-72,-72],hz:[-52,-52],end:112,lx0:0,lz0:0,lk:0,td:-96,wire:-84}};
 const cvd=cv=>CVD[nvNat(cv)],lnX=(D,z)=>D.lx0+D.lk*(z-D.lz0);
 const nvTur=k=>k==='bb'?[BST,MESH.bst,[1,1,-1]]:k==='ca'?[CAT,MESH.cat,[1,1,-1,-1]]:k==='dd'?[DDT,MESH.ddt,[1,-1,-1]]:null;
 const nvLoc=(s,o)=>add(add(add(s.p,mul(s.r,o[0])),mul(s.u,o[1])),mul(s.f,o[2]));
@@ -4610,20 +4617,25 @@ function nvMenu(){if(NAV.pick&&!nvOwn((NVP.find(p=>p.k===NAV.pick)||{}).id))NAV.
  const pick=NVP.find(p=>p.k===NAV.pick),side=pick?(pick.k==='mustang'?'us':'jp'):'';
  const F=[{id:'jp',n:JX('帝国艦隊','IMPERIAL FLEET'),e:'IMPERIAL',ps:NVP.filter(p=>p.k!=='mustang')},{id:'us',n:JX('連邦艦隊','FEDERATION FLEET'),e:'FEDERATION',ps:NVP.filter(p=>p.k==='mustang')}];
  const card=p=>{const own=nvOwn(p.id),sk=skById(p.id),th=own?skThumb(sk):'';const nm=p.n.replace(/《.*》/,''),cs=(p.n.match(/《(.*)》/)||[])[1]||'';
-  return '<button class="nvP'+(p.k===NAV.pick?' sel':'')+(own?'':' locked')+'" data-k="'+p.k+'"'+(own?'':' disabled')+'><span class="ph">'+(th?'<img src="'+th+'">':'<span class="lk">🔒</span>')+'</span><b>'+cs+'</b><small>'+(own?nm:JX('未入手（ガチャ☆5）','Not owned (★5)'))+'</small>'+(p.k===NAV.pick?'<em>'+JX('搭乗','PILOT')+'</em>':'')+'</button>';};
- const sheet=f=>{const st=!side?'':f.id===side?'mine':'foe';return '<div class="nvS '+f.id+' '+st+'" data-s="'+f.id+'"><div class="tab">'+f.e+'</div><div class="em"></div><div class="nm">'+f.n+'</div>'+
-  (st?'<div class="stp">'+(st==='mine'?JX('所属','ALLIED'):JX('敵陣','OPPOSING'))+'</div>':'')+'<div class="ps">'+f.ps.map(card).join('')+'</div></div>';};
+  return '<button class="nvP'+(own?'':' locked')+'" data-k="'+p.k+'"'+(own?'':' disabled')+'><span class="ph">'+(th?'<img src="'+th+'">':'<span class="lk">🔒</span>')+'</span><b>'+cs+'</b><small>'+(own?nm:JX('未入手（ガチャ☆5）','Not owned (★5)'))+'</small></button>';};
+ const sheet=f=>{return '<div class="nvS '+f.id+'" data-s="'+f.id+'"><div class="tab">'+f.e+'</div><div class="em"></div><div class="nm">'+f.n+'</div>'+'<div class="ps">'+f.ps.map(card).join('')+'</div></div>';};
  L.className='';const FO=LANG==='en'?[F[1],F[0]]:F;L.innerHTML=sheet(FO[0])+'<div class="nvVs"><b>VS</b></div>'+sheet(FO[1]);
- const mine=F.find(f=>f.id===side),foe=F.find(f=>f.id!==side);
- const cs=ps=>ps.map(p=>'《'+((p.n.match(/《(.*)》/)||[])[1]||'')+'》').join('・');
- let sum=$('nvSum');if(!sum){L.insertAdjacentHTML('afterend','<div id="nvSum"></div>');sum=$('nvSum');}
- sum.innerHTML=mine?'<div class="r a"><span>'+JX('あなたの所属','YOUR SIDE')+'</span><b>'+mine.n+'</b><i>'+JX('僚機 ','Wingmen ')+cs(mine.ps)+'</i></div><div class="r e"><span>'+JX('交戦相手','ENEMY')+'</span><b>'+foe.n+'</b><i>'+JX('相手機 ','Their planes ')+cs(foe.ps)+'</i></div>':'<div class="r">'+JX('どちらの艦隊の機体も選べます。乗る機体で所属陣営が決まります','You can fly for either fleet — your plane decides your side')+'</div>';
- L.querySelectorAll('.nvP').forEach(b=>b.onclick=e=>{e.stopPropagation();NAV.pick=b.dataset.k;tone(560,.04,'square',.04);nvMenu();});
- L.querySelectorAll('.nvS').forEach(sh=>sh.onclick=()=>{const f=F.find(f=>f.id===sh.dataset.s),p=f&&f.ps.find(p=>nvOwn(p.id));if(p&&p.k!==NAV.pick){NAV.pick=p.k;tone(560,.04,'square',.04);nvMenu();}});
+ NAV.F=F;
+ L.querySelectorAll('.nvP').forEach(b=>b.onclick=e=>{e.stopPropagation();if(NAV.pick===b.dataset.k)return;NAV.pick=b.dataset.k;tone(560,.04,'square',.04);nvUpd();});
+ L.querySelectorAll('.nvS').forEach(sh=>sh.onclick=()=>{const f=F.find(f=>f.id===sh.dataset.s),p=f&&f.ps.find(p=>nvOwn(p.id));if(p&&p.k!==NAV.pick){NAV.pick=p.k;tone(560,.04,'square',.04);nvUpd();}});
  const cl=STORE.get('pixsky_nav1')==='1';if(cl){const SL=SKINS.filter(s=>s.k==='body'&&!s.ban&&nvOwn(s.id));$('nvSk').innerHTML='<label>'+JX('スキン変更（任意）','Skin (optional)')+' <select id="nvSkS"><option value="">'+JX('選んだ機体のまま','Keep the chosen plane')+'</option><option value="def">'+JX('標準ジェット','Standard jet')+'</option>'+SL.map(s=>'<option value="'+s.id+'"'+(NAV.skinSel===s.id?' selected':'')+'>'+(s.n||s.id)+'</option>').join('')+'</select></label><div class="nt">'+JX('※所属陣営と僚機・敵機の機種は上の選択で決まります','*Your side and plane types follow the choice above')+'</div>';
   const se=$('nvSkS');if(NAV.skinSel==='def')se.value='def';se.onchange=()=>{NAV.skinSel=se.value;};}else{$('nvSk').innerHTML='<div class="nt">'+JX('初回クリア後、ここでスキン変更ができるようになります','After your first clear you can change skins here')+'</div>';NAV.skinSel='';}
- const g=$('nvGo');g.disabled=!NAV.pick;g.innerHTML=mine?'▶ '+JX(mine.n+'で出撃！','LAUNCH!'):JX('↑ 乗る機体を選んでください','↑ Choose your aircraft');
+ nvUpd(1);
  if(!pk._mo){pk._mo=1;new MutationObserver(()=>{if(pk.classList.contains('show')&&!pk._was){pk._was=1;pk.classList.remove('nvIn');void pk.offsetWidth;pk.classList.add('nvIn');}else if(!pk.classList.contains('show'))pk._was=0;}).observe(pk,{attributes:true,attributeFilter:['class']});}}
+
+// 機体を選んだときは作り直さず、変わったところだけ書き換える（ハンコは変わった側だけ押し直す）
+function nvUpd(init){const F=NAV.F,L=$('nvL');if(!F||!L)return;const pick=NVP.find(p=>p.k===NAV.pick),side=pick?(pick.k==='mustang'?'us':'jp'):'';
+ L.querySelectorAll('.nvP').forEach(b=>{const on=b.dataset.k===NAV.pick,em=b.querySelector('em');b.classList.toggle('sel',on);if(on&&!em)b.insertAdjacentHTML('beforeend','<em>'+JX('搭乗','PILOT')+'</em>');else if(!on&&em)em.remove();});
+ L.querySelectorAll('.nvS').forEach(sh=>{const st=!side?'':sh.dataset.s===side?'mine':'foe',old=sh.classList.contains('mine')?'mine':sh.classList.contains('foe')?'foe':'';if(st===old)return;
+  sh.classList.remove('mine','foe');if(st)sh.classList.add(st);const sp=sh.querySelector('.stp');if(sp)sp.remove();if(st)sh.querySelector('.nm').insertAdjacentHTML('afterend','<div class="stp">'+(st==='mine'?JX('所属','ALLIED'):JX('敵陣','OPPOSING'))+'</div>');});
+ const mine=F.find(f=>f.id===side),foe=F.find(f=>f.id!==side),cs=ps=>ps.map(p=>'《'+((p.n.match(/《(.*)》/)||[])[1]||'')+'》').join('・');
+ $('nvSum').innerHTML=mine?'<div class="r a"><span>'+JX('あなたの所属','YOUR SIDE')+'</span><b>'+mine.n+'</b><i>'+JX('僚機 ','Wingmen ')+cs(mine.ps)+'</i></div><div class="r e"><span>'+JX('交戦相手','ENEMY')+'</span><b>'+foe.n+'</b><i>'+JX('相手機 ','Their planes ')+cs(foe.ps)+'</i></div>':'<div class="r">'+JX('どちらの艦隊の機体も選べます。乗る機体で所属陣営が決まります','You can fly for either fleet — your plane decides your side')+'</div>';
+ const g=$('nvGo');g.disabled=!NAV.pick;g.innerHTML=mine?'▶ '+JX(mine.n+'で出撃！','LAUNCH!'):JX('↑ 乗る機体を選んでください','↑ Choose your aircraft');}
 
 function start(){try{if(G.mode==='naval')zkPlayed('ocean');else if(G.mode!=='adv'&&G.mode!=='tut')zkPlayed(G.map);}catch(e){}if(G.mode!=='tut'&&OB.on)obReset();RP.buf=[];RP.pend=null;RP.clip=null;RP.last=-1;G.rtb=0;G.hi0=+(STORE.get(hiKey())||0);G.maxw0=+(STORE.get('pixsky_maxw')||0);if($('rsv').classList.contains('show')){RSTOK++;$('rsv').classList.remove('show');}duelRestore();FLR=[];G.wallFire=null;FORT.on=false;FORT.st='';G.safeT=0;TY.pend=[];TY.bolts=[];TY.fl=0;TY.zone=0;G.intro=null;INTRO=null;WRK=[];PWK=null;LIGHTS=[];{const wm=G.mode==='naval'?'ocean':(G.mode==='duel'||G.mode==='tut')?'island':G.mode==='fort'?(MAPDEF[G.map].night?'islandN':'island'):G.map;if(G.mode!=='adv'&&CURMAP!==wm&&!ADV.on)setMap(wm);}if(G.mode!=='adv')advExit();else advEnter();$('brief').classList.remove('show');gyCalib();setTimeout(bakeAll,0);$('hg').classList.remove('show');$('go').blur();$('pz').style.display='none';initAudio();if(AC&&AC.state!=='running')acKick();$('ov').classList.remove('show');goFull();tcReset();radioStop();radioUnlock();reset();
  if(G.mode==='normal'||G.mode==='sd'||G.mode==='adv'||G.mode==='fort'||G.mode==='free')introStart();
@@ -5655,9 +5667,11 @@ function loStamp(done){const fed=LO.mode==='naval'&&NAV.pick==='mustang',imp=LO.
  e.className='loStp '+(kanji?'jp':'en');e.innerHTML=kanji?'<svg viewBox="0 0 260 260" width="300" height="300">'+F+'<g filter="url(#'+fid+')" fill="'+C+'" stroke="'+C+'"><circle cx="130" cy="130" r="118" fill="none" stroke-width="11"/><circle cx="130" cy="130" r="101" fill="none" stroke-width="3.5"/><line x1="44" y1="92" x2="216" y2="92" stroke-width="3"/><line x1="44" y1="176" x2="216" y2="176" stroke-width="3"/><text x="130" y="80" text-anchor="middle" font-size="17" font-weight="900" font-family="Courier New,monospace" stroke="none" letter-spacing="2">★ PIXEL SKY ★</text><text x="130" y="160" text-anchor="middle" font-size="74" font-weight="900" font-family="Hiragino Mincho ProN,Yu Mincho,Noto Serif JP,serif" stroke="none" letter-spacing="6">出撃</text><text x="130" y="202" text-anchor="middle" font-size="18" font-weight="900" font-family="Courier New,monospace" stroke="none" letter-spacing="3">'+dd+'</text></g></svg>'
   :'<svg viewBox="0 0 360 170" width="390" height="184">'+F+'<g filter="url(#'+fid+')" fill="'+C+'" stroke="'+C+'"><rect x="8" y="8" width="344" height="154" fill="none" stroke-width="10"/><rect x="22" y="22" width="316" height="126" fill="none" stroke-width="3.5"/><text x="180" y="98" text-anchor="middle" font-size="68" font-weight="900" font-family="Courier New,monospace" stroke="none" letter-spacing="10">LAUNCH</text><line x1="40" y1="112" x2="320" y2="112" stroke-width="4"/><text x="180" y="136" text-anchor="middle" font-size="16" font-weight="900" font-family="Courier New,monospace" stroke="none" letter-spacing="2">CLEARED FOR TAKEOFF · '+dd+'</text></g></svg>';
  const r=$('loB').getBoundingClientRect();e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+Math.min(r.height*.42,r.height/2))+'px';document.body.appendChild(e);
- const b=$('loB');setTimeout(()=>{b.classList.remove('thud');void b.offsetWidth;b.classList.add('thud');if(on()){nz(.2,.55,'lowpass',500,110,1,MS);tone(85,.16,'sine',.22);nz(.06,.12,'bandpass',1800,900,1.5,MS,.02);}try{navigator.vibrate&&navigator.vibrate(30);}catch(_){}},230);
- setTimeout(()=>{if(on()){tone(660,.06,'square',.04);setTimeout(()=>tone(990,.09,'square',.04),80);}},700);
- setTimeout(done,1150);}
+ const b=$('loB');try{initAudio();}catch(_){}if(on())nz(.16,.06,'bandpass',2600,900,1.2,MS); // 振りかぶる「シュッ」
+ setTimeout(()=>{b.classList.remove('thud');void b.offsetWidth;b.classList.add('thud');document.body.classList.remove('stpShk');void document.body.offsetWidth;document.body.classList.add('stpShk');e.classList.add('hit');
+  if(on()){osc('sine',150,42,.28,.55,MS);nz(.14,.5,'lowpass',1200,120,1,MS);nz(.05,.22,'bandpass',3200,1400,1.4,MS);osc('square',70,40,.08,.12,MS);}try{navigator.vibrate&&navigator.vibrate([40,20,25]);}catch(_){}},260);
+ setTimeout(()=>{if(on()){tone(660,.06,'square',.04);setTimeout(()=>tone(990,.09,'square',.04),80);}},1500);
+ setTimeout(done,2300);}
 function loRender(){const m=LO.mode,F=LOFIX[m]||{},B=$('loB');$('loX').textContent=JX('◀ 戻る','◀ BACK');$('loT').innerHTML=JX('出撃準備','LOADOUT')+'<small>'+LONM()[m]+'</small>';$('loCr').textContent=CR.toLocaleString()+' CR';
  $('loGo').querySelector('span').textContent=JX('出撃！','LAUNCH!');
  const L={};UPG.forEach(u=>L[u.id]=F[u.id]!=null?LO.fx[u.id]:UL[u.id]|0);$('loPL').textContent=JX('戦闘力','POWER');$('loPw').textContent=powerOf(L).toLocaleString();
