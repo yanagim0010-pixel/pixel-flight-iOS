@@ -8,7 +8,7 @@ h1{font-size:16px;margin:14px 16px 4px}p.n{margin:0 16px 10px;color:#89a}
 .c{background:#111829;border:1px solid #223;border-radius:10px;overflow:hidden}
 .c canvas{display:block;width:100%;image-rendering:pixelated}.c div{padding:8px 12px}.c b{color:#ffd23f}
 </style></head><body>
-<h1>PIXEL SKY ロゴ　A（アーケード）系 5案</h1>
+<h1>PIXEL SKY ロゴ　A（アーケード）系</h1>
 <p class="n">前回のA案をベースに、文字の太さ・配色・レイアウト違い。どれも数秒に1回だけ光が走る／星がまたたく程度のアニメ。</p>
 <div class="g" id="g"></div>
 <script>
@@ -95,6 +95,22 @@ L.push(mk('A5. CANDY PIXEL（つや玉ドット）','1マスずつ丸い“つ�
   if(u>=0){const bx=u*(W+80)-40,dd=Math.abs((X+(Y-Y0)*.5)-bx);if(dd<22){x.fillStyle='rgba(255,255,255,'+(1-dd/22)*.9+')';x.beginPath();x.arc(X,Y,cz/2-.5,0,7);x.fill();}}}
  const bw=250,by=Y0+7*cz+24;x.fillStyle='#000';x.fillRect(W/2-bw/2+3,by+3,bw,24);x.fillStyle='#ffd23f';x.fillRect(W/2-bw/2,by,bw,24);x.fillStyle='#3a2a00';x.font='bold 12px monospace';x.textAlign='center';x.fillText('8-BIT AIR COMBAT',W/2,by+16);
  const u2=sh(t,4,.8,-1.4);if(u2>=0)star4(x,X0+wd.w*cz-6,Y0-2,Math.round(7*Math.sin(u2*Math.PI)),Math.sin(u2*Math.PI));
+}));
+
+// A6 = A2の配置 × 下段SKYをA3の空色
+L.push(mk('A6. TAKE OFF × BLUE SKY（A2＋A3）','A2の2段組・自機はそのまま、下段「SKY」だけA3の空色（白→水色→青・赤の立体・白黒2重フチ）に。上段PIXELは夕日色で、夕焼け→青空のコントラスト。',(x,t)=>{
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050817');bg.addColorStop(1,'#14205a');x.fillStyle=bg;x.fillRect(0,0,W,H);stars(x,60,7);
+ const SK=['#ffffff','#e2f6ff','#b8e8ff','#7fd0ff','#4aa8ff','#2a7fe8','#1d5fd0','#1240a8'];
+ const p=word('PIXEL',{b:true}),s=word('SKY',{b:true});const c1=6,c2=11,X1=(W-p.w*c1)/2|0,Y1=22,X2=(W-s.w*c2)/2|0,Y2=96;
+ drawWord(x,p,X1,Y1,c1,{ol:3,ext:{d:6,dx:1,dy:1.3,col:k=>k>4?'#000':'#1a3c9c'},fill:(a,b)=>SUN[b]});
+ drawWord(x,s,X2,Y2,c2,{ol:4,olc:'#000',ext:{d:8,dx:1.2,dy:1.3,col:k=>k>6?'#000':k>3?'#7a1010':'#d8321c'},fill:()=>'#fff'});
+ drawWord(x,s,X2,Y2,c2,{ol:2,olc:'#fff',fill:(a,b)=>SK[b],hi:'rgba(255,255,255,.9)'});
+ const u=sh(t,4,1);const jy=84,jx=W-118;x.fillStyle='rgba(255,255,255,.75)';x.fillRect(40,jy+5,jx-40,2);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(20,jy+6,20,1);
+ const J=['......##........','#.....###.......','##..#########...','################','##..#########...','#.....###.......','......##........'];
+ J.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#'){x.fillStyle=j===3&&i>12?'#5ef0ff':'#f4f7ff';x.fillRect(jx+i*3,jy-4+j*3,3,3);}});x.fillStyle='#000';x.fillRect(jx+37,jy+2,6,3);
+ const fl=u>=0?1+Math.sin(u*Math.PI)*.8:1;x.fillStyle='#ff7a1e';x.fillRect(jx-10*fl,jy+3,10*fl,6);x.fillStyle='#ffe14a';x.fillRect(jx-5*fl,jy+4,5*fl,4);
+ sweep(x,p,X1,Y1,c1,u,12);sweep(x,s,X2,Y2,c2,sh(t,4,1,-.15),18,.9);
+ for(let i=0;i<2;i++){const v=sh(t,2.8,.6,i*1.3);if(v>=0){const q=s.c[(i*29+Math.floor(t/2.8)*13)%s.c.length];star4(x,X2+q[0]*c2+5,Y2+q[1]*c2+5,Math.round(6*Math.sin(v*Math.PI)),Math.sin(v*Math.PI));}}
 }));
 
 const T0=performance.now(),fx=new URLSearchParams(location.search).get('t');
