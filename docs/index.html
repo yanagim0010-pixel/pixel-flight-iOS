@@ -801,7 +801,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.2</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2031,7 +2031,6 @@ function carrierM(){const m=new MB(),hl=[.34,.35,.4],dk=[.2,.21,.25],deck=[.26,.
  for(let k=0;k<4;k++)m.box(-8+k*5,13.2,70,.8,.25,26,[.9,.9,.9]);for(let k=0;k<6;k++)m.box(-26,13.3,80-k*30,1.2,.5,1.2,[1,.3,.2],1);
  m.box(22,24,-12,9,22,30,hl);m.box(22,30,-12,9.4,2.2,30.4,[.4,.9,1],.8);m.box(22,40,-12,2,12,2,dk);m.box(22,46,-12,12,1,2.5,[.7,.75,.8]);m.box(22,36,-26,4,6,4,dk);m.box(22,47,-12,1,1,1,[1,.2,.2],1);
  for(const z of[-74,-66,-58,-50]){m.box(-2,13.12,z,24,.12,.3,[.08,.08,.08]);m.mir(s=>m.box(-2+12.5*s,13.3,z,.8,.5,.8,[.3,.3,.3]));}m.box(-2,13.11,-40,1,.1,90,[.9,.75,.2]);
- for(const[x,z]of[[-12,30],[-19,-18],[16,-56],[-21,-52],[6,40]]){m.box(x,14.6,z,6,2.2,8,[.3,.3,.34]);m.box(x,14.6,z,14,.6,3,[.3,.3,.34]);}
  m.mir(s=>{for(const z of[60,0,-60]){m.box(28*s,10,z,6,5,6,dk);m.box(28*s,12,z+4,1,1,6,[.1,.1,.1]);}});
  m.box(0,4,-85,30,6,1,[1,.35,.2],1);return m.build();}
 MESH.cv=carrierM();
@@ -3749,7 +3748,7 @@ const NVSLOT={a:[[0,0,'cv'],[0,560,'bb'],[-330,230,'ca'],[330,-260,'ca'],[0,1050
 const NVSTM=[1,.9,.78,.62],NVSTA=[1,.96,.91,.85],NVSTN=[tr('健在'),tr('小破'),tr('中破'),tr('大破')],NVSTC=['#6f6','#ef6','#fa4','#f44'];
 const NVP=[{k:'zero',id:'x_zero',n:tr('零式艦戦《ZEKE》'),s:tr('日本艦隊 ― 敵は《STALLION》')},{k:'ki27',id:'x_ki27',n:tr('九七式戦《NATE》'),s:tr('日本艦隊 ― 敵は《STALLION》')},{k:'mustang',id:'x_mustang',n:'P-5X《STALLION》',s:tr('米艦隊 ― 敵は《ZEKE》・《NATE》')}];
 const nvOwn=id=>!!(SKD.own[id]||DBG),navOpen=()=>NVP.some(p=>nvOwn(p.id));
-function nvInit(){if(!MESH.fcvN){MESH.fcvN=fcarrierM(1,1);MESH.jbd=jbdM();MESH.akagi=akagiM();}if(MESH.nca)return;MESH.nca=cruiserM();MESH.cat=caTurretM();MESH.ndd=destroyerM();MESH.ddt=ddTurretM();if(!MESH.shell)MESH.shell=shellM();MESH.torp=torpM();MESH.nbomb=missileM([.25,.25,.28],[1,.6,.2]);
+function nvInit(){if(!MESH.fcvN){MESH.fcvN=fcarrierM(1,1);MESH.akagi=akagiM();}if(MESH.nca)return;MESH.nca=cruiserM();MESH.cat=caTurretM();MESH.ndd=destroyerM();MESH.ddt=ddTurretM();if(!MESH.shell)MESH.shell=shellM();MESH.torp=torpM();MESH.nbomb=missileM([.25,.25,.28],[1,.6,.2]);
  for(const k in NVK){const z=NVK[k].sz;MESH['wk_'+k]=wakeM(z[0],z[1],z[2]);}}
 const nvNat=s=>((s.team==='a')===(NAV.side==='jp'))?'jp':'us'; // 艦の所属国
 const nvMesh=(k,s)=>k==='cv'?(s&&nvNat(s)==='jp'?MESH.akagi:MESH.fcvN):k==='bb'?MESH.bs:k==='ca'?MESH.nca:MESH.ndd;
@@ -3913,7 +3912,7 @@ function nvProj(dt){for(const e of E)if(e.type==='ntorp'&&(e.tp.dead||!NAV.TP.in
 function nvProp(a){const c_=PROPC[a.kind];if(!c_)return;const key='prop_'+a.kind;if(!MESH[key])MESH[key]=propM(c_.n,c_.col||[.24,.18,.12],c_.tip,c_.R,c_.w);
  const an=G.time*40+a.ph2,c=Math.cos(an),s=Math.sin(an),R_=add(mul(a.r,c),mul(a.u,s)),U_=sub(mul(a.u,c),mul(a.r,s));draw(MESH[key],mdl(R_,U_,a.f,madd(a.p,a.f,c_.z*PJS),PJS));}
 function navDraw(){if(!NAV.on||!NAV.S)return;
- for(const s of NAV.S){if(s.dead)continue;const T=s.flash>0?new Float32Array([1,1,1,s.flash*.5]):null;draw(nvMesh(s.k,s),mdl(s.r,s.u,s.f,s.p),T);if(s.k==='cv'&&nvNat(s)!=='jp'&&MESH.jbd&&!(NAV.cine&&NAV.cine.type==='launch'&&NAV.cine.cv===s))draw(MESH.jbd,mdl(s.r,s.u,s.f,s.p),T);
+ for(const s of NAV.S){if(s.dead)continue;const T=s.flash>0?new Float32Array([1,1,1,s.flash*.5]):null;draw(nvMesh(s.k,s),mdl(s.r,s.u,s.f,s.p),T);if(s.k==='cv'&&nvNat(s)!=='jp')drawJbd(s,(NAV.cine&&NAV.cine.type==='launch'&&NAV.cine.cv===s&&NAV.jbd)||[JBDUP,JBDUP],T);
   const TR=nvTur(s.k);if(TR)TR[0].forEach((o,i)=>{const wp=nvLoc(s,o),d=s.ta[i],b=basisF(d);draw(TR[1],mdl(b.r,b.u,d,wp),T);});
   bcube(nvLoc(s,NVK[s.k].fl),1.4,s.team==='a'?[.35,.65,1]:[1,.3,.25],1);}
  for(const a of NAV.AF){if(a.hide)continue;draw(skinMeshM(a.kind,true),mdl(a.r,a.u,a.f,a.p,PJS),a.flash>0?new Float32Array([.6,.8,1,a.flash*.6]):null);nvProp(a);}
@@ -3958,12 +3957,14 @@ function navLaunchStart(o={}){const cv=nvCV();if(!cv||cv.dead)return;const est=o
  for(const a of NAV.AF){if(seq.some(q=>q.o===a))a.cine=1;else if(!o.list){a.cine=1;a.hide=1;}}NAV.cine={type:'launch',t:0,cv,seq,est,dur:(()=>{const q=seq[seq.length-1];return q.t0+NVL.hold+q.Tc+2.6;})()};P.inv=1e9;P.spd=0;nvLaunchPose(0);if(G.inOff)G.sq.push({t:G.time+.05,fn:()=>{if(NAV.cine&&NAV.cine.type==='launch')navCineSkip();}});}
 // 発艦の動き（v20.4）：ゆっくり地上走行 → 停止して出力を上げる → 実際の加速度に近い滑走（カタパルト約3G・赤城は自力滑走）→ 速度を保ったまま空へ
 const NVL={hold:1.3,ramp:.35,vAir:107};
-function nvRunPrep(q,D){const jp0=D===CVD.jp;q.w=q.atH?D.hz[q.cat]:D.wz[q.cat]-(q.back?(jp0?q.back:12):0);q.xs=D.cx[q.cat]+(q.back&&!jp0?13:0); // 米空母はブラスト・ディフレクターの横から斜めに入る
+function nvRunPrep(q,D){const jp0=D===CVD.jp;q.w=q.atH?D.hz[q.cat]:D.wz[q.cat]-(q.back||0);q.xs=D.cx[q.cat]; // 米空母はブラスト・ディフレクターを倒して後ろからまっすぐ入る
  const L=D.end-D.hz[q.cat],dist=Math.hypot(D.hz[q.cat]-q.w,q.xs-D.cx[q.cat]),jp=D===CVD.jp,vT=jp?78:92,r=NVL.ramp;
  q.Tt=Math.max(2.2,1+dist/8); // 地上走行の時間（最高でも時速25km程度）
  const A=vT*vT/(2*L)*1.06,b=A*r/2,c=A*r*r/6-L,tau=(-b+Math.sqrt(b*b-2*A*c))/A;q.A=A;q.Tc=r+tau;q.vE=b+A*tau;q.jp=jp;}
 function nvRun(q,t){const A=q.A,r=NVL.ramp;if(t<=0)return[0,0];if(t<r)return[A*t*t*t/(6*r),A*t*t/(2*r)];const u=t-r;return[A*r*r/6+A*r/2*u+A*u*u/2,A*r/2+A*u];} // 加速度を0.35秒かけて立ち上げる（急発進しない）
 function nvLaunchPose(dt){const C=NAV.cine,cv=C.cv,D=cvd(cv),cx=D.cx;
+ if(D===CVD.us){NAV.jbd=NAV.jbd||[JBDUP,JBDUP];JBDC.forEach(([jx,jz],i)=>{let tg=JBDUP;for(const q of C.seq){if(Math.abs(cx[q.cat]-jx)>2||!q.o.p)continue;const tau=C.t-q.t0,z=dot(sub(q.o.p,cv.p),cv.f);if(tau>-(q.Tt||0)&&tau<0&&z>jz-12&&z<jz+3)tg=0;} // 機体が上を通る間だけ倒す
+  const a=NAV.jbd[i];NAV.jbd[i]=a+clamp(tg-a,-dt*1.3,dt*.9);});}
  for(const q of C.seq){const o=q.o,tau=C.t-q.t0,x=cx[q.cat],W=q.w,H=D.hz[q.cat],E=D.end,R1=NVL.hold+q.Tc;
   const xs=q.xs??x,yw0=Math.atan2(-2*(xs-x),H-W);
   if(tau<-q.Tt){nvPose(o,cv,xs,15.2,W,0,yw0);o.spd=0;q.v=0;}
@@ -4312,6 +4313,15 @@ function jbdParts(m){const pn=[.44,.46,.5],rb=[.3,.31,.35],dk=[.14,.14,.16],yl=[
    for(let k=0;k<4;k++)obox(m,add(add([x-1.15+k*.77,13.35,z0],mul(u,H-.22)),mul(n,.2)),[1,0,0],u,.38,.3,.06,k%2?dk:yl); // 警告帯
    const top=add([x,13.35,z0],mul(u,H*.62)),base=[x,13.2,z0-4.6];cylA(m,base,top,.2,dk,6,0,dk);cylA(m,base,lerp(base,top,.45),.32,[.3,.31,.34],6,0,[.3,.31,.34]);}}} // 油圧アーム（太い筒＋細いロッド）
 function jbdM(){const m=new MB();jbdParts(m);return m.build();}
+const JBDC=[[-10,-65.5],[8,-50.5]],JBDH=5.2,JBDUP=.96; // 各カタパルトの蝶番位置（x, z）。JBDUP＝立てた角度（約55°）
+function jbdStatic(m){const dk=[.14,.14,.16];for(const[cx,z0]of JBDC){m.box(cx,13.12,z0-2.7,13.4,.05,5.6,dk);cylA(m,[cx-6.6,13.35,z0],[cx+6.6,13.35,z0],.28,[.25,.26,.29],8,0,[.25,.26,.29]);}}
+function jbdPanelM(){const m=new MB(),pn=[.44,.46,.5],rb=[.3,.31,.35],dk=[.14,.14,.16],yl=[.95,.78,.2],H=JBDH;
+ for(let i=0;i<4;i++){const x=-4.8+i*3.2;m.box(x,H/2,0,3.05,H,.36,pn);for(let k=1;k<6;k++)m.box(x,k*H/6,.2,2.9,.16,.08,rb);for(let k=0;k<4;k++)m.box(x-1.15+k*.77,H-.22,.2,.38,.3,.06,k%2?dk:yl);}return m.build();}
+function drawJbd(B,A,T){if(!MESH.jbdP){MESH.jbdP=jbdPanelM();const m=new MB();cylA(m,[0,0,0],[0,0,1],1,[.3,.31,.34],6,0,[.3,.31,.34]);MESH.jarm=m.build();}
+ const L=(x,y,z)=>add(add(add(B.p,mul(B.r,x)),mul(B.u,y)),mul(B.f,z));
+ JBDC.forEach(([cx,z0],i)=>{const a=A[i],Y=norm(add(mul(B.u,Math.sin(a)),mul(B.f,-Math.cos(a)))),Z=cross(B.r,Y),o=L(cx,13.35,z0);draw(MESH.jbdP,mdl(B.r,Y,Z,o),T);
+  for(let k=0;k<4;k++){const x=cx-4.8+k*3.2,base=L(x,13.2,z0-4.6),top=madd(L(x,13.35,z0),Y,JBDH*.62),d=sub(top,base),len_=len(d);if(len_<.3)continue;const f=mul(d,1/len_),r=norm(cross(f,B.u)),u=cross(r,f);
+   draw(MESH.jarm,mdl(mul(r,.2),mul(u,.2),mul(f,len_),base),T);draw(MESH.jarm,mdl(mul(r,.32),mul(u,.32),mul(f,len_*.45),base),T);}});}
 function fcarrierM(nw,noJ){const m=new MB(),hl=[.45,.47,.51],hd=[.36,.38,.42],dk=[.2,.21,.24],deck=[.23,.24,.27],rd=[.5,.13,.12],wh=[.9,.9,.88],yl=[.95,.78,.2],gl=[.4,.9,1];
  // 船体：艦首に向けて細く、喫水線より下は赤
  loft(m,[[-114,20,9,4],[-90,24,10,4],[-40,25,10.5,4],[20,24.5,10.5,4],[70,20,10,4.3],[100,12,9.5,5],[116,4,8.5,6],[122,.6,7,7]],12,hl,(i,k)=>{const a=Math.PI*2*k/12+Math.PI/12;return Math.sin(a)<-.42?rd:Math.sin(a)<-.15?[.3,.31,.34]:k%3===1&&i>0&&i<6?hd:hl;});
@@ -4326,7 +4336,7 @@ function fcarrierM(nw,noJ){const m=new MB(),hl=[.45,.47,.51],hd=[.36,.38,.42],dk
  for(const x of[-10,8]){m.box(x,13.17,25,.5,.06,150,[.08,.08,.09]);m.box(x,13.04,25,1.6,.06,150,[.3,.3,.32]);} // カタパルト溝
  m.box(-10,13.1,-55,1.4,.3,2,yl,.4);m.box(8,13.1,-40,1.4,.3,2,yl,.4);
  for(let z=-100;z<=110;z+=14)m.box(-29.6,13.1,z,.3,.06,6,wh,.4);m.box(-2,13.1,10,.3,.06,190,wh,.25);
- if(!noJ)jbdParts(m); // ジェット・ブラスト・ディフレクター（海戦では別メッシュにして、発艦中は隠す）
+ if(!noJ)jbdParts(m);else jbdStatic(m); // ジェット・ブラスト・ディフレクター（海戦では動く部品として別に描く）
  // 舷側エレベーター
  m.box(-38,12.6,-38,14,1,18,hd);m.box(-38,12.6,-74,14,1,18,hd);m.box(34,12.6,-100,12,1,16,hd);
  // アイランド（艦橋）
@@ -5546,14 +5556,14 @@ function zkList(){const L=[],A=(o)=>L.push(o);
  A({id:'tur',cat:'gr',n:JX('対空砲台','AA Battery'),d:JX('地上に据えられた対空陣地。上空を通る機体にミサイルを撃ち上げる。','A ground air-defense site that fires missiles at anything overhead.'),ctx:'land',k:'tur',R:40,act:['msl'],un:()=>ZKS.has('tur')});
  const BSN={A:'NIGHTFALL',B:'LEVIATHAN',C:'TWIN CROWN'},BSD={A:JX('ステルス全翼の空中戦艦。ノコギリ状の後縁とマゼンタの光。','A stealth flying-wing battleship with a sawtooth trailing edge.'),B:JX('矢じり型の空中戦艦。背骨の上に艦橋の塔、翼にエンジンを抱える。','An arrowhead battleship with a tall bridge tower and wing engines.'),C:JX('2本の船体を中央翼でつないだ双胴の空中要塞。リング状のエンジンが目印。','A twin-hulled sky fortress with ring-shaped engines.')};
  for(const v of'ABC')A({id:'bs'+v,cat:'bs',n:JX('空中戦艦','Sky Battleship ')+'《'+BSN[v]+'》',d:BSD[v]+JX(' 3ウェーブごとに現れる。',' Appears every 3 waves.'),ctx:'air',k:'bs',mv:v,R:150,act:['salvo'],un:()=>ZKS.has('bs'+v)});
- A({id:'cv',cat:'sh',n:JX('大型海上空母','Supercarrier'),d:JX('艦載機を次々に発進させる。弱点は甲板の艦橋。','Launches fighter after fighter. Its weak point is the island tower.'),ctx:'sea',k:'cv',R:250,act:['launch'],un:()=>ZKS.has('cv')});
- A({id:'bb',cat:'sh',n:JX('戦艦','Battleship'),d:JX('長い船体に3基の主砲。重い砲弾を遠くまで撃ち込む。','Three main turrets on a long hull, throwing heavy shells far out.'),ctx:'sea',k:'bb',R:230,act:['main'],un:()=>ZKS.has('bb')});
- A({id:'scv',cat:'sh',n:JX('宇宙空母','Space Carrier'),d:JX('成層圏に浮かぶ空母。艦尾のスラスターで宇宙を進み、艦載機を送り出す。','A carrier afloat at the edge of space, driven by stern thrusters.'),ctx:'sea',lb:'space',loc:'strato',k:'cv',R:250,act:['launch'],un:()=>ZKS.has('scv')});
- A({id:'sbb',cat:'sh',n:JX('宇宙戦艦','Space Battleship'),d:JX('スラスターを備えた宇宙仕様の戦艦。主砲で宇宙空間を撃ち抜く。','A battleship refitted with thrusters, firing its main guns into space.'),ctx:'sea',lb:'space',loc:'strato',k:'bb',R:230,act:['main'],un:()=>ZKS.has('sbb')});
- A({id:'ncv',cat:'sh',n:JX('米空母（大規模海戦）','US Carrier (Naval Battle)'),d:JX('斜め甲板と2基のカタパルトを持つ空母。','An angled-deck carrier with two catapults.'),ctx:'sea',k:'ncv',R:250,act:['launch'],un:()=>ZKS.has('ncv')});
- A({id:'akg',cat:'sh',n:JX('空母 赤城','Carrier AKAGI'),d:JX('木の甲板と左舷の艦橋、下向きの煙突が特徴の空母。','A wooden-decked carrier with a port-side island and a downturned funnel.'),ctx:'sea',k:'akg',R:250,act:['launch'],un:()=>ZKS.has('akg')});
- A({id:'nca',cat:'sh',n:JX('重巡洋艦','Heavy Cruiser'),d:JX('主砲4基を持つ艦隊の盾。対空砲火も厚い。','Four main turrets and heavy flak. The fleet\'s shield.'),ctx:'sea',k:'nca',R:120,act:['main'],un:()=>ZKS.has('nca')});
- A({id:'ndd',cat:'sh',n:JX('駆逐艦','Destroyer'),d:JX('小さく速い護衛艦。炸裂弾で空を守る。','Small, fast escort that guards the sky with flak.'),ctx:'sea',k:'ndd',R:85,act:['main'],un:()=>ZKS.has('ndd')});
+ A({id:'cv',cat:'sh',n:JX('大型海上空母','Supercarrier'),d:JX('艦載機を次々に発進させる。弱点は甲板の艦橋。','Launches fighter after fighter. Its weak point is the island tower.'),ctx:'sea',k:'cv',R:260,act:['launch'],un:()=>ZKS.has('cv')});
+ A({id:'bb',cat:'sh',n:JX('戦艦','Battleship'),d:JX('長い船体に3基の主砲。重い砲弾を遠くまで撃ち込む。','Three main turrets on a long hull, throwing heavy shells far out.'),ctx:'sea',k:'bb',R:260,act:['main'],un:()=>ZKS.has('bb')});
+ A({id:'ncv',cat:'sh',n:JX('米空母（大規模海戦）','US Carrier (Naval Battle)'),d:JX('斜め甲板と2基のカタパルトを持つ空母。','An angled-deck carrier with two catapults.'),ctx:'sea',k:'ncv',R:260,act:['launch'],un:()=>ZKS.has('ncv')});
+ A({id:'akg',cat:'sh',n:JX('空母 赤城','Carrier AKAGI'),d:JX('木の甲板と左舷の艦橋、下向きの煙突が特徴の空母。','A wooden-decked carrier with a port-side island and a downturned funnel.'),ctx:'sea',k:'akg',R:260,act:['launch'],un:()=>ZKS.has('akg')});
+ A({id:'nca',cat:'sh',n:JX('重巡洋艦','Heavy Cruiser'),d:JX('主砲4基を持つ艦隊の盾。対空砲火も厚い。','Four main turrets and heavy flak. The fleet\'s shield.'),ctx:'sea',k:'nca',R:260,act:['main'],un:()=>ZKS.has('nca')});
+ A({id:'ndd',cat:'sh',n:JX('駆逐艦','Destroyer'),d:JX('小さく速い護衛艦。炸裂弾で空を守る。','Small, fast escort that guards the sky with flak.'),ctx:'sea',k:'ndd',R:260,act:['main'],un:()=>ZKS.has('ndd')});
+ A({id:'scv',cat:'sh',n:JX('宇宙空母','Space Carrier'),d:JX('成層圏に浮かぶ空母。艦尾のスラスターで宇宙を進み、艦載機を送り出す。','A carrier afloat at the edge of space, driven by stern thrusters.'),ctx:'sea',lb:'space',loc:'strato',k:'cv',R:260,act:['launch'],un:()=>ZKS.has('scv')});
+ A({id:'sbb',cat:'sh',n:JX('宇宙戦艦','Space Battleship'),d:JX('スラスターを備えた宇宙仕様の戦艦。主砲で宇宙空間を撃ち抜く。','A battleship refitted with thrusters, firing its main guns into space.'),ctx:'sea',lb:'space',loc:'strato',k:'bb',R:260,act:['main'],un:()=>ZKS.has('sbb')});
  return L;}
 const ZK={on:false,cat:'pl',id:'pl_base',cur:null,t:0,yaw:.6,pit:.18,zoom:1,idle:0,pts:new Map(),act:null,fx:[],ph:0,base:null,prev:null,e:null,mesh:{}};
 const ZKSIL=new Float32Array([.01,.01,.03,.94]);
@@ -5570,7 +5580,7 @@ function zkLocs(){const L=[];for(const g of MGRP){if(g.day)L.push({id:g.day,n:g.
 function zkLocLbl(e){const fx=e&&e.loc,l=zkLocs().find(x=>x.id===CURMAP);$('zkLoc').innerHTML=fx?'📍 '+(l?l.n:CURMAP)+JX('（固定）',' (fixed)'):'📍 '+(l?l.n:CURMAP)+' ▾';$('zkLoc').disabled=!!fx;}
 function zkLocSet(id){if(!ZKP.has(id)&&!DBG)return;STORE.set('pixsky_zkloc',id);ZK.uloc=id;if(CURMAP!==id)setMap(id);ZK.base=zkFindBase();ZK.ctx=null;PT=[];LIGHTS.length=0;ZK.fx=[];zkSel(ZK.id);const l=zkLocs().find(x=>x.id===id);$('zkLoc').innerHTML='📍 '+(l?l.n:id)+' ▾';}
 function zkLocOpen(){const P_=$('zkLp');if(P_.classList.toggle('show')){P_.innerHTML=zkLocs().map(l=>{const u=ZKP.has(l.id)||DBG;return'<button data-l="'+l.id+'" class="'+(l.id===CURMAP?'on ':'')+(u?'':'lk')+'"'+(u?'':' disabled')+'>'+(u?l.ic+' '+l.n:'🔒 '+l.n+'<small>'+JX('このマップで一度遊ぶと解放','Play this map once to unlock')+'</small>')+'</button>';}).join('');P_.querySelectorAll('button[data-l]').forEach(b=>b.onclick=()=>{P_.classList.remove('show');zkLocSet(b.dataset.l);tone(700,.04,'square',.04);});}}
-function zkOpen(){ZK.on=true;ZK.ctx=null;ZK.prev=CURMAP;{let L=STORE.get('pixsky_zkloc')||CURMAP;if(!ZKP.has(L)&&!DBG)L='island';ZK.uloc=L;if(CURMAP!==L)setMap(L);}ZK.base=zkFindBase();{const l=zkLocs().find(x=>x.id===CURMAP);$('zkLoc').innerHTML='📍 '+(l?l.n:CURMAP)+' ▾';}try{nvInit();}catch(e){}
+function zkOpen(){ZK.on=true;ZK.ctx=null;try{cvUS();}catch(e){}ZK.prev=CURMAP;{let L=STORE.get('pixsky_zkloc')||CURMAP;if(!ZKP.has(L)&&!DBG)L='island';ZK.uloc=L;if(CURMAP!==L)setMap(L);}ZK.base=zkFindBase();{const l=zkLocs().find(x=>x.id===CURMAP);$('zkLoc').innerHTML='📍 '+(l?l.n:CURMAP)+' ▾';}try{nvInit();}catch(e){}
  $('ov').classList.remove('show');$('zk').classList.add('show');document.body.classList.add('zkOn');zkRender();zkSel(ZK.id);tone(700,.05,'square',.04);}
 function zkClose(){ZK.on=false;$('zkLp').classList.remove('show');ZK.fx=[];ZK.act=null;PT=[];$('zk').classList.remove('show');document.body.classList.remove('zkOn');if(ZK.prev&&ZK.prev!==CURMAP)setMap(ZK.prev);$('ov').classList.add('show');tone(600,.04,'square',.04);}
 function zkRender(){const L=zkList(),c=ZK.cat,box=$('zkL'),n=L.filter(e=>e.un()).length;
@@ -5611,7 +5621,7 @@ function zkAct(k){if(ZK.lock||!ZK.cur)return;const c=ZK.cur,o=ZK.o;if(!o)return;
   G.sq.push({t:G.time+1.1,fn:()=>{if(!ZK.on||!ZK.o)return;const q=ZK.o;tur.forEach((t,i)=>{const wp=add(add(add(q.p,mul(q.r,t[0])),mul(q.u,t[1])),mul(q.f,t[2])),d=norm(sub(ZK.taT,wp)),mz=madd(wp,d,c.k==='bb'?16:9);
    explode(mz,c.k==='bb'?1.3:.8);for(let j=0;j<8;j++)part(mz,add(mul(d,rnd(20,60)),[rnd(-6,6),rnd(2,10),rnd(-6,6)]),rnd(1.2,2.2),rnd(3,6),[.62,.62,.6],0,-2,3,.6,0,.5);
    ZK.fx.push({ty:'s',p:mz,v:add(mul(d,340),[0,70,0]),life:2.8});});try{railFx();SFX.boom(1.2,.9,6000,0,.3);}catch(e){}G.shake=Math.max(G.shake||0,.4);}});}
- if(k==='launch'){const D=c.k==='akg'?CVD.jp:c.k==='ncv'?CVD.us:null;ZK.act.L=D?{x:D.cx[0],z0:D.hz[0],z1:D.end,y:15.2}:{x:-8,z0:-60,z1:96,y:15};try{catFx();}catch(e){}}}
+ if(k==='launch'){const D=c.k==='akg'?CVD.jp:c.k==='ncv'?CVD.us:null;ZK.act.L=D?{x:D.cx[0],z0:D.hz[0],z1:D.end,y:15.2}:{x:6.4,z0:-32,z1:94,y:12.3};try{catFx();}catch(e){}}}
 function zkTick(dt){if(!ZK.on)return;const o=zkPose(dt);ZK.o=o;if(!o)return;const c=ZK.cur,a=ZK.act;{const tg=a&&a.k==='ab'&&ZK.t-a.t0<2.4?1.19:.35;ZK.tsw=(ZK.tsw||.35)+(tg-(ZK.tsw||.35))*Math.min(1,dt*2.4);} // F-1X の可変翼：加速で後退
  if(!ZK.drag){ZK.idle+=dt;if(ZK.idle>2)ZK.yaw+=dt*.18;}
  if(false){const s=c.k==='bs'?1:c.k==='pl'?PJS:1,tail=madd(o.p,o.f,c.k==='bs'?-24:-7*s);part(tail,mul(o.f,-20),.5,c.k==='bs'?3:.8,c.k==='bs'?[.75,.4,1]:[1,.6,.3],1,0,1.5,.5);}
@@ -5637,10 +5647,10 @@ function zkDraw(){if(!ZK.on||!ZK.o)return;const c=ZK.cur,o=ZK.o,T=ZK.lock?ZKSIL:
  else if(c.k==='tur'){const aim=ZK.act&&ZK.act.k==='msl'?norm([.2,1,.3]):norm([Math.sin(ZK.t*.4),.35,Math.cos(ZK.t*.4)]);drawEnt({type:'turret',p:o.p,aim,plat:ZK.plat},T);}
  else if(c.k==='cv')drawEnt({type:'carrier',p:o.p,f:o.f,u:o.u,r:o.r},T);
  else if(c.k==='bb'){const ta=ZK.act&&ZK.act.k==='main'?BST.map(t=>norm(sub(ZK.taT,add(o.p,mul(o.r,t[0]))))):BST.map(()=>o.f.slice());drawEnt({type:'battleship',p:o.p,f:o.f,u:o.u,r:o.r,ta:ta.map((d,i)=>BST[i][2]<0&&!(ZK.act&&ZK.act.k==='main')?mul(o.f,-1):d)},T);}
- else if(c.k==='ncv'){M(MESH.fcvN);if(!(ZK.act&&ZK.act.k==='launch'))M(MESH.jbd);}
+ else if(c.k==='ncv'){M(MESH.fcvN);drawJbd(o,[JBDUP,JBDUP],T);}
  else if(c.k==='akg')M(MESH.akagi);
  else if(c.k==='nca'||c.k==='ndd'){const k=c.k.slice(1);M(nvMesh(k,{team:'e'}));const TR=nvTur(k);if(TR)TR[0].forEach((t,i)=>{const wp=add(add(add(o.p,mul(o.r,t[0])),mul(o.u,t[1])),mul(o.f,t[2])),d=ZK.act&&ZK.act.k==='main'?norm(sub(ZK.taT,wp)):mul(o.f,TR[2][i]),b=basisF(d);draw(TR[1],mdl(b.r,b.u,d,wp),T);});}
- if(ZK.act&&ZK.act.k==='launch'&&ZK.act.pp){const q=ZK.act.pp,m=c.k==='akg'?skinMeshM('zero',true):c.k==='ncv'?skinMeshM('mustang',true):MESH.efA,sc=c.k==='cv'?1:PJS,p=add(add(add(o.p,mul(o.r,q.x)),mul(o.u,q.y+(c.k==='cv'?.6:0))),mul(o.f,q.z)),f=norm(add(mul(o.f,Math.cos(q.pt)),mul(o.u,Math.sin(q.pt)))),u=norm(cross(cross(f,o.u),f));draw(m,mdl(norm(cross(f,u)),u,f,p,sc));}
+ if(ZK.act&&ZK.act.k==='launch'&&ZK.act.pp){const q=ZK.act.pp,m=c.k==='akg'?skinMeshM('zero',true):c.k==='ncv'?skinMeshM('mustang',true):MESH.efA,sc=c.k==='cv'?1:PJS,p=add(add(add(o.p,mul(o.r,q.x)),mul(o.u,q.y)),mul(o.f,q.z)),f=norm(add(mul(o.f,Math.cos(q.pt)),mul(o.u,Math.sin(q.pt)))),u=norm(cross(cross(f,o.u),f));draw(m,mdl(norm(cross(f,u)),u,f,p,sc));}
  if(!ZK.lock&&(c.k==='pl'||c.k==='ef'||c.k==='ace')){let k=c.k==='pl'?.3:0;if(ZK.act&&ZK.act.k==='ab'){const at=ZK.t-ZK.act.t0;k=at<1?.3+.85*Math.min(1,at*(.6+at)):at<2.2?1.15:Math.max(.3,1.15-(at-2.2)*.8);}
   if(k>.02){if(c.k==='pl'){const sv=SKOV,bl=UL.boost;SKOV=c.sk||{k:'none'};UL.boost=0;try{jetAB(o.p,o.r,o.u,o.f,k,PJS);}finally{SKOV=sv;UL.boost=bl;}} // 実戦の自機と同じ炎
    else{const NZ=c.k==='ace'?[[.68,-8.1,.42],[-.68,-8.1,.42]]:c.mv==='B'?[[0,-4.66,.42]]:c.mv==='C'?[[.55,-3.46,.28],[-.55,-3.46,.28]]:[[.48,-4.38,.27],[-.48,-4.38,.27]];for(const[x,z,r]of NZ)drawAB(add(madd(o.p,o.r,x),mul(o.f,z)),o.r,o.u,o.f,k*.9,r);}}}
