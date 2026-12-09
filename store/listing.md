@@ -1,7 +1,7 @@
 # App Store 掲載文の下書き（日本語・英語）
 
 App Store Connect の各欄にそのまま貼れる形にしています。文字数は App Store の上限内です。
-スクリーンショットは `store/screenshots/` にあります（iPhone 6.9インチ 2868×1320、iPad 13インチ 2732×2048。日本語・英語 各6枚、JPEG）。敵機のデザインが決まったら撮り直します。
+スクリーンショットは `store/screenshots/` にあります（iPhone 6.9インチ 2868×1320、iPad 13インチ 2732×2048。日本語・英語 各6枚、JPEG）。
 
 ---
 
