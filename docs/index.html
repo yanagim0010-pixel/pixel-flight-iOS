@@ -1324,7 +1324,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6495,21 +6495,26 @@ function mmFlyBasis(){const fw=norm(sub(ctr,eye)),fh=norm([fw[0],0,fw[2]]),rt=no
 // 経路はカメラ基準（右・前・高さ）で持つ：メニューのカメラが回っていても必ず画面を横切る
 function mmFlySpawn(){const B=mmFlyBasis(),side=Math.random()<.5?-1:1,r=Math.random();
  let kind,D,spd,n=1,h;
- if(r<.06){kind='boss';D=rnd(1300,1800);spd=rnd(80,110);h=rnd(60,200);}
- else if(r<.15){kind='ace';D=rnd(800,1200);spd=rnd(260,320);h=rnd(30,140);}
+ if(r<.06){kind='boss';D=rnd(440,620);spd=rnd(80,110);h=rnd(60,150);}
+ else if(r<.15){kind='ace';D=rnd(200,300);spd=rnd(260,320);h=rnd(30,90);}
  else if(r<.58){kind='skin';D=rnd(150,230);spd=140;h=rnd(25,55);}
  else{kind='enemy';D=rnd(140,230);spd=rnd(120,150);h=rnd(15,50);n=Math.random()<.5?2:3;}
  const as=innerWidth/Math.max(1,innerHeight),FY=as<1?2*Math.atan(Math.tan(fov/2)/Math.max(as,.62)):fov,hw=Math.tan(FY/2)*Math.max(as,.3)*D,W=hw+40;
  spd=clamp(2*hw/(kind==='boss'?rnd(10,14):kind==='ace'?rnd(3,4):rnd(2.4,3.4)),40,320); // 画面を横切る時間で速さを決める（縦画面でも一瞬で消えない）
  const y=Math.tan(B.pit)*D+h,ld=norm([side,rnd(-.03,.05),rnd(-.25,.18)]),life=(2*W)/spd+1.5,bank=rnd(-.3,.3);
  const own=SKINS.filter(s=>s.k==='body'&&!s.ban&&SKD.own[s.id]),sk=kind==='skin'&&own.length?own[Math.random()*own.length|0]:null,mv='ABC'[Math.random()*3|0];
- for(let i=0;i<n;i++){const lp=[-side*W-(i?26*Math.ceil(i/2):0)*side,y,D+(i?(i%2?1:-1)*22:0)];MMF.L.push({kind,sk,mv,lp,ld,spd,bank,t:0,life:life+(i?1:0),tr:null,p:[0,0,0],f:[1,0,0],u:[0,1,0],r:[0,0,1]});}
+ // 出現した時点のカメラ基準で、世界座標の直線コースを決める（以後カメラが動いても軌跡が乱れない）
+ // メニューのカメラは周回しているので、機体が画面の真ん中を通る時刻のカメラ位置・向きでコースを決める
+ const tm=G.time+life/2,am=tm*.05,Rm=tyMap()?650:HALF*.75,eM=[Math.cos(am)*Rm,eye[1],Math.sin(am)*Rm],fwM=norm(sub(ctr,eM)),fhM=norm([fwM[0],0,fwM[2]]),rtM=norm(cross(fhM,[0,1,0]));
+ const W2=v=>add(add(mul(rtM,v[0]),mul(fhM,v[2])),[0,v[1],0]),wd=norm(W2(ld)),half=W/spd;
+ for(let i=0;i<n;i++){const lp=[-side*W-(i?26*Math.ceil(i/2):0)*side,y,D+(i?(i%2?1:-1)*22:0)],p0=add(eM,W2(lp));
+  let lift=0;for(let k=0;k<=12;k++){const q=madd(p0,wd,spd*life*k/12);try{lift=Math.max(lift,ground(q[0],q[2])+40-q[1]);}catch(e){}}p0[1]+=lift; // コース上の山・ビルより上を飛ぶ
+  MMF.L.push({kind,sk,mv,lp,ld,wd,spd,bank,t:0,life:life+(i?1:0),tr:null,p:p0,f:wd,u:[0,1,0],r:[0,0,1]});}
  mmFlySnd(kind,D,side,W/spd);}
 function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);MMF.L=[];}return;}
  MMF.next-=dt;if(MMF.next<=0){MMF.next=rnd(9,20);try{mmFlySpawn();}catch(e){}}
- const B=mmFlyBasis(),W2=v=>add(add(mul(B.rt,v[0]),mul(B.fh,v[2])),[0,v[1],0]);
- for(const o of MMF.L){o.t+=dt;o.lp=madd(o.lp,o.ld,o.spd*dt);o.p=add(eye,W2(o.lp));const g=ground(o.p[0],o.p[2])+30;if(o.p[1]<g)o.p[1]=g;
-  o.f=norm(W2(o.ld));const b=basisF(o.f);o.u=rotV(b.u,o.f,o.bank);o.r=rotV(b.r,o.f,o.bank);
+ for(const o of MMF.L){o.t+=dt;o.p=madd(o.p,o.wd,o.spd*dt);
+  o.f=o.wd;const b=basisF(o.f);o.u=rotV(b.u,o.f,o.bank);o.r=rotV(b.r,o.f,o.bank);
   if(o.kind!=='boss'){const sp=o.kind==='ace'?6.5:5.2;trailEmit(o,[madd(o.p,o.r,sp),madd(o.p,o.r,-sp)],o.kind==='ace'?.9:.7);}}
  MMF.L=MMF.L.filter(o=>{if(o.t<o.life)return true;orphan(o);return false;});}
 function mmFlyDraw(){for(const o of MMF.L){
