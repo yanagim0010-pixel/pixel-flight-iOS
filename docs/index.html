@@ -1353,7 +1353,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v26.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v26.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6614,7 +6614,7 @@ function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);
   if(o.kind!=='boss'&&o.kind!=='ship'){const sp=o.kind==='ace'?6.5:5.2;trailEmit(o,[madd(o.p,o.r,sp),madd(o.p,o.r,-sp)],o.kind==='ace'?.9:.7);}}
  MMF.L=MMF.L.filter(o=>{if(o.t<o.life)return true;orphan(o);if(o.tr)(MMF.ot=MMF.ot||[]).push(...o.tr);return false;});}
 const MMHT=new Float32Array([1,1,1,.65]);
-function mmFlyDraw(){for(const m of MMF.M){const b=basisF(m.f);draw(MESH.pm,mdl(b.r,b.u,m.f,m.p,.6));}
+function mmFlyDraw(){for(const m of MMF.M){const b=basisF(m.f);draw(MESH.pm,mdl(b.r,b.u,m.f,m.p,.6));if(!MESH.mmFl){const q=new MB();q.box(0,0,-2.1,.42,.42,1.6,[1,.62,.2],1);q.box(0,0,-1.75,.26,.26,.9,[1,.95,.7],1);MESH.mmFl=q.build();}draw(MESH.mmFl,mdl(b.r,b.u,m.f,m.p,.6*rnd(.8,1.15)));} // 噴射炎はミサイルに固定（粒子だとカメラの移動で横にずれて見える）
  for(const o of MMF.L){const HT=o.hf>0?MMHT:null;
  if(o.kind==='skin'){draw(mmFlyMesh(o.sk),mdl(o.r,o.u,o.f,o.p,PJS));jetAB(o.p,o.r,o.u,o.f,1,PJS);}
  else if(o.kind==='enemy')draw(MESH['ef'+o.mv],mdl(o.r,o.u,o.f,o.p),HT);
@@ -6653,7 +6653,6 @@ function mmFire(o){const fw=norm(sub(ctr,eye)),rt=norm(cross(fw,[0,1,0])),up=cro
 function mmMslTick(dt){if(!MMF.M.length)return;for(const m of MMF.M){m.t+=dt;const u=Math.min(1,m.t/m.T),k=u*(.35+.65*u);if(m.o.t<m.o.life)m.e=m.o.p.slice();
   const a=1-k,P=add(add(mul(m.p0,a*a),mul(m.c,2*a*k)),mul(m.e,k*k)),dv=add(mul(sub(m.c,m.p0),2*a),mul(sub(m.e,m.c),2*k));m.p=P;if(len(dv)>1e-4)m.f=norm(dv);
   trailEmit(m,[madd(m.p,m.f,-1.2)],.8);if(m.tr&&!m.tr[0].wm){Object.assign(m.tr[0],{wm:.35,gw:.35,tl:1.1,sp:.6});}
-  part(madd(m.p,m.f,-1),mul(m.f,-12),.05,.55,[1,.75,.35],1);
   if(u>=1){m.done=1;orphan(m);if(m.tr)(MMF.ot=MMF.ot||[]).push(...m.tr);if(m.o.t<m.o.life){const q=mmScr(m.o.p)||[innerWidth/2,innerHeight/2];mmHit(m.o,q[0],q[1]);}else mmExp(m.p,.5);}}
  MMF.M=MMF.M.filter(m=>!m.done);}
 // 通過音：ノイズを帯域フィルターで掃き、最接近で一番大きく。左右は通過方向にパン
