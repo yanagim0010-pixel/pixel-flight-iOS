@@ -101,8 +101,9 @@ https://appstoreconnect.apple.com/
 | `pixsky.ach.star5` | ★5獲得 | Jackpot | ★5を手に入れる / Get a ★5 | 50 |
 | `pixsky.ach.maxup` | フルチューン | Fully Tuned | 全ての強化をMAXに / Max out every upgrade | 50 |
 | `pixsky.ach.secret` | 成層圏へ | Edge of Space | 隠しステージを解放 / Unlock the secret stage | 50 |
-| `pixsky.ach.mmkill` | ひと休みの一撃 | Coffee Break Kill | メインメニューで敵機を撃墜 / Shoot down an enemy on the main menu | 35 |
-| `pixsky.ach.mmace` | 背景の亡霊を討つ | Backdrop Ace | メインメニューでBANSHEEを撃墜 / Shoot down BANSHEE on the main menu | 45 |
+| `pixsky.ach.mmkill` | ひと休みの一撃 | Coffee Break Kill | メインメニューで敵機を撃墜 / Shoot down an enemy on the main menu | 20 |
+| `pixsky.ach.mmace` | 背景の亡霊を討つ | Backdrop Ace | メインメニューでBANSHEEを撃墜 / Shoot down BANSHEE on the main menu | 30 |
+| `pixsky.ach.mmgold` | 黄金の翼 | Golden Wing | メインメニューで黄金機《AURUM》を撃墜 / Shoot down the golden 《AURUM》 on the main menu | 30 |
 
 ## 3. GitHub にアップロード
 このフォルダ一式を GitHub の新しいリポジトリ（非公開で可）にアップロードします。
