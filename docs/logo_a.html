@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIXEL SKY ロゴ A系 5案</title>
+<style>
+body{margin:0;background:#0a0d18;color:#cfe;font:13px/1.5 system-ui,sans-serif}
+h1{font-size:16px;margin:14px 16px 4px}p.n{margin:0 16px 10px;color:#89a}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:12px;padding:0 12px 16px}
+.c{background:#111829;border:1px solid #223;border-radius:10px;overflow:hidden}
+.c canvas{display:block;width:100%;image-rendering:pixelated}.c div{padding:8px 12px}.c b{color:#ffd23f}
+</style></head><body>
+<h1>PIXEL SKY ロゴ　A（アーケード）系 5案</h1>
+<p class="n">前回のA案をベースに、文字の太さ・配色・レイアウト違い。どれも数秒に1回だけ光が走る／星がまたたく程度のアニメ。</p>
+<div class="g" id="g"></div>
+<script>
+const F={P:['11110','10001','10001','11110','10000','10000','10000'],I:['111','010','010','010','010','010','111'],X:['10001','10001','01010','00100','01010','10001','10001'],E:['11111','10000','10000','11110','10000','10000','11111'],L:['10000','10000','10000','10000','10000','10000','11111'],S:['01111','10000','10000','01110','00001','00001','11110'],K:['10001','10010','10100','11000','10100','10010','10001'],Y:['10001','10001','01010','00100','00100','00100','00100']};
+// 太字化：右隣にも1マス足して線幅2に（アーケードの極太文字）
+const bold=g=>g.map(r=>{let o='';for(let x=0;x<=r.length;x++)o+=(r[x]==='1'||r[x-1]==='1')?'1':'0';return o;});
+// 丸み：角のマスを落とす
+function word(str,{b=false,gap=1,round=false}={}){const out=[];let ox=0;for(const ch of str){if(ch===' '){ox+=3;continue;}let g=F[ch];if(b)g=bold(g);const H=g.length,W=g[0].length;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(g[y][x]==='1'){if(round){const on=(a,c)=>g[c]&&g[c][a]==='1';const n=on(x,y-1),s=on(x,y+1),w=on(x-1,y),e=on(x+1,y);if((!n&&!w&&s&&e&&on(x+1,y+1)&&false))continue;}out.push([ox+x,y]);}ox+=W+gap;}
+ const set=new Set(out.map(([x,y])=>x+','+y));return{c:out,w:ox-gap,h:7,has:(x,y)=>set.has(x+','+y)};}
+const W=480,H=220;
+function mk(t,d,f){const e=document.createElement('div');e.className='c';const cv=document.createElement('canvas');cv.width=W;cv.height=H;e.appendChild(cv);const q=document.createElement('div');q.innerHTML='<b>'+t+'</b><br>'+d;e.appendChild(q);document.getElementById('g').appendChild(e);return{x:cv.getContext('2d'),f};}
+const sh=(t,P,dur,off=0)=>{const u=(((t+off)%P)+P)%P/dur;return u<1?u:-1;};
+function star4(x,X,Y,r,a,col='255,255,255'){if(r<1)return;x.fillStyle='rgba('+col+','+a+')';x.fillRect(X-r,Y,r*2+1,1);x.fillRect(X,Y-r,1,r*2+1);x.fillRect(X-1,Y-1,3,3);}
+function stars(x,n,seed,a=.6){let sd=seed;const r=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<n;i++){x.fillStyle='rgba(255,255,255,'+(.15+r()*a)+')';const s=r()<.15?2:1;x.fillRect(r()*W|0,r()*H|0,s,s);}}
+// 文字を「つながった形」で描く：外枠→押し出し→本体（行ごとの色）→上辺ハイライト／下辺シャドウ（隣のマスを見て端だけ）
+function drawWord(x,wd,X0,Y0,cz,o){const{c,has}=wd,ol=o.ol||0;
+ const sq=(cx,cy,dx,dy,col,pad=0)=>{x.fillStyle=col;x.fillRect(X0+cx*cz+dx-pad,Y0+cy*cz+dy-pad,cz+pad*2,cz+pad*2);};
+ if(o.ext)for(let k=o.ext.d;k>0;k--){const col=typeof o.ext.col==='function'?o.ext.col(k):o.ext.col;for(const[a,b]of c)sq(a,b,k*o.ext.dx,k*o.ext.dy,col,ol);}
+ if(ol)for(const[a,b]of c)sq(a,b,0,0,o.olc||'#000',ol);
+ for(const[a,b]of c)sq(a,b,0,0,o.fill(a,b));
+ const hl=o.hl||2;for(const[a,b]of c){const X=X0+a*cz,Y=Y0+b*cz;if(!has(a,b-1)){x.fillStyle=o.hi||'rgba(255,255,255,.55)';x.fillRect(X,Y,cz,hl);}if(!has(a-1,b)){x.fillStyle=o.hi2||'rgba(255,255,255,.25)';x.fillRect(X,Y,hl,cz);}if(!has(a,b+1)){x.fillStyle=o.lo||'rgba(0,0,0,.28)';x.fillRect(X,Y+cz-hl,cz,hl);}if(!has(a+1,b)){x.fillStyle='rgba(0,0,0,.15)';x.fillRect(X+cz-hl,Y,hl,cz);}}
+ if(o.dot)for(const[a,b]of c)if(!has(a,b-1)&&!has(a-1,b)){x.fillStyle='#fff';x.fillRect(X0+a*cz+2,Y0+b*cz+2,2,2);}}
+// 光の帯（文字の形でクリップ）
+function sweep(x,wd,X0,Y0,cz,u,w=16,a=.75){if(u<0)return;x.save();x.beginPath();for(const[p,q]of wd.c)x.rect(X0+p*cz,Y0+q*cz,cz,cz);x.clip();const bx=-80+u*(W+160);x.fillStyle='rgba(255,255,255,'+a+')';x.beginPath();x.moveTo(bx,0);x.lineTo(bx+w,0);x.lineTo(bx+w-60,H);x.lineTo(bx-60,H);x.fill();x.fillStyle='rgba(255,255,255,'+a*.4+')';x.beginPath();x.moveTo(bx+w+6,0);x.lineTo(bx+w+10,0);x.lineTo(bx+w-50,H);x.lineTo(bx+w-54,H);x.fill();x.restore();}
+const SUN=['#fff6a0','#ffe14a','#ffc531','#ffa424','#ff7a1e','#f2501c','#d8321c','#c0241c'];
+const L=[];
+
+// A1 極太・1行
+L.push(mk('A1. BOLD MARQUEE（極太・1行）','A案の文字を極太にしてつながった形に。黒フチ＋紺の深い押し出し。ゲーム画面の上部に置きやすい横長。',(x,t)=>{
+ x.fillStyle='#070b1c';x.fillRect(0,0,W,H);stars(x,70,3);
+ const wd=word('PIXEL SKY',{b:true}),cz=7,X0=(W-wd.w*cz)/2|0,Y0=70;
+ drawWord(x,wd,X0,Y0,cz,{ol:3,olc:'#000',ext:{d:7,dx:1,dy:1.4,col:k=>k>5?'#000':k>2?'#0f2a78':'#1d4fd6'},fill:(a,b)=>SUN[b]});
+ sweep(x,wd,X0,Y0,cz,sh(t,4,1),14);
+ x.font='bold 12px monospace';x.textAlign='center';x.fillStyle='#5ef0ff';x.fillText('8 - B I T   A I R   C O M B A T',W/2,Y0+7*cz+42);
+ const u=sh(t,4,.8,-.9);if(u>=0)star4(x,X0+wd.w*cz+4,Y0-4,Math.round(7*Math.sin(u*Math.PI)),Math.sin(u*Math.PI));
+}));
+
+// A2 2段＋ジェット横切り
+L.push(mk('A2. TAKE OFF（2段＋自機）','A案の2段組を整理。「SKY」を大きく、間をドットの自機がアフターバーナーで横切る。光が走ると機体の炎も一瞬強く。',(x,t)=>{
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050817');bg.addColorStop(1,'#14205a');x.fillStyle=bg;x.fillRect(0,0,W,H);stars(x,60,7);
+ const p=word('PIXEL',{b:true}),s=word('SKY',{b:true});const c1=6,c2=11,X1=(W-p.w*c1)/2|0,Y1=22,X2=(W-s.w*c2)/2|0,Y2=96;
+ const ext={d:6,dx:1,dy:1.3,col:k=>k>4?'#000':'#1a3c9c'};
+ drawWord(x,p,X1,Y1,c1,{ol:3,ext,fill:(a,b)=>SUN[b]});drawWord(x,s,X2,Y2,c2,{ol:3,ext:{...ext,d:8},fill:(a,b)=>SUN[b]});
+ // 自機（横向きドット）＋飛行機雲
+ const u=sh(t,4,1);const jy=84,jx=W-118;x.fillStyle='rgba(255,255,255,.75)';x.fillRect(40,jy+5,jx-40,2);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(20,jy+6,20,1);
+ const J=['......##........','#.....###.......','##..#########...','################','##..#########...','#.....###.......','......##........'];
+ J.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#'){x.fillStyle=j===3&&i>12?'#5ef0ff':'#f4f7ff';x.fillRect(jx+i*3,jy-4+j*3,3,3);}});x.fillStyle='#000';x.fillRect(jx+37,jy+2,6,3);
+ const fl=u>=0?1+Math.sin(u*Math.PI)*.8:1;x.fillStyle='#ff7a1e';x.fillRect(jx-10*fl,jy+3,10*fl,6);x.fillStyle='#ffe14a';x.fillRect(jx-5*fl,jy+4,5*fl,4);
+ sweep(x,p,X1,Y1,c1,u,12);sweep(x,s,X2,Y2,c2,sh(t,4,1,-.15),18);
+}));
+
+// A3 スカイブルー版
+L.push(mk('A3. BLUE SKY（空色アーケード）','同じ極太アーケード文字を空色（白→水色→青）に。押し出しは赤、フチは白→黒の2重で「空」のゲームらしさを強調。',(x,t)=>{
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a1a4a');bg.addColorStop(1,'#000818');x.fillStyle=bg;x.fillRect(0,0,W,H);stars(x,50,11);
+ const SK=['#ffffff','#e2f6ff','#b8e8ff','#7fd0ff','#4aa8ff','#2a7fe8','#1d5fd0','#1240a8'];
+ const p=word('PIXEL',{b:true}),s=word('SKY',{b:true});const cz=8,X1=(W-p.w*cz)/2|0,Y1=26,X2=(W-s.w*cz)/2+6|0,Y2=26+7*cz+18;
+ for(const[w,X,Y]of[[p,X1,Y1],[s,X2,Y2]]){drawWord(x,w,X,Y,cz,{ol:4,olc:'#000',ext:{d:6,dx:1.2,dy:1.2,col:k=>k>4?'#000':k>2?'#7a1010':'#d8321c'},fill:()=>'#fff'});drawWord(x,w,X,Y,cz,{ol:2,olc:'#fff',fill:(a,b)=>SK[b],hi:'rgba(255,255,255,.9)'});}
+ sweep(x,p,X1,Y1,cz,sh(t,4.2,1),14,.9);sweep(x,s,X2,Y2,cz,sh(t,4.2,1,-.18),14,.9);
+ for(let i=0;i<3;i++){const u=sh(t,2.8,.6,i*.9);if(u>=0){const q=(i?s:p).c[(i*29+Math.floor(t/2.8)*13)%(i?s:p).c.length];star4(x,(i?X2:X1)+q[0]*cz+4,(i?Y2:Y1)+q[1]*cz+4,Math.round(6*Math.sin(u*Math.PI)),Math.sin(u*Math.PI));}}
+}));
+
+// A4 アーチ（ゲーセン看板）
+L.push(mk('A4. ARCADE ARCH（アーチ看板）','文字を1文字ずつ弓なりに並べたゲーセン筐体の看板風。下に帯のサブタイトル。光は左→右へ1文字ずつ点灯。',(x,t)=>{
+ x.fillStyle='#0b0718';x.fillRect(0,0,W,H);stars(x,60,5);
+ const str='PIXEL SKY',cz=6;let xs=[],tot=0;for(const ch of str){if(ch===' '){xs.push(null);tot+=18;continue;}const w=word(ch,{b:true});xs.push(w);tot+=w.w*cz+8;}tot-=8;
+ let X=(W-tot)/2,i=0;const lit=t%3.6<1.2?Math.floor((t%3.6)/1.2*10):-1;
+ for(const w of xs){if(!w){X+=18;i++;continue;}const mid=X+w.w*cz/2,d=(mid-W/2)/(tot/2),Y=40+d*d*26,rot=d*.12;x.save();x.translate(mid,Y+21);x.rotate(rot);x.translate(-mid,-(Y+21));
+  drawWord(x,w,X,Y,cz,{ol:3,ext:{d:6,dx:0,dy:1.4,col:k=>k>4?'#000':'#4a1a8a'},fill:(a,b)=>SUN[b]});
+  if(i===lit||i===lit-1){x.globalCompositeOperation='lighter';x.fillStyle=i===lit?'rgba(255,255,220,.5)':'rgba(255,255,220,.2)';for(const[a,b]of w.c)x.fillRect(X+a*cz,Y+b*cz,cz,cz);x.globalCompositeOperation='source-over';}
+  x.restore();X+=w.w*cz+8;i++;}
+ // 帯
+ x.fillStyle='#000';x.fillRect(W/2-150+3,148+3,300,26);x.fillStyle='#d8321c';x.fillRect(W/2-150,148,300,26);x.fillStyle='#ff7a5a';x.fillRect(W/2-150,148,300,3);x.fillStyle='#7a1010';x.fillRect(W/2-150,171,300,3);
+ x.font='bold 13px monospace';x.textAlign='center';x.fillStyle='#fff';x.fillText('★ 8-BIT AIR COMBAT ★',W/2,166);
+}));
+
+// A5 丸ドット＋サブタイトル枠
+L.push(mk('A5. CANDY PIXEL（つや玉ドット）','1マスずつ丸い“つや玉”で組んだ文字。ポップで可愛め寄り。光は玉から玉へ反射が流れる。',(x,t)=>{
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#071436');bg.addColorStop(1,'#0d2a6b');x.fillStyle=bg;x.fillRect(0,0,W,H);stars(x,40,9);
+ const wd=word('PIXEL SKY',{b:false}),cz=8,X0=(W-wd.w*cz)/2|0,Y0=48,u=sh(t,4,1.1);
+ for(const[a,b]of wd.c){const X=X0+a*cz,Y=Y0+b*cz;x.fillStyle='#000';x.beginPath();x.arc(X+cz/2+2,Y+cz/2+3,cz/2+1.5,0,7);x.fill();}
+ for(const[a,b]of wd.c){const X=X0+a*cz,Y=Y0+b*cz;x.fillStyle='#1a3c9c';x.beginPath();x.arc(X+cz/2+1,Y+cz/2+1.5,cz/2,0,7);x.fill();}
+ for(const[a,b]of wd.c){const X=X0+a*cz+cz/2,Y=Y0+b*cz+cz/2,g=x.createRadialGradient(X-2,Y-2,1,X,Y,cz/2);g.addColorStop(0,'#fff');g.addColorStop(.35,SUN[b]);g.addColorStop(1,SUN[Math.min(7,b+2)]);x.fillStyle=g;x.beginPath();x.arc(X,Y,cz/2-.5,0,7);x.fill();
+  if(u>=0){const bx=u*(W+80)-40,dd=Math.abs((X+(Y-Y0)*.5)-bx);if(dd<22){x.fillStyle='rgba(255,255,255,'+(1-dd/22)*.9+')';x.beginPath();x.arc(X,Y,cz/2-.5,0,7);x.fill();}}}
+ const bw=250,by=Y0+7*cz+24;x.fillStyle='#000';x.fillRect(W/2-bw/2+3,by+3,bw,24);x.fillStyle='#ffd23f';x.fillRect(W/2-bw/2,by,bw,24);x.fillStyle='#3a2a00';x.font='bold 12px monospace';x.textAlign='center';x.fillText('8-BIT AIR COMBAT',W/2,by+16);
+ const u2=sh(t,4,.8,-1.4);if(u2>=0)star4(x,X0+wd.w*cz-6,Y0-2,Math.round(7*Math.sin(u2*Math.PI)),Math.sin(u2*Math.PI));
+}));
+
+const T0=performance.now(),fx=new URLSearchParams(location.search).get('t');
+function loop(){const t=fx!=null?+fx:(performance.now()-T0)/1000;for(const l of L){l.x.save();l.f(l.x,t);l.x.restore();}if(fx==null)requestAnimationFrame(loop);}loop();
+</script></body></html>
