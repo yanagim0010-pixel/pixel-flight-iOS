@@ -1053,12 +1053,12 @@ body.navOn #mpk.pg #lnb{bottom:calc(76px + env(safe-area-inset-bottom))!importan
 #nvk.pg.nvB #nvGo:disabled{background:#776!important;animation:none}
 #nvk.pg.nvB #nvGo:active{transform:translate(3px,3px)}
 #nvk.nvIn #nvOrd{animation:nvPin .5s cubic-bezier(.2,1.3,.4,1) both}
-#nvk.nvIn .nvS.jp{animation:nvPinL .55s .15s cubic-bezier(.2,1.3,.4,1) both}
-#nvk.nvIn .nvS.us{animation:nvPinR .55s .3s cubic-bezier(.2,1.3,.4,1) both}
+#nvk.nvIn #nvL>.nvS:first-child{animation:nvPinL .55s .15s cubic-bezier(.2,1.3,.4,1) both}
+#nvk.nvIn #nvL>.nvS:last-child{animation:nvPinR .55s .3s cubic-bezier(.2,1.3,.4,1) both}
 #nvk.nvIn .nvVs b{animation:nvVs .5s .5s cubic-bezier(.2,1.8,.4,1) both}
 @keyframes nvPin{0%{opacity:0;transform:translateY(-14px) rotate(-3deg)}100%{opacity:1;transform:rotate(-.6deg)}}
-@keyframes nvPinL{0%{opacity:0;transform:translateX(-30px) rotate(-5deg)}100%{opacity:1;transform:rotate(-1deg)}}
-@keyframes nvPinR{0%{opacity:0;transform:translateX(30px) rotate(5deg)}100%{opacity:1;transform:rotate(1deg)}}
+@keyframes nvPinL{0%{opacity:0;translate:-30px 0;rotate:-4deg}100%{opacity:1}}
+@keyframes nvPinR{0%{opacity:0;translate:30px 0;rotate:4deg}100%{opacity:1}}
 @keyframes nvVs{0%{opacity:0;transform:scale(3)}100%{opacity:1;transform:scale(1)}}
 #nvGrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"o" "l" "s" "k" "g"}#nvOrd{grid-area:o}#nvL{grid-area:l}#nvSum{grid-area:s}#nvSk{grid-area:k}#nvGo{grid-area:g}
 @media (orientation:portrait) and (max-height:720px){#nvOrd{font-size:10px;padding:10px 12px 8px;margin-bottom:18px}#nvOrd .oT{font-size:13px}.nvP .ph{height:52px}.nvS{padding-top:40px}.nvS .ps{gap:6px}#nvk.pg.nvB #nvGo{padding:10px!important;font-size:17px}}
@@ -1088,7 +1088,7 @@ body.navOn #nvk.pg.nvB #nvGo{bottom:calc(78px + env(safe-area-inset-bottom))}
 .pOut{animation:pprOut .23s ease-in both}
 @keyframes pprIn{0%{opacity:0;transform:translate(14px,-34px) rotate(5deg) scale(1.03)}100%{opacity:1}}
 @keyframes pprOut{0%{opacity:1}100%{opacity:0;transform:translate(-10px,30px) rotate(-4deg) scale(.98)}}
-#nvk.nvIn #nvOrd{animation-delay:.25s}#nvk.nvIn .nvS.jp{animation-delay:.4s}#nvk.nvIn .nvS.us{animation-delay:.55s}#nvk.nvIn .nvVs b{animation-delay:.75s}
+#nvk.nvIn #nvOrd{animation-delay:.25s}#nvk.nvIn #nvL>.nvS:first-child{animation-delay:.4s}#nvk.nvIn #nvL>.nvS:last-child{animation-delay:.55s}#nvk.nvIn .nvVs b{animation-delay:.75s}
 #lo.ppr{background:rgba(4,6,4,.5)}
 #lo.ppr .lob{top:calc(74px + env(safe-area-inset-top));bottom:calc(92px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:600px;padding:30px 12px 14px;overflow:auto;background:linear-gradient(0deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/14px 14px,#163a5e;box-shadow:5px 8px 0 rgba(0,0,0,.5),0 0 0 1px rgba(160,200,255,.35);transform:rotate(-.6deg)}
 #lo.ppr .lob::before{content:"FILE — MAINTENANCE ORDER / 整備指示書";display:block;margin:-18px 0 10px;font:900 10px "Courier New",monospace;letter-spacing:1px;color:#9cc4ee;border-bottom:1px dashed rgba(160,200,255,.4);padding-bottom:6px}
@@ -1117,6 +1117,24 @@ body.navOn #nvk.pg.nvB #nvGo{bottom:calc(78px + env(safe-area-inset-bottom))}
 #dkTh i{font-style:normal;font-size:14px}#dkTh span{opacity:.7;letter-spacing:1px}#dkTh b{color:#ffd23f;font-size:11px}#dkTh::after{content:"▸";color:#9ab}
 #dkTh:active{transform:translateY(1px)}
 @media (orientation:landscape) and (max-height:560px){#dkTh{top:calc(54px + env(safe-area-inset-top))}}
+
+/* 出撃ハンコ */
+.loStp{position:fixed;z-index:80;pointer-events:none;color:#d21f18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:.94;animation:stpSlam .5s cubic-bezier(.3,0,.3,1) both;text-shadow:0 0 1px rgba(255,80,60,.6);filter:drop-shadow(0 0 6px rgba(255,60,40,.35))}
+.loStp.jp{--rt:-14deg;width:168px;height:168px;border-radius:50%;border:7px solid currentColor;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 9px currentColor;box-sizing:border-box;background:rgba(255,230,220,.18)}
+.loStp.jp b{font:900 60px/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:4px;margin:2px 0 4px 6px}
+.loStp.jp small{font:900 11px/1.2 "Courier New",monospace;letter-spacing:2px}
+.loStp.en{--rt:-8deg;padding:8px 22px 6px;border:6px solid currentColor;outline:3px solid currentColor;outline-offset:4px;background:rgba(255,230,220,.18)}
+.loStp.en b{font:900 52px/1 "Courier New",monospace;letter-spacing:8px;margin-left:8px}
+.loStp.en small{font:900 11px/1.3 "Courier New",monospace;letter-spacing:2px;border-top:3px solid currentColor;padding-top:3px;margin-top:4px;white-space:nowrap}
+#lo.ppr~.loStp,.loStp{color:#ff3b2f}
+@keyframes stpSlam{0%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--rt) - 10deg)) scale(2.8)}45%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--rt) - 6deg)) scale(2.2)}72%{opacity:.95;transform:translate(-50%,-50%) rotate(var(--rt)) scale(.9)}86%{transform:translate(-50%,-50%) rotate(var(--rt)) scale(1.04)}100%{opacity:.92;transform:translate(-50%,-50%) rotate(var(--rt)) scale(1)}}
+#lo.ppr .lob.thud{animation:thud .3s ease-out}
+@keyframes thud{0%{translate:0 0;scale:1}25%{translate:0 4px;scale:.985}60%{translate:0 -1px;scale:1.003}100%{translate:0 0;scale:1}}
+
+html[lang=en] .nvS .nm,.nvS .nm.en{font-size:11px}
+.nvS .nm{right:38px;line-height:1.15}
+
+body:has(#lo.show) #nvGo{visibility:hidden}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -1159,7 +1177,7 @@ body.navOn #nvk.pg.nvB #nvGo{bottom:calc(78px + env(safe-area-inset-bottom))}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.2</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4575,17 +4593,17 @@ function nvMenu(){if(!NAV.pick||!nvOwn((NVP.find(p=>p.k===NAV.pick)||{}).id))NAV
  const card=p=>{const own=nvOwn(p.id),sk=skById(p.id),th=own?skThumb(sk):'';const nm=p.n.replace(/《.*》/,''),cs=(p.n.match(/《(.*)》/)||[])[1]||'';
   return '<button class="nvP'+(p.k===NAV.pick?' sel':'')+(own?'':' locked')+'" data-k="'+p.k+'"'+(own?'':' disabled')+'><span class="ph">'+(th?'<img src="'+th+'">':'<span class="lk">🔒</span>')+'</span><b>'+cs+'</b><small>'+(own?nm:JX('未入手（ガチャ☆5）','Not owned (★5)'))+'</small>'+(p.k===NAV.pick?'<em>'+JX('搭乗','PILOT')+'</em>':'')+'</button>';};
  const sheet=f=>{const st=!side?'':f.id===side?'mine':'foe';return '<div class="nvS '+f.id+' '+st+'" data-s="'+f.id+'"><div class="tab">'+f.e+'</div><div class="em"></div><div class="nm">'+f.n+'</div>'+
-  (st?'<div class="stp">'+(st==='mine'?JX('所属','ALLIED'):JX('敵','ENEMY'))+'</div>':'')+'<div class="ps">'+f.ps.map(card).join('')+'</div></div>';};
- L.className='';L.innerHTML=sheet(F[0])+'<div class="nvVs"><b>VS</b></div>'+sheet(F[1]);
+  (st?'<div class="stp">'+(st==='mine'?JX('所属','ALLIED'):JX('敵陣','OPPOSING'))+'</div>':'')+'<div class="ps">'+f.ps.map(card).join('')+'</div></div>';};
+ L.className='';const FO=LANG==='en'?[F[1],F[0]]:F;L.innerHTML=sheet(FO[0])+'<div class="nvVs"><b>VS</b></div>'+sheet(FO[1]);
  const mine=F.find(f=>f.id===side),foe=F.find(f=>f.id!==side);
  const cs=ps=>ps.map(p=>'《'+((p.n.match(/《(.*)》/)||[])[1]||'')+'》').join('・');
  let sum=$('nvSum');if(!sum){L.insertAdjacentHTML('afterend','<div id="nvSum"></div>');sum=$('nvSum');}
- sum.innerHTML=mine?'<div class="r a"><span>'+JX('あなたの所属','YOUR SIDE')+'</span><b>'+mine.n+'</b><i>'+JX('僚機 ','Wingmen ')+cs(mine.ps)+'</i></div><div class="r e"><span>'+JX('交戦相手','ENEMY')+'</span><b>'+foe.n+'</b><i>'+JX('敵機 ','Bandits ')+cs(foe.ps)+'</i></div>':'<div class="r">'+JX('機体を選ぶと所属陣営が決まります','Pick a plane to choose your side')+'</div>';
+ sum.innerHTML=mine?'<div class="r a"><span>'+JX('あなたの所属','YOUR SIDE')+'</span><b>'+mine.n+'</b><i>'+JX('僚機 ','Wingmen ')+cs(mine.ps)+'</i></div><div class="r e"><span>'+JX('交戦相手','ENEMY')+'</span><b>'+foe.n+'</b><i>'+JX('相手機 ','Their planes ')+cs(foe.ps)+'</i></div>':'<div class="r">'+JX('機体を選ぶと所属陣営が決まります','Pick a plane to choose your side')+'</div>';
  L.querySelectorAll('.nvP').forEach(b=>b.onclick=e=>{e.stopPropagation();NAV.pick=b.dataset.k;tone(560,.04,'square',.04);nvMenu();});
  L.querySelectorAll('.nvS').forEach(sh=>sh.onclick=()=>{const f=F.find(f=>f.id===sh.dataset.s),p=f&&f.ps.find(p=>nvOwn(p.id));if(p&&p.k!==NAV.pick){NAV.pick=p.k;tone(560,.04,'square',.04);nvMenu();}});
  const cl=STORE.get('pixsky_nav1')==='1';if(cl){const SL=SKINS.filter(s=>s.k==='body'&&!s.ban&&nvOwn(s.id));$('nvSk').innerHTML='<label>'+JX('スキン変更（任意）','Skin (optional)')+' <select id="nvSkS"><option value="">'+JX('選んだ機体のまま','Keep the chosen plane')+'</option><option value="def">'+JX('標準ジェット','Standard jet')+'</option>'+SL.map(s=>'<option value="'+s.id+'"'+(NAV.skinSel===s.id?' selected':'')+'>'+(s.n||s.id)+'</option>').join('')+'</select></label><div class="nt">'+JX('※所属陣営と僚機・敵機の機種は上の選択で決まります','*Your side and plane types follow the choice above')+'</div>';
   const se=$('nvSkS');if(NAV.skinSel==='def')se.value='def';se.onchange=()=>{NAV.skinSel=se.value;};}else{$('nvSk').innerHTML='<div class="nt">'+JX('初回クリア後、ここでスキン変更ができるようになります','After your first clear you can change skins here')+'</div>';NAV.skinSel='';}
- const g=$('nvGo');g.disabled=!NAV.pick;g.innerHTML='▶ '+(mine?JX(mine.n+'で出撃！','LAUNCH — '+mine.e+'!'):JX('出撃！','LAUNCH!'));
+ const g=$('nvGo');g.disabled=!NAV.pick;g.innerHTML='▶ '+(mine?JX(mine.n+'で出撃！','LAUNCH!'):JX('出撃！','LAUNCH!'));
  if(!pk._mo){pk._mo=1;new MutationObserver(()=>{if(pk.classList.contains('show')&&!pk._was){pk._was=1;pk.classList.remove('nvIn');void pk.offsetWidth;pk.classList.add('nvIn');}else if(!pk.classList.contains('show'))pk._was=0;}).observe(pk,{attributes:true,attributeFilter:['class']});}}
 
 function start(){try{if(G.mode==='naval')zkPlayed('ocean');else if(G.mode!=='adv'&&G.mode!=='tut')zkPlayed(G.map);}catch(e){}if(G.mode!=='tut'&&OB.on)obReset();RP.buf=[];RP.pend=null;RP.clip=null;RP.last=-1;G.rtb=0;G.hi0=+(STORE.get(hiKey())||0);G.maxw0=+(STORE.get('pixsky_maxw')||0);if($('rsv').classList.contains('show')){RSTOK++;$('rsv').classList.remove('show');}duelRestore();FLR=[];G.wallFire=null;FORT.on=false;FORT.st='';G.safeT=0;TY.pend=[];TY.bolts=[];TY.fl=0;TY.zone=0;G.intro=null;INTRO=null;WRK=[];PWK=null;LIGHTS=[];{const wm=G.mode==='naval'?'ocean':(G.mode==='duel'||G.mode==='tut')?'island':G.mode==='fort'?(MAPDEF[G.map].night?'islandN':'island'):G.map;if(G.mode!=='adv'&&CURMAP!==wm&&!ADV.on)setMap(wm);}if(G.mode!=='adv')advExit();else advEnter();$('brief').classList.remove('show');gyCalib();setTimeout(bakeAll,0);$('hg').classList.remove('show');$('go').blur();$('pz').style.display='none';initAudio();if(AC&&AC.state!=='running')acKick();$('ov').classList.remove('show');goFull();tcReset();radioStop();radioUnlock();reset();
@@ -5609,8 +5627,16 @@ const loFix=(id,def)=>LO.mode===G.mode&&LO.fx[id]!=null?LO.fx[id]:def;
 function loOpen(mode,go){LO.mode=mode;LO.go=go;LO.fx={};LO.back=['normal','sd','free'].includes(mode)?'mpk':mode==='naval'?'nvk':'msk';LO.ppr=LO.back!=='mpk';const F=LOFIX[mode]||{};for(const k in F)LO.fx[k]=F[k];
  if(!$('lo')){const d=document.createElement('div');d.id='lo';d.innerHTML='<div class="pgH"><button class="bk" id="loX"></button><div class="tt" id="loT"></div><div class="cr"><i>C</i><span id="loCr"></span></div></div><div class="lob" id="loB"></div><div class="lof"><div class="lop"><span id="loPL"></span><b id="loPw"></b></div><button class="gbig gold" id="loGo"><span></span></button></div>';document.body.appendChild(d);
   $('loX').onclick=()=>{const fin=()=>{d.classList.remove('show','ppr');const b=$(LO.back||'msk');if(!b.classList.contains('show'))b.classList.add('show');};if(LO.ppr)pprOut(d,$('loB'),fin);else{tone(500,.04,'square',.04);fin();}};
-  $('loGo').onclick=()=>{d.classList.remove('show','ppr');$('msk').classList.remove('show');$('nvk').classList.remove('show');saveUp();skSave();initAudio();SFX.wave&&SFX.wave();const g=LO.go;LO.go=null;if(g)g();};}
+  $('loGo').onclick=()=>{if(LO.ppr&&!LO.stamped){if(LO.stamping)return;LO.stamping=1;loStamp(()=>{LO.stamping=0;LO.stamped=1;$('loGo').onclick();});return;}LO.stamped=0;document.querySelectorAll('.loStp').forEach(e=>e.remove());d.classList.remove('show','ppr');$('msk').classList.remove('show');$('nvk').classList.remove('show');saveUp();skSave();initAudio();SFX.wave&&SFX.wave();const g=LO.go;LO.go=null;if(g)g();};}
  if(!LO.ppr){$('msk').classList.remove('show');$('nvk').classList.remove('show');}$('mpk').classList.remove('show');$('lo').classList.add('show');loRender();if(LO.ppr)pprIn($('lo'),$('loB'));else{$('lo').classList.remove('ppr');tone(700,.05,'square',.04);}}
+// 出撃ハンコ：日本語は丸い「出撃」、英語は横長の LAUNCH。海戦で相手側の陣営を選んだときは逆になる
+function loStamp(done){const fed=LO.mode==='naval'&&NAV.pick==='mustang',imp=LO.mode==='naval'&&!fed,kanji=LANG==='en'?imp:!fed;
+ const dt=new Date(),dd=String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0'),e=document.createElement('div');
+ e.className='loStp '+(kanji?'jp':'en');e.innerHTML=kanji?'<small>★ PIXEL SKY ★</small><b>出撃</b><small>'+dd+'</small>':'<b>LAUNCH</b><small>CLEARED FOR TAKEOFF · '+dd+'</small>';
+ const r=$('loB').getBoundingClientRect();e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+Math.min(r.height*.42,r.height/2))+'px';document.body.appendChild(e);
+ const b=$('loB');setTimeout(()=>{b.classList.remove('thud');void b.offsetWidth;b.classList.add('thud');if(on()){nz(.2,.55,'lowpass',500,110,1,MS);tone(85,.16,'sine',.22);nz(.06,.12,'bandpass',1800,900,1.5,MS,.02);}try{navigator.vibrate&&navigator.vibrate(30);}catch(_){}},230);
+ setTimeout(()=>{if(on()){tone(660,.06,'square',.04);setTimeout(()=>tone(990,.09,'square',.04),80);}},700);
+ setTimeout(done,1150);}
 function loRender(){const m=LO.mode,F=LOFIX[m]||{},B=$('loB');$('loX').textContent=JX('◀ 戻る','◀ BACK');$('loT').innerHTML=JX('出撃準備','LOADOUT')+'<small>'+LONM()[m]+'</small>';$('loCr').textContent=CR.toLocaleString()+' CR';
  $('loGo').querySelector('span').textContent=JX('出撃！','LAUNCH!');
  const L={};UPG.forEach(u=>L[u.id]=F[u.id]!=null?LO.fx[u.id]:UL[u.id]|0);$('loPL').textContent=JX('戦闘力','POWER');$('loPw').textContent=powerOf(L).toLocaleString();
