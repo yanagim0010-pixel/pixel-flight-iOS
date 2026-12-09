@@ -1353,7 +1353,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v26.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v26.4</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6586,8 +6586,8 @@ function mmFlySpawn(O){O=O||{};const B=mmFlyBasis(),A=mmAvail(),side=O.side||(Ma
 // 黄金機の登場音：きらきらと上がっていく鈴の音
 function mmScr(q){const rc=cv.getBoundingClientRect(),m=VP,x=m[0]*q[0]+m[4]*q[1]+m[8]*q[2]+m[12],y=m[1]*q[0]+m[5]*q[1]+m[9]*q[2]+m[13],w=m[3]*q[0]+m[7]*q[1]+m[11]*q[2]+m[15];if(w<=1)return null;return[rc.left+(x/w*.5+.5)*rc.width,rc.top+(.5-y/w*.5)*rc.height];}
 // 黄金機のきらきら：画面上に ✨ 型の星を残していく
-function mmSpark(o){const q=mmScr(madd(o.p,o.f,-4));if(!q||q[0]<-40||q[0]>innerWidth+40)return;if(document.querySelectorAll('.mmSp').length>36)return;
- const el=document.createElement("div"),z=rnd(12,28);el.className='mmSp';el.style.left=(q[0]+rnd(-14,14))+'px';el.style.top=(q[1]+rnd(-12,12))+'px';el.style.width=el.style.height=z+'px';el.style.animationDuration=rnd(.7,1.1)+'s';if(Math.random()<.3)el.classList.add('w');document.body.appendChild(el);setTimeout(()=>el.remove(),1200);}
+function mmSpark(o){const q=mmScr(madd(o.p,o.f,-14));if(!q||q[0]<-40||q[0]>innerWidth+40)return;if(document.querySelectorAll('.mmSp').length>36)return;
+ const el=document.createElement("div"),z=rnd(9,20);el.className='mmSp';el.style.left=(q[0]+rnd(-14,14))+'px';el.style.top=(q[1]+rnd(-12,12))+'px';el.style.width=el.style.height=z+'px';el.style.animationDuration=rnd(.7,1.1)+'s';if(Math.random()<.3)el.classList.add('w');document.body.appendChild(el);setTimeout(()=>el.remove(),1200);}
 function mmGoldSnd(){if(!on())return;const N=[1568,1760,2093,2349,2637,3136,3520,4186];for(let k=0;k<10;k++){const f=N[Math.min(N.length-1,(k*.8|0)+(Math.random()*2|0))];setTimeout(()=>{try{osc('sine',f,f,.35,.03,MS);osc('triangle',f*2,f*2,.12,.012,MS);}catch(e){}},k*70+rnd(0,25));}setTimeout(()=>{try{nz(.5,.02,'highpass',6000,9000,1,MS);}catch(e){}},300);}
 // まれなイベント：敵の大編隊（3〜4群が続けて横切る）
 function mmSwarm(A){const g=3+(Math.random()<.5?1:0),side=Math.random()<.5?-1:1;MMF.next=Math.max(MMF.next,22);
@@ -6611,7 +6611,7 @@ function mmFlyTick(dt){if(!MM.on||ZK.on){if(MMF.L.length){MMF.L.forEach(orphan);
   const b=basisF(o.f);let rl=0;if(o.rl!=null){o.rl+=dt;const k=Math.min(1,o.rl/.9);rl=k*k*(3-2*k)*Math.PI*2*(o.rd||1);if(k>=1)o.rl=null;}const cr=o.bank+rl+(o.cork||0);o.u=rotV(b.u,o.f,cr);o.r=rotV(b.r,o.f,cr);if(o.hf)o.hf=Math.max(0,o.hf-dt);
   if(o.gun>0){o.gun-=dt;o.gt=(o.gt||0)-dt;if(o.gt<=0){o.gt=.06;for(const sd of[-1,1])BL.push({p:madd(madd(o.p,o.f,8),o.r,sd*2.2),v:mul(norm(add(o.f,mul(rdir(),.01))),o.spd+620),life:.7,en:false});if(on())nz(.05,.03,'bandpass',1800,900,2,MS);}}
   if(o.kind==='gold'){o.sp=(o.sp||0)-dt;if(o.sp<=0){o.sp=.045;try{mmSpark(o);}catch(e){}}}
-  if(o.kind==='gold'&&Math.random()<dt*60)for(let k=0;k<2;k++)part(madd(madd(o.p,o.f,-rnd(2,9)),rdir(),rnd(0,4)),mul(rdir(),rnd(1,5)),rnd(.7,1.4),rnd(.45,1),Math.random()<.3?[1,1,.85]:[1,.8,.25],1,-3,-.2,.6);
+  // 黄金機の金の粒子は機体が見えなくなるので出さない（✨の星だけ）
   if(o.kind==='ship'&&Math.random()<dt*30){const L=o.mv==='scv'?-92:-117,xs=o.mv==='scv'?[-16,0,16]:[-7,7];for(const x of xs)part(add(add(o.p,mul(o.r,x)),mul(o.f,L)),add(mul(o.f,-rnd(60,90)),mul(rdir(),2)),rnd(.3,.5),rnd(3,5),[.55,.85,1],1);}
   if(o.kind!=='boss'&&o.kind!=='ship'){const sp=o.kind==='ace'?6.5:5.2;trailEmit(o,[madd(o.p,o.r,sp),madd(o.p,o.r,-sp)],o.kind==='ace'?.9:.7);}}
  MMF.L=MMF.L.filter(o=>{if(o.t<o.life)return true;orphan(o);if(o.tr)(MMF.ot=MMF.ot||[]).push(...o.tr);return false;});}
@@ -6640,7 +6640,8 @@ function mmHit(o,sx,sy){const big=o.kind==='boss'||o.kind==='ship';
  mmExp(o.p,big?3.2:1.3,null,big?1:0);if(big){for(let k=0;k<(o.kind==='ship'?7:4);k++)setTimeout(()=>{try{mmExp(madd(o.p,rdir(),o.kind==='ship'?70:20),1.4);}catch(e){}},120*k);}
  if(o.kind==='gold'){for(let k=0;k<40;k++)part(o.p,mul(rdir(),rnd(10,45)),rnd(.8,1.6),rnd(.6,1.3),[1,.85,.3],1,-6,0,1.2);}
  mmBoomSnd(big,sx);o.t=o.life+1;mmLabel(sx,sy,mmName(o)+JX(' 撃墜！',' DOWN!'));
- const amt=o.kind==='gold'?(ACHD.maxup?5000:2500):o.kind==='ship'?250:o.kind==='enemy'||o.kind==='skin'?50:100;mmCoin(sx,sy,amt);
+ const mx=!!ACHD.maxup,amt=o.kind==='gold'?(mx?5000:2500):Math.round((o.kind==='ship'?250:o.kind==='enemy'||o.kind==='skin'?50:100)*(mx?1:.4));mmCoin(sx,sy,amt); // 全強化MAXでない人は通常の撃墜報酬が4割
+
  ach('mmkill');if(o.kind==='ace')ach('mmace');if(o.kind==='gold'){ach('mmgold');zkMark('gold');}}
 addEventListener('pointerdown',e=>{try{if(!MM.on||ZK.on||!mmIs()||!MMF.L.length)return;const tg=e.target;if(tg.closest&&tg.closest('button,input,select,a,label,.pk,#mmTop,#mmDock,#mmSide,.logo,#coach,#dkConf,#mmSet'))return;
   const rc=cv.getBoundingClientRect(),fy=1/Math.tan(fov/2),m=VP;let best=null,bd=1e9;
