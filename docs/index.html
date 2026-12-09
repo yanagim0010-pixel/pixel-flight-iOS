@@ -1346,7 +1346,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v25.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6703,6 +6703,12 @@ function icoBook(){const P=NPXP(32);
  for(let t=0;t<6;t++){put(20,24+t,t===5?'#10131f':'#ff3a3a');put(21,24+t,t===5?'#10131f':(t%2?'#c81e1e':'#ff3a3a'));} // しおり
  return sh;}
 // ガチャ：斜めのカプセル（半透明のピンクの蓋に機影がうっすら・黄色い留め具・きらめき）
+// メニュー：大小2つの歯車（鋼＋真鍮）
+const gearPath=(x,cx,cy,ro,ri,n,tw)=>{x.beginPath();for(let k=0;k<n;k++){const a=k/n*Math.PI*2,h=Math.PI/n*tw;
+ const pts=[[a-h*1.25,ri],[a-h*.8,ro],[a+h*.8,ro],[a+h*1.25,ri],[a+Math.PI/n*2-h*1.25,ri]];for(const[t,r]of pts)x.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r);}x.closePath();x.fill();};
+function icoGear(){const P=NPXP(24);P.stamp(x=>gearPath(x,9.5,10.5,9.4,6.4,8,.62),'S');P.clear(x=>{x.beginPath();x.arc(9.5,10.5,2.4,0,7);x.fill();});
+ P.stamp(x=>gearPath(x,18.2,18.2,5.8,3.8,6,.62),'B');P.clear(x=>{x.beginPath();x.arc(18.2,18.2,1.4,0,7);x.fill();});
+ const sh=pxShade(P,{S:['#eef3fb','#9ea9c0','#56627c'],B:['#fff0a0','#ffc23a','#b07a10']});return sh;}
 // 実績：金の勲章（赤青のリボン＋星）
 function icoMedal(){const P=NPXP(24);P.poly([[6,0],[11,0],[13.5,9],[9,10]],'R');P.poly([[13,0],[18,0],[15,10],[10.5,9]],'B');P.circ(12,15.5,7.6,'G');
  const sh=pxShade(P,{R:['#ff7a6a','#e0302a','#9a1418'],B:['#7ab8ff','#2f6fe0','#1a3d8a'],G:['#fff3a0','#ffc828','#b07a10']}),put=(i,j,c)=>{if(sh[j]&&sh[j][i])sh[j][i]=c;};
@@ -6718,7 +6724,7 @@ function icoGacha(){const P=NPXP(24),cap=(cx,cy,r,rot,top,bot,band)=>{P.stamp(x=
  const sp=(i,j)=>{put(i,j,'#ffffff');for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])put(i+a,j+b,'#ffd23f');};sp(2,3);sp(21,19);put(20,3,'#ffd23f');
  return sh;}
 function npx16(n,sc=3){const g=NIC[n],c=document.createElement('canvas');c.width=c.height=16*sc;const x=c.getContext('2d');for(let j=0;j<16;j++)for(let i=0;i<16;i++){const ch=(g[j]||'')[i];if(!ch||ch==='.')continue;x.fillStyle=NPC[ch];x.fillRect(i*sc,j*sc,sc,sc);}return c.toDataURL();}
-const NAVI={};try{for(const k of['home','skin','gacha','rank','set','scene','tut'])NAVI[k]=npx16(k);NAVI.up=npxImg(icoUp(),2);NAVI.book=npxImg(icoBook(),3);NAVI.gacha=npxImg(icoGacha(),2);NAVI.ach=npxImg(icoMedal(),2);}catch(e){}
+const NAVI={};try{for(const k of['home','skin','gacha','rank','set','scene','tut'])NAVI[k]=npx16(k);NAVI.up=npxImg(icoUp(),2);NAVI.book=npxImg(icoBook(),3);NAVI.gacha=npxImg(icoGacha(),2);NAVI.ach=npxImg(icoMedal(),2);NAVI.set=npxImg(icoGear(),2);}catch(e){}
 
 // ===== 下部ナビ／サイドボタンの中身と動作 =====
 {const S=(id,k)=>{const im=$(id)&&$(id).querySelector('img');if(im&&NAVI[k])im.src=NAVI[k];};
