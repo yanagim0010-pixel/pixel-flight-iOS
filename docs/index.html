@@ -1168,6 +1168,41 @@ body.stpShk #lo{animation:stpShk .28s linear}
 @keyframes nvGoB{50%{filter:brightness(1.15) drop-shadow(0 0 14px rgba(90,150,255,.7))}}
 
 body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.show) #nvk .pks{visibility:hidden}
+
+/* ===== ミッションのリザルト：作戦報告書（紙） ===== */
+#rsv.pp{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),linear-gradient(180deg,#3a4232,#262c20)!important}
+#rsv.pp .rsvb{width:440px;max-width:94vw;padding:26px 12px 14px!important;background:none!important;border:none!important;box-shadow:none!important}
+.rp{position:relative;background:linear-gradient(180deg,#efe3c2,#e0d0a4);box-shadow:5px 8px 0 rgba(0,0,0,.45);transform:rotate(-.7deg);padding:18px 16px 16px;color:#2a2010;text-align:left;animation:pprIn .45s cubic-bezier(.2,1.15,.4,1) both}
+.rp::before{content:"FILE — AFTER ACTION REPORT";position:absolute;top:-15px;left:12px;background:#efe3c2;padding:2px 12px 0;font:900 10px "Courier New",monospace;letter-spacing:1px;color:#5a4420;border-radius:4px 4px 0 0}
+.rp.thud{animation:thud .3s ease-out}
+.rpHd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #3a2c12;padding-bottom:6px}
+.rpHd small{display:block;font:700 10px "Courier New",monospace;color:#6a5a3a;letter-spacing:1px}.rpHd b{font-weight:900;font-size:21px;letter-spacing:3px}
+.rpMd{font:900 11px/1.4 "Courier New",monospace;text-align:right;color:#3a2c12}
+.rpRes{margin-top:8px;padding-bottom:6px;border-bottom:1px dashed #b8a47a}.rpRes span{font:900 10px "Courier New",monospace;color:#6a5a3a;letter-spacing:2px;margin-right:8px}.rpRes b{font:900 18px "Courier New",monospace;letter-spacing:1px}.rp.ng .rpRes b{color:#9a2a10}
+.rpRes small{display:block;font-size:12px;color:#4a3a1a;margin-top:2px}
+.rpRes .rsPg i{background:#cbb98c;box-shadow:inset 0 0 0 1px #8a7448}.rpRes .rsPg i.on{background:#3a2c12}.rpRes .rsPgL{color:#4a3a1a}
+.rpRow{display:grid;grid-template-columns:1fr 118px;gap:12px;margin-top:10px;align-items:start}
+.rpRow table{width:100%;border-collapse:collapse;font-size:12px}.rpRow td{padding:6px 0;border-bottom:1px dashed #b8a47a;color:#3a2c12}.rpRow td:last-child{text-align:right;font:900 15px "Courier New",monospace;color:#2a2010}
+.rpPol{position:relative;background:#fff;padding:6px 6px 8px;box-shadow:1px 3px 4px rgba(0,0,0,.35);transform:rotate(3deg);text-align:center}
+.rpPol>i{position:absolute;top:-10px;left:44px;width:10px;height:26px;border:2px solid #9aa;border-radius:6px;z-index:2}
+.rpPol .in{height:112px;background:radial-gradient(circle,#2a4a70,#0b1a30);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rpPol .in .mdS{width:78px;height:auto}
+.rpPol small{display:block;font-weight:900;font-size:11px;margin-top:5px;color:#2a2010}.rpPol em{display:block;font:900 8px "Courier New",monospace;color:#8a7448;font-style:normal;letter-spacing:1px}
+.rpSc{margin-top:12px;text-align:left;position:relative;min-height:62px;padding-left:6px}.rpSc span{font:700 10px "Courier New",monospace;letter-spacing:4px;color:#6a5a3a}.rpSc b{display:block;font:900 40px/1.05 "Courier New",monospace;letter-spacing:2px;color:#2a2010}
+.rpSc .rsNew{font-style:normal;letter-spacing:1px;font-size:9px;margin-left:6px;vertical-align:2px}
+.rpRc{margin:12px auto 0;width:86%;background:#fffdf5;box-shadow:0 2px 4px rgba(0,0,0,.25);padding:8px 12px 14px;font:700 11px "Courier New",monospace;color:#333;-webkit-mask:radial-gradient(circle at 6px 100%,transparent 5px,#000 5.5px) -6px 0/12px 100% repeat-x;mask:radial-gradient(circle at 6px 100%,transparent 5px,#000 5.5px) -6px 0/12px 100% repeat-x}
+.rpRc div{display:flex;justify-content:space-between;padding:2px 0}
+.rpRc .t{border-top:2px dashed #999;margin-top:4px;padding-top:6px;font-size:15px;color:#111;align-items:baseline}.rpRc .t b{color:#b8860b;font-size:19px}.rpRc .t b.done{animation:rsDone .5s}
+.rpRc .bl{color:#777;font-size:10px}.rpRc .bl b{color:#1a6a8a}
+.rpN{margin-top:8px;font-size:11px;color:#4a3a1a;text-align:center}.rpN.best{color:#9a2a10;font-weight:900}
+.rpStp{position:absolute;right:2px;top:2px;transform:rotate(-12deg) scale(2.4);opacity:0;border:6px double currentColor;color:#d8231a;font-weight:900;font-size:28px;letter-spacing:6px;padding:4px 14px;pointer-events:none;mix-blend-mode:multiply}
+.rpStp.ng{color:#3a3a6a}
+.rpStp.on{animation:rpStp .32s cubic-bezier(.55,0,.9,.4) forwards}
+@keyframes rpStp{0%{opacity:0;transform:rotate(-20deg) scale(2.4)}78%{opacity:.95;transform:rotate(-12deg) scale(.88,.82)}100%{opacity:.88;transform:rotate(-12deg) scale(1)}}
+#rsv.pp .rsBtn{margin-top:22px}
+#rsv.pp .rsBtn button{background:#efe3c2!important;color:#3a2c12!important;box-shadow:0 0 0 3px #000,4px 4px 0 3px rgba(0,0,0,.6)!important;border:none!important}
+#rsv.pp .rsBtn #rsMn{background:#ffd23f!important;color:#111!important}
+#rsv.pp .rsBtn #rsRp{background:#d8463a!important;color:#fff!important}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -1210,7 +1245,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.8</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.9</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5249,7 +5284,23 @@ function medalSVG(t){const c=MDC[t]||MDC.steel,st=t==='steel'?'':'<polygon point
  '<g clip-path="url(#mdC)"><rect class="mdSh" x="40" y="40" width="22" height="120" fill="#fff" opacity=".35" transform="skewX(-20)"/></g></svg>';}
 function resultShow(o){const nbL=lbPost(o.lb);const tok=++RSTOK,sb=G.earned||0,rw=(o.rw||[]).filter(r=>r[1]>0);if(o.scoreRow!==false)rw.push([tr('スコアボーナス'),sb,'SCORE÷10＋WAVE×30'+(crMul()!==1?' ×'+(+crMul().toFixed(2)):'')]);
  const tot=rw.reduce((a,r)=>a+r[1],0),after=CR,before=Math.max(0,after-tot),hiNew=G.score>0&&G.score>(G.hi0||0),md=o.medal||(o.ok?{t:'gold',n:tr('任務達成章'),en:'MISSION MEDAL'}:{t:'steel',n:tr('作戦記録'),en:'SERVICE RECORD'});
- G.rsMode=G.mode;
+ G.rsMode=G.mode;const PPR=['adv','fort','duel','naval'].includes(G.mode);$('rsv').classList.toggle('pp',PPR);
+ if(PPR){const ok=o.ok||o.soft,dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0'),big=(o.st||[]).find(x=>x[2]),sm=(o.st||[]).filter(x=>!x[2]);
+  let h='<div class="rp'+(ok?'':' ng')+'"><div class="rpHd"><div><small>AFTER ACTION REPORT</small><b>'+JX('作戦報告書','MISSION REPORT')+'</b></div><div class="rpMd">'+o.mode+'<br>'+ds+'</div></div>'
+   +'<div class="rpRes"><span>'+JX('結果','RESULT')+'</span><b>'+o.title+'</b>'+(o.sub?'<small>'+o.sub+'</small>':'')+(o.prog||'')+'</div>'
+   +'<div class="rpRow"><table>'+sm.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table><div class="rpPol '+md.t+'"><i></i><div class="in">'+medalSVG(md.t)+'</div><small>'+md.n+'</small><em>'+md.en+'</em></div></div>'
+   +'<div class="rpSc">'+(big?'<span>'+big[0]+(hiNew?' <em class="rsNew">NEW RECORD!</em>':'')+'</span><b data-n="'+big[1]+'">0</b>':'')+'<div class="rpStp '+(ok?'ok':'ng')+'">'+(ok?JX('任務完了','COMPLETE'):JX('任務失敗','FAILED'))+'</div></div>'
+   +'<div class="rpRc">'+rw.map(r=>'<div><span>'+r[0]+'</span><span>+'+fmt(r[1])+'</span></div>').join('')+'<div class="t"><span>'+JX('支給額','PAYOUT')+'</span><b id="rsT">+<span>0</span> CR</b></div><div class="bl"><span>'+JX('所持','BALANCE')+' '+fmt(before)+' →</span><span><b id="rsW">'+fmt(before)+'</b> CR</span></div></div>';
+  (o.notes||[]).forEach(n=>{h+='<div class="rpN">'+n+'</div>';});if(nbL.length)h+='<div class="rpN best">🏆 '+JX('ランキング自己ベスト更新：','New personal best: ')+nbL.map(k=>{const L=LB.find(x=>x.id===k);return JX(L.j,L.e);}).join(' / ')+'</div>';
+  if(md.next)h+='<div class="rpN">'+md.next+'</div>';
+  h+='</div>';
+  $('rsC').innerHTML=h;$('rsv').classList.toggle('ng',!ok);$('rsv').classList.add('show');document.body.classList.add('rsOn');rpRsBtn();$('rsv').scrollTop=0;$('ovMsg').textContent='HI SCORE '+G.hi;
+  if(AC){if(ok)SFX.rsOk();else SFX.rsNg();}try{sfxPaper();}catch(e){}
+  const t0=performance.now()+700,D=1100,sc=$('rsC').querySelector('[data-n]'),tv=$('rsT').querySelector('span'),wv=$('rsW');let lt=0,stp=0;
+  const step=now=>{if(tok!==RSTOK)return;const k=clamp((now-t0)/D,0,1),e=1-Math.pow(1-k,3);if(sc)sc.textContent=fmt(+sc.dataset.n*e);tv.textContent=fmt(tot*e);wv.textContent=fmt(before+tot*e);
+   if(k>0&&k<1&&now-lt>70&&tot>0){lt=now;SFX.rsTick(e);}
+   if(k<1)requestAnimationFrame(step);else if(!stp){stp=1;if(tot>0){$('rsT').classList.add('done');SFX.rsDone();}
+    setTimeout(()=>{if(tok!==RSTOK)return;const sp=$('rsC').querySelector('.rpStp');if(sp)sp.classList.add('on');setTimeout(()=>{if(tok!==RSTOK)return;const p=$('rsC').querySelector('.rp');if(p){p.classList.remove('thud');void p.offsetWidth;p.classList.add('thud');}if(on()){osc('sine',150,42,.28,.5,MS);nz(.14,.45,'lowpass',1200,120,1,MS);nz(.05,.2,'bandpass',3200,1400,1.4,MS);}try{navigator.vibrate&&navigator.vibrate(35);}catch(_){}},230);},350);}};requestAnimationFrame(step);return;}
  let h='<div class="res'+(o.ok||o.soft?'':' ng')+'"><div class="rsTop"><div class="mdW '+md.t+'"><div class="mdR"></div>'+medalSVG(md.t)+'<div class="mdN">'+md.n+'<small>'+md.en+'</small></div></div><div class="rsHead"><div class="rsMode">'+o.mode+'</div><div class="rsTit'+(o.tcls?' '+o.tcls:'')+'">'+o.title+'</div>'+(o.sub?'<div class="rsSub">'+o.sub+'</div>':'')+(o.prog||'')+(md.next?'<div class="rsPgL" style="margin-top:4px">'+md.next+'</div>':'')+'</div></div><div class="rsSt">';
  (o.st||[]).forEach((x,i)=>{h+='<div class="rsC'+(x[2]?' rsBig':'')+'" style="animation-delay:'+(.3+i*.07)+'s"><i>'+x[0]+'</i><b'+(x[2]?' data-n="'+x[1]+'"':'')+'>'+(x[2]?'0':x[1])+'</b>'+(x[2]&&hiNew?'<span class="rsNew">NEW RECORD!</span>':'')+'</div>';});
  h+=tr('</div><div class="rsCr"><div class="rsH">💰 REWARD — 獲得クレジット</div>');
