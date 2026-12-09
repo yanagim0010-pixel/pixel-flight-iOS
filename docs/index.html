@@ -517,7 +517,7 @@ body.touch .kgrid{display:none} body:not(.touch) .tgrid{display:none} body:not(.
 @media (orientation:portrait){.bf-panel{left:0;right:0;top:auto;width:auto;height:58vh;padding-top:12px;background:linear-gradient(rgba(4,10,8,0),rgba(4,10,8,.9) 6%,rgba(4,10,8,.96))}}
 .bf-panel h3{margin:0 0 6px;color:#6f9;font-size:15px;letter-spacing:3px}.bf-obj{font-size:14px;color:#fff;margin:6px 0}.bf-panel ul{margin:6px 0;padding-left:18px;font-size:12.5px;line-height:1.6;color:#cde}.bf-panel b{color:#ffd23f}.bf-rw{font-size:12px;color:#9ab}
 .bf-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bf-b button{font-family:inherit;font-weight:bold;font-size:14px;padding:10px 14px;cursor:pointer;border:1px solid #3a6;background:#0e2418;color:#9fc}#bfGo{background:#3fbf6a;color:#fff;border-color:#3fbf6a;font-size:16px;flex:1}
-#dkConf{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,10,.62);z-index:40}#dkConf.show{display:flex}
+#dkConf{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,10,.62);z-index:90}#dkConf.show{display:flex}
 .dkc{width:min(88vw,380px);border:2px solid #ffd23f;background:rgba(8,12,30,.97);padding:16px 18px;box-shadow:0 0 30px rgba(255,210,63,.3);color:#dff;text-align:center}
 .dkc-h{font-size:11px;letter-spacing:4px;color:#ffd23f;margin-bottom:8px}.dkc .nm{font-size:20px;font-weight:bold;color:#fff}.dkc .lv{font-size:15px;color:#7ff;margin:6px 0}.dkc .ds{font-size:13px;color:#cde;margin:8px 0;line-height:1.5;text-align:left}.dkc .cs{font-size:14px;margin:10px 0 4px}.dkc .cs b{color:#ffd23f;font-size:22px}.dkc .af{font-size:12px;color:#9ab}
 .dkc-b{display:flex;gap:10px;margin-top:14px}.dkc-b button{flex:1;font-family:inherit;font-weight:bold;font-size:15px;padding:12px;cursor:pointer;border:none}#dkcOk{background:#ffd23f;color:#111}#dkcNo{background:#1c2648;color:#9bd;border:1px solid #445}
@@ -1161,6 +1161,11 @@ body:has(#lo.show) #nvGo{visibility:hidden}
 @keyframes stpRing{0%{opacity:.8;transform:translate(-50%,-50%) scale(.85)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
 body.stpShk #lo{animation:stpShk .28s linear}
 @keyframes stpShk{0%{translate:0 0}20%{translate:-5px 4px}40%{translate:4px -3px}60%{translate:-3px 2px}80%{translate:2px -1px}100%{translate:0 0}}
+
+#nvk.pg.nvB #nvGo.jp{background:linear-gradient(180deg,#e2463a,#a81e16)!important;color:#fff!important;text-shadow:2px 2px 0 rgba(0,0,0,.4);animation:nvGoR 1.8s ease-in-out infinite}
+#nvk.pg.nvB #nvGo.us{background:linear-gradient(180deg,#3f72d8,#1d3f88)!important;color:#fff!important;text-shadow:2px 2px 0 rgba(0,0,0,.4);animation:nvGoB 1.8s ease-in-out infinite}
+@keyframes nvGoR{50%{filter:brightness(1.15) drop-shadow(0 0 14px rgba(255,80,60,.7))}}
+@keyframes nvGoB{50%{filter:brightness(1.15) drop-shadow(0 0 14px rgba(90,150,255,.7))}}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
 <div class="pbar"><span class="ttl" id="phT"></span><button id="phX" class="ib"></button><button id="phMn" class="ib"></button><i class="sp"></i><button id="phHide" class="ib"></button><button id="phRst" class="ib"></button><button id="phRec" class="ib"></button><button id="phSv" class="ib"></button></div><button id="phSnap"></button>
@@ -1203,7 +1208,7 @@ body.stpShk #lo{animation:stpShk .28s linear}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v23.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4635,7 +4640,7 @@ function nvUpd(init){const F=NAV.F,L=$('nvL');if(!F||!L)return;const pick=NVP.fi
   sh.classList.remove('mine','foe');if(st)sh.classList.add(st);const sp=sh.querySelector('.stp');if(sp)sp.remove();if(st)sh.querySelector('.nm').insertAdjacentHTML('afterend','<div class="stp">'+(st==='mine'?JX('所属','ALLIED'):JX('敵陣','OPPOSING'))+'</div>');});
  const mine=F.find(f=>f.id===side),foe=F.find(f=>f.id!==side),cs=ps=>ps.map(p=>'《'+((p.n.match(/《(.*)》/)||[])[1]||'')+'》').join('・');
  $('nvSum').innerHTML=mine?'<div class="r a"><span>'+JX('あなたの所属','YOUR SIDE')+'</span><b>'+mine.n+'</b><i>'+JX('僚機 ','Wingmen ')+cs(mine.ps)+'</i></div><div class="r e"><span>'+JX('交戦相手','ENEMY')+'</span><b>'+foe.n+'</b><i>'+JX('相手機 ','Their planes ')+cs(foe.ps)+'</i></div>':'<div class="r">'+JX('どちらの艦隊の機体も選べます。乗る機体で所属陣営が決まります','You can fly for either fleet — your plane decides your side')+'</div>';
- const g=$('nvGo');g.disabled=!NAV.pick;g.innerHTML=mine?'▶ '+JX(mine.n+'で出撃！','LAUNCH!'):JX('↑ 乗る機体を選んでください','↑ Choose your aircraft');}
+ const g=$('nvGo');g.classList.toggle('jp',side==='jp');g.classList.toggle('us',side==='us');g.disabled=!NAV.pick;g.innerHTML=mine?'▶ '+JX(mine.n+'で出撃！','LAUNCH!'):JX('↑ 乗る機体を選んでください','↑ Choose your aircraft');}
 
 function start(){try{if(G.mode==='naval')zkPlayed('ocean');else if(G.mode!=='adv'&&G.mode!=='tut')zkPlayed(G.map);}catch(e){}if(G.mode!=='tut'&&OB.on)obReset();RP.buf=[];RP.pend=null;RP.clip=null;RP.last=-1;G.rtb=0;G.hi0=+(STORE.get(hiKey())||0);G.maxw0=+(STORE.get('pixsky_maxw')||0);if($('rsv').classList.contains('show')){RSTOK++;$('rsv').classList.remove('show');}duelRestore();FLR=[];G.wallFire=null;FORT.on=false;FORT.st='';G.safeT=0;TY.pend=[];TY.bolts=[];TY.fl=0;TY.zone=0;G.intro=null;INTRO=null;WRK=[];PWK=null;LIGHTS=[];{const wm=G.mode==='naval'?'ocean':(G.mode==='duel'||G.mode==='tut')?'island':G.mode==='fort'?(MAPDEF[G.map].night?'islandN':'island'):G.map;if(G.mode!=='adv'&&CURMAP!==wm&&!ADV.on)setMap(wm);}if(G.mode!=='adv')advExit();else advEnter();$('brief').classList.remove('show');gyCalib();setTimeout(bakeAll,0);$('hg').classList.remove('show');$('go').blur();$('pz').style.display='none';initAudio();if(AC&&AC.state!=='running')acKick();$('ov').classList.remove('show');goFull();tcReset();radioStop();radioUnlock();reset();
  if(G.mode==='normal'||G.mode==='sd'||G.mode==='adv'||G.mode==='fort'||G.mode==='free')introStart();
@@ -5275,7 +5280,7 @@ function pzvInit(){if($('pzv'))return;const v=document.createElement('div');v.id
  ['rtb','pr'].forEach(id=>$('pzG').appendChild($(id)));['phb','rpb'].forEach(id=>$('pzP').appendChild($(id)));['shb','inv','kyb2','tlb2','pzSet','tsk'].forEach(id=>$('pzS').appendChild($(id)));
  $('pzGo').onclick=()=>setPause(false);v.onclick=e=>{if(e.target===v)setPause(false);};
  document.body.appendChild($('rsv'));} // リザルトはメニューの枠の外に出す（切れ防止）
-function pzvSet(){pzvInit();$('pzI').textContent='SCORE '+(G.score||0).toLocaleString()+'　WAVE '+(G.wave||0);$('rtb').textContent=JX('⚓ 帰還する','⚓ RETURN');$('pr').textContent=JX('↻ リスタート','↻ RESTART');const vis=[...$('pzP').children].filter(b=>b.style.display!=='none');vis.forEach((b,i)=>b.style.gridColumn=(i===vis.length-1&&vis.length%2)?'1/-1':'');document.body.classList.add('pzOn');}
+function pzvSet(){pzvInit();$('pzI').textContent='SCORE '+(G.score||0).toLocaleString()+'　WAVE '+(G.wave||0);$('rtb').textContent=G.mode==='naval'?JX('🏳 諦める','🏳 GIVE UP'):JX('⚓ 帰還する','⚓ RETURN');$('pr').textContent=JX('↻ リスタート','↻ RESTART');const vis=[...$('pzP').children].filter(b=>b.style.display!=='none');vis.forEach((b,i)=>b.style.gridColumn=(i===vis.length-1&&vis.length%2)?'1/-1':'');document.body.classList.add('pzOn');}
 setTimeout(pzvInit,0);
 function setPause(p){if(G.state!=='play'||G.pause===p)return;G.pause=p;if(!p)gyCalib();radioPause(p);if(!p)setTimeout(radioNext,300);for(const k in K)K[k]=0;MO.ab=false;tcReset();
  if(AC)p?AC.suspend():AC.resume();
@@ -5299,7 +5304,9 @@ $('sdb').onclick=()=>{if(isLocked('sdb')){lockInfo('sdb');return;}selMode('sd');
 $('ftb').onclick=()=>tutAsk('fort',()=>loOpen('fort',()=>{G.mode='fort';start();}));
 $('tub').onclick=()=>askBox('TUTORIAL',tr('<div class="nm">🎓 チュートリアル</div><div class="ds" style="text-align:center">チュートリアルをプレイしますか？<br>基本操作・機銃・ミサイル・回避などを7ステップで練習します</div>'),tr('プレイする'),()=>{obStart();});
 $('advb').onclick=()=>tutAsk('adv',()=>loOpen('adv',()=>advBrief()));$('bfGo').onclick=()=>{G.mode='adv';start();};$('bfRe').onclick=()=>{ADV.briefT=0;};$('bfBk').onclick=()=>{$('brief').classList.remove('show');advExit();G.state='title';G.mode='normal';$('ov').classList.add('show');};$('tsk').onclick=()=>{G.pause=false;radioPause(false);$('pz').style.display='none';tutEnd(false);};
-$('rtb').onclick=()=>doRTB();
+$('rtb').onclick=()=>{if(G.state!=='play'||!P||!P.alive)return;const nv=G.mode==='naval';
+ askBox(nv?JX('作戦を諦める','ABANDON MISSION'):JX('空母へ帰還','RETURN TO BASE'),'<div class="ds" style="text-align:center">'+(nv?JX('本当に諦めてメニュー画面に戻りますか？<br><small style="color:#fa8">空母への帰還ではありません。作戦は撤退扱いで終了します。</small>','Really give up and return to the menu?<br><small style="color:#fa8">This is not landing on your carrier — the operation ends as a withdrawal.</small>'):JX('本当に空母へ帰還して、出撃を終了しますか？<br><small style="color:#9cd">ここまでに獲得したクレジットはそのまま受け取れます。</small>','Return to the carrier and end this sortie?<br><small style="color:#9cd">You keep the credits earned so far.</small>'))+'</div>',
+  nv?JX('諦める','GIVE UP'):JX('帰還する','RETURN'),()=>doRTB(),nv?JX('戦い続ける','KEEP FIGHTING'):JX('続ける','CONTINUE'));};
 $('pr').onclick=()=>{bank();G.pause=false;$('pz').style.display='none';start();};
 function setsRefresh(){const iv=tr('⇅ 上下反転：<b>')+(G.inv?'ON':'OFF')+'</b>';$('inv').innerHTML=iv;$('invb').innerHTML=iv;$('vwb').innerHTML=tr('👁 視点：<b>')+(G.view>.5?tr('三人称'):tr('一人称'))+'</b>';const nOff=(G.kcOff?1:0)+(G.apOff?1:0)+(G.inOff?1:0);$('fxb').innerHTML=tr('🎬 演出：<b>')+(nOff===0?tr('すべて表示'):nOff===3?tr('すべてカット'):tr('一部カット'))+'</b>';[[1,!G.kcOff],[2,!G.apOff],[3,!G.inOff]].forEach(([i,on])=>{const b=$('fx'+i);b.classList.toggle('on',on);b.querySelector('b').textContent=on?'ON':'OFF';});}
 function setInv(v){G.inv=v;STORE.set('pixsky_inv',v?'1':'0');setsRefresh();}
