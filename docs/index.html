@@ -762,14 +762,43 @@ body.pzOn #pzv{display:flex}
 @media (orientation:portrait){#zkSide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));height:30vh}#zkInfo{left:8px;right:8px;width:auto;bottom:calc(30vh + 16px + env(safe-area-inset-bottom))}#zkL{flex-direction:row;flex-wrap:wrap;align-content:flex-start}#zkL button{flex:0 0 calc(50% - 2px);box-sizing:border-box;min-width:0;height:46px;line-height:1.2;overflow:hidden;font-size:11px}}
 body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 
-/* ガチャ：入手済み（被り）は暗くしてコインに変わった表示 */
-.gxc.dup .fr>*:not(.gcoin):not(.dp):not(.gown),.gcf.dup .gfr>*:not(.gcoin):not(.dp):not(.gown){filter:brightness(.45) saturate(.5)}
-.gcoin{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#c98a10 80%);border:3px solid #7a4e00;box-shadow:0 0 12px rgba(255,210,63,.7),2px 2px 0 #000;display:flex;align-items:center;justify-content:center;font-style:normal;animation:gcoinIn .5s cubic-bezier(.3,1.6,.5,1) both;z-index:2}
-.gcoin b{font-family:inherit;font-weight:900;color:#7a4e00;font-size:min(22px,5vw);text-shadow:0 1px 0 #fff6}
-.gown{position:absolute;left:0;right:0;top:4px;font-size:9px;font-weight:900;color:#cfd6e6;letter-spacing:1px;z-index:2;text-shadow:1px 1px 0 #000}
-.gxc .dp,.gcf .dp{background:linear-gradient(180deg,#ffe27a,#d9a21c)!important;color:#3a2600!important;font-weight:900;border:1px solid #000}
+/* ガチャ結果：3つのデザイン案（#gx.gvA / gvB / gvC。pixsky_gxv で切り替え） */
+.gxc.r3{--rc:#5ea8ff}.gxc.r4{--rc:#c58bff}.gxc.r5{--rc:#ffd23f}
+.gxBal{display:none}.gxRes .gxBal{display:flex;align-items:center;gap:6px;font-weight:900}
+.gxBal i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#c98a10 80%);border:2px solid #7a4e00;color:#7a4e00;font-style:normal;font-size:12px}
+.gxBal b{font-size:22px;color:#ffe27a;text-shadow:2px 2px 0 #000;letter-spacing:1px}.gxBal small{font-size:11px;color:#cfa}.gxBal span{font-size:10px;color:#9ab;letter-spacing:2px}
+.gNeed{display:block;font-style:normal;font-size:10px;color:#ff8a8a;font-weight:900;margin-top:1px}
+.gcoin,.gown{display:none}
 .dp i{display:inline-block;width:1.1em;height:1.1em;line-height:1.1em;border-radius:50%;background:#7a4e00;color:#ffd23f;font-style:normal;font-size:.85em;margin-right:2px;text-align:center}
+.gxc .dp{background:linear-gradient(180deg,#ffe27a,#d9a21c)!important;color:#3a2600!important;font-weight:900;border:1px solid #000}
 @keyframes gcoinIn{0%{transform:translate(-50%,-50%) scale(0) rotateY(180deg)}100%{transform:translate(-50%,-50%) scale(1) rotateY(0)}}
+@keyframes gxShine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(220%) skewX(-20deg)}}
+.gxc.big .fr i.sw{display:block}.gxc.big .dp i{display:inline-block}
+.gxc.big .fr .sw:not(.th){height:150px;width:80%;max-height:none;border-radius:4px} /* 単発：エフェクト系の見本も大きく */
+.gxc.big .nw,.gxc.big .dp{font-size:14px!important;padding:3px 12px!important}
+#gx.gvA .gxc.big .gcoin{width:16%}#gx.gvA .gxc.big .gcoin b{font-size:16px}#gx.gvB .gxc.big .gcoin{width:40%;top:34%}#gx.gvB .gxc.big.dup .nm{margin-top:40%;font-size:13px}#gx.gvC .gxc.big .gown{font-size:18px;padding:4px 12px}
+/* 案A：上部の残高バー／初入手はレア度色の太枠＋光、入手済みはほぼ黒＋角に小さなコイン */
+#gx.gvA .gxBal{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(6,10,26,.92);border:2px solid #ffd23f;box-shadow:3px 3px 0 #000;padding:6px 14px;z-index:3}
+#gx.gvA .gxc:not(.dup) .fr{border:3px solid var(--rc);box-shadow:0 0 12px var(--rc),3px 3px 0 #000}
+#gx.gvA .gxc.dup .fr>*:not(.dp):not(.gcoin){filter:brightness(.22) grayscale(.8)}
+#gx.gvA .gxc.dup .fr{border-color:#222}
+#gx.gvA .gcoin{display:flex;position:absolute;right:4px;top:4px;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#c98a10 80%);border:2px solid #7a4e00;align-items:center;justify-content:center;font-style:normal;box-shadow:2px 2px 0 #000}
+#gx.gvA .gcoin b{color:#7a4e00;font-size:11px}
+/* 案B：入手済みはカードごとコインに変わる、初入手は太枠＋流れる光、残高は大きな札をボタンの上に */
+#gx.gvB .gxBal{order:3;background:linear-gradient(180deg,#2a2208,#120d02);border:2px solid #ffd23f;padding:8px 18px;box-shadow:0 0 14px rgba(255,210,63,.35),3px 3px 0 #000}#gx.gvB .gxBal b{font-size:26px}
+#gx.gvB .gxCards{order:1}#gx.gvB .gxSum{order:2}#gx.gvB .gxBt{order:4}
+#gx.gvB .gxc:not(.dup) .fr{border:4px solid var(--rc);box-shadow:0 0 16px var(--rc),3px 3px 0 #000;overflow:hidden}
+#gx.gvB .gxc:not(.dup) .fr::after{content:'';position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:gxShine 2.4s ease-in-out infinite;pointer-events:none}
+#gx.gvB .gxc.dup .fr{background:#070a14!important;border-color:#2a2f40}
+#gx.gvB .gxc.dup .fr>*:not(.dp):not(.gcoin):not(.nm){display:none}#gx.gvB .gxc.dup .nm{color:#566;font-size:8px;margin-top:62%}
+#gx.gvB .gcoin{display:flex;position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#c98a10 80%);border:3px solid #7a4e00;box-shadow:0 0 12px rgba(255,210,63,.6),2px 2px 0 #000;align-items:center;justify-content:center;font-style:normal;animation:gcoinIn .5s cubic-bezier(.3,1.6,.5,1) both}
+#gx.gvB .gcoin b{color:#7a4e00;font-size:min(24px,5.5vw)}
+/* 案C：入手済みはグレーに沈めて「OWNED」のスタンプ、初入手は色の枠＋角のレア度リボン、残高は上の見出し */
+#gx.gvC .gxBal{order:0;flex-direction:column;gap:0;margin-bottom:4px}#gx.gvC .gxBal span{font-size:11px}#gx.gvC .gxBal b{font-size:30px}#gx.gvC .gxBal i,#gx.gvC .gxBal small{display:none}#gx.gvC .gxBal b::before{content:'Ⓒ ';color:#ffd23f}#gx.gvC .gxBal b::after{content:' CR';font-size:13px;color:#cfa}
+#gx.gvC .gxc:not(.dup) .fr{border:3px solid var(--rc);box-shadow:3px 3px 0 #000}
+#gx.gvC .gxc:not(.dup) .fr::before{content:'';position:absolute;left:-3px;top:-3px;border-style:solid;border-width:22px 22px 0 0;border-color:var(--rc) transparent transparent transparent;z-index:2}
+#gx.gvC .gxc.dup .fr>*:not(.dp):not(.gown){filter:brightness(.3) grayscale(1)}#gx.gvC .gxc.dup .fr{border-color:#333}
+#gx.gvC .gown{display:block;position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-18deg);border:2px solid #ff5a5a;color:#ff7a7a;font-weight:900;font-size:11px;letter-spacing:2px;padding:2px 6px;background:rgba(40,0,0,.5);z-index:2;white-space:nowrap}
 /* iPad など大きい画面：メニュー類をまとめて拡大（中身の配置はスマホと同じ） */
 @media (min-width:700px) and (min-height:700px){#mmTop,#mmDock,#scp,#mmSet,#coach,#gch,#gx,#tp,#end,#ov,#hg,#gcOv,#brief,#mpk,#msk,#nvk,#dkConf,#pzv,#rsv,#obIn,#phUI,#zk{zoom:1.3}}
 </style></head><body>
@@ -792,7 +821,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div id="mmSet" class="pk"><div class="pkb" style="width:460px"><div class="pkh" id="mmSetH">⚙ SETTINGS</div><div id="mmSetBody"></div><button id="mmShk" style="width:100%;min-height:44px"></button><button id="mmSnd" style="width:100%;min-height:44px;margin-top:8px"></button><div class="pkr"><button id="mmSetX"></button></div></div></div>
 <div id="coach"><div class="hole"></div><div class="arrow">▼</div><div class="bub"><canvas width="32" height="32"></canvas><div class="tt"><div class="nm">SKY CONTROL</div><div class="hd"></div><div class="tx"></div><div class="nx"></div></div></div></div>
 <div id="gch"><div class="pgH"><button class="bk" id="gchX"></button><div class="tt">SKY GALLERY<small>GACHA</small></div><div class="cr"><i>C</i><span id="gchCr"></span></div></div><div class="gchB" id="gchB"></div></div>
-<div id="gx"><div class="gxBg"></div><div class="gxRays"></div><div class="gxBeam"></div><div class="gxPod"><i></i></div><div class="gxFlash"></div><div class="gxSp"></div><div class="gxStamp"></div><div class="gxTap"></div><div class="gxRes"><div class="gxCards"></div><div class="gxSum"></div><div class="gxBt"></div></div><button class="gxSkip">SKIP ▶▶</button></div>
+<div id="gx"><div class="gxBg"></div><div class="gxRays"></div><div class="gxBeam"></div><div class="gxPod"><i></i></div><div class="gxFlash"></div><div class="gxSp"></div><div class="gxStamp"></div><div class="gxTap"></div><div class="gxRes"><div class="gxBal"></div><div class="gxCards"></div><div class="gxSum"></div><div class="gxBt"></div></div><button class="gxSkip">SKIP ▶▶</button></div>
 <div id="tp"></div>
 <div id="end"><div class="stars"></div><div class="roll" id="endRoll">
 <h1>MISSION COMPLETE</h1><p style="color:#9cf">ALL 10 WAVES CLEARED</p>
@@ -810,7 +839,7 @@ body.zkOn #mmTop,body.zkOn #mmDock{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v21.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5185,8 +5214,9 @@ function gxDeal(){if(GX.ph>=4)return;GX.ph=4;const out=GX.out,gx=$('gx'),single=
 function gxDone(){if(GX.ph>=5)return;GX.ph=5;const out=GX.out,back=GX.back,gx=$('gx');gxClear();if(out.length===1){const sc=gx.querySelector('.gspin');if(sc){const s=out[0].s;let a=-2.4;const loop=()=>{a+=.025;try{skRender(s,a,sc,320,200);}catch(e){}GX.raf=requestAnimationFrame(loop);};loop();}}
  gx.querySelectorAll('.gxc').forEach(c=>c.classList.add('flip'));gx.classList.add('done');
  const nb=out.find(o=>o.isNew&&o.s.r>=4)||out.find(o=>o.isNew);
+ gx.querySelector('.gxBal').innerHTML='<span>'+JX('所持クレジット','CREDITS')+'</span><i>C</i><b>'+CR.toLocaleString()+'</b><small>CR</small>';gx.className=gx.className.replace(/\bgv[ABC]\b/g,'')+' gv'+((()=>{try{return new URLSearchParams(location.search).get('gxv');}catch(e){return null;}})()||STORE.get('pixsky_gxv')||'A');
  gx.querySelector('.gxSum').innerHTML=(back?JX('被り分 ','Duplicates ')+'<b>+'+back.toLocaleString()+' CR</b>　':'')+JX('所持 ','Credits ')+'<b>'+CR.toLocaleString()+' CR</b>　'+JX('天井 ','Pity ')+'<b>'+Math.min(SKD.pc||0,PITY)+'/'+PITY+'</b>';
- gx.querySelector('.gxBt').innerHTML=(nb?'<button class="gmini hot" id="gxEq">'+JX('「'+nb.s.n+'」を装備','Equip "'+nb.s.n+'"')+'</button>':'')+'<div class="gxAg"><button class="gpull g1 sm'+((!DBG&&CR<GC1)||(SKD.pc||0)>=PITY?' dis':'')+'" data-n="1"><b>'+JX('もう1回','×1 AGAIN')+'</b><span><i>C</i>'+GC1.toLocaleString()+'</span></button><button class="gpull g10 sm'+((!DBG&&CR<GC10)||(SKD.pc||0)>=PITY?' dis':'')+'" data-n="10"><b>'+JX('もう10回','×10 AGAIN')+'</b><span><i>C</i>'+GC10.toLocaleString()+'</span></button></div><button class="gbig" id="gxX"><span>'+JX('閉じる','CLOSE')+'</span></button>';
+ gx.querySelector('.gxBt').innerHTML=(nb?'<button class="gmini hot" id="gxEq">'+JX('「'+nb.s.n+'」を装備','Equip "'+nb.s.n+'"')+'</button>':'')+'<div class="gxAg"><button class="gpull g1 sm'+((!DBG&&CR<GC1)||(SKD.pc||0)>=PITY?' dis':'')+'" data-n="1"><b>'+JX('もう1回','×1 AGAIN')+'</b>'+(CR<GC1&&!DBG?'<em class="gNeed">'+JX('あと ','NEED ')+(GC1-CR).toLocaleString()+'</em>':'')+'<span><i>C</i>'+GC1.toLocaleString()+'</span></button><button class="gpull g10 sm'+((!DBG&&CR<GC10)||(SKD.pc||0)>=PITY?' dis':'')+'" data-n="10"><b>'+JX('もう10回','×10 AGAIN')+'</b>'+(CR<GC10&&!DBG?'<em class="gNeed">'+JX('あと ','NEED ')+(GC10-CR).toLocaleString()+'</em>':'')+'<span><i>C</i>'+GC10.toLocaleString()+'</span></button></div><button class="gbig" id="gxX"><span>'+JX('閉じる','CLOSE')+'</span></button>';
  const eq=$('gxEq');if(eq)eq.onclick=()=>{SKD.eq[nb.s.k]=nb.s.id;skSave();tone(880,.06,'square',.05);eq.textContent=JX('装備しました ✔','Equipped ✔');eq.disabled=true;};
  gx.querySelectorAll('.gxAg .gpull').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,cost=n===10?GC10:GC1;if(!DBG&&CR<cost){SFX.uiNg();b.classList.add('ng');return;}gxClose();gPull(n);});
  $('gxX').onclick=gxClose;}
