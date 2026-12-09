@@ -1324,7 +1324,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v24.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2867,6 +2867,10 @@ function bgmTick(){const dk=typeof DK!=='undefined'&&DK.on,gc=$('gch').classList
  const want=(BGM.test||((MM.on||ZK.on||dk||gc)&&!document.hidden&&!PH.on&&G.state!=='play'))&&!!AC&&AC.state==='running';
  if(want&&BGM.on&&BGM.cur!==BGM.song){bgmStop(.45);setTimeout(()=>{try{bgmTick();}catch(e){}},520);return;} // 画面が変わったら曲を切り替え（短くフェード）
  if(want&&!BGM.on)bgmStart();else if(!want&&BGM.on)bgmStop();}
+// Safari 対策：画面のどこを触っても音を有効化（最初の1回は無音を鳴らして iOS の制限を解除）→ メニューの BGM をすぐ開始
+{let un=0;const ua=()=>{try{initAudio();if(!AC)return;if(!un){un=1;try{const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0);}catch(e){}}
+  if(AC.state!=='running'){const p=AC.resume();if(p&&p.then)p.then(()=>{try{bgmTick();}catch(e){}}).catch(()=>{});}else bgmTick();}catch(e){}};
+ for(const ev of['touchend','pointerup','click','keydown'])addEventListener(ev,ua,{capture:true,passive:true});}
 function bgmTest(song){song=song||'menu';if(BGM.test&&BGM.song===song){BGM.test=false;}else{BGM.test=true;BGM.song=song;}bgmTick();return BGM.test;}
 setInterval(()=>{try{bgmTick();}catch(e){}},250);
 // ===== 試聴ページ（URLの末尾に #sound） =====
