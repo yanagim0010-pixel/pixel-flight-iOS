@@ -1441,7 +1441,7 @@ body:has(#rgo.show) #msk .pks{visibility:hidden}
 @keyframes acNw{0%,100%{filter:drop-shadow(4px 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,70,60,.55)) drop-shadow(0 0 3px rgba(255,60,50,.25))}50%{filter:drop-shadow(4px 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 2px rgba(255,90,70,1)) drop-shadow(0 0 9px rgba(255,50,40,.75))}}
 #acv .acTk .nwB{position:absolute;left:12px;bottom:24px;z-index:2;padding:1px 6px;background:#c8261b;color:#fff;font:900 9px "Courier New",monospace;letter-spacing:1px;box-shadow:0 0 6px rgba(255,60,50,.8);animation:acNwB 2.4s ease-in-out infinite}@keyframes acNwB{50%{box-shadow:0 0 12px rgba(255,80,60,1)}}
 #mdr .it{position:relative}#mdr .it .nwT{position:absolute;top:2px;right:2px;z-index:1;padding:1px 5px;background:#c8261b;color:#fff;font:900 8px "Courier New",monospace;font-style:normal;letter-spacing:1px;box-shadow:0 0 6px rgba(255,60,50,.8);transform:rotate(8deg);animation:acNwB 1.6s ease-in-out infinite}
-#acv .acTk.tear .st{transform:translate(8px,6px) rotate(8deg)}
+#acv .acTk.tear .st{transform:translate(10px,8px) rotate(10deg);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 #acv .acPp{position:relative;margin:14px 2px 10px;padding:12px 12px 16px;background:linear-gradient(180deg,#ecdbad,#d8c08a);box-shadow:5px 8px 0 rgba(0,0,0,.5);color:#2a2010;transform:rotate(.4deg)}
 #acv .acPp .fh{display:flex;justify-content:space-between;gap:6px;font:900 9px "Courier New",monospace;letter-spacing:1px;color:#6a5430;border-bottom:1.5px solid #6a5430;padding-bottom:4px}
 #acv .acPp .sum{display:flex;align-items:center;gap:10px;font:900 11px "Courier New",monospace;color:#5a4420;margin:8px 0}#acv .acPp .sum b{font-size:20px;color:#9a2a10}#acv .acPp .sum em{margin-left:auto;font-style:normal;font-size:10px;color:#8a7450}
@@ -1557,7 +1557,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2956,6 +2956,8 @@ function nz(dur,vol,type,f0,f1,q,dst,off=0,at=.002){const t=AC.currentTime+off/P
 const on=()=>AC&&!muted;
 function tone(f,d,ty='square',v=.1){if(on())osc(ty,f,f,d,v,MS);}
 function sfxPaper(out){if(!on())return;if(out){nz(.12,.16,'bandpass',4200,1600,1,MS,0,.006);nz(.06,.08,'highpass',5000,5000,.7,MS,.06);return;}nz(.08,.22,'bandpass',2600,4800,1.1,MS,0,.004);nz(.11,.18,'bandpass',3400,1900,1,MS,.05,.006);nz(.05,.1,'highpass',6500,6500,.7,MS,.11);}
+/* 半券を切る「ピリッ」：細かい繊維が切れる音を並べる */
+function sfxTear(){if(!on())return;nz(.17,.07,'bandpass',3200,6400,1.4,MS,0,.01);for(let i=0;i<9;i++){const o=i*.017+Math.random()*.008;nz(.012+Math.random()*.01,.14+Math.random()*.1,i%2?'highpass':'bandpass',4800+Math.random()*2600,5200,1.2,MS,o,.001);}nz(.03,.18,'bandpass',2400,3600,1,MS,.15,.002);}
 function pprIn(el,lay){el.classList.remove('pOut');el.classList.add('ppr');if(lay)lay.classList.remove('pIn');void el.offsetWidth;if(lay)lay.classList.add('pIn');try{initAudio();}catch(e){}setTimeout(()=>sfxPaper(),40);}
 function pprOut(el,lay,done){if(lay){lay.classList.remove('pIn');lay.classList.add('pOut');}sfxPaper(true);setTimeout(()=>{if(lay)lay.classList.remove('pOut');done&&done();},230);}
 const SFX={
@@ -8804,7 +8806,7 @@ function acRender(){const el=$('acv'),S=MDSETS(),all=[];S.forEach(x=>x.tiers.for
  h+='</div></div>';el.innerHTML=h;
  el.querySelectorAll('.acTk .pv .mdA').forEach(v=>{const b=(v.getAttribute('viewBox')||'0 0 1 1').split(/[ ,]+/).map(Number),r=b[2]/b[3];v.style.height=Math.min(88,66/r).toFixed(1)+'px';});
  $('acX').onclick=()=>{el.classList.remove('show');tone(600,.04,'square',.04);};
- $('acHall').onclick=()=>{const t=$('acHall');t.classList.add('tear');tone(900,.05,'square',.04);setTimeout(()=>{t.classList.remove('tear');mdRoom();},260);};
+ $('acHall').onclick=()=>{const t=$('acHall');if(t.classList.contains('tear'))return;try{initAudio();}catch(e){}t.classList.add('tear');sfxTear();setTimeout(()=>{t.classList.remove('tear');mdRoom();sfxPaper();},330);};
  el.querySelectorAll('.acTab button').forEach(b=>b.onclick=()=>{ACF=b.dataset.f;const sc=el.querySelector('.acW').scrollTop;acRender();el.querySelector('.acW').scrollTop=sc;tone(620,.04,'square',.04);});
  const fly=(b,ids)=>{const r=b.getBoundingClientRect(),t=achClaim(ids);if(!t)return;const f=document.createElement('div');f.className='mmKl';f.style.color='#ffd23f';f.style.zIndex=9999;f.textContent='+'+t.toLocaleString()+' CR';f.style.left=(r.left+r.width/2)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);const sc=el.querySelector('.acW').scrollTop;acRender();el.querySelector('.acW').scrollTop=sc;
   ids.forEach(id=>{const s=el.querySelector('.acS[data-a="'+id+'"]');if(s)s.classList.add('pon');});tone(300,.08,'square',.06);};
