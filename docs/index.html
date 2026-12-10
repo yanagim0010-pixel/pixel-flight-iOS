@@ -1206,6 +1206,14 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 .rpRes .rsPg i{background:#cbb98c;box-shadow:inset 0 0 0 1px #8a7448}.rpRes .rsPg i.on{background:#3a2c12}.rpRes .rsPgL{color:#4a3a1a}
 .rpRow{display:grid;grid-template-columns:1fr 118px;gap:12px;margin-top:10px;align-items:start}
 .rpRow table{width:100%;border-collapse:collapse;font-size:12px}.rpRow td{padding:6px 0;border-bottom:1px dashed #b8a47a;color:#3a2c12}.rpRow td:last-child{text-align:right;font:900 15px "Courier New",monospace;color:#2a2010}
+.mdStk{position:relative;width:100%;height:100%}
+.mdStk>span{position:absolute;left:50%;bottom:4px;line-height:0;opacity:0;animation:mdStUp .55s cubic-bezier(.25,1.5,.45,1) var(--d) forwards}
+.mdStk>.lo{z-index:1;filter:brightness(.92)}.mdStk>.top{z-index:5;--x:0px;--y:0px;--r:0deg;--s:1}
+@keyframes mdStUp{0%{opacity:0;transform:translate(calc(-50% + var(--x)),130%) rotate(0) scale(calc(var(--s)*.8))}55%{opacity:1}100%{opacity:1;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r)) scale(var(--s))}}
+.mdStk>.top::after{content:"";position:absolute;left:50%;top:40%;width:140%;height:140%;transform:translate(-50%,-50%) scale(.2);border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,.9),rgba(255,210,90,0) 65%);opacity:0;pointer-events:none;animation:mdStFl .7s ease-out calc(var(--d) + .3s)}
+@keyframes mdStFl{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+.rpPol .in .mdStk .mdA{height:96px;max-width:none}.rpPol .in .mdStk .lo .mdA{height:92px}.rpPol .in .mdStk .mdS{width:72px}
+.sfMd .mdStk{width:130px;height:150px}.sfMd .mdStk>span{bottom:0}.sfMd .mdStk .mdS{width:130px}.sfMd .mdStk .lo .mdS{filter:drop-shadow(3px 4px 0 #000)}
 .rpPol{position:relative;background:#fff;padding:6px 6px 8px;box-shadow:1px 3px 4px rgba(0,0,0,.35);transform:rotate(3deg);text-align:center}
 .rpPol>i{position:absolute;top:-10px;left:44px;width:10px;height:26px;border:2px solid #9aa;border-radius:6px;z-index:2}
 .rpPol .in{height:112px;background:radial-gradient(circle,#2a4a70,#0b1a30);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -1557,7 +1565,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5702,20 +5710,32 @@ function medalSVG(t){const c=MDC[t]||MDC.steel,st=t==='steel'?'':'<polygon point
  '<circle cx="60" cy="96" r="40" fill="'+c[2]+'" stroke="#000" stroke-width="3"/><circle cx="60" cy="96" r="36" fill="url(#mdG)"/><circle cx="60" cy="96" r="29" fill="none" stroke="'+c[5]+'" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>'+
  (t==='steel'?'<text x="60" y="103" text-anchor="middle" font-size="20" font-weight="900" fill="'+c[5]+'" font-family="monospace">REC</text>':'')+st+(t==='plat'||t==='gold'?wing(1)+wing(-1):'')+
  '<g clip-path="url(#mdC)"><rect class="mdSh" x="40" y="40" width="22" height="120" fill="#fff" opacity=".35" transform="skewX(-20)"/></g></svg>';}
+/* リザルト：下位の勲章が下から積み重なり、最後に今回の勲章が上に乗る（毎回） */
+function mdStackH(t,paper){let set='';try{set=mdSetNow();}catch(e){}const S=t&&MDSETS().find(x=>x.id===set);
+ const art=k=>paper?((()=>{try{return mdArt(set,k);}catch(e){return'';}})()||medalSVG(k)):medalSVG(k);
+ if(!S||!S.tiers.includes(t))return{h:paper?art(t||'steel'):medalSVG(t||'steel'),n:0};
+ const lo=S.tiers.slice(0,S.tiers.indexOf(t));if(!lo.length)return{h:'<div class="mdStk one"><span class="top" style="--d:.35s">'+art(t)+'</span></div>',n:0};
+ const n=lo.length;let h='<div class="mdStk n'+n+'">';
+ lo.forEach((k,i)=>{const sd=i%2?1:-1,x=sd*(paper?14+i*5:22+i*8),y=-(i*(paper?9:14)),r=sd*(7+i*2);h+='<span class="lo" style="--x:'+x+'px;--y:'+y+'px;--r:'+r+'deg;--s:'+(.56+i*.06).toFixed(2)+';--d:'+(.35+i*.3).toFixed(2)+'s">'+art(k)+'</span>';});
+ h+='<span class="top" style="--d:'+(.35+n*.3+.12).toFixed(2)+'s">'+art(t)+'</span></div>';return{h,n};}
+function mdStackSfx(n,tok){if(!on())return;for(let i=0;i<=n;i++){const top=i===n;setTimeout(()=>{if(tok!==RSTOK||!on())return;
+  if(top){osc('triangle',1568,1568,.18,.07,MS);osc('triangle',2093,2093,.3,.06,MS,.06);osc('sine',2637,2637,.45,.04,MS,.12);nz(.08,.12,'highpass',6000,6000,.7,MS,.02);osc('sine',140,60,.18,.3,MS);}
+  else{const f=1100+i*260;osc('triangle',f,f,.12,.06,MS);osc('triangle',f*1.5,f*1.5,.09,.035,MS,.02);nz(.03,.12,'bandpass',4200,4200,2,MS);}
+  try{navigator.vibrate&&navigator.vibrate(top?25:10);}catch(_){}},(350+i*300+(top?120:0))+260);}}
 function resultShow(o){const nbL=lbPost(o.lb);const tok=++RSTOK,sb=G.earned||0,rw=(o.rw||[]).filter(r=>r[1]>0);if(o.scoreRow!==false)rw.push([tr('スコアボーナス'),sb,'SCORE÷10＋WAVE×30'+(crMul()!==1?' ×'+(+crMul().toFixed(2)):'')]);
- const tot=rw.reduce((a,r)=>a+r[1],0),after=CR,before=Math.max(0,after-tot),hiNew=G.score>0&&G.score>(G.hi0||0),md=o.medal||(o.ok?{t:'gold',n:tr('任務達成章'),en:'MISSION MEDAL'}:{t:'steel',n:tr('作戦記録'),en:'SERVICE RECORD'});if(o.medal)try{mdGive(mdSetNow(),md.t);}catch(e){}
+ let MST=null;const tot=rw.reduce((a,r)=>a+r[1],0),after=CR,before=Math.max(0,after-tot),hiNew=G.score>0&&G.score>(G.hi0||0),md=o.medal||(o.ok?{t:'gold',n:tr('任務達成章'),en:'MISSION MEDAL'}:{t:'steel',n:tr('作戦記録'),en:'SERVICE RECORD'});if(o.medal)try{mdGive(mdSetNow(),md.t);}catch(e){}
  G.rsMode=G.mode;const PPR=['adv','fort','duel','naval','rg'].includes(G.mode);$('rsv').classList.toggle('pp',PPR);$('rsv').classList.remove('fl');
  if(PPR){const ok=o.ok||o.soft,dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0'),big=(o.st||[]).find(x=>x[2]),sm=(o.st||[]).filter(x=>!x[2]);
   let h='<div class="rp'+(ok?'':' ng')+(o.tier?' rt'+o.tier:'')+'">'+(o.tier===3?'<div class="rpTk">PREMIUM No.'+String(Math.random()*1e6|0).padStart(6,'0')+'</div>':'')+(o.tier===3?'<div class="rpSpk">'+Array.from({length:22},(_,i)=>'<i style="left:'+(4+Math.random()*92).toFixed(1)+'%;top:'+(3+Math.random()*94).toFixed(1)+'%;--c:'+['#ff4a5a','#3a8aff','#ffd23f','#3ad06a'][i%4]+';animation-delay:'+(Math.random()*2.4).toFixed(2)+'s;transform:scale('+(.6+Math.random()*.8).toFixed(2)+')"></i>').join('')+'</div>':'')+'<div class="rpHd"><div><small>AFTER ACTION REPORT</small><b>'+JX('作戦報告書','MISSION REPORT')+'</b></div><div class="rpMd">'+o.mode+'<br>'+ds+'</div></div>'
    +'<div class="rpRes"><span>'+JX('結果','RESULT')+'</span><b>'+o.title+'</b>'+(o.sub?'<small>'+o.sub+'</small>':'')+(o.prog||'')+'</div>'
-   +'<div class="rpRow"><table>'+sm.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table><div class="rpPol '+md.t+'"><i></i><div class="in">'+((o.medal&&(()=>{try{return mdArt(mdSetNow(),md.t);}catch(e){return'';}})())||medalSVG(md.t))+'</div><small>'+md.n+'</small><em>'+md.en+'</em></div></div>'
+   +'<div class="rpRow"><table>'+sm.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table><div class="rpPol '+md.t+'"><i></i><div class="in">'+(o.medal?(MST=mdStackH(md.t,1)).h:medalSVG(md.t))+'</div><small>'+md.n+'</small><em>'+md.en+'</em></div></div>'
    +'<div class="rpSc">'+(big?'<span>'+big[0]+(hiNew?' <em class="rsNew">NEW RECORD!</em>':'')+'</span><b data-n="'+big[1]+'">0</b>':'')+(o.stamp?'<div class="rpStp ok">'+o.stamp+'</div>':'<div class="rpStp '+(ok?'ok':'ng')+'">'+(ok?JX('任務完了','COMPLETE'):JX('任務失敗','FAILED'))+'</div>')+'</div>'
    +'<div class="rpRc">'+rw.map(r=>'<div><span>'+r[0]+'</span><span>+'+fmt(r[1])+'</span></div>').join('')+'<div class="t"><span>'+JX('支給額','PAYOUT')+'</span><b id="rsT">+<span>0</span> CR</b></div><div class="bl"><span>'+JX('所持','BALANCE')+' '+fmt(before)+' →</span><span><b id="rsW">'+fmt(before)+'</b> CR</span></div></div>';
   (o.notes||[]).forEach(n=>{h+='<div class="rpN">'+n+'</div>';});if(nbL.length)h+='<div class="rpN best">🏆 '+JX('ランキング自己ベスト更新：','New personal best: ')+nbL.map(k=>{const L=LB.find(x=>x.id===k);return JX(L.j,L.e);}).join(' / ')+'</div>';
   if(md.next)h+='<div class="rpN">'+md.next+'</div>';
   h+='</div>';
   $('rsC').innerHTML=h;$('rsv').classList.toggle('ng',!ok);$('rsv').classList.add('show');document.body.classList.add('rsOn');rpRsBtn();$('rsv').scrollTop=0;$('ovMsg').textContent='HI SCORE '+G.hi;
-  if(AC){if(ok)SFX.rsOk();else SFX.rsNg();}try{sfxPaper();}catch(e){}
+  if(AC){if(ok)SFX.rsOk();else SFX.rsNg();}try{sfxPaper();}catch(e){}if(MST&&MST.h.includes('mdStk'))mdStackSfx(MST.n,tok);
   const t0=performance.now()+700,D=1100,sc=$('rsC').querySelector('[data-n]'),tv=$('rsT').querySelector('span'),wv=$('rsW');let lt=0,stp=0;
   const step=now=>{if(tok!==RSTOK)return;const k=clamp((now-t0)/D,0,1),e=1-Math.pow(1-k,3);if(sc)sc.textContent=fmt(+sc.dataset.n*e);tv.textContent=fmt(tot*e);wv.textContent=fmt(before+tot*e);
    if(k>0&&k<1&&now-lt>70&&tot>0){lt=now;SFX.rsTick(e);}
@@ -5732,7 +5752,7 @@ function resultShow(o){const nbL=lbPost(o.lb);const tok=++RSTOK,sb=G.earned||0,r
   let h='<div class="sfW'+(ok?'':' ng')+'"><div class="sfBh"></div><div class="sf"><i class="sfClip"></i>'
    +'<div class="sfBand" style="background-image:'+art+'"></div><div class="sfEdge"></div>'
    +'<div class="sfTx"><span class="mode">'+MN+'</span><span class="mp">'+mpn+'</span><b>'+md.n+'</b><small>'+md.en+'</small></div>'
-   +'<div class="sfMd">'+medalSVG(md.t)+'</div><div class="sfStk">'+stk+'</div>'
+   +'<div class="sfMd">'+(o.medal?(MST=mdStackH(md.t,0)).h:medalSVG(md.t))+'</div><div class="sfStk">'+stk+'</div>'
    +'<div class="sfBody"><div class="sfBest">'+best+'</div>'+bk+(o.sub?'<div class="sfSub">'+o.sub+'</div>':'')
    +'<div class="sfRow">'+(big?'<div><small>'+big[0]+'</small><b data-n="'+big[1]+'">0</b>'+(hiNew?'<span class="new">NEW</span>':'')+'</div>':'')+sm.map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div>'
    +(rw.length>1?'<div class="sfRw">'+rw.map(r=>'<div><span>'+r[0]+'</span><span>+'+fmt(r[1])+'</span></div>').join('')+'</div>':'')
@@ -5741,7 +5761,7 @@ function resultShow(o){const nbL=lbPost(o.lb);const tok=++RSTOK,sb=G.earned||0,r
   (o.notes||[]).forEach(n=>{h+='<div class="sfN">'+n+'</div>';});if(nbL.length)h+='<div class="sfN best">🏆 '+JX('ランキング自己ベスト更新：','New personal best: ')+nbL.map(k=>{const L=LB.find(x=>x.id===k);return JX(L.j,L.e);}).join(' / ')+'</div>';
   h+='</div></div></div>';
   $('rsC').innerHTML=h;$('rsv').classList.toggle('ng',!ok);$('rsv').classList.add('show');document.body.classList.add('rsOn');rpRsBtn();$('rsv').scrollTop=0;$('ovMsg').textContent='HI SCORE '+G.hi;
-  if(AC){if(ok)SFX.rsOk();else SFX.rsNg();}try{sfxPaper();}catch(e){}
+  if(AC){if(ok)SFX.rsOk();else SFX.rsNg();}try{sfxPaper();}catch(e){}if(MST&&MST.h.includes('mdStk'))mdStackSfx(MST.n,tok);
   const t0=performance.now()+700,D=1100,sc=$('rsC').querySelector('[data-n]'),tv=$('rsT').querySelector('span'),wv=$('rsW');let lt=0;
   const step=now=>{if(tok!==RSTOK)return;const k=clamp((now-t0)/D,0,1),e=1-Math.pow(1-k,3);if(sc)sc.textContent=fmt(+sc.dataset.n*e);tv.textContent=fmt(tot*e);wv.textContent=fmt(before+tot*e);
    if(k>0&&k<1&&now-lt>70&&tot>0){lt=now;SFX.rsTick(e);}
