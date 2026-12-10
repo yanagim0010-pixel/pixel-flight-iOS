@@ -1511,7 +1511,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5304,7 +5304,7 @@ function achClaim(ids){let t=0;for(const id of ids){const a=ACH.find(x=>x.id===i
  if(on()){tone(1320,.05,'square',.035);setTimeout(()=>tone(1760,.06,'square',.035),70);setTimeout(()=>tone(2350,.12,'square',.03),150);}return t;}
 try{ACHD=JSON.parse(STORE.get('pixsky_ach')||'{}')||{};BEST=JSON.parse(STORE.get('pixsky_best')||'{}')||{};}catch(e){}
 let GCA=false;if(PN)NBR.call('gcAuth').then(r=>{GCA=!!(r&&r.authed);if(GCA){for(const id in ACHD)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});for(const k in BEST)NBR.call('gcSubmit',{board:'pixsky.lb.'+k,value:BEST[k]});}});
-function ach(id){if(id==='full'||id==='crpack')return;if(ACHD[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;ACHD[id]=Date.now();STORE.set('pixsky_ach',JSON.stringify(ACHD));if(PN)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});
+function ach(id){if(id==='full'||id==='crpack')return;if(ACHD[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;ACHD[id]=Date.now();STORE.set('pixsky_ach',JSON.stringify(ACHD));try{if(ACH.every(a=>ACHD[a.id]))mdGive('allach','gold');}catch(e){}if(PN)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});
  const t=$('achT');t.innerHTML='<div class="aMd">'+medalSVG('gold')+'</div><div class="aTx"><em>'+JX('実績解除','ACHIEVEMENT UNLOCKED')+'</em><b>'+a.n+'</b><small>'+a.d+'</small><i>🎁 '+JX('実績画面で +'+achCR(a).toLocaleString()+' CR 受け取れます','Claim +'+achCR(a).toLocaleString()+' CR in Achievements')+'</i></div>';t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),4200);SFX.ach();if(on()){setTimeout(()=>tone(1319,.09,'square',.035),180);setTimeout(()=>tone(1760,.18,'square',.035),300);}}
 let KTOT=+(STORE.get('pixsky_kills')||0);
 function achKill(e){if(e.type==='weak'||e.type==='fpart'||e.nv)return;KTOT++;if(KTOT%5===0||KTOT<=1)STORE.set('pixsky_kills',KTOT);ach('kill1');if(KTOT>=100)ach('kill100');if(KTOT>=1000)ach('kill1000');
@@ -8565,6 +8565,20 @@ function trPV(v){const k='v'+(AID++);let s='<svg viewBox="0 0 130 200" class="md
   s+='<g>'+aTail(0,0,[[65,141],[48,150],[40,166],[44,180],[36,196]],k+'r',r[1],7)+aTail(0,0,[[65,141],[82,150],[90,166],[86,180],[94,196]],k+'r',r[1],7)+aBow(65,140,.75,k+'r',r[1])+'</g>';}
  return s+'<path d="M14 40l3-8 3 8-8-3 8-3zM112 30l2-6 2 6-6-2 6-2z" fill="#fff"/></svg>';}
 
+/* ===== 全実績解除トロフィー（優勝カップ：S字の取っ手・黒い二段の台座・金のWINNERプレート） ===== */
+function trAll(){const k='w'+(AID++),c=RM.gold,O=c[4];let s='<svg viewBox="0 0 130 170" class="mdA"><defs>'+rDefs('gold',k)+'<linearGradient id="'+k+'bk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0a0c"/><stop offset=".3" stop-color="#3a3a40"/><stop offset=".38" stop-color="#5a5a62"/><stop offset=".5" stop-color="#1e1e22"/><stop offset="1" stop-color="#050506"/></linearGradient></defs>';
+ s+='<path d="M22 150h86l3 18H19z" fill="url(#'+k+'bk)"/><path d="M30 134h70l2 16H28z" fill="url(#'+k+'bk)"/><path d="M30 134h70" stroke="#6a6a72" stroke-width=".8"/><path d="M22 150h86" stroke="#6a6a72" stroke-width=".8"/>';
+ s+='<g filter="url(#'+k+'mf)"><rect x="42" y="137" width="46" height="10" rx="1" fill="url(#'+k+'pl)" stroke="#5a3a00" stroke-width=".5"/></g><text x="65" y="144" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="5.6" fill="#3a2600" letter-spacing="1">WINNER</text><rect x="38" y="153" width="54" height="9" rx="1" fill="url(#'+k+'pl)" stroke="#5a3a00" stroke-width=".5"/><text x="65" y="159.5" text-anchor="middle" font-family="Georgia,serif" font-size="4" fill="#3a2600">ALL ACHIEVEMENTS</text>';
+ s+='<g filter="url(#'+k+'mf)"><path d="M40 134q6-10 12-14h26q6 4 12 14z" fill="url(#'+k+'c)" stroke="'+O+'" stroke-width=".8"/>'+rAO(65,121,14,2.2);
+ s+='<path d="M56 120l2-18h14l2 18z" fill="url(#'+k+'c)" stroke="'+O+'" stroke-width=".7"/><ellipse cx="65" cy="102" rx="11" ry="4.5" fill="url(#'+k+'c)" stroke="'+O+'" stroke-width=".7"/>'+rAO(65,98,9,1.6,.45);
+ const H=(m)=>'<g transform="translate(65 0) scale('+m+' 1)"><path d="M-38 34C-62 28-66 50-52 62C-44 70-34 72-26 80" fill="none" stroke="'+O+'" stroke-width="7" stroke-linecap="round"/><path d="M-38 34C-62 28-66 50-52 62C-44 70-34 72-26 80" fill="none" stroke="url(#'+k+'v)" stroke-width="5.4" stroke-linecap="round"/><path d="M-50 40q-6 8 0 16" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/></g>';
+ s+=H(1)+H(-1);
+ s+='<path d="M24 24C24 62 40 88 56 98h18C90 88 106 62 106 24z" fill="url(#'+k+'c)" stroke="'+O+'" stroke-width="1.1"/><path d="M24 24C24 62 40 88 56 98h18C90 88 106 62 106 24z" fill="url(#'+k+'sh)"/>';
+ s+='<path d="M34 30q4 40 22 64" stroke="#fff" stroke-width="3.4" opacity=".7" fill="none" stroke-linecap="round"/><path d="M42 32q2 30 14 52" stroke="#fff" stroke-width="1" opacity=".5" fill="none"/><path d="M94 32q-4 34-18 56" stroke="#000" stroke-width="2.4" opacity=".18" fill="none"/>';
+ s+='<ellipse cx="65" cy="24" rx="41" ry="7.5" fill="url(#'+k+'c)" stroke="'+O+'" stroke-width="1.1"/><ellipse cx="65" cy="24" rx="37" ry="5.2" fill="#5a3c08"/><ellipse cx="65" cy="25.5" rx="34" ry="3.6" fill="#8a6214" opacity=".6"/>';
+ s+='<path d="M56 50h18l-2 14q-7 6-14 0z" fill="none" stroke="'+O+'" stroke-width=".8" opacity=".5"/><text x="65" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="900" fill="'+O+'" opacity=".45">★</text></g>';
+ return s+'<path d="M12 40l3-8 3 8-8-3 8-3zM112 52l2-6 2 6-6-2 6-2z" fill="#fff"/></svg>';}
+
 /* ===== 勲章・トロフィー（図鑑の勲章室・作戦報告書で共通の絵） ===== */
 const MDT=['bronze','silver','gold','plat'],MDTN={bronze:['銅','BRONZE'],silver:['銀','SILVER'],gold:['金','GOLD'],plat:['白金','PLATINUM']};
 const MDM={bronze:['#ffe4c0','#d58c4c','#8e4c1e','#4e2408'],silver:['#ffffff','#dde3ea','#8f9aa8','#454d5a'],gold:['#fff7cc','#f4c94a','#b57a10','#5e3a00'],plat:['#ffffff','#eef4ff','#a9bcd6','#56688a']};
@@ -8657,8 +8671,9 @@ function MDSETS(){const L=[],st=Object.keys(MDST);
  L.push({id:'duel',g:'duel',tiers:['gold','plat'],n:t=>JX(t==='plat'?'エース撃墜杯（ゴールド）':'エース撃墜杯（クリア）',t==='plat'?'ACE SLAYER (GOLD)':'ACE SLAYER (CLEAR)'),c:t=>JX(t==='plat'?'体力70%以上で勝つ':'エースに勝つ',t==='plat'?'Win with 70%+ hull':'Defeat the ace'),art:t=>mdGlass(t)});
  L.push({id:'naval',g:'naval',tiers:['bronze','gold','plat'],n:t=>JX({bronze:'敢闘記章',gold:'旭光海戦勲章',plat:'蒼星大勲章'}[t],{bronze:'FIGHTING SPIRIT',gold:'ORDER OF THE RISING LIGHT',plat:'GRAND ORDER OF THE BLUE STAR'}[t]),c:t=>JX({bronze:'敗れても敵艦を7隻以上沈める',gold:'大規模海戦に勝利',plat:'勝利し、5隻以上を残す'}[t],{bronze:'Sink 7+ ships even in defeat',gold:'Win the naval battle',plat:'Win with 5+ ships left'}[t]),art:t=>mdOrder(t)});
  L.push({id:'rg',g:'rg',tiers:MDT,n:t=>JX({bronze:'奮戦杯',silver:'敢闘杯',gold:'殊勲杯',plat:'凱旋の翼'}[t],{bronze:'VALOR CUP',silver:'BRAVERY CUP',gold:'HONOR CUP',plat:'WINGS OF TRIUMPH'}[t]),c:t=>JX({bronze:'SKY ROGUEで出撃する',silver:'10分生き延びる',gold:'20分生き延びる',plat:'30分生き延びる'}[t],{bronze:'Fly SKY ROGUE',silver:'Survive 10 min',gold:'Survive 20 min',plat:'Survive 30 min'}[t]),art:t=>t==='plat'?trPV(RGPV):trB2(t)});
+ L.push({id:'allach',g:'ach',tiers:['gold'],n:t=>JX('栄光の優勝杯','GRAND CHAMPION CUP'),c:t=>JX('すべての実績を解除する','Unlock every achievement'),art:t=>trAll()});
  return L;}
-let RGPV=2;const MDG=()=>[['normal','🎖',JX('ノーマル','NORMAL')],['sd','☠',JX('サドンデス','SUDDEN DEATH')],['adv','🏔',JX('アドベンチャー','ADVENTURE')],['fort','🏰',JX('要塞攻略','FORTRESS')],['duel','⚔',JX('VS ACE','VS ACE')],['naval','⚓',JX('大規模海戦','NAVAL')],['rg','🛩',JX('SKY ROGUE','SKY ROGUE')]];
+let RGPV=2;const MDG=()=>[['normal','🎖',JX('ノーマル','NORMAL')],['sd','☠',JX('サドンデス','SUDDEN DEATH')],['adv','🏔',JX('アドベンチャー','ADVENTURE')],['fort','🏰',JX('要塞攻略','FORTRESS')],['duel','⚔',JX('VS ACE','VS ACE')],['naval','⚓',JX('大規模海戦','NAVAL')],['rg','🛩',JX('SKY ROGUE','SKY ROGUE')],['ach','🏆',JX('実績','ACHIEVEMENTS')]];
 let MDL=(()=>{try{return JSON.parse(STORE.get('pixsky_mdl')||'{}')||{};}catch(e){return{};}})();
 function mdSave(){try{STORE.set('pixsky_mdl',JSON.stringify(MDL));}catch(e){}}
 /* 上位を取ったら、その系列の下位もまとめて獲得 */
@@ -8667,6 +8682,7 @@ const mdBase=m=>String(m||'').replace(/N$/,'');
 function mdSetNow(){const m=G.mode;if(m==='normal')return'n_'+mdBase(CURMAP);if(m==='sd')return's_'+mdBase(CURMAP);return m;}
 function mdArt(id,t){const S=MDSETS().find(x=>x.id===id);return S?S.art(t):'';}
 /* これまでの記録から一度だけ配る */
+try{if(ACH.every(a=>ACHD[a.id]))mdGive('allach','gold');}catch(e){}
 (function(){if(STORE.get('pixsky_mdseed'))return;try{if(ACHD.fort)mdGive('fort','gold');if(ACHD.fort4)mdGive('fort','plat');if(ACHD.duel)mdGive('duel','gold');if(ACHD.duel70)mdGive('duel','plat');if(ACHD.naval)mdGive('naval','gold');if(ACHD.naval5)mdGive('naval','plat');if(ACHD.adv)mdGive('adv','gold');
  if(RGS&&RGS.best){const t=RGS.best.t||0;mdGive('rg',t>=1800?'plat':t>=1200?'gold':t>=600?'silver':'bronze');}}catch(e){}STORE.set('pixsky_mdseed','1');})();
 /* ===== 勲章室 ===== */
