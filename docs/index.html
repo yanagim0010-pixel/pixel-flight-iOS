@@ -1426,6 +1426,36 @@ body:has(#rgo.show) #msk .pks{visibility:hidden}
 #acv .acC .rw button{padding:5px 10px;border:0;background:linear-gradient(180deg,#ffe78a,#ffc21a);color:#2a1a00;font:900 11px inherit;line-height:1.1;box-shadow:0 0 0 1.5px #000,2px 2px 0 1.5px #000;cursor:pointer}#acv .acC .rw button small{font-size:9px}
 #acv .acC .ck{font:900 10px "Courier New",monospace;color:#5effa0}#acv .acC .cr{font:700 10px "Courier New",monospace;color:#5a6890}
 #acv .acC.can{background:linear-gradient(90deg,#2a2008,#0e1636 70%);box-shadow:inset 0 0 0 2px #ffd23f,2px 2px 0 #000,0 0 12px rgba(255,210,63,.35)}
+#acv .acTk{position:relative;display:flex;width:100%;height:150px;margin:4px 0 0;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;text-align:left;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.55));transform:rotate(-1.2deg);transition:transform .2s}
+#acv .acTk:active{transform:rotate(-1.2deg) translate(2px,2px)}
+#acv .acTk .tm{flex:1;position:relative;overflow:hidden;background:repeating-linear-gradient(92deg,rgba(0,0,0,0) 0 7px,rgba(0,0,0,.08) 7px 9px),linear-gradient(180deg,#6a3e1c,#3a1e0c);-webkit-mask:radial-gradient(circle at 100% 50%,transparent 9px,#000 9.5px);mask:radial-gradient(circle at 100% 50%,transparent 9px,#000 9.5px)}
+#acv .acTk .sh{position:absolute;inset:0;z-index:3;background:linear-gradient(115deg,transparent 40%,rgba(255,240,200,.3) 49%,transparent 58%) 0 0/260% 100% no-repeat;animation:acSh 4.5s ease-in-out infinite;pointer-events:none}
+#acv .acTk .plate{position:absolute;left:12px;top:14px;width:54%;padding:9px 10px 8px;background:linear-gradient(135deg,#fff3c0,#d9a62a 40%,#fff0b0 55%,#b8861a);box-shadow:0 0 0 1px #5a3a00,inset 0 0 0 3px rgba(255,255,255,.25),1px 2px 3px rgba(0,0,0,.5);color:#3a2600;white-space:nowrap;z-index:2}
+#acv .acTk .plate small{display:block;font:700 8px Georgia,serif;letter-spacing:2px}#acv .acTk .plate b{display:block;font:900 22px "Noto Serif CJK JP",serif;letter-spacing:5px;text-shadow:0 1px 0 rgba(255,255,255,.5)}#acv .acTk .plate em{display:block;font-style:normal;font:900 10px "Courier New",monospace;margin:2px 0 4px}
+#acv .acTk .plate .bar{display:block;height:4px;background:rgba(58,38,0,.3)}#acv .acTk .plate .bar i{display:block;height:100%;background:#7a1a0a}
+#acv .acTk .pv{position:absolute;right:2px;bottom:8px;z-index:3;display:flex;align-items:flex-end}#acv .acTk .pv span{display:block;margin-left:-4px}#acv .acTk .pv .mdA{height:88px;width:auto;max-width:100px;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.7))}#acv .acTk .pv .no{font-size:48px;opacity:.5}
+#acv .acTk .sr{position:absolute;left:14px;bottom:9px;font:900 8px "Courier New",monospace;color:#c9a24a;letter-spacing:2px}
+#acv .acTk .st{width:72px;flex:none;position:relative;background:linear-gradient(180deg,#efdfb4,#d8c08a);border-left:2px dashed #6a5430;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#3a2600;-webkit-mask:radial-gradient(circle at 0 50%,transparent 9px,#000 9.5px);mask:radial-gradient(circle at 0 50%,transparent 9px,#000 9.5px);transition:transform .25s}
+#acv .acTk .st small{font:900 7px "Courier New",monospace;letter-spacing:1px;writing-mode:vertical-rl}#acv .acTk .st b{font:900 14px "Noto Serif CJK JP",serif;writing-mode:vertical-rl;letter-spacing:4px}#acv .acTk .st i{font-style:normal;font:900 11px inherit;background:#3a2c12;color:#ffd98a;padding:3px 5px}
+#acv .acTk.tear .st{transform:translate(8px,6px) rotate(8deg)}
+#acv .acPp{position:relative;margin:14px 2px 10px;padding:12px 12px 16px;background:linear-gradient(180deg,#ecdbad,#d8c08a);box-shadow:5px 8px 0 rgba(0,0,0,.5);color:#2a2010;transform:rotate(.4deg)}
+#acv .acPp .fh{display:flex;justify-content:space-between;gap:6px;font:900 9px "Courier New",monospace;letter-spacing:1px;color:#6a5430;border-bottom:1.5px solid #6a5430;padding-bottom:4px}
+#acv .acPp .sum{display:flex;align-items:center;gap:10px;font:900 11px "Courier New",monospace;color:#5a4420;margin:8px 0}#acv .acPp .sum b{font-size:20px;color:#9a2a10}#acv .acPp .sum em{margin-left:auto;font-style:normal;font-size:10px;color:#8a7450}
+#acv .acPp .sum button{margin-left:auto;padding:6px 10px;border:0;background:linear-gradient(#ffe78a,#ffc21a);color:#2a1a00;box-shadow:0 0 0 1.5px #3a2c12,2px 2px 0 1.5px rgba(0,0,0,.35);font:900 12px inherit;line-height:1.15;cursor:pointer;animation:acPl2 1.6s ease-in-out infinite}#acv .acPp .sum button small{display:block;font-size:9px}@keyframes acPl2{50%{box-shadow:0 0 0 1.5px #3a2c12,2px 2px 0 1.5px rgba(0,0,0,.35),0 0 14px rgba(255,190,40,.9)}}
+#acv .acPp .acTab{display:flex;gap:4px;margin:0 0 6px}#acv .acPp .acTab button{flex:1;padding:5px 0;border:0;background:none;color:#6a5430;font:900 11px inherit;box-shadow:inset 0 0 0 1px rgba(90,68,32,.45);cursor:pointer}#acv .acPp .acTab button.on{background:#3a2c12;color:#ffd98a;box-shadow:none}
+#acv .acNt{min-height:34px;padding:5px 8px;margin-bottom:4px;background:rgba(255,250,235,.5);box-shadow:inset 0 0 0 1px rgba(90,68,32,.35);font-size:10.5px;color:#6a5430;line-height:1.4}#acv .acNt b{display:block;font-size:12px;color:#3a2c12}#acv .acNt span{display:block;color:#4a3a20}#acv .acNt i{font-style:normal;font:700 9px "Courier New",monospace;color:#9a2a10}
+#acv .acPp .acSc{font:900 10px "Courier New",monospace;letter-spacing:2px;color:#6a5430;margin:10px 0 5px;border-bottom:1px dashed rgba(90,68,32,.5);padding-bottom:2px}
+#acv .acSG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#acv .acS{position:relative;aspect-ratio:1/1.12;background:rgba(255,250,235,.55);box-shadow:inset 0 0 0 1px rgba(90,68,32,.4);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 2px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+#acv .acS b{max-width:100%;font-size:9px;font-weight:900;color:#3a2c12;line-height:1.15;word-break:keep-all;overflow-wrap:anywhere}#acv .acS small{font:700 8px "Courier New",monospace;color:#9a2a10}
+#acv .acS .acI{position:absolute;top:6px;left:50%;width:42px;height:42px;margin-left:-21px;border-radius:50%;border:2.5px solid #c8261b;color:#c8261b;display:flex;align-items:center;justify-content:center;font-size:18px;transform:rotate(var(--r));opacity:.88;mix-blend-mode:multiply}
+#acv .acS .acI::after{content:"";position:absolute;inset:3px;border:1px solid #c8261b;border-radius:50%}
+#acv .acS.lk .acI{border:2px dashed rgba(90,68,32,.35);color:rgba(90,68,32,.4);transform:none;font-size:16px}#acv .acS.lk .acI::after{display:none}#acv .acS.lk b{color:#8a7450}
+#acv .acS.can{box-shadow:inset 0 0 0 2px #d9a520,0 0 10px rgba(255,200,60,.75);animation:acPl3 1.6s ease-in-out infinite}#acv .acS.can .acI{border-color:#d9a520;color:#d9a520;border-style:dashed}#acv .acS.can .acI::after{display:none}#acv .acS.can small{color:#b07a00;font-weight:900}@keyframes acPl3{50%{background:rgba(255,236,170,.8)}}
+#acv .acS.sel{box-shadow:inset 0 0 0 2px #3a2c12}#acv .acS:active{transform:scale(.95)}
+#acv .acS.pon .acI{animation:acPon .45s cubic-bezier(.2,1.6,.4,1)}@keyframes acPon{0%{transform:scale(2.2) rotate(var(--r));opacity:0}}
+#acv .acPp .emp{padding:20px 0;text-align:center;font-size:12px;color:#8a7450}
+
 #mdr .mrInfo .lph{font-style:normal;font-size:10px;color:#c9a24a}
 #mdz{position:fixed;inset:0;z-index:9800;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 35%,#5a1828,#14040a 62%,#050102);padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
 #mdz.show{display:flex;animation:mzIn .35s ease-out}@keyframes mzIn{0%{opacity:0}}
@@ -1523,7 +1553,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8743,25 +8773,36 @@ const ACCAT=()=>[['bt',JX('戦闘','COMBAT'),['kill1','kill100','kill1000','carr
 let ACF='all';
 function acOpen(){let el=$('acv');if(!el){el=document.createElement('div');el.id='acv';el.className='pk pg';document.body.appendChild(el);}acRender();el.classList.add('show');tone(700,.04,'square',.04);}
 function acRender(){const el=$('acv'),S=MDSETS(),all=[];S.forEach(x=>x.tiers.forEach(t=>all.push([x,t])));const got=all.filter(([x,t])=>MDL[x.id+':'+t]),gN=got.length;
- const recent=got.slice().sort((a,b)=>MDL[b[0].id+':'+b[1]]-MDL[a[0].id+':'+a[1]]).slice(0,4).reverse();
- const done=ACH.filter(a=>ACHD[a.id]),U=achUnc(),uCR=U.reduce((q,a)=>q+achCR(a),0),ptG=done.reduce((q,a)=>q+a.pt,0),ptT=ACH.reduce((q,a)=>q+a.pt,0),pc=done.length/ACH.length;
- const R=34,C=2*Math.PI*R;
+ const TO=['bronze','silver','gold','plat'],bs={};got.forEach(([x,t])=>{const k=MDL[x.id+':'+t];if(!bs[x.id]||TO.indexOf(t)>TO.indexOf(bs[x.id][1]))bs[x.id]=[x,t,Math.max(k,bs[x.id]?bs[x.id][2]:0)];});
+ const recent=Object.values(bs).sort((a,b)=>b[2]-a[2]||TO.indexOf(b[1])-TO.indexOf(a[1])).slice(0,2).reverse();
+ const done=ACH.filter(a=>ACHD[a.id]),U=achUnc(),uCR=U.reduce((q,a)=>q+achCR(a),0),ptG=done.reduce((q,a)=>q+a.pt,0);
  let h='<div class="pgH"><button class="bk" id="acX">◀ '+JX('戻る','BACK')+'</button><div class="tt">'+JX('実績','AWARDS')+'<small>ACHIEVEMENTS</small></div><div class="cr"><i>C</i><span>'+CR.toLocaleString()+' CR</span></div></div><div class="acW">';
- h+='<button class="acHall" id="acHall"><span class="sh"></span><div class="tx"><small>HALL OF HONOR</small><b>'+JX('勲章室','Hall of Honor')+'</b><em>'+JX('勲章・トロフィー','Medals & trophies')+' <u>'+gN+'</u> / '+all.length+'</em><span class="bar"><i style="width:'+(gN/all.length*100).toFixed(1)+'%"></i></span></div><div class="pv">'+(recent.length?recent.map(([x,t],i)=>'<span style="--i:'+i+'">'+x.art(t)+'</span>').join(''):'<span class="no">🎖</span>')+'</div><div class="go">'+JX('入室','ENTER')+' ▶</div></button>';
- h+='<div class="acSum"><svg viewBox="0 0 84 84" class="ring"><circle cx="42" cy="42" r="'+R+'" fill="none" stroke="#1b2442" stroke-width="9"/><circle cx="42" cy="42" r="'+R+'" fill="none" stroke="url(#acRg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*pc).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 42 42)"/><defs><linearGradient id="acRg" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#e2a020"/></linearGradient></defs><text x="42" y="40" text-anchor="middle" font-family="Courier New,monospace" font-weight="900" font-size="17" fill="#fff">'+done.length+'</text><text x="42" y="54" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="9" fill="#8a98bf">/ '+ACH.length+'</text></svg>'
-  +'<div class="st"><div><small>'+JX('達成ポイント','POINTS')+'</small><b>'+ptG+'<s> / '+ptT+'</s></b></div><div><small>'+JX('受け取り待ち','UNCLAIMED')+'</small><b class="cr">+'+uCR.toLocaleString()+' CR</b></div>'
-  +(U.length?'<button id="acAll">🎁 '+JX('まとめて受け取る','CLAIM ALL')+'</button>':'<span class="ok">'+JX('受け取り待ちはありません','Nothing to claim')+'</span>')+'</div></div>';
- h+='<div class="acTab">'+[['all',JX('すべて','All')],['claim',JX('受取待ち','Claim')+(U.length?' '+U.length:'')],['done',JX('達成','Done')],['todo',JX('未達成','Locked')]].map(([k,l])=>'<button data-f="'+k+'" class="'+(ACF===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
- for(const[ck,cl,ids]of ACCAT()){const L=ids.map(id=>ACH.find(a=>a.id===id)).filter(Boolean).filter(a=>ACF==='all'||(ACF==='claim'?ACHD[a.id]&&!ACHC[a.id]:ACF==='done'?ACHD[a.id]:!ACHD[a.id]));if(!L.length)continue;const dn=ids.filter(id=>ACHD[id]).length;
-  h+='<section><h5>'+cl+'<i>'+dn+' / '+ids.length+'</i><span class="bar"><i style="width:'+(dn/ids.length*100)+'%"></i></span></h5>';
-  for(const a of L){const on=!!ACHD[a.id],c=!!ACHC[a.id],st=on?(c?'got':'can'):'lk';
-   h+='<div class="acC '+st+'"><div class="cn">'+(on?ACIC[a.id]||'🏅':'🔒')+'</div><div class="tx"><b>'+(on||a.id!=='secret'?a.n:'？？？')+'</b><small>'+a.d+'</small>'+(on?'<em>'+new Date(ACHD[a.id]).toLocaleDateString()+'</em>':'')+'</div><div class="rw"><span class="pt">'+a.pt+'<s>pt</s></span>'
-    +(st==='can'?'<button data-acc="'+a.id+'">'+JX('受け取る','CLAIM')+'<br><small>+'+achCR(a).toLocaleString()+'</small></button>':st==='got'?'<span class="ck">✓ '+JX('受取済','CLAIMED')+'</span>':'<span class="cr">+'+achCR(a).toLocaleString()+' CR</span>')+'</div></div>';}
-  h+='</section>';}
- h+='</div>';el.innerHTML=h;
- $('acX').onclick=()=>{el.classList.remove('show');tone(600,.04,'square',.04);};$('acHall').onclick=()=>{mdRoom();};
- el.querySelectorAll('.acTab button').forEach(b=>b.onclick=()=>{ACF=b.dataset.f;acRender();tone(620,.04,'square',.04);});
- const fly=(b,ids)=>{const r=b.getBoundingClientRect(),t=achClaim(ids);if(!t)return;const f=document.createElement('div');f.className='mmKl';f.style.color='#ffd23f';f.style.zIndex=9999;f.textContent='+'+t.toLocaleString()+' CR';f.style.left=(r.left+r.width/2)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);const sc=el.querySelector('.acW').scrollTop;acRender();el.querySelector('.acW').scrollTop=sc;};
- el.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>fly(b,[b.dataset.acc]));const ab=$('acAll');if(ab)ab.onclick=()=>fly(ab,achUnc().map(a=>a.id));}
+ /* 入室券：木の札＋金のプレート、右に半券 */
+ h+='<button class="acTk" id="acHall"><div class="tm"><span class="sh"></span><div class="plate"><small>HALL OF HONOR</small><b>'+JX('勲章室','Hall of Honor')+'</b><em>'+JX('勲章・トロフィー','Medals & trophies')+' '+gN+' / '+all.length+'</em><span class="bar"><i style="width:'+(gN/all.length*100).toFixed(1)+'%"></i></span></div>'
+  +'<div class="pv">'+(recent.length?recent.map(([x,t])=>'<span>'+x.art(t)+'</span>').join(''):'<span class="no">🎖</span>')+'</div><div class="sr">ADMISSION No.'+String(gN).padStart(6,'0')+'</div></div>'
+  +'<div class="st"><small>ADMIT ONE</small><b>'+JX('入室券','TICKET')+'</b><i>'+JX('入室','ENTER')+'▶</i></div></button>';
+ /* 達成目録 */
+ h+='<div class="acPp"><div class="fh"><span>FILE — SERVICE RECORD / '+JX('達成目録','RECORD')+'</span><span>PILOT No.01</span></div>'
+  +'<div class="sum"><span>'+JX('達成','DONE')+' <b>'+done.length+'</b>/'+ACH.length+'</span><span>'+ptG+'pt</span>'+(U.length?'<button id="acAll">🎁 '+JX('まとめて受け取る','CLAIM ALL')+'<small>+'+uCR.toLocaleString()+'</small></button>':'<em>'+JX('受け取り待ちなし','Nothing to claim')+'</em>')+'</div>'
+  +'<div class="acTab">'+[['all',JX('すべて','All')],['claim',JX('受取待ち','Claim')+(U.length?' '+U.length:'')],['done',JX('達成','Done')],['todo',JX('未達成','Locked')]].map(([k,l])=>'<button data-f="'+k+'" class="'+(ACF===k?'on':'')+'">'+l+'</button>').join('')+'</div>'
+  +'<div class="acNt" id="acNt">'+JX('スタンプをタップすると詳しく見られます','Tap a stamp for details')+'</div>';
+ let any=0;
+ for(const[ck,cl,ids]of ACCAT()){const L=ids.map(id=>ACH.find(a=>a.id===id)).filter(Boolean).filter(a=>ACF==='all'||(ACF==='claim'?ACHD[a.id]&&!ACHC[a.id]:ACF==='done'?ACHD[a.id]:!ACHD[a.id]));if(!L.length)continue;any=1;const dn=ids.filter(id=>ACHD[id]).length;
+  h+='<div class="acSc">■ '+cl+'　'+dn+' / '+ids.length+'</div><div class="acSG">';
+  L.forEach((a,i)=>{const on=!!ACHD[a.id],c=!!ACHC[a.id],st=on?(c?'got':'can'):'lk';
+   h+='<div class="acS '+st+'" data-a="'+a.id+'"><div class="acI" style="--r:'+(((i*37)%23)-14)+'deg">'+(on?ACIC[a.id]||'🏅':'？')+'</div><b>'+(on||a.id!=='secret'?a.n:'？？？')+'</b><small>'+(st==='can'?JX('受け取る','CLAIM'):a.pt+'pt')+'</small></div>';});
+  h+='</div>';}
+ if(!any)h+='<div class="emp">'+JX('該当する実績はありません','Nothing here')+'</div>';
+ h+='</div></div>';el.innerHTML=h;
+ $('acX').onclick=()=>{el.classList.remove('show');tone(600,.04,'square',.04);};
+ $('acHall').onclick=()=>{const t=$('acHall');t.classList.add('tear');tone(900,.05,'square',.04);setTimeout(()=>{t.classList.remove('tear');mdRoom();},260);};
+ el.querySelectorAll('.acTab button').forEach(b=>b.onclick=()=>{ACF=b.dataset.f;const sc=el.querySelector('.acW').scrollTop;acRender();el.querySelector('.acW').scrollTop=sc;tone(620,.04,'square',.04);});
+ const fly=(b,ids)=>{const r=b.getBoundingClientRect(),t=achClaim(ids);if(!t)return;const f=document.createElement('div');f.className='mmKl';f.style.color='#ffd23f';f.style.zIndex=9999;f.textContent='+'+t.toLocaleString()+' CR';f.style.left=(r.left+r.width/2)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);const sc=el.querySelector('.acW').scrollTop;acRender();el.querySelector('.acW').scrollTop=sc;
+  ids.forEach(id=>{const s=el.querySelector('.acS[data-a="'+id+'"]');if(s)s.classList.add('pon');});tone(300,.08,'square',.06);};
+ el.querySelectorAll('.acS').forEach(s=>s.onclick=()=>{const a=ACH.find(q=>q.id===s.dataset.a);if(!a)return;
+  if(s.classList.contains('can')){fly(s,[a.id]);return;}
+  el.querySelectorAll('.acS.sel').forEach(q=>q.classList.remove('sel'));s.classList.add('sel');const on=!!ACHD[a.id];
+  $('acNt').innerHTML='<b>'+(on||a.id!=='secret'?a.n:'？？？')+'</b><span>'+a.d+'</span><i>'+a.pt+'pt · +'+achCR(a).toLocaleString()+' CR'+(on?' · '+new Date(ACHD[a.id]).toLocaleDateString()+(ACHC[a.id]?' ✓':''):'')+'</i>';tone(on?1200:420,.04,'square',.03);});
+ const ab=$('acAll');if(ab)ab.onclick=()=>fly(ab,achUnc().map(a=>a.id));}
 
 </script></body></html>
