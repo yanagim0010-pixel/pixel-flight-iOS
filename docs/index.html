@@ -1402,7 +1402,7 @@ body:has(#rgo.show) #msk .pks{visibility:hidden}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v28.8</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v28.9</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -1570,28 +1570,28 @@ function drawSmoke(list,R,Uv){if(!list.length)return;let o=0;
 const XFS=`precision highp float;varying vec2 vUV;varying vec2 vQ;varying vec4 vC;varying float vS;varying vec3 vW;uniform float uT;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
-void main(){const float PX=22.;vec2 uv=(floor(vUV*PX)+.5)/PX;float r=length(uv),an=atan(uv.y,uv.x),ty=vC.r,p=vC.g,sd=vC.b;
-vec3 Y=vec3(1.,.92,.3),O=vec3(1.,.58,.12),Rd=vec3(.92,.32,.08),Br=vec3(.78,.52,.3),K=vec3(.35,.18,.06);vec3 c=vec3(0.);float a=0.;
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+vec4 ov(vec4 d,vec3 c,float a){float oa=a+d.a*(1.-a);return vec4((c*a+d.rgb*d.a*(1.-a))/max(oa,1e-4),oa);}
+float arc(vec2 e,float R,float w,float st,float ln){float er=length(e),an=atan(e.y,e.x);float m=1.-smoothstep(w*.5-.012,w*.5+.012,abs(er-R));return m*step(mod(an-st,6.2832),ln);}
+void main(){vec2 uv=vUV;float r=length(uv),an=atan(uv.y,uv.x),ty=vC.r,p=vC.g,sd=vC.b;vec4 o=vec4(0.);
 if(ty<.5){
- if(p<.1){float k=p/.1;float sp=.4+.55*pow(abs(sin(an*3.5+sd*6.)),5.)+.12*n2(vec2(an*4.,sd*9.));float R=sp*(.45+.4*k);
-  if(r<R*.8){c=Y;a=1.;}else if(r<R){c=K;a=1.;}}
- else if(p<.74){float g=min(1.,(p-.1)/.06),R=.72+.28*g,t=clamp((p-.2)/.35,0.,1.);
-  if(r<R-.07){c=mix(Y,O,t*.75);float sw=sin(an*3.+r*10.-p*16.+sd*6.+n2(uv*3.+sd)*3.);float sw2=sin(an*4.-r*13.+p*12.+sd*3.);
-   c=mix(c,Rd,smoothstep(.5,.85,sw)*t);c=mix(c,Y,smoothstep(.75,.97,sw2)*t*.7);c=mix(c,Br,clamp((p-.56)/.18,0.,1.));a=1.;}
-  else if(r<R){c=mix(K,Br,clamp((p-.45)/.25,0.,1.));a=1.;}}
- else{float q=(p-.74)/.26;
-  float ring=1.-smoothstep(0.,.07,abs(r-(.8+q*.18)));float dash=step(.5,n2(vec2(an*3.2+sd*5.,q*3.)));
-  if(ring*dash>.5){c=Br*.8;a=1.-q;}
-  else if(r<.75*(1.-q*.4)&&n2(uv*5.+sd+q*2.)>.45+q*.4){c=Br;a=.85*(1.-q);}
-  if(r<.12*(1.-q)){c=O;a=1.-q;}else if(r<.16*(1.-q)){c=K;a=1.-q;}}
-}else if(ty<1.5){float R=.3;if(r<R){c=vec3(.03,0.,.07);a=1.;}else if(r<R+.045){c=vec3(.95,.85,1.);a=1.;}
- else{float sw=.5+.5*sin(an*2.-uT*6.+r*14.);a=(1.-smoothstep(R,1.,r))*(.3+.55*sw);c=mix(vec3(.88,.7,1.),vec3(.45,.2,.95),r);}}
-else{float R=.24,cs=cos(.35),sn=sin(.35);vec2 d=vec2(uv.x*cs+uv.y*sn,-uv.x*sn+uv.y*cs);float er=length(vec2(d.x,d.y/.3));
- float disk=(1.-smoothstep(0.,.13,abs(er-.66)))*(.65+.35*sin(atan(d.y/.3,d.x)*3.-uT*5.));
- vec3 dc=mix(vec3(1.,.96,.75),vec3(1.,.45,.12),clamp(abs(er-.66)*7.,0.,1.));
- if(disk>.35&&(d.y<0.||r>R)){c=dc;a=1.;}else if(r<R){c=vec3(0.);a=1.;}else if(r<R+.035){c=vec3(1.,.93,.78);a=1.;}
- else{a=(1.-smoothstep(R,1.,r))*.55;c=vec3(1.,.55,.25);}}
-a*=vC.a;if(a<.02)discard;gl_FragColor=vec4(c,a);}`;
+ float g=smoothstep(0.,.14,p),R=mix(.3,.95,g),rot=p*2.2+sd*6.;vec2 w=mat2(cos(rot),-sin(rot),sin(rot),cos(rot))*uv;
+ float f=fbm(w*3.2+sd*17.+vec2(0.,-p*1.5)),f2=fbm(uv*6.+sd*5.+p*2.);
+ float edge=R*(.82+.36*(f-.5)),m=1.-smoothstep(edge-.14,edge+.02,r);
+ float heat=clamp((1.-r/max(R,.01))*1.1+(f2-.5)*.7+.55-p*1.25,0.,1.);
+ vec3 c=mix(vec3(.28,.24,.22),vec3(.75,.22,.06),smoothstep(.05,.3,heat));c=mix(c,vec3(1.,.55,.12),smoothstep(.25,.55,heat));c=mix(c,vec3(1.,.88,.35),smoothstep(.5,.8,heat));c=mix(c,vec3(1.,1.,.9),smoothstep(.8,1.,heat));
+ float a=m*(1.-smoothstep(.62,1.,p))*mix(.7,1.,smoothstep(.1,.35,heat));
+ if(p<.12){float k=1.-p/.12,st=pow(abs(sin(an*4.+sd*7.)),10.)*(1.-smoothstep(0.,1.,r))+(1.-smoothstep(0.,.35,r));c=mix(c,vec3(1.,1.,.92),clamp(st*k,0.,1.));a=max(a,clamp(st*k,0.,1.));}
+ o=vec4(c,a);}
+else if(ty<1.5){vec2 sc=vec2(uv.x,-uv.y);float cr=.3;
+ float gl=clamp((r-cr*.7)/(cr*2.6-cr*.7),0.,1.);if(r<cr*2.6)o=ov(o,mix(vec3(.745,.55,1.),vec3(.47,.235,1.),gl),mix(.8,0.,gl));
+ o=ov(o,vec3(.82,.67,1.),.9*arc(vec2(sc.x,sc.y/.4),cr*1.7,cr*.4/.4*.4,uT*3.,4.5));
+ o=ov(o,vec3(.02,0.,.05),1.-smoothstep(cr-.012,cr+.012,r));}
+else{vec2 s2=vec2(uv.x,-uv.y);float cr=.25,rr=cr*2.4,cs=cos(.35),sn=sin(.35);vec2 d=vec2(s2.x*cs-s2.y*sn,s2.x*sn+s2.y*cs),e=vec2(d.x,d.y/.32);
+ float t0=cr*.8,t1=rr*1.6;if(r<t1){float q=clamp((r-t0)/(t1-t0),0.,1.);vec3 c=q<.25?mix(vec3(1.,.745,.43),vec3(1.,.47,.235),q/.25):mix(vec3(1.,.47,.235),vec3(1.,.31,.16),(q-.25)/.75);float a=q<.25?mix(.9,.35,q/.25):mix(.35,0.,(q-.25)/.75);if(r<t0)a=.9;o=ov(o,c,a);}
+ for(int i=0;i<3;i++){float fi=float(i);o=ov(o,vec3(1.,(200.-fi*50.)/255.,(120.-fi*40.)/255.),(.9-fi*.25)*arc(e,rr*(1.+fi*.18),cr*.55,uT*2.+fi,4.2));}
+ o=ov(o,vec3(0.),1.-smoothstep(cr-.01,cr+.01,r));o=ov(o,vec3(1.,.92,.745),.95*(1.-smoothstep(.006,.016,abs(r-cr*1.08))));}
+o.a*=vC.a;if(o.a<.01)discard;gl_FragColor=o;}`;
 const xprog=mkProg(SVS,XFS,['aP','aQ','aC','aS']);const XU={};['uVP','uR','uU','uT'].forEach(n=>XU[n]=gl.getUniformLocation(xprog,n));
 const XB=new Float32Array(500*72),XDB=gl.createBuffer();
 function rgFxDraw(R,Uv){if(!RG.on)return;const L=[];
