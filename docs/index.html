@@ -1366,7 +1366,7 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v28.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v28.4</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6908,7 +6908,7 @@ const RGE={ // 武器進化：武器Lv5＋対応パッシブLv5 → 進化（Lv1
  grd:{p:'arm',ic:'🔰',n:['イージスウォール','Aegis Wall'],d:['大きな盾が増え、威力2倍','More, larger shields with double damage']},
  sab:{p:'ram',ic:'⚔',n:['ソニックブレード','Sonic Blade'],d:['剣が増え、ブースト中は輪が大きく広がる','More blades; the ring widens while boosting']},
  shk:{p:'are',ic:'🌩',n:['雷神','Thunder God'],d:['広範囲に2連続で雷を落とす','Strikes a wide area twice']},
- agn:{p:'cdr',ic:'🔩',n:['ガトリングタレット','Gatling Turret'],d:['2つの敵を同時に高速連射','Rapid-fires at two enemies at once']},
+ agn:{p:'hst',ic:'🔩',n:['ガトリングタレット','Gatling Turret'],d:['2つの敵を同時に高速連射','Rapid-fires at two enemies at once']},
  min:{p:'mag',ic:'🧿',n:['吸着機雷','Seeker Mines'],d:['機雷が近くの敵へ吸い寄せられる','Mines drift toward nearby enemies']},
  drn:{p:'thr',ic:'🛰',n:['編隊ドローン','Drone Squadron'],d:['ドローンが増え、連射が速くなる','More drones that fire faster']},
  grv:{p:'are',ic:'🕳',n:['ブラックホール','Black Hole'],d:['より大きく長く吸い込んで大爆発','Pulls wider and longer, then a huge blast']},
@@ -6941,7 +6941,7 @@ const rgSave=()=>{try{STORE.set('pixsky_rg',JSON.stringify(RGS));}catch(e){}};
 const rgOpen=()=>DBG||SKINS.filter(s=>!s.ban).every(s=>SKD.own[s.id]); // モードの解放：全スキン入手
 const rgN=o=>JX(o.n[0],o.n[1]),rgD=o=>JX(o.d[0],o.d[1]);
 const rgL=k=>(RG.w&&RG.w[k])||0,rgPL=k=>(RG.p&&RG.p[k])||0;
-const rgCdm=()=>(1-.06*rgPL('cdr'))*(1-.03*rgU('cdr'))/rgHs(),rgAm=()=>(1+.1*rgPL('are'))*(1+.05*rgU('are')),rgHs=()=>(1+.08*rgPL('hst'))*(1+.04*rgU('hst')),rgMt=()=>1+.05*rgU('mgt');
+const rgCdm=()=>(1-.06*rgPL('cdr'))*(1-.03*rgU('cdr')),rgAm=()=>(1+.1*rgPL('are'))*(1+.05*rgU('are')),rgHs=()=>(1+.08*rgPL('hst'))*(1+.04*rgU('hst')),rgMt=()=>1+.05*rgU('mgt');
 const rgNeed=L=>L<4?2+L*2:3+L*3; // 序盤ほど上がりやすい // Lv L → L+1 に必要な経験値
 function rgStart(){const f=RGF.find(x=>x.id===RG.frame)||RGF[0];
  RG.rr=rgU('rrl');RG.revU=0;Object.assign(RG,{on:true,sel:false,t:0,xp:0,lvX:0,lv:1,pend:0,w:{},p:{},cd:{},it:[],fx:[],mines:[],boom:[],grv:[],npm:[],orb:[],hitT:new Map(),kills:0,boss:0,nextBoss:240,nextB:100,phI:0,phE:0,ev:{},spT:0,landCd:2,done:false,ang:0,dr:[],cntT:0,pk:[]});
