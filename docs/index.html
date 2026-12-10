@@ -1386,7 +1386,7 @@ body:has(#rgo.show) #msk .pks{visibility:hidden}
 #mdr section{margin-bottom:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 4px),linear-gradient(180deg,#4a0f1c,#2a0610);box-shadow:inset 0 0 0 2px #8a6a2a,inset 0 0 0 4px #2a0610,inset 0 0 0 5px #c9a24a,0 6px 14px rgba(0,0,0,.6);padding:10px 8px 6px}
 #mdr h5{margin:0 0 8px;display:flex;align-items:center;gap:6px;font:900 13px serif;letter-spacing:3px;color:#ffd98a}#mdr h5 span{font-size:16px}#mdr h5 i{margin-left:auto;font:700 11px "Courier New",monospace;font-style:normal;color:#c9a24a}
 #mdr .row{display:flex;gap:6px;justify-content:center;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(201,162,74,.25)}#mdr .row:last-child{border-bottom:0}
-#mdr .it{flex:0 1 82px;min-width:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,230,180,.12),transparent 70%);border:0;padding:4px 2px;color:#f4e6c8;cursor:pointer;display:flex;flex-direction:column;align-items:center;position:relative}
+#mdr .it{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;flex:0 1 82px;min-width:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,230,180,.12),transparent 70%);border:0;padding:4px 2px;color:#f4e6c8;cursor:pointer;display:flex;flex-direction:column;align-items:center;position:relative}
 #mdr .it .art{height:86px;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 0}#mdr .it .mdA{height:86px;width:auto;max-width:80px;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.7))}
 #mdr .mr-normal .it .art,#mdr .mr-sd .it .art{height:58px}#mdr .mr-normal .it .mdA,#mdr .mr-sd .it .mdA{height:58px}#mdr .mr-normal .row,#mdr .mr-sd .row{margin-bottom:2px;padding-bottom:2px}#mdr .mr-normal .it b,#mdr .mr-sd .it b{min-height:0}
 #mdr .it b{font-size:9px;line-height:1.2;margin-top:3px;text-align:center;min-height:22px}
@@ -1426,6 +1426,18 @@ body:has(#rgo.show) #msk .pks{visibility:hidden}
 #acv .acC .rw button{padding:5px 10px;border:0;background:linear-gradient(180deg,#ffe78a,#ffc21a);color:#2a1a00;font:900 11px inherit;line-height:1.1;box-shadow:0 0 0 1.5px #000,2px 2px 0 1.5px #000;cursor:pointer}#acv .acC .rw button small{font-size:9px}
 #acv .acC .ck{font:900 10px "Courier New",monospace;color:#5effa0}#acv .acC .cr{font:700 10px "Courier New",monospace;color:#5a6890}
 #acv .acC.can{background:linear-gradient(90deg,#2a2008,#0e1636 70%);box-shadow:inset 0 0 0 2px #ffd23f,2px 2px 0 #000,0 0 12px rgba(255,210,63,.35)}
+#mdr .mrInfo .lph{font-style:normal;font-size:10px;color:#c9a24a}
+#mdz{position:fixed;inset:0;z-index:9800;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 35%,#5a1828,#14040a 62%,#050102);padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
+#mdz.show{display:flex;animation:mzIn .35s ease-out}@keyframes mzIn{0%{opacity:0}}
+#mdz .sp{position:absolute;left:50%;top:0;width:520px;height:70%;margin-left:-260px;background:conic-gradient(from 165deg at 50% 0,transparent 0 9deg,rgba(255,236,190,.12) 9deg 21deg,transparent 21deg);pointer-events:none}
+#mdz .stg{position:relative;perspective:700px;animation:mzUp .5s cubic-bezier(.2,1.4,.4,1)}@keyframes mzUp{0%{transform:scale(.4) translateY(80px);opacity:0}}
+#mdz .stg .aw{position:relative;display:inline-block;line-height:0;animation:mzTl 6s ease-in-out infinite;transform-style:preserve-3d}@keyframes mzTl{0%,100%{transform:rotateY(-14deg) rotateX(3deg)}50%{transform:rotateY(14deg) rotateX(-2deg)}}
+#mdz .stg .mdA{height:min(46vh,340px);width:auto;max-width:86vw;filter:drop-shadow(4px 10px 8px rgba(0,0,0,.75))}#mdz .stg.lkd .mdA{opacity:0}#mdz .sil{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:linear-gradient(#3a2228,#1a0c10)}#mdz .stg.lkd .aw{animation:none}
+#mdz .gl{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:linear-gradient(135deg,transparent 45%,rgba(255,255,255,.1) 47.5%,rgba(255,255,255,.95) 49.6%,#fff 50%,rgba(255,255,255,.95) 50.4%,rgba(255,255,255,.1) 52.5%,transparent 55%) 0 0/300% 300% no-repeat;mix-blend-mode:screen;animation:mrGl 3.2s ease-in-out infinite}
+#mdz .cd{position:relative;width:min(92vw,460px);padding:12px 14px;background:rgba(20,4,8,.88);box-shadow:inset 0 0 0 2px #c9a24a,0 6px 16px rgba(0,0,0,.6);color:#e8d8b8;text-align:left}
+#mdz .cd small{font:700 10px "Courier New",monospace;letter-spacing:2px;color:#c9a24a}#mdz .cd b{display:block;font:900 20px serif;letter-spacing:2px;color:#ffd98a;margin:4px 0 6px}#mdz .cd p{margin:0 0 8px;font-size:12px;line-height:1.7}
+#mdz .cd .cn{font-size:12px;color:#f4e6c8;padding-top:6px;border-top:1px dashed rgba(201,162,74,.45)}#mdz .cd .cn span{display:inline-block;margin-right:8px;font:900 10px "Courier New",monospace;color:#c9a24a;letter-spacing:1px}#mdz .cd em{display:block;margin-top:6px;font-style:normal;font:700 10px "Courier New",monospace;color:#c9a24a}
+#mdz .x{font:700 10px "Courier New",monospace;letter-spacing:3px;color:#8a6a5a}
 #rgBx{position:fixed;inset:0;z-index:9400;display:flex;align-items:center;background:rgba(0,4,16,.72);font-family:inherit;color:#e6ecf8}
 #rgBx .band{width:100%;background:#0b1230;border-top:3px solid #ffd23f;border-bottom:3px solid #ffd23f;padding:16px 10px 18px}
 #rgBx h4{margin:0;text-align:center;font:900 20px "Courier New",monospace;letter-spacing:3px;color:#ffd23f}#rgBx h4 small{display:block;font:700 11px "Courier New",monospace;letter-spacing:2px;color:#8a98bf;margin-top:4px}
@@ -1511,7 +1523,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v30.2</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8687,6 +8699,24 @@ try{if(ACH.every(a=>ACHD[a.id]))mdGive('allach','gold');}catch(e){}
  if(RGS&&RGS.best){const t=RGS.best.t||0;mdGive('rg',t>=1800?'plat':t>=1200?'gold':t>=600?'silver':'bronze');}}catch(e){}STORE.set('pixsky_mdseed','1');})();
 /* ===== 勲章室 ===== */
 function mdMask(sv){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));}
+/* 勲章の詳しい説明 */
+function mdLore(id,t){const MT={bronze:JX('ブロンズ製','Bronze'),silver:JX('純銀製','Sterling silver'),gold:JX('金張り','Gold-plated'),plat:JX('プラチナ製','Platinum')}[t]||'',st=id.slice(2),SN=MDST[st]?JX(MDST[st][0],MDST[st][1]):'',
+ RL={island:JX('ヤシの木と波','a palm tree and waves'),city:JX('摩天楼','skyscrapers'),ruins:JX('古代の神殿','an ancient temple'),ty:JX('渦を巻く台風','a swirling typhoon'),sky:JX('空に浮かぶ島','a floating island'),strato:JX('地球と人工衛星','the Earth and a satellite')}[st]||'';
+ if(id.startsWith('n_'))return JX(SN+'の空を守り抜いたパイロットに贈られる翼章。'+MT+'のメダルの表には'+RL+'の浮き彫りが刻まれ、リボンの色はこの空域を表す。','Wings awarded to pilots who held the skies over '+SN+'. '+MT+' medal with a relief of '+RL+'; the ribbon colours stand for this airspace.');
+ if(id.startsWith('s_'))return JX('終わりのない迎撃戦「サドンデス」を'+SN+'で戦い抜いた証。歯車のようなふちと赤黒のリボンは、最後まで退かない覚悟を表す。'+MT+'。','Proof of surviving endless Sudden Death over '+SN+'. The cog-like rim and red-black ribbon mean you never backed down. '+MT+'.');
+ if(id==='adv')return JX('敵の対空網をくぐり、峡谷を低空で突破した者だけが胸に付けられる翼の徽章。中央の盾にはジェット機、周りを月桂樹が囲む。'+(t==='plat'?'白金版は盾が青い七宝で仕上げられている。':''),'Wings pinned only on pilots who broke through the canyon at low level. A jet on the central shield, ringed by laurel.'+(t==='plat'?' The platinum version has a blue enamel shield.':''));
+ if(id==='fort')return JX('空中要塞「FORTRESS」を撃墜した部隊に贈られる記念皿。木のイーゼル台に立てて飾る。'+(t==='plat'?'白金版は4分以内に落とした者だけのもの。':''),'A commemorative salver for the squadron that downed the flying FORTRESS, displayed on a wooden easel.'+(t==='plat'?' The platinum one is only for those who did it within four minutes.':''));
+ if(id==='duel')return JX('伝説のエース《BANSHEE》との一騎打ちに勝った証のクリスタル・トロフィー。'+(t==='plat'?'金の装飾版は、ほとんど傷を負わずに勝った者に贈られる。':'透き通ったガラスに「ACE SLAYER」の文字。'),'A crystal trophy for defeating the legendary ace BANSHEE one-on-one.'+(t==='plat'?' The gold-accent version goes to those who won almost unscathed.':''));
+ if(id==='naval')return{bronze:JX('敗れてもなお7隻以上を沈めた奮闘をたたえる記章。','A badge honouring those who sank seven ships even in defeat.'),gold:JX('大規模海戦に勝利した者に贈られる勲章。白い光の束が、昇る朝日のように広がる。','An order for winning the great naval battle; white rays spread like the rising sun.'),plat:JX('5隻以上を残して完勝した提督に贈られる最高位の大勲章。八方に伸びる腕と赤い玉、中央に青い宝石。','The highest grand order, for admirals who won with five or more ships intact: eight arms, red beads and a blue jewel.')}[t];
+ if(id==='rg')return t==='plat'?JX('最終防衛海域を30分間守り抜き、凱旋した者だけの白金のトロフィー。月桂樹を巻いた金の輪を、白金の機体がくぐり抜ける。','The platinum trophy for those who held the last line for 30 minutes and returned in triumph: a platinum jet flying through a laurel-wrapped gold ring.'):JX('最終防衛海域で生き延びた時間をたたえる蓋付きの優勝杯。頂きには翼の生えた星、首元には'+{bronze:'緑',silver:'青',gold:'赤'}[t]+'のリボン。'+MT+'。','A lidded cup honouring how long you held the last line, topped with a winged star and tied with a '+{bronze:'green',silver:'blue',gold:'red'}[t]+' ribbon. '+MT+'.');
+ if(id==='allach')return JX('すべての実績を解除した者だけに与えられる、栄光の優勝杯。黒い台座の金のプレートには「WINNER」の文字。','The Grand Champion Cup, given only to those who unlocked every achievement. "WINNER" is engraved on the gold plate.');
+ return '';}
+/* 長押しで手に取って、アップで見る */
+function mdZoom(id,t,on){const x=MDSETS().find(q=>q.id===id);if(!x)return;let z=$('mdz');if(!z){z=document.createElement('div');z.id='mdz';document.body.appendChild(z);}const sv=x.art(t),d=MDL[id+':'+t],G_=MDG().find(g=>g[0]===x.g)||['','',''];
+ z.innerHTML='<div class="sp"></div><div class="stg'+(on?'':' lkd')+'"><span class="aw">'+sv+'<i class="'+(on?'gl':'sil')+'" style="-webkit-mask-image:url(&quot;'+mdMask(sv)+'&quot;);mask-image:url(&quot;'+mdMask(sv)+'&quot;)"></i></span></div>'
+  +'<div class="cd"><small>'+G_[1]+' '+G_[2]+' · '+(MDTN[t]?JX(MDTN[t][0],MDTN[t][1]):'')+'</small><b>'+(on?x.n(t):'？？？')+'</b>'+(on?'<p>'+mdLore(id,t)+'</p>':'')+'<div class="cn"><span>'+JX('獲得条件','HOW TO EARN')+'</span>'+x.c(t)+'</div><em>'+(on?JX('獲得 ','Earned ')+new Date(d).toLocaleDateString():JX('未獲得','Not yet earned'))+'</em></div><div class="x">'+JX('タップで閉じる','TAP TO CLOSE')+'</div>';
+ z.classList.add('show');z.onclick=()=>{z.classList.remove('show');tone(520,.04,'square',.03);};
+ if(on){try{initAudio();}catch(e){}tone(1760,.06,'triangle',.05);setTimeout(()=>tone(2640,.08,'triangle',.04),90);}else tone(300,.06,'square',.03);}
 function mdRoom(){let el=$('mdr');if(!el){el=document.createElement('div');el.id='mdr';el.className='pk pg';document.body.appendChild(el);}
  const S=MDSETS(),all=[];S.forEach(x=>x.tiers.forEach(t=>all.push(x.id+':'+t)));const got=all.filter(k=>MDL[k]).length;
  let h='<div class="mrH"><button class="bk" id="mrX">◀ '+JX('実績','AWARDS')+'</button><div class="tt">'+JX('勲章室','HALL OF HONOR')+'<small>'+got+' / '+all.length+'</small></div></div><div class="mrB">';
@@ -8696,10 +8726,14 @@ function mdRoom(){let el=$('mdr');if(!el){el=document.createElement('div');el.id
   h+='</section>';}
  h+='</div><div class="mrInfo" id="mrInfo">'+JX('触れると手に取れます','Tap an item to pick it up')+'</div>';el.innerHTML=h;el.classList.add('show');
  $('mrX').onclick=()=>{el.classList.remove('show');tone(600,.04,'square',.04);};
+ el.querySelectorAll('.it').forEach(b=>{let tm=0,sx=0,sy=0,lp=false;const cl=()=>{clearTimeout(tm);tm=0;};
+  b.addEventListener('pointerdown',e=>{lp=false;sx=e.clientX;sy=e.clientY;cl();tm=setTimeout(()=>{lp=true;const[i_,t_]=b.dataset.k.split(':');mdZoom(i_,t_,b.classList.contains('on'));},480);});
+  b.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)cl();});['pointerup','pointercancel','pointerleave'].forEach(v=>b.addEventListener(v,cl));b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('click',e=>{if(lp){e.stopImmediatePropagation();lp=false;}},true);});
  el.querySelectorAll('.it').forEach(b=>b.onclick=()=>{const[id,t]=b.dataset.k.split(':'),x=S.find(q=>q.id===id),on=b.classList.contains('on');
   b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');
   if(on){try{initAudio();}catch(e){}const f=[2600,3400,4200][Math.random()*3|0];tone(f,.05,'triangle',.05);setTimeout(()=>tone(f*1.26,.06,'triangle',.04),70);setTimeout(()=>tone(f*.84,.05,'triangle',.03),150);}else tone(220,.05,'square',.03);
-  const d=MDL[b.dataset.k];$('mrInfo').innerHTML='<b>'+(on?x.n(t):'？？？')+'</b><span>'+x.c(t)+'</span>'+(on?'<em>'+JX('獲得 ','Earned ')+new Date(d).toLocaleDateString()+'</em>':'<em class="no">'+JX('未獲得','Not yet earned')+'</em>');});
+  const d=MDL[b.dataset.k];$('mrInfo').innerHTML='<b>'+(on?x.n(t):'？？？')+'</b><span>'+x.c(t)+'　<i class="lph">'+JX('長押しでアップ','Hold to inspect')+'</i></span>'+(on?'<em>'+JX('獲得 ','Earned ')+new Date(d).toLocaleDateString()+'</em>':'<em class="no">'+JX('未獲得','Not yet earned')+'</em>');});
  tone(700,.05,'square',.04);}
 
 
