@@ -1338,28 +1338,27 @@ body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.
 #rgo .lof{background:linear-gradient(180deg,transparent,rgba(3,8,22,.96) 22%);max-width:none;padding-left:max(14px,calc(50vw - 306px));padding-right:max(14px,calc(50vw - 306px))}
 @media (orientation:landscape) and (max-height:560px){#rgo .rgp{top:calc(60px + env(safe-area-inset-top));bottom:calc(70px + env(safe-area-inset-bottom));max-width:860px}}
 body:has(#rgo.show) #msk .pks{visibility:hidden}
-#rgBx{position:fixed;inset:0;z-index:90;background:#08090b;overflow:hidden;font-family:"Courier New",monospace;color:#fff;--sp:rgba(255,246,208,.10)}
-#rgBx.h1{--sp:rgba(190,215,255,.16)}#rgBx.h2{--sp:rgba(255,214,110,.2)}
-#rgBx .spot{position:absolute;left:50%;top:0;width:460px;height:460px;margin-left:-230px;background:radial-gradient(ellipse 50% 55% at 50% 72%,var(--sp),transparent 70%),conic-gradient(from 160deg at 50% 0,transparent 0 10deg,var(--sp) 10deg 30deg,transparent 30deg);transition:background .4s}
-#rgBx .crate{position:absolute;left:50%;top:calc(12% + env(safe-area-inset-top));width:230px;margin-left:-115px;overflow:visible;filter:drop-shadow(0 18px 14px rgba(0,0,0,.8));animation:bxIn .5s cubic-bezier(.3,1.3,.5,1) both}
-#rgBx.shk .crate{animation:bxShk .42s linear}@keyframes bxShk{20%{transform:rotate(-5deg) translateY(-5px)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg) translateY(-2px)}80%{transform:rotate(2deg)}}@keyframes bxIn{0%{transform:translateY(-240px);opacity:0}}
-#rgBx .lid{transform-origin:22px 80px;transition:transform .6s cubic-bezier(.2,1.3,.4,1)}#rgBx.open .lid{transform:translate(-6px,-26px) rotate(-26deg)}
-#rgBx .gl{fill:#fff6d0;opacity:0;transition:opacity .5s}#rgBx.open .gl{opacity:.4}#rgBx.r3.open .gl{fill:#ffd23f;opacity:.55}
-#rgBx .h{position:absolute;left:0;right:0;top:calc(12% + 190px + env(safe-area-inset-top));text-align:center;opacity:0;transition:opacity .4s .3s}#rgBx.open .h{opacity:1}
-#rgBx .h small{display:block;font:700 10px "Courier New",monospace;letter-spacing:4px;color:#9aa0aa}#rgBx .h b{font:900 22px sans-serif;letter-spacing:4px}
-#rgBx .chain{position:absolute;left:0;right:0;top:calc(12% + 262px + env(safe-area-inset-top));width:100%;height:20px;opacity:0;transition:opacity .3s .4s}#rgBx.open .chain{opacity:1}#rgBx .chain path{stroke:#8a8f96;stroke-width:2;fill:none;stroke-dasharray:3 3}
-#rgBx .tags{position:absolute;left:0;right:0;top:calc(12% + 278px + env(safe-area-inset-top));display:flex;justify-content:center;gap:10px;padding:0 8px}
-#rgBx .tg{box-sizing:border-box;width:min(104px,29vw);height:172px;border-radius:16px;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:28px;color:#2a2a2a;box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.25);opacity:0;transform:translateY(-60px) rotate(-8deg);transform-origin:50% 0;transition:opacity .2s,transform .55s cubic-bezier(.3,1.6,.5,1)}
-#rgBx .tg.on{opacity:1;transform:none}
-#rgBx .tg::before{content:"";position:absolute;top:10px;width:10px;height:10px;border-radius:50%;background:#08090b;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
-#rgBx .tg.s{background:linear-gradient(135deg,#f2f4f6,#aab1b9 45%,#e6e9ec 55%,#9aa1aa)}#rgBx .tg.n{background:linear-gradient(135deg,#e8f6ff,#8fb3c9 45%,#d6ecf7 55%,#7f9fb5)}
-#rgBx .tg.g{background:linear-gradient(135deg,#fff3c0,#d9a520 45%,#ffe58a 55%,#b9861a);color:#3a2800}
-#rgBx .tg img{width:42px;height:42px;image-rendering:pixelated;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.35))}
-#rgBx .tg b{font:900 12px sans-serif;margin-top:8px;padding:0 6px;text-align:center;line-height:1.25;text-shadow:0 1px 0 rgba(255,255,255,.5)}#rgBx .tg em{font:900 12px "Courier New",monospace;font-style:normal;margin-top:6px}
-#rgBx .tg small{position:absolute;bottom:10px;font:700 8px "Courier New",monospace;letter-spacing:2px;opacity:.55}
-#rgBx .rk{position:absolute;left:0;right:0;top:calc(12% + 468px + env(safe-area-inset-top));text-align:center;font:900 12px "Courier New",monospace;letter-spacing:5px;color:#ffd23f;opacity:0;transition:opacity .3s}
-#rgBx .go{position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translateX(-50%);background:none;border:0;border-bottom:2px solid #fff;color:#fff;font:900 15px "Courier New",monospace;letter-spacing:2px;padding:6px 4px;opacity:0;transition:opacity .3s;cursor:pointer}
-#rgBx.end .rk,#rgBx.end .go{opacity:1}
+#rgo .rgp.bk{display:none;pointer-events:none;overflow:hidden;transform:translate(14px,-9px) rotate(1.8deg);filter:brightness(.9) sepia(.15)}#rgo.st2 .rgp.bk{display:block}#rgo .rgp:not(.bk){z-index:1}
+#rgBx{position:fixed;inset:0;z-index:9400;display:flex;align-items:center;background:rgba(0,4,16,.72);font-family:inherit;color:#e6ecf8}
+#rgBx .band{width:100%;background:#0b1230;border-top:3px solid #ffd23f;border-bottom:3px solid #ffd23f;padding:16px 10px 18px}
+#rgBx h4{margin:0;text-align:center;font:900 20px "Courier New",monospace;letter-spacing:3px;color:#ffd23f}#rgBx h4 small{display:block;font:700 11px "Courier New",monospace;letter-spacing:2px;color:#8a98bf;margin-top:4px}
+#rgBx .t2,#rgBx.rv .t1{display:none}#rgBx.rv .t2{display:block}
+#rgBx .rar{display:inline-block;padding:2px 10px;font:900 11px "Courier New",monospace;font-style:normal;letter-spacing:2px;color:#062a14;background:#5effa0}#rgBx .rar.r2{background:#8fd6ff;color:#06203a}#rgBx .rar.r3{background:#ffd23f;color:#2a1a00}
+#rgBx .crate{font-size:84px;text-align:center;margin:12px 0 6px;filter:drop-shadow(3px 3px 0 #000);transform:rotate(-6deg)}
+#rgBx .crate.shk{animation:bxShk .45s linear}@keyframes bxShk{0%{transform:rotate(-6deg)}20%{transform:rotate(-16deg) translateY(-8px)}40%{transform:rotate(6deg)}60%{transform:rotate(-12deg) translateY(-4px)}80%{transform:rotate(2deg)}100%{transform:rotate(-6deg)}}
+#rgBx .pips{display:flex;justify-content:center;gap:8px;margin-top:6px}#rgBx .pips span{width:56px;height:10px;background:#1b2442;box-shadow:inset 0 0 0 1px #2f4a86;transition:background .15s}
+#rgBx .pips span.o1{background:#5effa0;box-shadow:0 0 8px #5effa0}#rgBx .pips span.o2{background:#8fd6ff;box-shadow:0 0 8px #8fd6ff}#rgBx .pips span.o3{background:#ffd23f;box-shadow:0 0 10px #ffd23f}
+#rgBx .pipl{display:flex;justify-content:center;gap:8px;margin-top:4px;font:700 9px "Courier New",monospace;color:#8a98bf}#rgBx .pipl span{width:56px;text-align:center}
+#rgBx .tap{text-align:center;margin-top:12px;font:700 11px "Courier New",monospace;color:#8a98bf;letter-spacing:2px}
+#rgBx .res,#rgBx.rv .op{display:none}#rgBx.rv .res{display:block}
+#rgBx .cards{display:flex;justify-content:center;gap:10px;margin-top:14px;perspective:600px}
+#rgBx .fc{width:min(108px,30vw);min-height:180px;background:#121b40;box-shadow:inset 0 0 0 2px #2f4a86,3px 3px 0 #000;display:flex;flex-direction:column;align-items:center;padding:16px 6px 12px;text-align:center;opacity:0;transform:rotateY(90deg) scale(.85);transition:transform .38s cubic-bezier(.3,1.4,.5,1),opacity .15s}
+#rgBx .fc.on{opacity:1;transform:none}
+#rgBx .fc.ev{background:#2a1c08;box-shadow:inset 0 0 0 3px #ff9f1a,0 0 16px rgba(255,160,30,.6),3px 3px 0 #000}#rgBx .fc.nw{box-shadow:inset 0 0 0 2px #ffd23f,3px 3px 0 #000}
+#rgBx .fc i{font-style:normal;font-size:36px}#rgBx .fc b{font-size:13px;margin-top:10px;line-height:1.25}#rgBx .fc em{font:900 11px "Courier New",monospace;font-style:normal;color:#ffd23f;margin-top:8px}#rgBx .fc small{font-size:9.5px;color:#9ab;margin-top:6px;line-height:1.4}
+#rgBx .hp{text-align:center;margin-top:12px;font:900 12px "Courier New",monospace;color:#ff8a9a;opacity:0;transition:opacity .3s}
+#rgBx .btn{display:block;margin:12px auto 0;width:200px;padding:10px;background:#1d2a5c;border:0;box-shadow:inset 0 0 0 2px #5effa0,3px 3px 0 #000;font:900 15px "Courier New",monospace;color:#fff;letter-spacing:2px;cursor:pointer;opacity:0;transition:opacity .3s}
+#rgBx.end .hp,#rgBx.end .btn{opacity:1}
 body:has(#rgBx) #ecv{display:none}
 #rgk .rgUpB{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;padding:10px 12px;background:#2a1c08;color:#ffd23f;border:0;box-shadow:inset 0 0 0 2px #ff9f1a;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}#rgk .rgUpB small{color:#ffcf80;font-size:11px}
 #rgUp .pkb{width:min(94vw,520px);max-height:88vh;display:flex;flex-direction:column}#rgUp .rgCr{text-align:right;font:900 13px "Courier New",monospace;color:#ffd23f;margin:2px 0 8px}#rgUp .rgUL{overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1425,7 +1424,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v29.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v29.2</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -7099,20 +7098,20 @@ function rgBox(){P.hp=Math.min(100,P.hp+35);const L=rgPL('luk')+rgU('luk'),r=Mat
 function rgBoxPick(){const EV=[],UP=[],NW=[];for(const k in RGE){const e=rgEv(k);if(e){if(e<5)UP.push(['E',k]);}else if(rgL(k)>=5&&rgPL(RGE[k].p)>=5)EV.push(['e',k]);}
  for(const k in RG.w)if(RG.w[k]<5)UP.push(['w',k]);for(const k in RG.p)if(RG.p[k]<5)UP.push(['p',k]);if(EV.length)return EV[0];if(UP.length)return UP[Math.random()*UP.length|0];
  const ws=Object.keys(RG.w).length,ps=Object.keys(RG.p).length;for(const k in RGW)if(!RG.w[k]&&ws<6)NW.push(['w',k]);for(const k in RGP)if(!RG.p[k]&&ps<4)NW.push(['p',k]);return NW.length?NW[Math.random()*NW.length|0]:null;}
-function rgApply(c){const[t,k]=c;if(t==='w'||t==='p'){const O=t==='w'?RGW:RGP,S=t==='w'?RG.w:RG.p,a=S[k]||0;S[k]=a+1;return{ic:O[k].ic,n:rgN(O[k]),s:a?'Lv'+a+' → '+(a+1):'NEW!',q:a?0:1};}
- const a=rgEv(k);RG.ev[k]=a+1;return{ic:RGE[k].ic,n:rgN(RGE[k]),s:t==='e'?JX('進化！','EVOLVED!'):'★'+a+' → ★'+(a+1),q:t==='e'?2:0};}
+function rgApply(c){const[t,k]=c;if(t==='w'||t==='p'){const O=t==='w'?RGW:RGP,S=t==='w'?RG.w:RG.p,a=S[k]||0;S[k]=a+1;return{ic:O[k].ic,n:rgN(O[k]),s:a?'Lv'+a+' → '+(a+1):'NEW!',q:a?0:1,d:rgD(O[k])};}
+ const a=rgEv(k);RG.ev[k]=a+1;return{ic:RGE[k].ic,n:rgN(RGE[k]),s:t==='e'?JX('★ 進化','★ EVOLVED'):'★'+a+' → ★'+(a+1),q:t==='e'?2:0,d:rgD(RGE[k])};}
 /* コンテナ開封演出：揺れながら色が青→紫→金に変わり、開くと強化カードが1枚ずつめくれる */
-function rgBoxUI(n,got){RG.sel=true;for(const k in K)K[k]=0;try{tcReset();}catch(e){}let el=$('rgBx');if(el)el.remove();el=document.createElement('div');el.id='rgBx';el.className='r'+n;
- const L=got.length?got:[{ic:'⬆',n:JX('レベルアップ +1','Level up +1'),s:'',q:0}];
- el.innerHTML='<div class="spot"></div><svg class="crate" viewBox="0 0 220 170"><g class="bx"><path d="M22 80 L110 56 L198 80 L110 106 Z" fill="#141518"/><path d="M22 80 L110 106 L110 160 L22 134 Z" fill="#3b3f45"/><path d="M198 80 L110 106 L110 160 L198 134 Z" fill="#2b2e33"/><path d="M22 102 L110 128 L198 102" stroke="#ffd23f" stroke-width="3" fill="none"/><g transform="matrix(1 .295 0 1 32 114)" fill="#c9ccd1" font-family="Courier New" font-weight="900" font-size="11"><text>SUPPLY 05</text></g><ellipse class="gl" cx="110" cy="80" rx="62" ry="15"/></g><g class="lid"><path d="M22 80 L110 56 L198 80 L110 106 Z" fill="#4a4f56"/><path d="M22 80 L110 106 L110 112 L22 86 Z" fill="#3b3f45"/><path d="M198 80 L110 106 L110 112 L198 86 Z" fill="#2b2e33"/></g></svg>'
-  +'<div class="h"><small>SUPPLY DROP RECOVERED</small><b>'+JX('補給物資','SUPPLIES')+'</b></div><svg class="chain" viewBox="0 0 390 20" preserveAspectRatio="none"><path d="M30 4 Q195 26 360 4"/></svg>'
-  +'<div class="tags">'+L.map(g=>'<div class="tg '+(g.q===2?'g':g.q===1?'n':'s')+'"><img src="'+rgPx(g.ic)+'"><b>'+g.n+'</b><em>'+(g.s||'')+'</em><small>PIXEL SKY</small></div>').join('')+'</div>'
-  +'<div class="rk">— '+L.length+' ITEM'+(L.length>1?'S':'')+' · +35 HULL —</div><button class="go">TAP TO CONTINUE</button>';
- document.body.appendChild(el);let done=false;const T=[],at=(ms,f)=>T.push(setTimeout(f,ms)),tags=[...el.querySelectorAll('.tg')];
- const fin=()=>{T.forEach(clearTimeout);el.classList.add('open','end');tags.forEach(t=>t.classList.add('on'));done=true;};
- for(let i=0;i<3;i++)at(300+i*520,()=>{el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk');if(i&&i<n)el.classList.add('h'+i);tone(300+i*90,.07,'square',.05);});
- at(1900,()=>{el.classList.add('open');try{SFX.clear();}catch(e){}tags.forEach((t,i)=>at(500+i*420,()=>{t.classList.add('on');tone(700+i*180,.09,'triangle',.06);}));at(500+tags.length*420+200,()=>{el.classList.add('end');done=true;});});
-el.onclick=e=>{if(!el.classList.contains('end')){fin();return;}if(e.target.tagName!=='BUTTON'&&!done)return;el.remove();RG.sel=false;RG.landCd=.4;P.inv=Math.max(P.inv,1.5);last=performance.now();};}
+function rgBoxUI(n,got){RG.sel=true;for(const k in K)K[k]=0;try{tcReset();}catch(e){}let el=$('rgBx');if(el)el.remove();el=document.createElement('div');el.id='rgBx';
+ const L=got.length?got:[{ic:'⬆',n:JX('レベルアップ +1','Level up +1'),s:'',q:0,d:JX('次の強化を選べる','Pick another upgrade')}],RK=[JX('ノーマル','NORMAL'),JX('レア','RARE'),'SUPER RARE'][n-1];
+ el.innerHTML='<div class="band"><h4><span class="t1">📦 '+JX('補給コンテナ','SUPPLY CONTAINER')+'<small>OPENING…</small></span><span class="t2">'+JX('補給物資','SUPPLIES')+' ×'+L.length+'<small><i class="rar r'+n+'">'+RK+'</i></small></span></h4>'
+  +'<div class="op"><div class="crate">📦</div><div class="pips"><span></span><span></span><span></span></div><div class="pipl"><span>×1</span><span>×2</span><span>×3</span></div><div class="tap">'+JX('タップでスキップ','TAP TO SKIP')+'</div></div>'
+  +'<div class="res"><div class="cards">'+L.map(g=>'<div class="fc '+(g.q===2?'ev':g.q===1?'nw':'')+'"><i>'+g.ic+'</i><b>'+g.n+'</b><em>'+(g.s||'')+'</em><small>'+(g.d||'')+'</small></div>').join('')+'</div><div class="hp">'+JX('機体','HULL')+' +35</div><button class="btn">'+JX('続ける','CONTINUE')+' ▶</button></div></div>';
+ document.body.appendChild(el);let done=false;const T=[],at=(ms,f)=>T.push(setTimeout(f,ms)),cr=el.querySelector('.crate'),pp=[...el.querySelectorAll('.pips span')],cs=[...el.querySelectorAll('.fc')];
+ const show=all=>{el.classList.add('rv');try{SFX.clear();}catch(e){}if(all){cs.forEach(c=>c.classList.add('on'));el.classList.add('end');done=true;return;}cs.forEach((c,i)=>at(250+i*380,()=>{c.classList.add('on');tone(760+i*200,.08,'square',.05);}));at(250+cs.length*380+150,()=>{el.classList.add('end');done=true;});};
+ const fin=()=>{T.forEach(clearTimeout);pp.forEach((p,i)=>{if(i<n)p.className='o'+(i+1);});show(true);};
+ for(let i=0;i<3;i++)at(350+i*560,()=>{cr.classList.remove('shk');void cr.offsetWidth;cr.classList.add('shk');if(i<n){pp[i].className='o'+(i+1);tone(440+i*220,.09,'square',.06);}else tone(260,.06,'square',.04);});
+ at(350+3*560+250,()=>show(false));
+ el.onclick=e=>{if(!el.classList.contains('rv')){fin();return;}if(!done){T.forEach(clearTimeout);cs.forEach(c=>c.classList.add('on'));el.classList.add('end');done=true;return;}if(e.target.closest('.btn')){el.remove();RG.sel=false;RG.landCd=.4;P.inv=Math.max(P.inv,1.5);last=performance.now();}};}
 // ---- 着艦して強化を選ぶ ----
 function rgLand(){RG.sel=true;for(const k in K)K[k]=0;try{tcReset();}catch(e){}tone(660,.08,'square',.05);setTimeout(()=>tone(990,.1,'square',.05),90);rgOffer();}
 function rgOffer(){const ws=Object.keys(RG.w).length,ps=Object.keys(RG.p).length,C=[];
@@ -8151,11 +8150,13 @@ const RGTV=new Map();function rgTop(fid){const sk=fid==='std'?null:(SKINS.find(s
 const RGSV={jet:'<svg viewBox="0 0 100 100"><path d="M50 4 L54 20 L55 38 L90 58 L90 64 L56 57 L56 74 L67 84 L67 89 L52 86 L50 93 L48 86 L33 89 L33 84 L44 74 L44 57 L10 64 L10 58 L45 38 L46 20 Z"/></svg>',prop:'<svg viewBox="0 0 100 100"><path d="M50 8 L53 15 L53 33 L95 39 L95 47 L53 51 L52 73 L65 79 L65 84 L50 83 L35 84 L35 79 L48 73 L47 51 L5 47 L5 39 L47 33 L47 15 Z"/><rect x="36" y="5" width="28" height="3"/></svg>',swing:'<svg viewBox="0 0 100 100"><path d="M50 4 L54 22 L56 36 L84 62 L84 67 L57 58 L58 76 L70 86 L70 90 L52 87 L50 93 L48 87 L30 90 L30 86 L42 76 L43 58 L16 67 L16 62 L44 36 L46 22 Z"/></svg>',hog:'<svg viewBox="0 0 100 100"><path d="M50 6 L53 14 L54 36 L96 40 L96 48 L54 50 L54 70 L60 70 L60 62 L68 62 L68 74 L78 80 L78 86 L50 84 L22 86 L22 80 L32 74 L32 62 L40 62 L40 70 L46 70 L46 50 L4 48 L4 40 L46 36 L47 14 Z"/></svg>'};
 /* 本編のアイコン（絵文字）を小さく描いて拡大＝HUDと同じドット絵 */
 const RGPX=new Map();function rgPx(ic){if(RGPX.has(ic))return RGPX.get(ic);const c=document.createElement('canvas');c.width=c.height=20;const g=c.getContext('2d');g.font='15px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ic,10,11);const u=c.toDataURL();RGPX.set(ic,u);return u;}
-function rgoOpen(st){let d=$('rgo');if(!d){d=document.createElement('div');d.id='rgo';d.innerHTML='<div class="pgH"><button class="bk" id="rgoX"></button><div class="tt" id="rgoT"></div><div class="cr"><i>C</i><span id="rgoCr"></span></div></div><div class="rgp" id="rgoB"></div><div class="lof"><div class="lop"><span id="rgoPL"></span><b id="rgoPw"></b></div><button class="gbig gold" id="rgoGo"><span></span></button></div>';document.body.appendChild(d);
-  $('rgoX').onclick=()=>{if(RGO.busy)return;if(RGO.st===2){rgoStep(1);return;}pprOut(d,$('rgoB'),()=>d.classList.remove('show','ppr'));};
+function rgoOpen(st){let d=$('rgo');if(!d){d=document.createElement('div');d.id='rgo';d.innerHTML='<div class="pgH"><button class="bk" id="rgoX"></button><div class="tt" id="rgoT"></div><div class="cr"><i>C</i><span id="rgoCr"></span></div></div><div class="rgp bk" id="rgoBk"></div><div class="rgp" id="rgoB"></div><div class="lof"><div class="lop"><span id="rgoPL"></span><b id="rgoPw"></b></div><button class="gbig gold" id="rgoGo"><span></span></button></div>';document.body.appendChild(d);
+  $('rgoX').onclick=()=>{if(RGO.busy)return;if(RGO.st===2){rgoStep(1);return;}pprOut(d,$('rgoB'),()=>d.classList.remove('show','ppr','st2'));};
   $('rgoGo').onclick=()=>{if(RGO.busy)return;if(RGO.st===1){rgoStep(2);return;}RGO.busy=1;LO.mode='rg';loStamp(()=>{RGO.busy=0;document.querySelectorAll('.loStp').forEach(e=>e.remove());d.classList.remove('show','ppr');$('msk').classList.remove('show');saveUp();initAudio();SFX.wave&&SFX.wave();G.mode='rg';start();},$('rgoB'));};}
- if(!RGF.find(f=>f.id===RG.frame&&f.ok(RGS)))RG.frame='std';d.classList.add('show');RGO.st=st||1;rgoRender();pprIn(d,$('rgoB'));}
-function rgoStep(st){const d=$('rgo'),B=$('rgoB');RGO.busy=1;pprOut(d,B,()=>{RGO.busy=0;RGO.st=st;rgoRender();B.scrollTop=0;pprIn(d,B);});}
+ if(!RGF.find(f=>f.id===RG.frame&&f.ok(RGS)))RG.frame='std';d.classList.add('show');d.classList.remove('st2');RGO.st=st||1;rgoRender();pprIn(d,$('rgoB'));}
+function rgoStep(st){const d=$('rgo'),B=$('rgoB');RGO.busy=1;
+ if(st===2){$('rgoBk').innerHTML=B.innerHTML;$('rgoBk').scrollTop=B.scrollTop;d.classList.add('st2');RGO.st=2;rgoRender();B.scrollTop=0;pprIn(d,B);setTimeout(()=>{RGO.busy=0;},450);}
+ else pprOut(d,B,()=>{RGO.busy=0;RGO.st=1;d.classList.remove('st2');rgoRender();B.scrollTop=0;});}
 function rgoRender(){const B=$('rgoB'),st=RGO.st,W=k=>k?RGW[k].ic+' '+rgN(RGW[k]):JX('機銃のみ','Gun only'),f=RGF.find(x=>x.id===RG.frame)||RGF[0],up=RGU.reduce((a,u)=>a+rgU(u.id),0),upM=RGU.reduce((a,u)=>a+u.mx,0);
  $('rgoX').textContent=st===2?JX('◀ 司令書','◀ ORDER'):JX('◀ 戻る','◀ BACK');$('rgoT').innerHTML=JX('作戦準備','BRIEFING')+'<small>SKY ROGUE</small>';$('rgoCr').textContent=CR.toLocaleString()+' CR';
  if(st===1){$('rgoPL').textContent='AIRFRAME';$('rgoPw').textContent=f.n().replace(/《.*》/,'').replace(/ 標準機| Standard/,'');$('rgoGo').firstChild.textContent=JX('整備へ ▶','NEXT ▶');
