@@ -1566,7 +1566,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5713,12 +5713,13 @@ function medalSVG(t){const c=MDC[t]||MDC.steel,st=t==='steel'?'':'<polygon point
  '<g clip-path="url(#mdC)"><rect class="mdSh" x="40" y="40" width="22" height="120" fill="#fff" opacity=".35" transform="skewX(-20)"/></g></svg>';}
 /* リザルト：下位の勲章が下から積み重なり、最後に今回の勲章が上に乗る（毎回） */
 function mdStackH(t,paper){let set='';try{set=mdSetNow();}catch(e){}const S=t&&MDSETS().find(x=>x.id===set);
- const art=k=>paper?((()=>{try{return mdArt(set,k);}catch(e){return'';}})()||medalSVG(k)):medalSVG(k);
+ const uq=(v,k)=>{const q='_s'+k+(Math.random()*1e6|0);return v.replace(/id="([^"]+)"/g,'id="$1'+q+'"').replace(/url\(#([^)]+)\)/g,'url(#$1'+q+')').replace(/href="#([^"]+)"/g,'href="#$1'+q+'"');};
+ const art=k=>uq(paper?((()=>{try{return mdArt(set,k);}catch(e){return'';}})()||medalSVG(k)):medalSVG(k),k);
  if(!S||!S.tiers.includes(t))return{h:paper?art(t||'steel'):medalSVG(t||'steel'),n:0};
  const lo=S.tiers.slice(0,S.tiers.indexOf(t));if(!lo.length)return{h:'<div class="mdStk one"><span class="top" style="--d:.35s">'+art(t)+'</span></div>',n:0};
  const n=lo.length,row=set==='rg'&&t==='plat';let h='<div class="mdStk n'+n+(row?' row':'')+'">';
  /* 通常：左上の奥から右下の手前へ、まっすぐ斜めに重ねる。凱旋の翼：小さいトロフィーを左に並べ、本体は右 */
- const sx=paper?13:20,sy=paper?9:13;
+ const md_=/^[ns]_|^naval$/.test(set),sx=md_?(paper?7:9):(paper?13:20),sy=md_?(paper?7:9):(paper?9:13);
  lo.forEach((k,i)=>{let x,y,sc,r;if(row){x=-46+i*13;y=0;sc=.42+i*.04;r=(i-1)*-6;}else{const b=n-i;x=(i-n/2)*sx-b*3;y=-b*sy;sc=1-b*.13;r=-b*10+(i%2?4:-3);}
   h+='<span class="lo" style="z-index:'+(1+i)+';--x:'+x.toFixed(1)+'px;--y:'+y+'px;--r:'+r+'deg;--s:'+sc.toFixed(2)+';--d:'+(.35+i*.3).toFixed(2)+'s">'+art(k)+'</span>';});
  const tx=row?22:(n/2)*sx+2,ts=row?1.22:1.08;
