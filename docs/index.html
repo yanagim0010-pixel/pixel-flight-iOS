@@ -1482,7 +1482,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v29.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v29.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8330,6 +8330,137 @@ try{rgCard();}catch(e){console.warn(e);}
 try{$('msb').addEventListener('click',()=>{const c=$('rgb');if(c)c.classList.toggle('locked',!rgOpen());},true);}catch(e){}
 
 
+/* ===== 勲章のデザイン案（アドベンチャーのピン3案・SKY ROGUEトロフィー3案・要塞の皿の改良） ===== */
+const AM={bronze:['#fff0dc','#e0a060','#b06a2c','#6a3410','#3a1a04'],silver:['#ffffff','#eef2f6','#b8c2ce','#7a8696','#3c4450'],gold:['#fffbe0','#ffe07a','#d9a62a','#9a6a0c','#4e3200'],plat:['#ffffff','#f4f8ff','#c9d6ea','#8a9cbc','#3e4c66']};
+let AID=0;
+/* 円柱っぽい金属（横方向にハイライト） */
+function aCyl(t,id){const c=AM[t];return '<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+c[3]+'"/><stop offset=".14" stop-color="'+c[2]+'"/><stop offset=".3" stop-color="'+c[0]+'"/><stop offset=".42" stop-color="'+c[1]+'"/><stop offset=".66" stop-color="'+c[2]+'"/><stop offset=".84" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[3]+'"/></linearGradient>';}
+function aDia(t,id){const c=AM[t];return '<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".3" stop-color="'+c[1]+'"/><stop offset=".55" stop-color="'+c[2]+'"/><stop offset=".7" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[3]+'"/></linearGradient>';}
+function aVer(t,id){const c=AM[t];return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".4" stop-color="'+c[1]+'"/><stop offset=".75" stop-color="'+c[2]+'"/><stop offset="1" stop-color="'+c[3]+'"/></linearGradient>';}
+const RIB={bronze:['#1f8a4c','#0e4a26','#5ed08a'],silver:['#2456c8','#102a6a','#7aa4ff'],gold:['#d0202a','#6a0a10','#ff7070'],plat:['#6a2ac8','#2a0a5a','#b48aff']};
+function aRibG(t,id){const r=RIB[t];return '<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+r[2]+'"/><stop offset=".35" stop-color="'+r[0]+'"/><stop offset=".7" stop-color="'+r[1]+'"/><stop offset="1" stop-color="'+r[0]+'"/></linearGradient>';}
+const aWood=id=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a0e0a"/><stop offset=".25" stop-color="#7a2418"/><stop offset=".4" stop-color="#a8382a"/><stop offset=".6" stop-color="#6a1c12"/><stop offset="1" stop-color="#2a0806"/></linearGradient>';
+/* リボンの蝶結び（中心 x,y、大きさ s、向き） */
+function aBow(cx,cy,s,g,dk,tail){const S=v=>(v*s).toFixed(1);let b='<g transform="translate('+cx+' '+cy+')">';
+ if(tail)b+=tail;
+ b+='<path d="M0 0C-'+S(10)+' -'+S(14)+' -'+S(26)+' -'+S(12)+' -'+S(24)+' 0C-'+S(22)+' '+S(10)+' -'+S(8)+' '+S(8)+' 0 0z" fill="url(#'+g+')" stroke="'+dk+'" stroke-width=".8"/>';
+ b+='<path d="M0 0C'+S(10)+' -'+S(14)+' '+S(26)+' -'+S(12)+' '+S(24)+' 0C'+S(22)+' '+S(10)+' '+S(8)+' '+S(8)+' 0 0z" fill="url(#'+g+')" stroke="'+dk+'" stroke-width=".8"/>';
+ b+='<path d="M-'+S(18)+' -'+S(4)+'q'+S(6)+' -'+S(5)+' '+S(12)+' -'+S(2)+'M'+S(18)+' -'+S(4)+'q-'+S(6)+' -'+S(5)+' -'+S(12)+' -'+S(2)+'" stroke="#fff" stroke-width="'+S(1.2)+'" opacity=".45" fill="none"/>';
+ b+='<ellipse rx="'+S(5)+'" ry="'+S(6)+'" fill="url(#'+g+')" stroke="'+dk+'" stroke-width=".8"/></g>';return b;}
+function aTail(x0,y0,pts,g,dk,w){/* 流れるリボンの帯：中心線に沿って幅 w のリボン */let L='',R='';const n=pts.length;for(let i=0;i<n;i++){const p=pts[i],q=pts[Math.min(n-1,i+1)],o=pts[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*w/2,ny=dx/l*w/2;L+=(i?'L':'M')+(p[0]+nx).toFixed(1)+' '+(p[1]+ny).toFixed(1);R=' L'+(p[0]-nx).toFixed(1)+' '+(p[1]-ny).toFixed(1)+R;}
+ const e=pts[n-1];return '<path d="'+L+' L'+e[0].toFixed(1)+' '+(e[1]-w*.6).toFixed(1)+R+'z" fill="url(#'+g+')" stroke="'+dk+'" stroke-width=".7"/>';}
+/* --- 木の台座と金のプレート --- */
+function aBase(x,y,w,h,g,txt,gt){return '<path d="M'+(x+3)+' '+y+'h'+(w-6)+'l3 '+h+'H'+x+'z" fill="url(#'+g+'w)"/><path d="M'+(x+3)+' '+y+'h'+(w-6)+'l.8 3H'+(x+2.2)+'z" fill="#c25a44" opacity=".6"/><rect x="'+(x+w*.18)+'" y="'+(y+h*.28)+'" width="'+(w*.64)+'" height="'+(h*.46)+'" rx="1.2" fill="url(#'+g+'pl)" stroke="#6a4200" stroke-width=".6"/><text x="'+(x+w/2)+'" y="'+(y+h*.56)+'" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="5.2" fill="#3a2600">'+txt+'</text><text x="'+(x+w/2)+'" y="'+(y+h*.68)+'" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#5a3a00">'+(gt||'PIXEL SKY')+'</text>';}
+/* ======== トロフィー案A：大型優勝カップ（唐草の取っ手・バラの帯・取っ手にリボン） ======== */
+function trA(t){const k='a'+(AID++),c=AM[t],r=RIB[t];if(t==='plat')return trPlat(k,'A');
+ let s='<svg viewBox="0 0 130 190" class="mdA"><defs>'+aCyl(t,k+'c')+aVer(t,k+'v')+aRibG(t,k+'r')+aWood(k+'w')+aCyl('gold',k+'pl')+'<radialGradient id="'+k+'in" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="'+c[3]+'"/><stop offset="1" stop-color="'+c[4]+'"/></radialGradient></defs>';
+ s+=aBase(22,150,86,36,k,t==='gold'?'殊勲杯':t==='silver'?'敢闘杯':'奮戦杯','SKY ROGUE');
+ s+='<path d="M36 150h58l-4-8H40z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><ellipse cx="65" cy="142" rx="25" ry="4" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".6"/>';
+ s+='<path d="M54 142q2-8 6-12h10q4 4 6 12z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><path d="M58 130h14l-1-10H59z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><ellipse cx="65" cy="118" rx="11" ry="6" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><path d="M60 112h10l-2-8h-6z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/>';
+ /* 取っ手（唐草）：本体に食い込ませて浮きをなくす */
+ const H=(m)=>'<g transform="translate(65 0) scale('+m+' 1)"><path d="M-36 34C-56 30 -60 50 -50 58C-42 64 -34 60 -38 54C-42 49 -48 54 -44 57" fill="none" stroke="url(#'+k+'c)" stroke-width="5" stroke-linecap="round"/><path d="M-50 58C-50 74 -36 84 -26 88" fill="none" stroke="url(#'+k+'c)" stroke-width="4.4" stroke-linecap="round"/><path d="M-36 34C-56 30 -60 50 -50 58M-50 58C-50 74 -36 84 -26 88" fill="none" stroke="'+c[4]+'" stroke-width=".6" opacity=".7"/><circle cx="-58" cy="44" r="2.2" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".5"/></g>';
+ s+=H(1)+H(-1);
+ s+='<path d="M24 26C24 64 38 90 56 102h18C92 90 106 64 106 26z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1"/>';
+ s+='<path d="M27 46C34 50 50 54 65 54S96 50 103 46l-2 10C94 60 80 63 65 63S36 60 29 56z" fill="url(#'+k+'v)" opacity=".9" stroke="'+c[3]+'" stroke-width=".6"/>';
+ for(let i=0;i<7;i++){const x=34+i*10.3,y=55+Math.sin(i/6*3.14)*3.2;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".6"/><path d="M'+(x-2).toFixed(1)+' '+y.toFixed(1)+'a2 2 0 1 1 4 0a1.2 1.2 0 1 1-2.4 0" fill="none" stroke="'+c[4]+'" stroke-width=".5"/>';}
+ s+='<path d="M30 70q18 16 70 0" fill="none" stroke="'+c[3]+'" stroke-width=".8" opacity=".6"/><path d="M32 30q4 40 22 66" stroke="#fff" stroke-width="3.2" opacity=".55" fill="none" stroke-linecap="round"/>';
+ s+='<ellipse cx="65" cy="26" rx="41" ry="7" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1"/><ellipse cx="65" cy="26" rx="37" ry="5" fill="url(#'+k+'in)"/>';
+ for(let i=0;i<20;i++){const a=Math.PI*(i/19),x=65-Math.cos(a)*40,y=27+Math.sin(a)*6.8;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r=".9" fill="'+c[0]+'"/>';}
+ /* リボン：右の取っ手に結び、台座の横まで垂らす */
+ const tl=aTail(0,0,[[100,60],[108,82],[104,110],[112,140],[110,170]],k+'r',r[1],7)+aTail(0,0,[[100,60],[96,90],[102,118],[96,150],[100,176]],k+'r',r[1],6.5);
+ s+=tl+aBow(100,58,.7,k+'r',r[1]);
+ return s+'</svg>';}
+/* ======== 案B：蓋付きカップ＋翼の像、首元に大きなリボン ======== */
+function trB(t){const k='b'+(AID++),c=AM[t],r=RIB[t];if(t==='plat')return trPlat(k,'B');
+ let s='<svg viewBox="0 0 130 200" class="mdA"><defs>'+aCyl(t,k+'c')+aVer(t,k+'v')+aRibG(t,k+'r')+aWood(k+'w')+aCyl('gold',k+'pl')+'</defs>';
+ s+=aBase(26,158,78,38,k,t==='gold'?'殊勲杯':t==='silver'?'敢闘杯':'奮戦杯','SKY ROGUE');
+ s+='<path d="M40 158h50l-5-9H45z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><path d="M50 149q4-10 6-22h18q2 12 6 22z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><ellipse cx="65" cy="126" rx="12" ry="5" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><path d="M59 122h12l-2-14h-8z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><circle cx="65" cy="106" r="6" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/>';
+ s+='<path d="M34 54C34 78 44 96 60 102h10C86 96 96 78 96 54z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1"/>';
+ const H=(m)=>'<g transform="translate(65 0) scale('+m+' 1)"><path d="M-30 58q-16-2-15 14t13 18" fill="none" stroke="url(#'+k+'c)" stroke-width="4" stroke-linecap="round"/><circle cx="-45" cy="70" r="2" fill="url(#'+k+'c)"/></g>';s+=H(1)+H(-1);
+ s+='<path d="M36 62q29 10 58 0v8q-29 10-58 0z" fill="url(#'+k+'v)" stroke="'+c[3]+'" stroke-width=".6"/><path d="M57 70l8-6 8 6-8 12z" fill="'+r[0]+'" stroke="'+c[4]+'" stroke-width=".8"/><path d="M61 70l4-3 4 3-4 6z" fill="#fff" opacity=".5"/>';
+ s+='<path d="M40 56q3 30 18 44" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>';
+ s+='<ellipse cx="65" cy="54" rx="32" ry="5" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1"/><path d="M36 52q2-16 29-18 27 2 29 18z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1"/><circle cx="65" cy="33" r="4" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/>';
+ /* 翼の像（星に翼） */
+ s+='<g transform="translate(65 18)"><path d="M0-12l3.5 7 7.5 1-5.5 5 1.5 7.5L0 4.5-7 8.5l1.5-7.5-5.5-5 7.5-1z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/>';
+ for(const m of[1,-1])s+='<g transform="scale('+m+' 1)"><path d="M8 0C16-8 26-10 34-8 26-6 20-2 18 2 24 0 28 2 30 4 22 4 16 6 12 8z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".6"/><path d="M14-2l14-5M14 2l12-1" stroke="'+c[4]+'" stroke-width=".5"/></g>';
+ s+='<path d="M-3 9h6l1 8h-8z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".6"/></g>';
+ const tl=aTail(0,0,[[65,112],[44,126],[30,150],[36,176],[28,196]],k+'r',r[1],8)+aTail(0,0,[[65,112],[88,124],[102,148],[96,172],[104,194]],k+'r',r[1],8);
+ s+=tl+aBow(65,110,.9,k+'r',r[1]);
+ return s+'</svg>';}
+/* ======== 案C：銀杯型（浅く広いボウル・彫刻のふち・大理石の首）＋長いリボン ======== */
+function trC(t){const k='c'+(AID++),c=AM[t],r=RIB[t];if(t==='plat')return trPlat(k,'C');
+ let s='<svg viewBox="0 0 140 190" class="mdA"><defs>'+aCyl(t,k+'c')+aVer(t,k+'v')+aRibG(t,k+'r')+aWood(k+'w')+aCyl('gold',k+'pl')+'<linearGradient id="'+k+'m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f0e6"/><stop offset=".5" stop-color="#d8d0c0"/><stop offset="1" stop-color="#f8f4ec"/></linearGradient><radialGradient id="'+k+'in" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="'+c[2]+'"/><stop offset="1" stop-color="'+c[4]+'"/></radialGradient></defs>';
+ s+='<path d="M24 186l6-38h80l6 38z" fill="url(#'+k+'w)"/><path d="M30 148h80l2 6H28z" fill="#c25a44" opacity=".5"/><rect x="44" y="160" width="52" height="18" rx="1.5" fill="url(#'+k+'pl)" stroke="#6a4200" stroke-width=".6"/><text x="70" y="169" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="6" fill="#3a2600">'+(t==='gold'?'殊勲杯':t==='silver'?'敢闘杯':'奮戦杯')+'</text><text x="70" y="175" text-anchor="middle" font-family="Georgia,serif" font-size="3.4" fill="#5a3a00">SKY ROGUE</text>';
+ s+='<path d="M40 148h60l-3-8H43z" fill="url(#'+k+'m)" stroke="#a89c88" stroke-width=".6"/>';
+ s+='<path d="M50 140q4-6 8-8h24q4 2 8 8z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><path d="M62 132h16l-2-16h-12z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><ellipse cx="70" cy="114" rx="10" ry="5" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><path d="M64 110h12l-3-14h-6z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/>';
+ const H=(m)=>'<g transform="translate(70 0) scale('+m+' 1)"><path d="M-46 50C-66 44 -70 64 -60 74C-54 80 -46 82 -38 86" fill="none" stroke="url(#'+k+'c)" stroke-width="4.6" stroke-linecap="round"/><path d="M-60 74c-6-2-8-8-4-10" fill="none" stroke="url(#'+k+'c)" stroke-width="3"/><path d="M-50 46c-2-6 4-10 8-6" fill="none" stroke="url(#'+k+'c)" stroke-width="3"/></g>';s+=H(1)+H(-1);
+ s+='<path d="M22 46C26 74 44 92 62 98h16C96 92 114 74 118 46z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1"/>';
+ s+='<path d="M28 60q42 14 84 0" fill="none" stroke="'+c[3]+'" stroke-width="1"/><path d="M34 72q36 12 72 0" fill="none" stroke="'+c[3]+'" stroke-width=".7" opacity=".7"/><path d="M30 52q12 30 30 42" stroke="#fff" stroke-width="3.4" opacity=".55" fill="none" stroke-linecap="round"/>';
+ s+='<ellipse cx="70" cy="46" rx="49" ry="9" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1.1"/><ellipse cx="70" cy="46" rx="44" ry="6.5" fill="url(#'+k+'in)"/>';
+ for(let i=0;i<26;i++){const a=Math.PI*(i/25),x=70-Math.cos(a)*47,y=47+Math.sin(a)*8.6;s+='<path d="M'+x.toFixed(1)+' '+(y-1.4).toFixed(1)+'l1.3 1.4-1.3 1.4-1.3-1.4z" fill="'+c[0]+'" stroke="'+c[3]+'" stroke-width=".3"/>';}
+ const tl=aTail(0,0,[[112,56],[124,80],[118,110],[128,140],[124,170]],k+'r',r[1],7.5)+aTail(0,0,[[112,56],[110,88],[118,116],[112,148],[118,176]],k+'r',r[1],7)+'<path d="M118 100l10 0" stroke="#fff" stroke-width="2" opacity=".4"/>';
+ s+=tl+aBow(112,54,.75,k+'r',r[1]);
+ return s+'</svg>';}
+/* 白金：金の台座に白金の飛行機（各案の台座の雰囲気で） */
+function trPlat(k,v){const r=RIB.plat;let s='<svg viewBox="0 0 130 '+(v==='B'?200:190)+'" class="mdA"><defs>'+aCyl('gold',k+'g')+aDia('plat',k+'p')+aCyl('plat',k+'pc')+aRibG('plat',k+'r')+aWood(k+'w')+aCyl('gold',k+'pl')+'</defs>';
+ const by=v==='B'?158:150;s+=aBase(20,by,90,v==='B'?38:36,k,'凱旋の翼','30:00 SURVIVED');
+ s+='<path d="M30 '+by+'h70l-5-10H35z" fill="url(#'+k+'g)" stroke="#6a4200" stroke-width=".8"/><path d="M40 '+(by-10)+'h50l-4-10H44z" fill="url(#'+k+'g)" stroke="#6a4200" stroke-width=".8"/>';
+ s+='<path d="M48 '+(by-20)+'q6-6 10-8h14q4 2 10 8z" fill="url(#'+k+'g)" stroke="#6a4200" stroke-width=".7"/><path d="M60 '+(by-28)+'h10l-1-34h-8z" fill="url(#'+k+'g)" stroke="#6a4200" stroke-width=".7"/><circle cx="65" cy="'+(by-64)+'" r="5" fill="url(#'+k+'g)" stroke="#6a4200" stroke-width=".7"/>';
+ if(v==='C')s+='<path d="M44 '+(by-20)+'h42l-2-5H46z" fill="#efe8da" stroke="#a89c88" stroke-width=".5"/>';
+ s+='<path d="M63.2 '+(by-66)+'L64 '+(by-92)+'h2l.8 26z" fill="url(#'+k+'g)" stroke="#6a4200" stroke-width=".5"/><ellipse cx="65" cy="'+(by-90)+'" rx="3.4" ry="1.6" fill="url(#'+k+'g)" stroke="#6a4200" stroke-width=".5"/>';
+ /* 白金の飛行機（斜め上へ上昇） */
+ s+='<g transform="translate(65 '+(by-92)+') rotate(-28)"><path d="M-46 0C-40-5-20-6 10-6L34-5C42-4 46-2 48 0 46 2 42 4 34 5L10 6C-20 6-40 5-46 0z" fill="url(#'+k+'pc)" stroke="#3e4c66" stroke-width=".9"/>';
+ s+='<path d="M-4-6L-22-34h8L12-6zM-4 6L-22 34h8L12 6z" fill="url(#'+k+'p)" stroke="#3e4c66" stroke-width=".9"/><path d="M-40-3l-10-14h6l10 12zM-40 3l-10 14h6l10-12z" fill="url(#'+k+'p)" stroke="#3e4c66" stroke-width=".8"/><path d="M-42 0l-6-1v2z" fill="#8a9cbc"/>';
+ s+='<path d="M22-4q10 0 16 4-6 3-16 4z" fill="#6ec8ff" stroke="#24508a" stroke-width=".5"/><path d="M-40-1h70" stroke="#fff" stroke-width="1.3" opacity=".85"/><path d="M-14-24l14-1M-14 24l14 1" stroke="#fff" stroke-width=".8" opacity=".7"/></g>';
+ const tl=aTail(0,0,[[65,by-62],[42,by-46],[30,by-22],[34,by+8],[24,by+34]],k+'r',r[1],7.5)+aTail(0,0,[[65,by-62],[88,by-48],[100,by-24],[96,by+6],[106,by+32]],k+'r',r[1],7.5);
+ s+=tl+aBow(65,by-63,.8,k+'r',r[1])+'<path d="M16 40l3-8 3 8-8-3 8-3zM108 58l2-6 2 6-6-2 6-2z" fill="#fff"/>';
+ return s+'</svg>';}
+/* ======== アドベンチャーのピン：高精細な翼 ======== */
+function aWing(k,c,sx){/* 片翼：大きな風切羽を扇状に重ね、上に鱗状の雨覆 */let w='<g transform="translate(100 44) scale('+sx+' 1)">';
+ const F=(rx,ry,tx,ty,wd,id)=>{const dx=tx-rx,dy=ty-ry,l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l,h=wd/2;
+  const p=(f,o)=>[(rx+dx*f+nx*o).toFixed(1),(ry+dy*f+ny*o).toFixed(1)];const a=p(0,h),b=p(.55,h*1.15),cc=p(.92,h*.7),t=p(1.03,0),d=p(.92,-h*.75),e=p(.55,-h*1.05),f=p(0,-h);
+  return '<path d="M'+a+'Q'+b+' '+cc+'Q'+t+' '+d+'Q'+e+' '+f+'z" fill="url(#'+id+')" stroke="'+c[4]+'" stroke-width=".55"/><path d="M'+p(.04,0)+'L'+p(.95,0)+'" stroke="'+c[3]+'" stroke-width=".5"/>'+[.3,.5,.7].map(q=>'<path d="M'+p(q,0)+'L'+p(q+.05,h*.8)+'M'+p(q,0)+'L'+p(q+.05,-h*.8)+'" stroke="'+c[3]+'" stroke-width=".3" opacity=".7"/>').join('');};
+ /* 下段（短い羽）→ 上段（長い羽）の順に重ねる */
+ const N=9;for(let i=N-1;i>=0;i--){const rx=16+i*3.2,ry=2+i*1.2,tx=96-i*7.4,ty=-15+i*4.1;w+=F(rx,ry,tx,ty,7.2-i*.25,k+(i%2?'d':'c'));}
+ const M=6;for(let i=M-1;i>=0;i--){const rx=14+i*3,ry=-2+i*1.3,tx=58-i*4.6,ty=-14+i*3.4;w+=F(rx,ry,tx,ty,6.2,k+'c');}
+ w+='<path d="M10-6C20-17 40-22 60-19 52-16 44-12 36-9 28-6 18-2 12 3z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/>';
+ for(let i=0;i<5;i++){const x=16+i*8.5,y=-12-i*1.4;w+='<path d="M'+x.toFixed(1)+' '+(y+6).toFixed(1)+'q4.5-1 6.5-5.5" stroke="'+c[3]+'" stroke-width=".6" fill="none"/>';}
+ w+='<path d="M14-7C28-16 44-19 58-18" stroke="#fff" stroke-width="1.1" opacity=".6" fill="none"/>';
+ return w+'</g>';}
+function pinBase(t,k){const c=AM[t];return '<defs>'+aDia(t,k+'c')+aVer(t,k+'d')+aCyl(t,k+'e')+'<radialGradient id="'+k+'b" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#7ab8ff"/><stop offset=".6" stop-color="#1e4fa8"/><stop offset="1" stop-color="#0c2458"/></radialGradient><radialGradient id="'+k+'rd" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ff8a7a"/><stop offset=".6" stop-color="#c8241a"/><stop offset="1" stop-color="#6a0a06"/></radialGradient></defs>';}
+/* 案A：錨と盾（架空の紋：星と山形） */
+function pinA(t){const k='pa'+(AID++),c=AM[t];let s='<svg viewBox="0 0 200 92" class="mdA">'+pinBase(t,k)+aWing(k,c,1)+aWing(k,c,-1);
+ s+='<g transform="translate(100 46)"><path d="M0-36v66" stroke="url(#'+k+'e)" stroke-width="5"/><circle cy="-38" r="4.5" fill="none" stroke="url(#'+k+'e)" stroke-width="2.6"/><path d="M-14-28h28" stroke="url(#'+k+'e)" stroke-width="4" stroke-linecap="round"/><path d="M-22 18C-20 30-8 36 0 36S20 30 22 18" fill="none" stroke="url(#'+k+'e)" stroke-width="4.4" stroke-linecap="round"/><path d="M-26 16l4-6 4 7zM26 16l-4-6-4 7z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".6"/>';
+ s+='<path d="M-15-18h30v18c0 12-8 19-15 23-7-4-15-11-15-23z" fill="'+(t==='plat'?'url(#'+k+'b)':'url(#'+k+'c)')+'" stroke="'+c[4]+'" stroke-width="1"/><path d="M-12-15h24v8h-24z" fill="'+(t==='plat'?'#0c2458':c[3])+'" opacity=".55"/>';
+ s+='<path d="M0-14l1.5 3.4 3.7.3-2.8 2.4.9 3.6L0-6.3l-3.3 2 .9-3.6-2.8-2.4 3.7-.3z" fill="'+(t==='plat'?'#fff':c[0])+'"/><path d="M-10 0l10 7 10-7M-10 6l10 7 10-7" fill="none" stroke="'+(t==='plat'?'#fff':c[4])+'" stroke-width="2"/></g>';
+ if(t==='plat')s+='<path d="M30 22l2-6 2 6-6-2 6-2zM168 26l2-6 2 6-6-2 6-2z" fill="#fff"/>';
+ return s+'</svg>';}
+/* 案B：ジェット機の紋章と月桂樹 */
+function pinB(t){const k='pb'+(AID++),c=AM[t];let s='<svg viewBox="0 0 200 92" class="mdA">'+pinBase(t,k)+aWing(k,c,1)+aWing(k,c,-1);
+ s+='<g transform="translate(100 44)">';for(const m of[1,-1])for(let i=0;i<6;i++){const a=(.9+i*.32)*m,x=Math.sin(a)*22,y=Math.cos(a)*22;s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="2.4" ry="5" transform="rotate('+(-a*57.3+90*m)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".5"/>';}
+ s+='<path d="M0-26l17 7v12c0 15-9 23-17 27-8-4-17-12-17-27v-12z" fill="'+(t==='plat'?'url(#'+k+'b)':'url(#'+k+'c)')+'" stroke="'+c[4]+'" stroke-width="1.2"/><path d="M0-22l13 5v10c0 12-7 18-13 22-6-4-13-10-13-22v-10z" fill="none" stroke="'+(t==='plat'?'#bfe0ff':c[0])+'" stroke-width=".8"/>';
+ s+='<path d="M0-16l2 6 8 6v3l-8-2v6l3 2v2l-5-1-5 1v-2l3-2v-6l-8 2v-3l8-6z" fill="'+(t==='plat'?'#fff':c[4])+'"/></g>';
+ if(t==='plat')s+='<path d="M30 22l2-6 2 6-6-2 6-2zM168 26l2-6 2 6-6-2 6-2z" fill="#fff"/>';
+ return s+'</svg>';}
+/* 案C：プロペラと丸い紋章＋下に巻物の銘 */
+function pinC(t){const k='pc'+(AID++),c=AM[t];let s='<svg viewBox="0 0 200 100" class="mdA">'+pinBase(t,k)+aWing(k,c,1)+aWing(k,c,-1);
+ s+='<g transform="translate(100 42)">';for(let i=0;i<3;i++)s+='<path d="M0 0C4-8 4-22 0-28-4-22-4-8 0 0z" transform="rotate('+(i*120+30)+')" fill="url(#'+k+'e)" stroke="'+c[4]+'" stroke-width=".6"/>';
+ s+='<circle r="15" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width="1"/><circle r="11.5" fill="'+(t==='plat'?'url(#'+k+'b)':'url(#'+k+'rd)')+'"/><circle r="7" fill="#fff"/><circle r="3.6" fill="'+(t==='plat'?'#1e4fa8':'#c8241a')+'"/>';
+ s+='<path d="M-30 26q30 8 60 0l-3 9q-27 7-54 0z" fill="url(#'+k+'c)" stroke="'+c[4]+'" stroke-width=".7"/><path d="M-30 26l-6 4 6 5zM30 26l6 4-6 5z" fill="url(#'+k+'d)" stroke="'+c[4]+'" stroke-width=".6"/><text y="34" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="4.4" fill="'+c[4]+'" letter-spacing=".5">CANYON RUNNER</text></g>';
+ if(t==='plat')s+='<path d="M30 22l2-6 2 6-6-2 6-2zM168 26l2-6 2 6-6-2 6-2z" fill="#fff"/>';
+ return s+'</svg>';}
+/* ======== 要塞の皿：木のイーゼル台（後ろの脚・前の受け）で立てて見せる ======== */
+function plate2(t){const k='pl'+(AID++),rim=t==='plat'?'silver':'gold',c=AM[rim];let s='<svg viewBox="0 0 130 150" class="mdA"><defs>'+aDia(rim,k+'a')+aDia('gold',k+'b')+'<radialGradient id="'+k+'c" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd6de"/></radialGradient><linearGradient id="'+k+'w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3412"/><stop offset=".5" stop-color="#c8904a"/><stop offset="1" stop-color="#6a4018"/></linearGradient></defs>';
+ s+='<path d="M62 60l-26 84h7l23-80zM68 60l26 84h-7L64 64z" fill="url(#'+k+'w)" stroke="#2a1404" stroke-width=".8"/><path d="M63 70l2 74h4l-2-74z" fill="#8a5a24" stroke="#2a1404" stroke-width=".6"/>';
+ s+='<ellipse cx="65" cy="146" rx="34" ry="3" fill="#000" opacity=".35"/>';
+ s+='<circle cx="65" cy="62" r="56" fill="url(#'+k+'a)" stroke="'+c[4]+'" stroke-width="1.2"/><circle cx="65" cy="62" r="48" fill="'+c[1]+'" opacity=".55"/><circle cx="65" cy="62" r="41" fill="url(#'+k+'b)" stroke="#9a6a0c" stroke-width=".6"/><circle cx="65" cy="62" r="36" fill="url(#'+k+'c)"/>';
+ s+='<path d="M22 40q10-20 30-26" stroke="#fff" stroke-width="3" opacity=".6" fill="none" stroke-linecap="round"/>';
+ s+='<text x="65" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" font-weight="700" fill="#333" letter-spacing="1">FORTRESS</text><text x="65" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="900" fill="#222">BREAKER</text>';
+ s+='<path d="M45 74h40l-4 6H49z M51 74v-6h28v6 M58 68v-5h14v5 M41 70h6M83 70h6" fill="#555" stroke="#555" stroke-width="1"/><text x="65" y="91" text-anchor="middle" font-family="Courier New,monospace" font-size="5" fill="#666">PIXEL SKY AIR WING</text>';
+ s+='<path d="M36 112q29 8 58 0l2 6q-31 9-62 0z" fill="url(#'+k+'w)" stroke="#2a1404" stroke-width=".8"/>';
+ if(t==='plat')s+='<path d="M22 28l3-8 3 8-8-3 8-3z" fill="#fff"/>';
+ return s+'</svg>';}
+
 /* ===== 勲章・トロフィー（図鑑の勲章室・作戦報告書で共通の絵） ===== */
 const MDT=['bronze','silver','gold','plat'],MDTN={bronze:['銅','BRONZE'],silver:['銀','SILVER'],gold:['金','GOLD'],plat:['白金','PLATINUM']};
 const MDM={bronze:['#ffe4c0','#d58c4c','#8e4c1e','#4e2408'],silver:['#ffffff','#dde3ea','#8f9aa8','#454d5a'],gold:['#fff7cc','#f4c94a','#b57a10','#5e3a00'],plat:['#ffffff','#eef4ff','#a9bcd6','#56688a']};
@@ -8418,7 +8549,7 @@ function MDSETS(){const L=[],st=Object.keys(MDST);
  for(const k of st)L.push({id:'n_'+k,g:'normal',tiers:MDT,n:t=>JX(MDST[k][0]+' '+MDTN[t][0]+'翼章',MDST[k][1]+' '+MDTN[t][1]+' WINGS'),c:t=>JX('ノーマル（'+MDST[k][0]+'）で'+{bronze:'出撃する',silver:'WAVE 3 到達',gold:'WAVE 6 到達',plat:'WAVE 10 到達'}[t],'Normal ('+MDST[k][1]+'): '+{bronze:'fly a sortie',silver:'reach WAVE 3',gold:'reach WAVE 6',plat:'reach WAVE 10'}[t]),art:t=>mdCoin(k,t,0)});
  for(const k of st)L.push({id:'s_'+k,g:'sd',tiers:MDT,n:t=>JX(MDST[k][0]+' '+MDTN[t][0]+'死闘章',MDST[k][1]+' '+MDTN[t][1]+' SURVIVOR'),c:t=>JX('サドンデス（'+MDST[k][0]+'）で'+{bronze:'出撃する',silver:'12機撃墜',gold:'30機撃墜',plat:'60機撃墜'}[t],'Sudden death ('+MDST[k][1]+'): '+{bronze:'fly a sortie',silver:'12 kills',gold:'30 kills',plat:'60 kills'}[t]),art:t=>mdCoin(k,t,1)});
  L.push({id:'adv',g:'adv',tiers:['gold','plat'],n:t=>JX(t==='plat'?'白金の突破徽章':'金の突破徽章',t==='plat'?'PLATINUM CANYON WINGS':'GOLD CANYON WINGS'),c:t=>JX(t==='plat'?'残り20秒以上でクリア':'アドベンチャーをクリア',t==='plat'?'Clear with 20s+ left':'Clear the adventure'),art:t=>mdPin(t)});
- L.push({id:'fort',g:'fort',tiers:['gold','plat'],n:t=>JX(t==='plat'?'白金の要塞撃墜皿':'金の要塞撃墜皿',t==='plat'?'PLATINUM SALVER':'GOLD SALVER'),c:t=>JX(t==='plat'?'4分以内に要塞を落とす':'要塞攻略をクリア',t==='plat'?'Down the fortress within 4:00':'Clear the fortress'),art:t=>mdPlate(t)});
+ L.push({id:'fort',g:'fort',tiers:['gold','plat'],n:t=>JX(t==='plat'?'白金の要塞撃墜皿':'金の要塞撃墜皿',t==='plat'?'PLATINUM SALVER':'GOLD SALVER'),c:t=>JX(t==='plat'?'4分以内に要塞を落とす':'要塞攻略をクリア',t==='plat'?'Down the fortress within 4:00':'Clear the fortress'),art:t=>plate2(t)});
  L.push({id:'duel',g:'duel',tiers:['gold','plat'],n:t=>JX(t==='plat'?'エース撃墜杯（ゴールド）':'エース撃墜杯（クリア）',t==='plat'?'ACE SLAYER (GOLD)':'ACE SLAYER (CLEAR)'),c:t=>JX(t==='plat'?'体力70%以上で勝つ':'エースに勝つ',t==='plat'?'Win with 70%+ hull':'Defeat the ace'),art:t=>mdGlass(t)});
  L.push({id:'naval',g:'naval',tiers:['bronze','gold','plat'],n:t=>JX({bronze:'敢闘記章',gold:'旭光海戦勲章',plat:'蒼星大勲章'}[t],{bronze:'FIGHTING SPIRIT',gold:'ORDER OF THE RISING LIGHT',plat:'GRAND ORDER OF THE BLUE STAR'}[t]),c:t=>JX({bronze:'敗れても敵艦を7隻以上沈める',gold:'大規模海戦に勝利',plat:'勝利し、5隻以上を残す'}[t],{bronze:'Sink 7+ ships even in defeat',gold:'Win the naval battle',plat:'Win with 5+ ships left'}[t]),art:t=>mdOrder(t)});
  L.push({id:'rg',g:'rg',tiers:MDT,n:t=>JX({bronze:'奮戦杯',silver:'敢闘杯',gold:'殊勲杯',plat:'凱旋の翼'}[t],{bronze:'VALOR CUP',silver:'BRAVERY CUP',gold:'HONOR CUP',plat:'WINGS OF TRIUMPH'}[t]),c:t=>JX({bronze:'SKY ROGUEで出撃する',silver:'10分生き延びる',gold:'20分生き延びる',plat:'30分生き延びる'}[t],{bronze:'Fly SKY ROGUE',silver:'Survive 10 min',gold:'Survive 20 min',plat:'Survive 30 min'}[t]),art:t=>mdTrophy(t)});
