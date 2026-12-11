@@ -1640,7 +1640,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3314,7 +3314,7 @@ const CFG={
  dmgBullet:2, dmgMissile:14, dmgRam:25, mslMax:3, mslTurn:1.15, mslSpd:120,
  clearHeal:40, regenDelay:4, regenRate:3, // ウェーブクリア回復・被弾後◯秒で自然回復(毎秒)
  slowScale:.3, // スローモーション倍率
- exAmmo:3, exMax:30, exKills:6, exLife:20, exHold:1.8, exPause:.7, exRefill:30, exSpd:240, exRange:80, exFire:.6, exDmg:12, // EXオービター: 回数/同時最大/撃墜で消える数/寿命秒/攻撃時に静止する最短秒/撃破後に静止する秒/1回分の回復秒/移動速度/攻撃距離/射撃間隔/ダメージ
+ exAmmo:3, exMax:30, exKills:6, exLife:20, exHold:1.8, exPause:.7, exRefill:30, exSpd:400, exRange:80, exFire:.6, exDmg:12, // EXオービター: 回数/同時最大/撃墜で消える数/寿命秒/攻撃時に静止する最短秒/撃破後に静止する秒/1回分の回復秒/移動速度/攻撃距離/射撃間隔/ダメージ
  sdCount:10, sdDelay:[3,5], sdCapKills:1000, // サドンデス: この撃墜数以上で通常機の増加と撃墜演出を止める（ボスは出続ける） // 開始時の敵数（10機撃墜ごとに+1）/ 撃墜から増援までの秒数
  laserDmg:12, laserN:3, // レーザー：ビーム1本の威力（ミサイル10の1.2倍）／最大ロック数。ロックが少ないほどビームが束ねられ1本が強くなる（合計威力は常に3本分）
  // サドンデス: 同時に出る敵の数 / 撃墜から増援までの秒数
@@ -3791,11 +3791,18 @@ function fnPick(u){const live=E.filter(e=>!e.dead);if(!live.length)return null;c
  let best=null,bs=1e18;for(const e of live){const sc=dist(e.p,u.p)*(1+(cnt.get(e)||0)*1.5);if(sc<bs){bs=sc;best=e;}}return best;}
 function upOrbiters(dt){for(const u of G.fn){u.life-=dt;if(!u.tgt||u.tgt.dead){const nt=fnPick(u);if(nt&&nt!==u.tgt){const dd=dist(u.p,eye);SFX.fnLock(clamp(1.3/(1+dd/350),.45,1),clamp(20000*Math.exp(-dd/900),1500,20000),clamp(dot(norm(sub(u.p,eye)),camR)*.7,-1,1));}u.tgt=nt; // 捕捉・捕捉し直しで「ヴォンっ」
   if(u.st==='aim'){u.hold=Math.max(u.hold,CFG.exPause);u.t=Math.max(u.t,.35);}}
-  const tp=u.tgt?hitSpheres(u.tgt)[0][0]:madd(P.p,P.f,60),to=sub(tp,u.p),d=len(to),w=mul(to,1/(d||1));
-  if(u.st==='move'){u.t-=dt;if(u.t<=0){u.t=rnd(.26,.4);const sd=norm(cross(w,rdir())),k=clamp(d/400,.25,1)*rnd(.6,1.1);u.f=norm(add(w,mul(sd,k)));}
-   u.v=Math.min(CFG.exSpd,u.v+dt*400);u.p=madd(u.p,u.f,u.v*dt);if(u.tgt&&d<CFG.exRange){u.st='aim';u.t=.35;u.hold=CFG.exHold;}}
+  if(!u.tgt&&u.st!=='aim')u.st='ring';else if(u.tgt&&u.st==='ring'){u.st='move';u.t=.05;}
+  /* 自機のまわり：土星の輪のように回る。輪は機体の左右・前後の面を、前が上・後ろが下になるよう約20°傾ける（後ろのカメラに当たらない） */
+  if(u.ra==null)u.ra=u.side||Math.random()*6.28;
+  const TL=.35,e2=norm(add(mul(P.f,Math.cos(TL)),mul(P.u,Math.sin(TL)))),RR=24+(G.fn.indexOf(u)%3)*5,rp=add(P.p,add(mul(P.r,Math.cos(u.ra)*RR),mul(e2,Math.sin(u.ra)*RR)));
+  const tp=u.tgt?hitSpheres(u.tgt)[0][0]:rp,to=sub(tp,u.p),d=len(to),w=mul(to,1/(d||1));
+  if(u.st==='ring'){u.ra+=dt*2.2;if(d>14){u.v=Math.min(CFG.exSpd+P.spd,u.v+dt*600);u.f=w;u.p=madd(u.p,w,Math.min(d,u.v*dt));} /* 戻るときは一直線 */
+   else{u.p=add(u.p,mul(to,Math.min(1,dt*10)));u.f=norm(add(mul(P.r,-Math.sin(u.ra)),mul(e2,Math.cos(u.ra))));u.v=P.spd;}}
+  else if(u.st==='move'){u.t-=dt;if(u.t<=0){u.t=rnd(.7,1.05);const sd=norm(cross(w,rdir())),k=clamp(d/500,.12,.45)*rnd(.6,1);u.f=norm(add(w,mul(sd,k)));} /* 曲がる回数を減らし、相手の方向に近い向きへ鋭く折れる */
+   if(d<120)u.f=w; /* 近づいたらまっすぐ */
+   u.v=Math.min(CFG.exSpd,u.v+dt*600);u.p=madd(u.p,u.f,u.v*dt);if(u.tgt&&d<CFG.exRange){u.st='aim';u.t=.35;u.hold=CFG.exHold;}}
   else{u.v=0;u.f=rotTo(u.f,w,6*dt);u.hold-=dt; // 攻撃中はその場で完全に静止
-   if(u.hold<=0&&(!u.tgt||d>CFG.exRange*1.6)){u.st='move';u.t=.05;}
+   if(u.hold<=0&&(!u.tgt||d>CFG.exRange*1.6)){u.st=u.tgt?'move':'ring';u.t=.05;}
    else{u.t-=dt;if(u.t<=0&&u.tgt&&d<CFG.exRange*2.4){u.t=CFG.exFire;const src=madd(u.p,u.f,2);
     G.beams.push({pts:[{p:src.slice(),t:G.time}],h:src.slice(),f:w,tgt:u.tgt,spd:1500,life:.6,hit:0,fade:0,ft:.7,col:'110,150,255',own:u,dmg:CFG.exDmg});
     spatial(u.p,(v,lp,pan)=>SFX.exShot(v,lp,pan),1800,80,0);}}}
