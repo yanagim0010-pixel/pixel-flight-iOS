@@ -1036,6 +1036,16 @@ body.stOn #pzv,body.stOn #pz{display:none!important}
 /* ミッションの VS ACE：ストーリーを進めるまで ？？？？ */
 #mmDock button.stGlow,#mmSide button.stGlow{animation:stGlw 1.1s ease-in-out infinite;z-index:3}@keyframes stGlw{0%,100%{box-shadow:3px 3px 0 #000,0 0 6px 2px rgba(255,210,63,.5)}50%{box-shadow:3px 3px 0 #000,0 0 18px 8px rgba(255,210,63,1);filter:brightness(1.35)}}
 #acv .acS .acPg{position:absolute;left:8%;right:8%;top:52px;height:12px;background:rgba(90,68,32,.18);box-shadow:inset 0 0 0 1px rgba(90,68,32,.35)}#acv .acS .acPg i{display:block;height:100%;background:rgba(200,38,27,.55)}#acv .acS .acPg em{position:absolute;inset:0;font:900 8px/12px "Courier New",monospace;font-style:normal;color:#3a2c12;text-align:center;letter-spacing:-.3px}
+#stUnl{position:fixed;inset:0;z-index:9760;display:none;background:radial-gradient(circle at 50% 45%,rgba(20,40,80,.92),rgba(0,0,0,.96));align-items:center;justify-content:center;cursor:pointer}
+#stUnl.show{display:flex;animation:sttIn .35s ease-out}
+#stUnl .ry{position:absolute;left:50%;top:45%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(140,200,255,.16) 0 8deg,transparent 8deg 20deg);animation:unRy 14s linear infinite;pointer-events:none}@keyframes unRy{to{transform:rotate(360deg)}}
+#stUnl .bx{position:relative;text-align:center;color:#dff;padding:20px;max-width:92vw}
+#stUnl small{display:block;font:900 11px "Courier New",monospace;letter-spacing:3px;color:#8cf}
+#stUnl .ic{margin:14px auto;width:140px;height:140px;display:flex;align-items:center;justify-content:center;border:2px solid #4af;background:rgba(10,30,60,.8);box-shadow:0 0 30px rgba(80,170,255,.6);animation:unIc .8s cubic-bezier(.2,1.6,.4,1)}@keyframes unIc{0%{transform:scale(.2) rotate(-30deg);opacity:0}}
+#stUnl .ic img,#stUnl .ic canvas{width:120px!important;height:120px!important;image-rendering:pixelated}
+#stUnl b{display:block;font:900 26px "Courier New",monospace;letter-spacing:3px;color:#fff;text-shadow:0 0 14px #4af}
+#stUnl p{font-size:13px;line-height:1.7;margin:8px 0 12px;color:#cde}#stUnl i{font-style:normal;font:700 10px "Courier New",monospace;letter-spacing:3px;color:#789}
+.exBuy{width:100%;padding:10px!important;background:linear-gradient(#ffe78a,#ffc21a)!important;color:#2a1a00!important;font-weight:900!important}.exBuy.no{filter:grayscale(.6) brightness(.8)}.exBuy b{color:#2a1a00}
 #acv .acNt u{text-decoration:none;color:#9a2a10;font-weight:900}
 #dlb.stLk{filter:grayscale(.9) brightness(.85)}#dlb.stLk>*:not(.stLkT){visibility:hidden}
 #dlb .stLkT{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;visibility:visible}
@@ -1640,7 +1650,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3780,7 +3790,7 @@ function fireFunnel(){for(let i=0;i<3;i++){const sd=i-1,f=norm(add(add(mul(P.f,-
   const m={p:madd(madd(P.p,P.f,-4),P.r,sd*2.5),f,spd:55,tgt:null,life:6.5*UV.mslRange(),en:false,fun:1,kinks:5+(Math.random()<.5?1:0),kt:rnd(.2,.28),re:0};MSL.push(m);m.snd=mslVoice();}
  SFX.funnel();msg('','SWARM MISSILE',.8);}
 // ===== EX武装：オービター（漏斗型ユニット。直線移動で接近→停止してビーム→次の敵へ） =====
-const exUnlocked=()=>UPG.every(u=>u.id==='tonbo'||u.id==='flare'||UO[u.id]>=u.cost.length),exAvail=()=>EXON&&exUnlocked()&&G.mode!=='adv'&&G.mode!=='duel'&&G.mode!=='naval'&&G.mode!=='rg'; // アドベンチャーではEXオービター使用禁止
+const ORB_COST=26000,exQual=()=>UPG.every(u=>u.id==='tonbo'||u.id==='flare'||UO[u.id]>=u.cost.length),exOwned=()=>STORE.get('pixsky_orb')==='1',exUnlocked=()=>exQual()&&exOwned(),exAvail=()=>EXON&&exUnlocked()&&G.mode!=='adv'&&G.mode!=='duel'&&G.mode!=='naval'&&G.mode!=='rg'; // アドベンチャーではEXオービター使用禁止
 function fireEX(){if(!exAvail()||G.kc||!P||!P.alive||G.state!=='play')return;const od=P.od>0;if(!od&&P.exc<=0)return;
  const n=Math.min(3,CFG.exMax-G.fn.length);if(n<=0){msg('','ORBITER MAX '+CFG.exMax,.8);return;}if(!od)P.exc--;
  for(let i=0;i<n;i++){const a=i/3*Math.PI*2+rnd(-.3,.3),d=norm(add(add(mul(P.r,Math.cos(a)),mul(P.u,Math.sin(a)*.8+.3)),mul(P.f,.3)));
@@ -3789,14 +3799,14 @@ function fireEX(){if(!exAvail()||G.kc||!P||!P.alive||G.state!=='play')return;con
 const FNL=[["Go, my orbiters!","行け、オービター達！"],["Orbiters, go! Hunt them down!","行け、オービター！狩り尽くせ！"],["Go! Show them what you can do!","行け！お前たちの力を見せてやれ！"],["Orbiters, spread out and strike!","オービター、散開して撃て！"],["You're up, orbiters. Go!","出番だ、オービター達。行け！"]]; // オービター展開時の自機パイロットのセリフ
 function fnPick(u){const live=E.filter(e=>!e.dead);if(!live.length)return null;const cnt=new Map();for(const o of G.fn)if(o!==u&&o.tgt&&!o.tgt.dead)cnt.set(o.tgt,(cnt.get(o.tgt)||0)+1);
  let best=null,bs=1e18;for(const e of live){const sc=dist(e.p,u.p)*(1+(cnt.get(e)||0)*1.5);if(sc<bs){bs=sc;best=e;}}return best;}
-function upOrbiters(dt){for(const u of G.fn){u.life-=dt;if(!u.tgt||u.tgt.dead){const nt=fnPick(u);if(nt&&nt!==u.tgt){const dd=dist(u.p,eye);SFX.fnLock(clamp(1.3/(1+dd/350),.45,1),clamp(20000*Math.exp(-dd/900),1500,20000),clamp(dot(norm(sub(u.p,eye)),camR)*.7,-1,1));}u.tgt=nt; // 捕捉・捕捉し直しで「ヴォンっ」
+function upOrbiters(dt){G.fnRA=((G.fnRA||0)+dt*4.6)%(Math.PI*2);const RL=G.fn.filter(o=>o.st==='ring'||(!o.tgt&&o.st!=='aim')),RN=Math.max(1,RL.length);for(const u of G.fn){u.life-=dt;if(!u.tgt||u.tgt.dead){const nt=fnPick(u);if(nt&&nt!==u.tgt){const dd=dist(u.p,eye);SFX.fnLock(clamp(1.3/(1+dd/350),.45,1),clamp(20000*Math.exp(-dd/900),1500,20000),clamp(dot(norm(sub(u.p,eye)),camR)*.7,-1,1));}u.tgt=nt; // 捕捉・捕捉し直しで「ヴォンっ」
   if(u.st==='aim'){u.hold=Math.max(u.hold,CFG.exPause);u.t=Math.max(u.t,.35);}}
   if(!u.tgt&&u.st!=='aim')u.st='ring';else if(u.tgt&&u.st==='ring'){u.st='move';u.t=.05;}
   /* 自機のまわり：土星の輪のように回る。輪は機体の左右・前後の面を、前が上・後ろが下になるよう約20°傾ける（後ろのカメラに当たらない） */
-  if(u.ra==null)u.ra=u.side||Math.random()*6.28;
-  const TL=.35,e2=norm(add(mul(P.f,Math.cos(TL)),mul(P.u,Math.sin(TL)))),RR=24+(G.fn.indexOf(u)%3)*5,rp=add(P.p,add(mul(P.r,Math.cos(u.ra)*RR),mul(e2,Math.sin(u.ra)*RR)));
+  u.ra=G.fnRA+Math.PI*2*Math.max(0,RL.indexOf(u))/RN; /* 輪の上で全機が等間隔 */
+  const TL=.35,e2=norm(add(mul(P.f,Math.cos(TL)),mul(P.u,Math.sin(TL)))),RR=Math.min(40,24+RN*.5),rp=add(P.p,add(mul(P.r,Math.cos(u.ra)*RR),mul(e2,Math.sin(u.ra)*RR)));
   const tp=u.tgt?hitSpheres(u.tgt)[0][0]:rp,to=sub(tp,u.p),d=len(to),w=mul(to,1/(d||1));
-  if(u.st==='ring'){u.ra+=dt*2.2;if(d>14){u.v=Math.min(CFG.exSpd+P.spd,u.v+dt*600);u.f=w;u.p=madd(u.p,w,Math.min(d,u.v*dt));} /* 戻るときは一直線 */
+  if(u.st==='ring'){if(d>14){u.v=Math.min(CFG.exSpd+P.spd,u.v+dt*600);u.f=w;u.p=madd(u.p,w,Math.min(d,u.v*dt));} /* 戻るときは一直線 */
    else{u.p=add(u.p,mul(to,Math.min(1,dt*10)));u.f=norm(add(mul(P.r,-Math.sin(u.ra)),mul(e2,Math.cos(u.ra))));u.v=P.spd;}}
   else if(u.st==='move'){u.t-=dt;if(u.t<=0){u.t=rnd(.7,1.05);const sd=norm(cross(w,rdir())),k=clamp(d/500,.12,.45)*rnd(.6,1);u.f=norm(add(w,mul(sd,k)));} /* 曲がる回数を減らし、相手の方向に近い向きへ鋭く折れる */
    if(d<120)u.f=w; /* 近づいたらまっすぐ */
@@ -3807,7 +3817,7 @@ function upOrbiters(dt){for(const u of G.fn){u.life-=dt;if(!u.tgt||u.tgt.dead){c
     G.beams.push({pts:[{p:src.slice(),t:G.time}],h:src.slice(),f:w,tgt:u.tgt,spd:1500,life:.6,hit:0,fade:0,ft:.7,col:'110,150,255',own:u,dmg:CFG.exDmg});
     spatial(u.p,(v,lp,pan)=>SFX.exShot(v,lp,pan),1800,80,0);}}}
   const gy=ground(u.p[0],u.p[2])+15;if(u.p[1]<gy)u.p[1]=gy;
-  trailEmit(u,[u.p],u.st==='move'?.8:0);if(!u.trc&&u.tr){u.tr[0].wm=.8;u.tr[0].tl=1.2;u.trc=1;}
+  trailEmit(u,[u.p],u.st==='aim'?0:.8);if(!u.trc&&u.tr){u.tr[0].wm=.8;u.tr[0].tl=1.2;u.trc=1;}
   if((u.kills>=CFG.exKills||u.life<=0)&&!(G.kc&&G.kc.fu===u)){u.gone=1;orphan(u);for(let i=0;i<8;i++)part(u.p,mul(rdir(),rnd(10,25)),rnd(.3,.5),.5,[.5,.8,1],1);}}
  G.fn=G.fn.filter(u=>!u.gone);
  if(P&&P.alive&&exAvail()&&P.exc<CFG.exAmmo){P.exT=(P.exT||0)+dt;if(P.exT>=CFG.exRefill){P.exT=0;P.exc++;}}}
@@ -5727,6 +5737,17 @@ setTimeout(()=>{try{
  $('mmSk').addEventListener('click',()=>{const s=S_();styGlow('mmSk',false);if(s.skt===2){s.skt=3;styS();setTimeout(()=>stTalk(SCR.skin2,()=>{}),900);}});
  $('mmGc').addEventListener('click',()=>styGlow('mmGc',false));
  const s_=S_();if(s_.won&&!s_.skt){s_.skt=1;styS();} /* すでにバンシーを倒しているデータにも、スキンの案内を一度だけ */}catch(e){}},0);
+/* 試作武装オービター：全強化で使用許可 → 格納庫で受領 */
+function styUnlockFx(got){let o=$('stUnl');if(!o){o=document.createElement('div');o.id='stUnl';document.body.appendChild(o);}
+ o.innerHTML='<div class="ry"></div><div class="bx"><small>'+(got?'ACQUIRED':'NEW WEAPON — CLEARANCE GRANTED')+'</small><div class="ic">'+pxImg('ex',120)+'</div><b>EX：'+JX('オービター','ORBITER')+'</b><p>'+(got?JX('試作武装を受領した。B キー／オービター ボタンで展開。','Prototype acquired. Deploy with B / the ORBITER button.'):JX('最新の試作武装の使用許可が下りた。<br>格納庫【強化】の EX で '+fmt(ORB_COST)+' CR で受領できる。','Clearance granted for the newest prototype.<br>Acquire it under EX in the hangar for '+fmt(ORB_COST)+' CR.'))+'</p><i>'+JX('タップで閉じる','TAP TO CLOSE')+'</i></div>';
+ o.className='show';o.onclick=()=>{o.className='';};try{initAudio();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.16,'square',.05),i*110));setTimeout(()=>tone(1568,.5,'triangle',.05),480);}catch(e){}}
+setInterval(()=>{try{if(!styIdle()||!exQual()||STORE.get('pixsky_orbt'))return;const s=S_();if(s.skt===1||s.skt===2)return;STORE.set('pixsky_orbt','1');
+ if(exOwned())return;
+ stTalk([['op','{CN}、全項目の強化完了を確認した。……ここまで機体を仕上げたパイロットは、そういない。','{CN}, every upgrade is complete. ...Few pilots ever take a plane this far.'],
+  ['op','上層部から連絡だ。最新の試作武装《オービター》の使用許可が、お前に特別に下りた。','Word from command: you\'ve been granted special clearance for our newest prototype, the ORBITER.'],
+  ['op','自律飛行するビームユニットだ。敵を見つけて飛んでいき、止まって撃ち抜く。敵がいなければ、お前の機体のまわりを回って待機する。','Autonomous beam units. They hunt down enemies, stop, and fire. With no targets, they circle your plane and wait.'],
+  ['op','格納庫の【強化】→ EX で受領できる。試作品ゆえに少々値は張るがな。','Pick it up under EX in the hangar\'s UPGRADES. Prototypes don\'t come cheap, mind you.']],()=>{styUnlockFx(0);styGlow('mmUp',true);});}catch(e){}},900);
+setTimeout(()=>{try{$('mmUp').addEventListener('click',()=>styGlow('mmUp',false));}catch(e){}},0);
 /* 実績の進み具合：[今, 目標] */
 function achProg(id){const pc=v=>{let c=0;for(let i=0;i<5;i++)if(v>>i&1)c++;return c;},mw=+(STORE.get('pixsky_maxw')||0),b=RGS&&RGS.best||{};
  const sdk=+(STORE.get('pixsky_sdk')||0);const T={sd30:[sdk,30],sd60:[sdk,60],sd100:[sdk,100],kill100:[KTOT,100],kill1000:[KTOT,1000],wave5:[mw,5],wave10:[mw,10],wave15:[mw,15],wave20:[mw,20],allmaps:[pc(+(STORE.get('pixsky_w10')||0)),5],
@@ -7845,8 +7866,8 @@ function loop0(t){const rdt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
  if(ZK.on)zkTick(rdt);camera(G.pause?0:rdt*G.ts);if(!G.pause)rpRec();radioTick();render();hud();radioHud();tutOverlay();audioTick();requestAnimationFrame(loop);}
 function crText(){if(CR>=100000)ach('rich');if(typeof lockRefresh==='function')lockRefresh();$('crd').textContent=tr('所持クレジット ')+CR+' CR';const n=UPG.filter(u=>(UO[u.id]|0)<u.cost.length&&CR>=u.cost[UO[u.id]|0]).length;$('hgCr').textContent=tr('所持 ')+CR.toLocaleString()+' CR';const b=$('hgBadge');b.textContent=n?tr('強化可 ×')+n:'';b.classList.toggle('on',n>0);$('hgb').classList.toggle('glow',n>0);}
 function exRow(){const ok=exUnlocked(),c=UPG.filter(u=>UO[u.id]>=u.cost.length).length;
- return tr('<div class="row" style="border-top:2px solid #4af"><div><h4 style="color:#8cf">EX武装：オービター<small>EX</small></h4><div class="lvs">')+(ok?['OFF','ON'].map((t,k)=>'<button class="lvb exb'+((EXON?1:0)===k?' on':'')+'" data-ex="'+k+'">'+t+'</button>').join(''):tr('<span style="color:#f99;font-size:12px">🔒 全ての強化をMAXまで購入すると解放（')+c+'/'+UPG.length+'）</span>')
-  +tr('</div><p>漏斗型ユニットを3機射出。直線移動を繰り返して敵に近づき、停止してビームで攻撃。停止中はその場から動かない。倒したら次の敵へ。6機撃墜か20秒で消える。1出撃3回（30秒で1回分回復）、同時に最大30機（覚醒中は回数無制限）。PC：B キー／スマホ：オービター ボタン</p></div></div>');}
+ return tr('<div class="row" style="border-top:2px solid #4af"><div><h4 style="color:#8cf">EX武装：オービター<small>EX</small></h4><div class="lvs">')+(!ok&&exQual()?'<button class="lvb exBuy'+(CR<ORB_COST?' no':'')+'">'+JX('🔓 試作武装を受領','🔓 ACQUIRE')+' <b>'+fmt(ORB_COST)+' CR</b></button>':ok?['OFF','ON'].map((t,k)=>'<button class="lvb exb'+((EXON?1:0)===k?' on':'')+'" data-ex="'+k+'">'+t+'</button>').join(''):tr('<span style="color:#f99;font-size:12px">🔒 全ての強化をMAXまで購入すると解放（')+c+'/'+UPG.length+'）</span>')
+  +tr('</div><p>自律飛行するビームユニットを3機射出。鋭く折れながら敵に迫り、停止してビームで攻撃。倒したら次の敵へ。敵がいなければ自機のまわりを輪になって回る。6機撃墜か20秒で消える。1出撃3回（30秒で1回分回復）、同時に最大30機（覚醒中は回数無制限）。PC：B キー／スマホ：オービター ボタン</p></div></div>');}
 // ===== HANGAR（ドック）：3Dの機体を眺めながら各項目を強化 =====
 let DKFIT=2.75;const DK={zoom:1,pts:new Map(),on:false,yaw:.7,pitch:.2,drag:null,idle:0,sel:'frame',fx:0,t:0,conf:null,ovWas:false};
 const dkTabs=()=>[...UPG.map(u=>({id:u.id,tag:u.tag})),{id:'ex',tag:'EX'},{id:'skin',tag:'SKIN'},{id:'gacha',tag:gachaOpen()?'🎰 GACHA':'🔒 GACHA'}];
@@ -7909,14 +7930,14 @@ function statHTML(prev){const L={};UPG.forEach(u=>L[u.id]=UL[u.id]|0);const pw=p
  return '<div class="stc"><div class="stp"><span>'+JX('戦闘力','POWER')+'</span><b id="pwN" data-v="'+pw+'">'+pw.toLocaleString()+'</b>'+(nx&&pw2>pw?'<em>▲ '+(pw2-pw).toLocaleString()+'</em>':'')+'</div><div class="stg">'
   +UPG.map(u=>{const l=L[u.id],mx=u.cost.length,n=nx&&nx[u.id]>l?nx[u.id]:l;return '<div class="sti'+(prev&&prev.id===u.id?' hl':'')+'"><span>'+pxImg(u.id,14)+lb[u.id]+'</span><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<l?'on':k<n?'nx':k<(UO[u.id]|0)?'own':'')+'"></s>').join('')+'</i><b>'+STV[u.id](l)+'</b></div>';}).join('')+'</div></div>';}
 // ===== ハンガー本体：強化（DK.mode='up'）／スキン変更（DK.mode='skin'） =====
-function renderHangar(){$('hg').classList.toggle('skin',DK.mode==='skin');DK.vw=null;document.querySelectorAll('#hg>#toGacha').forEach(e=>e.remove());if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin'||DK.sel==='gacha')DK.sel=DK.lastUp||'frame';if(DK.sel!=='skin')G.sePrev=null;try{if(exUnlocked())ach('maxup');if(Object.values(UO).some(v=>v>0))ach('upfirst');}catch(e){}
+function renderHangar(){$('hg').classList.toggle('skin',DK.mode==='skin');DK.vw=null;document.querySelectorAll('#hg>#toGacha').forEach(e=>e.remove());if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin'||DK.sel==='gacha')DK.sel=DK.lastUp||'frame';if(DK.sel!=='skin')G.sePrev=null;try{if(exQual())ach('maxup');if(Object.values(UO).some(v=>v>0))ach('upfirst');}catch(e){}
  $('hgcr').innerHTML=(DBG?'<span style="color:#ff3d6e">DEBUG </span>':'')+'<i class="coin">C</i><b>'+CR.toLocaleString()+'</b> CR';$('hgx').textContent=JX('◀ メニュー','◀ MENU');
  $('hg').classList.toggle('skm',DK.mode==='skin');document.querySelector('#hg .dk-title').innerHTML=DK.mode==='skin'?JX('スキン変更','SKINS')+'<span>COLLECTION</span>':'HANGAR<span>'+JX('機体強化','UPGRADE')+'</span>';
  $('dkTabs').innerHTML='';let h='';
  if(DK.mode==='skin'){h='<button class="gotoG" id="toGacha"><span>🎰</span><b>'+JX('スキンガチャへ','TO SKIN GACHA')+'</b><small>SKY GALLERY</small></button>'+skinCard();}
  else{h='<div id="stW">'+statHTML(null)+'</div><div class="upg">'+UPG.map(u=>{const o=UO[u.id]|0,mx=u.cost.length,full=o>=mx,ok=!DBG&&!full&&CR>=u.cost[o];
    const ul=UL[u.id]|0,rl=u.id==='gun'&&GSK()==='rail';return '<button class="upt'+(ok?' can':'')+(full?' max':'')+(rl?' rail':'')+'" data-u="'+u.id+'">'+(rl?'<u class="eqd rl">RAILGUN</u>':o&&ul<o?'<u class="eqd">'+JX('使用','USE')+' Lv'+ul+'</u>':'')+pxImg(u.id,34,rl?'R':ul)+'<b>'+u.tag+'</b><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<ul?'on':k<o?'own':'')+'"></s>').join('')+'</i>'+(full?'<em class="mx">MAX</em>':ok?'<em class="ok">'+JX('強化可','UP!')+'</em>':'<small>'+u.cost[o].toLocaleString()+' CR</small>')+'</button>';}).join('')
-   +'<button class="upt ex'+(exUnlocked()?'':' lk')+'" data-u="ex">'+pxImg('ex',34)+'<b>EX</b><i><s class="'+(EXON?'on':'')+'"></s></i>'+(exUnlocked()?'<small>'+(EXON?'ON':'OFF')+'</small>':'<small>🔒 '+UPG.filter(u=>UO[u.id]>=u.cost.length).length+'/'+UPG.length+'</small>')+'</button></div>'
+   +'<button class="upt ex'+(exUnlocked()?'':exQual()?' nw':' lk')+'" data-u="ex">'+pxImg('ex',34)+'<b>EX</b><i><s class="'+(EXON?'on':'')+'"></s></i>'+(exUnlocked()?'<small>'+(EXON?'ON':'OFF')+'</small>':exQual()?'<small>'+fmt(ORB_COST)+'</small>':'<small>🔒 '+UPG.filter(u=>UO[u.id]>=u.cost.length).length+'/'+UPG.length+'</small>')+'</button></div>'
    ;}
  if(DBG)h='<div style="margin-bottom:8px"><button class="allb" data-all="max">ALL MAX</button> <button class="allb" data-all="0">ALL OFF</button></div>'+h;
  $('hgl').innerHTML=h;
@@ -7947,7 +7968,8 @@ function upBuy(u){const o=UO[u.id]|0;if(o>=u.cost.length)return;if(!DBG){if(CR<u
  renderHangar();crText();upSheet(u,true);const sh=$('upS');sh.classList.remove('lvup');void sh.offsetWidth;sh.classList.add('lvup');
  const p1=powerOf(UL),el=$('pwN');if(el){const t0=performance.now();const tick=()=>{const k=Math.min(1,(performance.now()-t0)/700);el.textContent=Math.round(p0+(p1-p0)*k).toLocaleString();if(k<1)requestAnimationFrame(tick);};tick();}}
 function exSheet(){const sh=$('upS');UPS.u=null;sh.querySelector('.usb').innerHTML='<div class="uhd">'+pxImg('ex',56)+'<div class="unm"><small>EX</small><b>'+JX('EX武装：オービター','EX: ORBITER')+'</b></div></div><div class="exw">'+exRow().replace('class="row" style="border-top:2px solid #4af"','')+'</div><div class="ubt"><button class="gbig" id="upBk"><span>'+JX('戻る','BACK')+'</span></button></div>';
- sh.classList.remove('lvup');sh.classList.add('show');$('upBk').onclick=()=>{sh.classList.remove('show');};sh.querySelectorAll('.exb').forEach(b=>b.onclick=()=>{EXON=b.dataset.ex==='1';DK.fxf(1);exSheet();});}
+ sh.classList.remove('lvup');sh.classList.add('show');$('upBk').onclick=()=>{sh.classList.remove('show');};sh.querySelectorAll('.exb').forEach(b=>b.onclick=()=>{EXON=b.dataset.ex==='1';DK.fxf(1);exSheet();});
+ const bb=sh.querySelector('.exBuy');if(bb)bb.onclick=()=>{if(CR<ORB_COST){tone(200,.12,'square',.05);msg('',JX('クレジットが足りない','Not enough credits'),1.4);return;}askBox(JX('試作武装の受領','ACQUIRE'),'<div class="nm">EX：'+JX('オービター','ORBITER')+'</div><div class="ds" style="text-align:center">'+fmt(ORB_COST)+' CR '+JX('で受領しますか？','— acquire it?')+'</div>',JX('受領する','ACQUIRE'),()=>{CR-=ORB_COST;STORE.set('pixsky_orb','1');EXON=true;saveUp();crText();try{DK.fxf(1);}catch(e){}styUnlockFx(1);exSheet();try{renderHangar();}catch(e){}});};}
 
 function askBox(hd,h,ok,fn,no,noFn){$('dkcNo').style.display='';$('dkcH').textContent=hd;$('dkcB').innerHTML=h;$('dkcOk').textContent=ok;$('dkcNo').textContent=no||tr('キャンセル');DK.noFn=noFn||null;DK.askFn=fn;DK.conf=null;$('dkConf').classList.add('show');tone(520,.05,'square',.04);}
 function openConf(u){$('dkcNo').style.display='';const o=UO[u.id];if(o>=u.cost.length||CR<u.cost[o])return;DK.conf=u;DK.askFn=null;DK.noFn=null;$('dkcNo').textContent=tr('キャンセル');$('dkcH').textContent='UPGRADE CONFIRM';$('dkcOk').textContent=tr('強化する');
