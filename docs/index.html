@@ -1568,7 +1568,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5606,7 +5606,7 @@ function advHud(portrait){if(!ADV.on||G.kc||G.state!=='play')return;if(ADV.ph===
 // ===== チュートリアル：基本操作 → 旋回 → 加速 → 機銃 → ロックオン＆ミサイル → ミサイル回避 → 背後の敵への対処 =====
 const TUT={on:false,i:0,acc:0,tg:[],clr:0,wait:0};
 // ===== チュートリアル（ガイド式）：スローモーション＋画面を暗くして、押すボタン／倒す方向だけを照らす =====
-const pullDir=()=>G.inv?'down':'up',bankA=()=>Math.atan2(-P.r[1],P.u[1]),firing=()=>!!(TC.fire||K.Space||MO.lb),boosting_=()=>!!P.boosting;
+const pullDir=()=>G.inv?'down':'up',bankA=()=>Math.atan2(-P.r[1],P.u[1]),firing=()=>!!(TC.fire||K.Space||K.KeyJ||K.M0),boosting_=()=>!!P.boosting;
 const enemyMsl=()=>MSL.filter(m=>m.en);
 const TPH=[
  {g:tr('基本操作'),focus:'stick',arrow:'ud',slow:.45,tx:()=>TOUCH?tr('画面左のスティックを上下に動かしてみよう。機首が上下に動きます'):tr('W / S（↑ / ↓）で機首を上下に動かしてみよう'),
@@ -5667,7 +5667,7 @@ const TGROUPS=[...new Set(TPH.map(p=>p.g))];
 function tutTargets(n,d,sp){TUT.tg=[];for(let k=0;k<n;k++){const e=spawnFighter();e.passive=1;e.spd=34;e.turn=.25;e.hp=e.max=Math.min(e.max,8);
  e.p=add(madd(madd(P.p,P.f,d),P.r,(k-(n-1)/2)*sp),[0,(k%2?10:-6),0]);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+80);e.f=norm([P.f[0],0,P.f[2]]);ebasis(e);TUT.tg.push(e);}}
 function dummyM(){const m=new MB(),w=[.95,.95,.95],r=[1,.2,.2];m.box(0,0,0,6,6,6,w);m.box(0,0,0,7.2,2.2,7.2,r,.5);m.box(0,0,0,2.2,7.2,7.2,r,.5);m.box(0,0,0,2.4,2.4,7.6,[1,.9,.2],1);return m.build();}
-function tutDummies(){if(!MESH.dummy)MESH.dummy=dummyM();TUT.tg=[];for(let k=0;k<2;k++){const p=k?add(madd(madd(P.p,P.f,300),P.r,22),mul(P.u,8)):madd(madd(P.p,P.f,220),P.u,-1.2);p[1]=Math.max(p[1],ground(p[0],p[2])+60);const e={type:'dummy',p,p0:p.slice(),hp:5,max:5,rad:8,flash:0,sc:50,cd:99};E.push(e);TUT.tg.push(e);}}
+function tutDummies(){if(!MESH.dummy)MESH.dummy=dummyM();TUT.tg=[];const hf=norm([P.f[0],0,P.f[2]]);for(let k=0;k<2;k++){const p=k?add(madd(madd(P.p,P.f,520),P.r,30),mul(P.u,10)):madd(madd(P.p,P.f,420),P.r,-14);p[1]=Math.max(p[1],ground(p[0],p[2])+60);const e={type:'dummy',p,p0:p.slice(),hp:5,max:5,rad:9,flash:0,sc:50,cd:99,mvd:hf};E.push(e);TUT.tg.push(e);}}
 const tutProg=()=>TUT.tg.length?TUT.tg.filter(e=>e.dead).length/TUT.tg.length:1;
 function tutAlt(){let g=0;for(let a=0;a<6.28;a+=.52)for(const r of[0,150,320])g=Math.max(g,ground(P.p[0]+Math.cos(a)*r,P.p[2]+Math.sin(a)*r)); // 旋回の練習：地上が見えて曲がっているのが分かる高度に下げて水平に
  P.p[1]=g+170;P.f=norm([P.f[0],0,P.f[2]]);P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.cr=P.cp=0;camF=P.f.slice();camU=P.u.slice();}
@@ -5679,6 +5679,7 @@ function tutNext(){const prev=TPH[TUT.i];TUT.i++;const ph=TPH[TUT.i];
  if(!ph||!prev||ph.g!==prev.g){for(const e of E)if((e.passive||e.type==='dummy')&&!e.dead)e.dead=true;E=E.filter(e=>!e.dead);TUT.tg=[];}
  TUT.acc=0;TUT.clr=0;TUT.pr=0;TUT.rel=false;TUT.cam=null;TUT.di=null;TUT.hold=0;if(!ph){tutEnd(true);return;}ph.init&&ph.init();if(ph.en)radio('tut'+TUT.i,ph.en,ph.ja,{pri:1,cd:0});}
 function tutTick(dt){if(!TUT.on||!P.alive)return;P.hp=Math.max(P.hp,40);const rt=dt/Math.max(.05,G.ts);
+ for(const e of E)if(e.type==='dummy'&&e.mvd&&!e.dead){const d=dist(e.p,P.p),k=d<380?.86:d<650?.72:0;e.p=madd(e.p,e.mvd,P.spd*k*dt);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+60);}
  if(TUT.wait>0){TUT.slow=0;TUT.wait-=rt;if(TUT.wait<=0)tutNext();return;}
  const ph=TPH[TUT.i];if(!ph)return;if(ph.until&&ph.until())TUT.rel=true; // 指示どおり押したらスローを解除
  TUT.slow=ph.slow&&!TUT.rel?ph.slow:0;const pr=clamp(ph.tick(rt),0,1);TUT.pr=pr;
@@ -6270,10 +6271,11 @@ function mmInit(){const pc=$('mmPt').getContext('2d');pc.imageSmoothingEnabled=f
 const CH={q:[],i:0};
 function chShow(steps,done){CH.q=steps;CH.i=0;CH.done=done;$('coach').classList.add('show');const c=$('coach').querySelector('.bub canvas').getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,32,32);c.drawImage(ptImg('op',0),0,0);chStep();}
 function chStep(){const st=CH.q[CH.i],el=st&&$(st.el);if(!st){$('coach').classList.remove('show');if(CH.done)CH.done();return;}
- const r=el&&el.getClientRects().length?el.getBoundingClientRect():{left:innerWidth/2-60,top:innerHeight/2-30,width:120,height:60},pad=6,h=$('coach').querySelector('.hole'),b=$('coach').querySelector('.bub'),ar=$('coach').querySelector('.arrow');
+ /* PCの広い画面では #coach に zoom:1.3 がかかるので、画面座標を coach の座標に直す */
+ const z=parseFloat(getComputedStyle($('coach')).zoom)||1,innerWidth_=innerWidth/z,innerHeight_=innerHeight/z,r0=el&&el.getClientRects().length?el.getBoundingClientRect():null,r=r0?{left:r0.left/z,top:r0.top/z,width:r0.width/z,height:r0.height/z}:{left:innerWidth_/2-60,top:innerHeight_/2-30,width:120,height:60},pad=6,h=$('coach').querySelector('.hole'),b=$('coach').querySelector('.bub'),ar=$('coach').querySelector('.arrow');
  Object.assign(h.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
  b.querySelector('.hd').textContent=st.hd||'';b.querySelector('.tx').textContent=st.tx;b.querySelector('.nx').textContent=(CH.i<CH.q.length-1?JX('▶ タップで次へ','▶ Tap to continue'):JX('▶ タップで閉じる','▶ Tap to close'));
- const above=r.top+r.height/2>innerHeight*.5,bh=b.offsetHeight||110;b.style.top=(above?Math.max(8,r.top-pad-bh-46):Math.min(innerHeight-bh-8,r.top+r.height+pad+42))+'px';
+ const above=r.top+r.height/2>innerHeight_*.5,bh=b.offsetHeight||110;b.style.top=(above?Math.max(8,r.top-pad-bh-46):Math.min(innerHeight_-bh-8,r.top+r.height+pad+42))+'px';
  ar.textContent=above?'▼':'▲';ar.style.left=(r.left+r.width/2-12)+'px';ar.style.top=(above?r.top-pad-40:r.top+r.height+pad+4)+'px';tone(1100,.04,'square',.035);}
 function chNext(){CH.i++;chStep();}
 // 解放されたもの（初めて見たときだけ案内する）
