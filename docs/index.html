@@ -1571,7 +1571,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.6</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6833,7 +6833,10 @@ $('pzSet').textContent=JX('⚙ 設定','⚙ SETTINGS');$('pzSet').onclick=()=>{m
  {const PO=[[9,-13],[-8,12],[10,11],[-9,-12],[6,16],[-6,-16]];let pi=0;const rm=matchMedia('(prefers-reduced-motion: reduce)');
   const glance=()=>{setTimeout(glance,4200+Math.random()*3200);if(rm.matches||document.hidden||L.dr||L.act||!document.body.classList.contains('mmode')||!$('ov').classList.contains('show'))return;
    const p=PO[pi++%PO.length];L.tx=p[0];L.ty=p[1];kick();setTimeout(()=>{if(!L.dr){L.tx=0;L.ty=0;kick();}},900);};setTimeout(glance,3000);}
- el.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('mmode'))return;e.preventDefault();const r=el.getBoundingClientRect();L.dr={id:e.pointerId,x0:e.clientX,y0:e.clientY,cx:r.left+r.width/2,cy:r.top+r.height/2,h:[[e.clientX,e.clientY,performance.now()]]};try{el.setPointerCapture(e.pointerId);}catch(_){}
+ el.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('mmode'))return;
+  /* 文字の上だけで反応（ロゴの箱は横幅いっぱいなので、文字の外は素通り） */
+  {let hit=false;for(const c of el.querySelectorAll('.lgP,:scope>b')){const q=c.getBoundingClientRect(),pd=10;if(e.clientX>=q.left-pd&&e.clientX<=q.right+pd&&e.clientY>=q.top-pd&&e.clientY<=q.bottom+pd)hit=true;}if(!hit)return;}
+  e.preventDefault();const r=el.getBoundingClientRect();L.dr={id:e.pointerId,x0:e.clientX,y0:e.clientY,cx:r.left+r.width/2,cy:r.top+r.height/2,h:[[e.clientX,e.clientY,performance.now()]]};try{el.setPointerCapture(e.pointerId);}catch(_){}
   // 押した位置の側へ沈むように傾く
   L.ty=clamp((e.clientX-L.dr.cx)/Math.max(1,r.width/2),-1,1)*14;L.tx=clamp((e.clientY-L.dr.cy)/Math.max(1,r.height/2),-1,1)*-14;el.style.cursor='grabbing';tone(420,.03,'square',.03);kick();});
  el.addEventListener('pointermove',e=>{const D=L.dr;if(!D||e.pointerId!==D.id)return;const dx=e.clientX-D.x0,dy=e.clientY-D.y0;L.ty=clamp(dx*.35,-38,38);L.tx=clamp(-dy*.35,-34,34);D.h.push([e.clientX,e.clientY,performance.now()]);if(D.h.length>8)D.h.shift();});
@@ -6899,7 +6902,7 @@ function mmFlySpawn(O){O=O||{};const B=mmFlyBasis(),A=mmAvail(),side=O.side||(Ma
  else if(kind==='skin'){D=rnd(150,230);h=rnd(25,55);ct=rnd(2.4,3.4);sk=A.own.length?pk(A.own):null;}
  else{kind='enemy';D=O.D||rnd(140,230);h=O.h!=null?O.h:rnd(15,50);n=O.n||(Math.random()<.5?2:3);mv=O.mv||pk(A.ef.length?A.ef:['A']);ct=rnd(2.4,3.4);}
  const as=innerWidth/Math.max(1,innerHeight),FY=as<1?2*Math.atan(Math.tan(fov/2)/Math.max(as,.62)):fov,hw=Math.tan(FY/2)*Math.max(as,.3)*D,W=hw+(kind==='ship'?160:40);
- const spd=clamp(2*hw/ct,25,320); // 画面を横切る時間で速さを決める
+ const hwS=Math.tan(FY/2)*Math.min(Math.max(as,.3),1)*D,spd=clamp(2*hwS/ct,25,320); /* 画面を横切る時間で速さを決める。PCの横長画面では横幅を正方形相当までに抑え、速く見えすぎないようにする */
  const y=Math.tan(B.pit)*D+h,ld=norm([side,kind==='ship'?0:rnd(-.03,.05),rnd(-.25,.18)*(kind==='ship'?.3:1)]),life=(2*W)/spd+1.5,bank=kind==='ship'?0:rnd(-.3,.3);
  const W2=v=>add(add(mul(B.rt,v[0]),mul(B.fh,v[2])),[0,v[1],0]);
  for(let i=0;i<n;i++){const lp=[-side*W-(i?(fm?17:26)*Math.ceil(i/2):0)*side,y,D+(i?(i%2?1:-1)*(fm?13:22):0)];
