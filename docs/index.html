@@ -1061,6 +1061,24 @@ body.stOn #pzv,body.stOn #pz{display:none!important}
 #prf .sc>div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed rgba(94,240,255,.18);font-size:13px;color:#cde}#prf .sc>div b{color:#ffd23f;font-family:"Courier New",monospace}
 #stUnl{position:fixed;inset:0;z-index:9760;display:none;background:radial-gradient(circle at 50% 45%,rgba(20,40,80,.92),rgba(0,0,0,.96));align-items:center;justify-content:center;cursor:pointer}
 #stUnl.show{display:flex;animation:sttIn .35s ease-out}
+#stUnl.dc{background:#0e1a2e}
+#stUnl .dcG{position:absolute;inset:0;background:linear-gradient(rgba(94,240,255,.06) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(94,240,255,.06) 1px,transparent 1px) 0 0/20px 20px,radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.55));pointer-events:none}
+#stUnl .dcT{position:absolute;left:22px;top:calc(env(safe-area-inset-top,0px) + 60px);text-align:left;pointer-events:none}
+#stUnl .dcT span{display:block;font:12px/1.9 "Courier New",monospace;color:#7fb0d0;white-space:pre;opacity:0;animation:dcTy .2s steps(2) forwards}
+@keyframes dcTy{to{opacity:1}}
+#stUnl.dc small{color:#5ef0ff}#stUnl.dc .bx>b{text-shadow:0 0 14px rgba(94,240,255,.6);font-size:clamp(16px,5.2vw,24px);letter-spacing:1px;white-space:nowrap}
+#stUnl.dc .mfc{transform:rotate(2deg);margin:26px auto 34px}
+#stUnl.dc .mfc.op{box-shadow:4px 6px 0 rgba(0,0,0,.5),0 0 26px 4px rgba(80,255,120,.45)}
+#stUnl .dcS{position:absolute;right:30px;top:6px;border:3px solid #c21;color:#c21;font:900 16px "Courier New",monospace;padding:1px 7px;transform:rotate(-10deg);font-style:normal;letter-spacing:1px;transition:opacity .4s}
+#stUnl .dcS:after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:3px;background:#c21;transform:rotate(-8deg) scaleX(0);transform-origin:left;transition:transform .25s}
+#stUnl .dcS.x{opacity:.55}#stUnl .dcS.x:after{transform:rotate(-8deg) scaleX(1)}
+#stUnl .dcD{position:absolute;left:-14px;top:50px;border:5px double #1f9a3a;color:#1f9a3a;background:rgba(230,255,230,.88);font:900 22px "Courier New",monospace;letter-spacing:3px;padding:3px 10px;font-style:normal;transform:rotate(-14deg) scale(3);opacity:0;box-shadow:0 0 22px rgba(80,255,120,.45);white-space:nowrap}
+#stUnl .dcD u{display:block;text-decoration:none;font:900 11px sans-serif;letter-spacing:6px;text-align:center}
+#stUnl .dcD.on{animation:dcSl .32s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes dcSl{0%{transform:rotate(-14deg) scale(3);opacity:0}70%{transform:rotate(-14deg) scale(.94);opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
+#stUnl.dc .bx.sh{animation:dcSh .25s}
+@keyframes dcSh{0%,100%{transform:none}25%{transform:translate(3px,2px)}50%{transform:translate(-3px,-1px)}75%{transform:translate(2px,-2px)}}
+
 #stUnl .ry{position:absolute;left:50%;top:45%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(140,200,255,.16) 0 8deg,transparent 8deg 20deg);animation:unRy 14s linear infinite;pointer-events:none}@keyframes unRy{to{transform:rotate(360deg)}}
 #stUnl .bx{position:relative;text-align:center;color:#dff;padding:20px;max-width:92vw}
 #stUnl small{display:block;font:900 11px "Courier New",monospace;letter-spacing:3px;color:#8cf}
@@ -1673,7 +1691,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.11</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v33.0</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5772,10 +5790,11 @@ function tutLicense(o){const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.get
  setTimeout(()=>{const p=$('rsC').querySelector('.stp');if(p)p.classList.add('on');try{osc('sine',150,42,.28,.5,MS);}catch(e){}},900);}
 /* 大規模海戦：ガチャで対象の機体を手に入れたら作戦ファイルの封印が解ける */
 function styMissionFx(q){q=q||{no:'MISSION 04',ja:'大規模海戦',en:'NAVAL BATTLE'};let o=$('stUnl');if(!o){o=document.createElement('div');o.id='stUnl';document.body.appendChild(o);}
- o.innerHTML='<div class="ry"></div><div class="bx"><small>MISSION FILE UNLOCKED</small><div class="mfc"><em>'+q.no+'</em><b>'+JX(q.ja,q.en)+'</b><span>'+q.en+'</span><i class="lkI">🔒</i></div><b>'+JX('作戦ファイルの封印が解けた','The mission file is unsealed')+'</b><p>'+JX('ミッション《'+q.ja+'》に参加できるようになった。','You can now join the '+q.en+' mission.')+'</p><i>'+JX('タップで閉じる','TAP TO CLOSE')+'</i></div>';
- o.className='show';o.onclick=()=>{o.className='';};const L=o.querySelector('.lkI'),C=o.querySelector('.mfc');
+ o.innerHTML='<div class="dcG"></div><div class="dcT">'+['&gt; AUTH ............ OK','&gt; CLEARANCE LV.4 ... OK','&gt; '+q.no.replace('MISSION','FILE')+' .......... DECRYPT','&gt; ███████ ██ ████','&gt; RELEASED_'].map((t,i)=>'<span style="animation-delay:'+(i*.16)+'s">'+t+'</span>').join('')+'</div><div class="bx"><small>DECLASSIFIED</small><div class="mfc"><em>'+q.no+'</em><b>'+JX(q.ja,q.en)+'</b><span>'+q.en+'</span><i class="dcS">'+JX('極秘','TOP SECRET')+'</i><i class="dcD">DECLASSIFIED<u>'+JX('機密解除','RELEASED')+'</u></i></div><b>'+JX('作戦ファイルの機密が解除された','The mission file is declassified')+'</b><p>'+JX('ミッション《'+q.ja+'》に参加できるようになった。','You can now join the '+q.en+' mission.')+'</p><i>'+JX('タップで閉じる','TAP TO CLOSE')+'</i></div>';
+ o.className='show dc';o.onclick=()=>{o.className='';};const L=o.querySelector('.dcS'),C=o.querySelector('.mfc'),D=o.querySelector('.dcD'),BX=o.querySelector('.bx');
  try{initAudio();tone(300,.08,'square',.05);setTimeout(()=>tone(260,.08,'square',.05),160);}catch(e){}
- setTimeout(()=>{if(L){L.textContent='🔓';L.classList.add('op');}if(C)C.classList.add('op');try{tone(1320,.06,'square',.05);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.16,'square',.05),120+i*110));}catch(e){}},900);}
+ setTimeout(()=>{if(L)L.classList.add('x');try{tone(900,.05,'sawtooth',.04);}catch(e){}},700);
+ setTimeout(()=>{if(D)D.classList.add('on');if(C)C.classList.add('op');setTimeout(()=>{if(BX)BX.classList.add('sh');},230);try{tone(90,.12,'square',.08);tone(1320,.06,'square',.05);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.16,'square',.05),220+i*110));}catch(e){}},1200);}
 setInterval(()=>{try{if(typeof navOpen!=='function')return;
  if(navOpen()&&!STORE.get('pixsky_navu')){STORE.set('pixsky_navu','1');STORE.set('pixsky_navt','1');setTimeout(styMissionFx,$('gch').classList.contains('show')?3200:300);return;}
  if(STORE.get('pixsky_navt')==='1'&&styIdle()&&!($('stUnl')&&$('stUnl').classList.contains('show'))){STORE.set('pixsky_navt','2');const pl=NVP.find(q=>nvOwn(q.id));
