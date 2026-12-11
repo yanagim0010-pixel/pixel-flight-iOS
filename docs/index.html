@@ -1617,7 +1617,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5632,7 +5632,7 @@ function styW5(gi){const s=S_();if(!(s.nt>>gi&1)){s.nt|=1<<gi;styS();const g=MGR
 
 // ---- 出撃画面を開いたとき：最初の作戦説明／次の空域の説明と解放 ----
 function styOnSortie(){const s=S_();if(!$('mpk').classList.contains('show')||$('stt')&&$('stt').classList.contains('show'))return;
- if(STORE.get('pixsky_ob')!=='1')return;
+ if(!STORE.get('pixsky_ob'))return;
  const step=()=>{if(!s.intro){stTalk(SCR.intro,()=>{s.intro=1;styS();setTimeout(step,250);});return;}
   if(s.pend>=0){const k=s.pend+1;stTalk(SCR.br[k],()=>{s.c=k;s.pend=-1;if(k<=4){if(mapLv()<k+1)STORE.set('pixsky_mapl',String(k+1));styS();try{srtRender();}catch(e){}const nd=document.querySelector('#srtR .srn[data-i="'+k+'"]');if(nd){nd.classList.add('stUn');setTimeout(()=>nd.classList.remove('stUn'),1600);}msg('UNLOCKED',JX('🗺 新しい空域「'+MGRP[k].ic+' '+MGRP[k].n+'」へ','🗺 New sector: '+MGRP[k].ic+' '+MGRP[k].n),3.2);try{SFX.wave();}catch(e){}}
     else{s.fin=1;styS();if(mapGi(G.map)!==0)setMapSel('island');try{srtRender();}catch(e){}styGlitch();msg('WARNING',JX('☠ 島の空域に異常な電波','☠ Abnormal signal over the island'),3.2);try{SFX.warn();}catch(e){}}});}};step();}
@@ -6055,7 +6055,7 @@ function pzvSet(){pzvInit();try{rgDbgBtn();rgDeBtn();rgSusBtn();}catch(e){}$('pz
 setTimeout(pzvInit,0);
 function setPause(p){if(G.state!=='play'||G.pause===p)return;G.pause=p;if(!p)gyCalib();radioPause(p);if(!p)setTimeout(radioNext,300);for(const k in K)K[k]=0;MO.ab=false;tcReset();
  if(AC)p?AC.suspend():AC.resume();
- if(p){$('hgb').style.display='none';$('sdWrap').style.display='none';$('frb').style.display='none';$('mapSel').style.display='none';$('advWrap').style.display='none';$('fortWrap').style.display='none';$('res').style.display='none';$('ovMsg').textContent='⏸ PAUSE\nSCORE '+G.score+'   WAVE '+G.wave;$('go').textContent='▶ RESUME';$('rsm').style.display='';$('goSub').style.display='none';$('pz').style.display='block';phMenu();$('rtb').style.display=(G.mode==='tut'||G.mode==='adv')?'none':'';$('tsk').style.display=G.mode==='tut'?'':'none';$('ov').classList.add('show');pzvSet();}
+ if(p){$('hgb').style.display='none';$('sdWrap').style.display='none';$('frb').style.display='none';$('mapSel').style.display='none';$('advWrap').style.display='none';$('fortWrap').style.display='none';$('res').style.display='none';$('ovMsg').textContent='⏸ PAUSE\nSCORE '+G.score+'   WAVE '+G.wave;$('go').textContent='▶ RESUME';$('rsm').style.display='';$('goSub').style.display='none';$('pz').style.display='block';phMenu();$('rtb').style.display=(G.mode==='tut'||G.mode==='adv')?'none':'';$('tsk').style.display=G.mode==='tut'&&!OB.on?'':'none';$('ov').classList.add('show');pzvSet();}
  else{document.body.classList.remove('pzOn');$('ov').classList.remove('show');$('rsm').style.display='none';$('pz').style.display='none';$('go').blur();last=performance.now();}}
 $('endC').onclick=()=>endClose(true);$('endT').onclick=()=>endClose(false);
 function tutAsk(mode,go){if(STORE.get('pixsky_tut')){go();return;}askBox('TUTORIAL',tr('<div class="nm">🎓 はじめてのプレイ</div><div class="ds" style="text-align:center">チュートリアルをしますか？<br>操作をスローモーションで1つずつ練習できます<br><small>（あとから左上の 🎓 でいつでもプレイ可能）</small></div>'),tr('チュートリアルへ'),()=>{G.mode='tut';start();},tr('スキップ'),()=>{STORE.set('pixsky_tut','skip');go();});}
@@ -6316,8 +6316,8 @@ function obToTut(){OB.q=[];OB.qi=0;OB.busy=false;OB.st='tut';OB.cine=false;OB.ca
 function obEpi(){OB.st='epi';obPlace();OB.cine=true;OB.cam='orbit';OB.ca=Math.atan2(P.f[2],P.f[0])+1.2;TUT.cam=null;TUT.di=null;TUT.hold=0;TUT.slow=0;for(const e of E)if((e.passive||e.type==='dummy')&&!e.dead)e.dead=true;E=E.filter(e=>!e.dead);MSL=[];obSkipBtn();obSeq(OBEPI);}
 function obFinish(){if(!OB.on)return;STORE.set('pixsky_ob','1');OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.st='done';obSkipBtn();OB.skipEnd=true;tutEnd(true);OB.skipEnd=false;}
 function obReset(){OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.freeze=false;OB.st='';$('obIn').classList.remove('show');obSkipBtn();}
-function obSkip(){if(!OB.on)return;if(OB.st==='pro'){if(OB.freeze)return;radioStop();if(OB.q===OBPRO){OB.qi=OB.q.findIndex(s=>s.input);OB.busy=false;OB.wt=0;return;}obToTut();}else if(OB.st==='epi'){radioStop();OB.ace=null;obFinish();}}
-function obSkipBtn(){const b=$('obSkip');if(!b)return;b.style.display=OB.on&&OB.cine&&!OB.freeze?'':'none';b.textContent=JX('スキップ ▶▶','SKIP ▶▶');}
+function obSkip(){return;if(!OB.on)return;if(OB.st==='pro'){if(OB.freeze)return;radioStop();if(OB.q===OBPRO){OB.qi=OB.q.findIndex(s=>s.input);OB.busy=false;OB.wt=0;return;}obToTut();}else if(OB.st==='epi'){radioStop();OB.ace=null;obFinish();}}
+function obSkipBtn(){const b=$('obSkip');if(!b)return;b.style.display='none';return;b.style.display=OB.on&&OB.cine&&!OB.freeze?'':'none';b.textContent=JX('スキップ ▶▶','SKIP ▶▶');}
 function obTick(dt,rdt){if(!OB.on||G.state!=='play'||!P||!P.alive)return;obAceTick(dt);
  if(OB.cine){let f=norm([P.f[0],0,P.f[2]]);const bk=.2;{const R=obR(),pp=[P.p[0],0,P.p[2]],rr=len(pp)||1,rad=mul(pp,1/rr),tg=[-rad[2],0,rad[0]],des=norm(add(tg,mul(rad,clamp((R-rr)/R*1.6,-1.2,1.2))));f=norm(lerp(f,des,Math.min(1,dt*.9)));} // 空域の中心を半径Rで周回するよう舵を当てる
  P.f=f;const r0=norm(cross(f,[0,1,0]));P.u=norm(add([0,bk?Math.cos(bk):1,0],mul(r0,bk?Math.sin(bk):0)));P.r=norm(cross(P.f,P.u));P.cp=P.cr=0;P.man=null;P.auto=false;P.oob=false;const gy=ground(P.p[0],P.p[2])+220;if(P.p[1]<gy)P.p[1]+=(gy-P.p[1])*Math.min(1,dt);} // 演出中は水平飛行のまま
@@ -6360,7 +6360,7 @@ function obInit(){const inp=$('obCn');for(const ev of['keydown','keyup','keypres
  $('obOk').onclick=obSubmit;$('obS').onclick=e=>{const b=e.target.closest('button');if(b){inp.value=b.textContent;tone(900,.04,'square',.04);}};
  $('obSkip').onclick=e=>{e.stopPropagation();obSkip();};
  // 初回起動：タップで無線に応答して始まる（音声の再生には操作が必要なため）
- const sp=$('obSp');if(!STORE.get('pixsky_ob')&&!STORE.get('pixsky_tut')){sp.classList.add('show');$('obSpT').textContent=JX('画面をタップして応答','TAP TO RESPOND');$('obSpX').textContent=JX('スキップ','SKIP');}
+ const sp=$('obSp');if(!STORE.get('pixsky_ob')){sp.classList.add('show');$('obSpT').textContent=JX('画面をタップして応答','TAP TO RESPOND');$('obSpX').style.display='none';}
  sp.onclick=e=>{if(e.target.id==='obSpX')return;sp.classList.remove('show');try{initAudio();acKick&&acKick();}catch(_){}try{radioUnlock();}catch(_){}obStart();};
  $('obSpX').onclick=e=>{e.stopPropagation();sp.classList.remove('show');STORE.set('pixsky_ob','skip');try{initAudio();}catch(_){}};}
 obInit();
@@ -6745,7 +6745,7 @@ function phExit(){if(!PH.on)return;if(VR.on)vrStop();PH.on=false;if(PH.photo){PH
  if(PH.from==='rs')$('rsv').classList.add('show');else $('ov').classList.add('show');last=performance.now();}
 // リプレイからメニューへ戻る
 function phQuitMenu(){const fr=PH.from;if(fr==='menu'){phExit();return;}if(fr==='rs'){phExit();rsClose();return;}$('phAskT').textContent=JX('ミッションを終了してメニューに戻りますか？','Quit the mission and return to the menu?');$('phAskY').textContent=JX('メニューへ','TO MENU');PH.askFn=phQuitDo;$('phAsk').classList.add('show');}
-function phQuitDo(){$('phAsk').classList.remove('show');phExit();if(G.mode==='tut'){$('tsk').click();return;}
+function phQuitDo(){$('phAsk').classList.remove('show');phExit();if(G.mode==='tut'&&OB.on)return;if(G.mode==='tut'){$('tsk').click();return;}
  G.pause=false;if(AC)AC.resume();radioStop();G.kc=null;G.kcQ=[];MSL=[];BL=[];E=[];P.inv=1e9;FORT.on=false;bank();G.state='title';$('pz').style.display='none';showOver();setTimeout(()=>{if($('rsv').classList.contains('show'))rsClose();},60);}
 function phReset(){const h=PH.home;if(!h)return;PH.ly=PH.lp=0;PH.zf=1;PH.oh=.36;if(PH.rp&&PH.mode!=='free'){phSync();return;}PH.pos=h.pos.slice();PH.yaw=h.yaw;PH.pit=h.pit;PH.fov=h.fov;PH.roll=0;phSync();phLabels();}
 function phSync(){PH.vd=1;const f=$('phFov'),r=$('phRoll');if(f)f.value=Math.round((PH.mode==='free'?PH.fov:PH.zf*1.1)*57.3);if(r)r.value=Math.round(PH.roll*57.3);}
@@ -8482,7 +8482,7 @@ function xfIn(){askBox(JX('引き継ぎコード入力','ENTER TRANSFER CODE'),'
 try{$('xfOut').onclick=xfOut;$('xfIn').onclick=xfIn;}catch(e){}
 {let arm=0,tm=0;const rb=$('rst'),reset=()=>{arm=0;rb.classList.remove('arm');rb.textContent=tr('⟲ データリセット');};
  rb.onclick=()=>{if(!arm){arm=1;rb.classList.add('arm');rb.textContent=tr('⚠ もう一度押すと全データを消去');clearTimeout(tm);tm=setTimeout(reset,3000);return;}
-  clearTimeout(tm);['pixsky_up','pixsky_own','pixsky_cr','pixsky_ex','pixsky_hi','pixsky_hi_sd','pixsky_clear','pixsky_tut','pixsky_maxw','pixsky_mapu','pixsky_mapl','pixsky_camo','pixsky_adv1','pixsky_fort1','pixsky_duel1','pixsky_w10','pixsky_stn','pixsky_skin'].forEach(k=>STORE.del(k)); // リセット：保存データを消して初期状態で読み込み直す
+  clearTimeout(tm);{const KEEP=['pixsky_lang','pixsky_keys','pixsky_full'],ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('pixsky_')===0&&!KEEP.includes(k))ks.push(k);}}catch(e){}['pixsky_up','pixsky_own','pixsky_cr','pixsky_ex','pixsky_hi','pixsky_hi_sd','pixsky_clear','pixsky_tut','pixsky_ob','pixsky_cn','pixsky_sty','pixsky_maxw','pixsky_mapu','pixsky_mapl','pixsky_camo','pixsky_adv1','pixsky_fort1','pixsky_duel1','pixsky_w10','pixsky_stn','pixsky_skin','pixsky_mdl','pixsky_mdseen','pixsky_mdseed','pixsky_ach','pixsky_rg','pixsky_map','pixsky_kills','pixsky_nav1','pixsky_mm1'].forEach(k=>{if(!ks.includes(k))ks.push(k);});ks.forEach(k=>STORE.del(k));} // リセット：保存データを消して初期状態で読み込み直す
   rb.textContent=tr('リセットしました');setTimeout(()=>location.reload(),300);};}
 {const b=$('dkTh'),lb=()=>{b.innerHTML='<i>🏗</i><span>'+JX('ドック','DOCK')+'</span><b>'+dockTh().n()+'</b>';};lb();b.onclick=e=>{e.stopPropagation();const i=DOCKS.indexOf(dockTh());DK.th=DOCKS[(i+1)%DOCKS.length].id;STORE.set('pixsky_dock',DK.th);lb();tone(620,.04,'square',.04);};window.dkThLb=lb;}
 $('hgb').onclick=()=>{try{dkThLb();}catch(e){}if(!DK.modeSet)DK.mode='up';DK.modeSet=0;UPS.u=null;$('upS').classList.remove('show');DK.on=true;DK.ovWas=$('ov').classList.contains('show');$('ov').classList.remove('show');renderHangar();$('hg').classList.add('show');};
