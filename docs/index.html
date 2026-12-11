@@ -1458,6 +1458,7 @@ body:has(#rgo.show) #msk .pks{visibility:hidden}
 #acv .acPp .acTab{display:flex;gap:4px;margin:0 0 6px}#acv .acPp .acTab button{flex:1;padding:5px 0;border:0;background:none;color:#6a5430;font:900 11px inherit;box-shadow:inset 0 0 0 1px rgba(90,68,32,.45);cursor:pointer}#acv .acPp .acTab button.on{background:#3a2c12;color:#ffd98a;box-shadow:none}
 #acv .acFx{position:-webkit-sticky;position:sticky;top:0;z-index:5;margin:0 -12px;padding:4px 12px 6px;background:linear-gradient(180deg,#ecdbad,#e6d3a2);box-shadow:0 6px 6px -4px rgba(60,40,10,.35)}
 #acv .acNt{min-height:34px;padding:5px 8px;margin-bottom:4px;background:rgba(255,250,235,.5);box-shadow:inset 0 0 0 1px rgba(90,68,32,.35);font-size:10.5px;color:#6a5430;line-height:1.4}#acv .acNt b{display:block;font-size:12px;color:#3a2c12}#acv .acNt span{display:block;color:#4a3a20}#acv .acNt i{font-style:normal;font:700 9px "Courier New",monospace;color:#9a2a10}
+#acv .acPp .acSc.pay{color:#8a5a00;border-bottom-color:#b8861a}#acv .acPp .acSc small{display:block;font-size:9px;letter-spacing:0;color:#9a7a40}#acv .acS.pl{opacity:.6}
 #acv .acPp .acSc{font:900 10px "Courier New",monospace;letter-spacing:2px;color:#6a5430;margin:10px 0 5px;border-bottom:1px dashed rgba(90,68,32,.5);padding-bottom:2px}
 #acv .acSG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #acv .acS{position:relative;aspect-ratio:1/1.12;background:rgba(255,250,235,.55);box-shadow:inset 0 0 0 1px rgba(90,68,32,.4);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 2px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -1567,7 +1568,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v31.4</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3633,7 +3634,7 @@ function radioHud(){const s=RADIO.sub;if(!s||G.state==='title')return;const now=
  yy=top+21+A.length*12-1;for(const l of B){T(l,x0+8,yy,'#9cb',8,'left');yy+=10;}hx.globalAlpha=1;}
 function refreshRadioBtn(){const b=$('rdo');if(!b)return;const m=RADIO.ok?RADIO.mode:RADIO.mode==='voice'?'fx':RADIO.mode;b.innerHTML=tr('📻 無線: ')+(m==='voice'?tr('音声読み上げ'):m==='fx'?tr('無線音＋字幕'):'OFF')+(m==='voice'&&IOSW?tr('<br><small style="font-size:9px;color:#fa8">※iPhoneは読み上げ中に効果音が止まります</small>'):'');}
 function toggleRadio(){const L=RADIO.ok?['fx','voice','off']:['fx','off'];RADIO.mode=L[(L.indexOf(RADIO.mode)+1)%L.length];STORE.set('pixsky_rmode2',RADIO.mode);STORE.set('pixsky_radio',RADIO.on?'1':'0');if(RADIO.mode!=='voice')try{speechSynthesis.cancel();}catch(e){}if(!RADIO.on)radioStop();refreshRadioBtn();if(G.state==='play')msg('',RADIO.mode==='voice'?'RADIO: VOICE':RADIO.mode==='fx'?tr('RADIO: FX＋字幕'):'RADIO OFF',1);}
-function nextWave(){G.wave++;G.wDmg=0;const w=G.wave;if(G.mode==='normal'){if(w>=5)ach('wave5');if(w>=15)ach('wave15');}for(let i=0,n=ST.on?Math.ceil(CFG.fighters(w)*1.5):CFG.fighters(w);i<n;i++)spawnFighter();for(let i=0;i<CFG.turrets(w);i++)spawnTurret();
+function nextWave(){G.wave++;G.wDmg=0;const w=G.wave;if(G.mode==='normal'){if(w>=5)ach('wave5');if(w>=20)ach('wave20');if(w>=15)ach('wave15');}for(let i=0,n=ST.on?Math.ceil(CFG.fighters(w)*1.5):CFG.fighters(w);i<n;i++)spawnFighter();for(let i=0;i<CFG.turrets(w);i++)spawnTurret();
  const boss=w%3===0;if(boss)spawnBoss();if(w>=CFG.fleetFrom&&w%CFG.bsEvery===0)spawnFleet();else if(w%CFG.bsEvery===0)spawnBattleship();else if(w%CFG.cvEvery===0)spawnCarrier();msg('WAVE '+w,boss?'⚠ FORTRESS APPROACHING':'ENEMY '+E.filter(e=>e.type!=='weak').length+' UNITS',3);SFX.wave();if(w>1)radioWave();}
 function msg(a,b='',t=2.5){G.msg=a;G.sub=b;G.msgT=t;}
 function reset(){NAV.on=0;ALLY.e=null;ALLY.say=0;ALLY.want=ST.on&&['normal','sd','free'].includes(G.mode);MSL.forEach(stopV);newPlayer();E=[];BL=[];MSL=[];PT=[];TRAILS=[];G.sq=[];G.pops=[];G.wave=0;G.score=0;G.next=-1;G.state='play';G.deadT=0;G.slow=false;G.kc=null;G.kcQ=[];G.banked=0;G.earned=0;G.beams=[];G.warpFx=0;G.kills=0;G.fn=[];G.hi=+(STORE.get(hiKey())||0);
@@ -4978,7 +4979,7 @@ function navLose(){NAV.ph='lose';const cv=NAV.S.find(s=>s.team==='a'&&s.k==='cv'
 function navFinish(win,why){const first=win&&STORE.get('pixsky_nav1')!=='1',tm=Math.round(G.time-NAV.t0),se=NAV.sunkE,sp=NAV.sunkByP,ek=NAV.eKill,hp=Math.round(P.hp);
  const rw=win?(first?30000:14000)+se*700+sp*900+ek*150+hp*20+Math.max(0,1200-tm)*8:se*500+sp*700+ek*100;duelRestore();CR+=rw;if(win)STORE.set('pixsky_nav1','1');saveUp();
  if(G.score>+(STORE.get('pixsky_hi')||0))STORE.set('pixsky_hi',G.score);bank();E=[];MSL=[];NAV.on=0;G.state='title';showOver();
- if(win){ach('naval');if(sp>=5)ach('naval5');}resultShow({lb:[['naval_score',G.score]],medal:win?{t:sp>=5?'plat':'gold',n:tr('海戦勲章'),en:'NAVAL CROSS'}:se>=7?{t:'bronze',n:tr('敢闘章'),en:'FIGHTING SPIRIT'}:null,mode:tr('大規模海戦'),ok:win,title:win?'MISSION COMPLETE':'MISSION FAILED',sub:win?tr('敵艦隊を撃滅！'):(why||tr('旗艦喪失')),st:[['SCORE',G.score,1],['TIME',mT(tm)],[tr('撃沈'),se+'/'+NVSLOT.e.length],[tr('うち自機'),sp],[tr('撃墜'),ek]],rw:[[win?tr('作戦報酬'):tr('戦果報酬'),rw,win?(first?tr('初回クリア'):tr('戦果ボーナス込み')):tr('撃沈・撃墜数に応じて')]],notes:first?[tr('★ 次回から機体選択後にスキン変更が可能になった')]:[]});crText();}
+ ach('navplay');if(win){ach('naval');if(sp>=5)ach('naval5');}resultShow({lb:[['naval_score',G.score]],medal:win?{t:sp>=5?'plat':'gold',n:tr('海戦勲章'),en:'NAVAL CROSS'}:se>=7?{t:'bronze',n:tr('敢闘章'),en:'FIGHTING SPIRIT'}:null,mode:tr('大規模海戦'),ok:win,title:win?'MISSION COMPLETE':'MISSION FAILED',sub:win?tr('敵艦隊を撃滅！'):(why||tr('旗艦喪失')),st:[['SCORE',G.score,1],['TIME',mT(tm)],[tr('撃沈'),se+'/'+NVSLOT.e.length],[tr('うち自機'),sp],[tr('撃墜'),ek]],rw:[[win?tr('作戦報酬'):tr('戦果報酬'),rw,win?(first?tr('初回クリア'):tr('戦果ボーナス込み')):tr('撃沈・撃墜数に応じて')]],notes:first?[tr('★ 次回から機体選択後にスキン変更が可能になった')]:[]});crText();}
 function navTick(dt){if(!NAV.on||!NAV.S)return;navCineTick(dt);for(const s of NAV.S)nvWakeTick(s,dt);
  if(NAV.tr){const r=NAV.tr;r.t+=dt;if(P.alive)P.inv=Math.max(P.inv,.4);if(!r.mid&&r.t>=1){r.mid=1;r.fn();}if(r.t>=3.4)NAV.tr=null;}
  for(const k of['a','e'])nvFleetMove(NAV.F[k],dt);
@@ -5336,8 +5337,8 @@ $('pwBuy').onclick=()=>{if(!PAYWALL){setFull();$('pwp').classList.remove('show')
 $('pwRs').onclick=()=>{$('pwM').textContent=JX('復元中…','Restoring…');NBR.call('iapRestore').then(r=>{if(r&&r.owned&&r.owned.includes(IAP.full)){setFull();$('pwp').classList.remove('show');}else $('pwM').textContent=JX('復元できる購入が見つかりません','No purchase to restore');});};
 function buyCredits(){NBR.call('iapBuy',{id:IAP.cr10}).then(r=>{if(r&&r.ok){CR+=GC10;saveUp();renderHangar();ach('crpack');askBox('THANK YOU','<div class="ds" style="text-align:center">'+JX(GC10.toLocaleString()+' CR（10連1回分）を受け取りました','You received '+GC10.toLocaleString()+' CR (one ×10 pull)')+'</div>','OK',()=>{});$('dkcNo').style.display='none';}else if(r&&!r.cancelled&&r.err)msg('',JX('購入できませんでした','Purchase failed'),2);});}
 // ミッションボタンは製品版のみ
-function lockBadges(){for(const id of['advb','dlb','ftb','nvb']){const b=$(id);if(!b)continue;let t=b.querySelector('.lkb');if(!isFull()){if(!t){t=document.createElement('span');t.className='lkb';t.textContent=JX('🔒 製品版','🔒 FULL');(b.querySelector('b')||b).appendChild(t);}}else if(t)t.remove();}}
-$('msk').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#advb,#dlb,#ftb,#nvb');if(b&&!isFull()){e.stopImmediatePropagation();e.preventDefault();pwOpen('MISSIONS');}},true);
+function lockBadges(){for(const id of['advb','ftb','nvb']){const b=$(id);if(!b)continue;let t=b.querySelector('.lkb');if(!isFull()){if(!t){t=document.createElement('span');t.className='lkb';t.textContent=JX('🔒 製品版','🔒 FULL');(b.querySelector('b')||b).appendChild(t);}}else if(t)t.remove();}}
+$('msk').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#advb,#ftb,#nvb');if(b&&!isFull()){e.stopImmediatePropagation();e.preventDefault();pwOpen('MISSIONS');}},true);
 // 提供割合（確率表示）
 function oddsOpen(){const pct=x=>(Math.round(x*1000)/1000)+'%',rows=[];
  const tw=SKR[5].w+SKR[4].w+SKR[3].w;
@@ -5347,26 +5348,32 @@ function oddsOpen(){const pct=x=>(Math.round(x*1000)/1000)+'%',rows=[];
  askBox(JX('提供割合','DROP RATES'),h,'OK',()=>{});$('dkcNo').style.display='none';}
 // ===== ランキング（Game Center）・実績 =====
 const LB=[{id:'normal_wave',j:'ノーマル 到達WAVE',e:'Normal — Wave Reached',u:'WAVE'},{id:'normal_score',j:'ノーマル スコア',e:'Normal — Score'},{id:'sd_kills',j:'サドンデス 撃墜数',e:'Sudden Death — Kills',u:'kill'},{id:'sd_score',j:'サドンデス スコア',e:'Sudden Death — Score'},
- {id:'adv_time',j:'アドベンチャー 残り時間',e:'Adventure — Time Left',u:'s',m:1},{id:'duel_time',j:'VS ACE 最速撃墜',e:'VS ACE — Fastest Kill',u:'t',low:1,m:1},{id:'fort_time',j:'要塞攻略 最速撃破',e:'Fortress — Fastest Clear',u:'t',low:1,m:1},{id:'naval_score',j:'大規模海戦 スコア',e:'Naval Battle — Score',m:1}];
+ {id:'adv_time',j:'アドベンチャー 残り時間',e:'Adventure — Time Left',u:'s',m:1},{id:'duel_time',j:'VS ACE 最速撃墜',e:'VS ACE — Fastest Kill',u:'t',low:1},{id:'fort_time',j:'要塞攻略 最速撃破',e:'Fortress — Fastest Clear',u:'t',low:1,m:1},{id:'naval_score',j:'大規模海戦 スコア',e:'Naval Battle — Score',m:1}];
 const MMGOLD={k:'body',id:'mmgold',n:'AURUM',c:[[1,.93,.58],[.98,.78,.24],[.74,.52,.1],[1,.97,.74]],a:[1,.98,.66]}; // メニュー限定の黄金機
-const ACHPT={"tutorial":20,"kill1":20,"kill100":35,"kill1000":50,"wave5":20,"wave10":50,"wave15":35,"sd30":35,"sd100":50,"carrier":35,"battleship":35,"rtb":20,"skim":20,"adv":35,"duel":35,"duel70":50,"fort":35,"fort4":50,"naval":35,"naval5":50,"nodmg":35,"gacha":20,"star5":50,"maxup":50,"secret":50,"mmkill":20,"mmace":30,"mmgold":30},achCR=a=>a.pt*20; // 実績報酬：ポイント×20 CR（全27件で 20,000 CR）
+const ACHPT={"tutorial":20,"kill1":20,"kill100":35,"kill1000":50,"wave5":20,"wave10":50,"wave15":35,"sd30":35,"sd100":50,"carrier":35,"battleship":35,"rtb":20,"skim":20,"adv":35,"duel":35,"duel70":50,"fort":35,"fort4":50,"naval":35,"naval5":50,"nodmg":35,"gacha":20,"star5":50,"maxup":50,"secret":50,"mmkill":20,"mmace":30,"mmgold":30,"wave20":50,"sd60":35,"allmaps":50,"mdplat":50,"upfirst":20,"rich":35,"md10":30,"navplay":30,"rg1":30,"rg10":40,"rg20":50,"rg30":80,"rgk":50},ACHPAY=['adv','fort','fort4','naval','naval5','navplay','gacha','star5','rg1','rg10','rg20','rg30','rgk'],ACHCRX={adv:2000,fort:2000,fort4:3000,star5:2000,navplay:3000,naval:8000,naval5:12000,rg1:3000,rg10:8000,rg20:15000,rg30:40000,rgk:15000},achCR=a=>ACHCRX[a.id]||a.pt*20; /* 製品版の実績（ACHPAY）は別枠。海戦・SKY ROGUEは報酬を多めに */ // 実績報酬：ポイント×20 CR（全27件で 20,000 CR）
 const ACH=[['tutorial','訓練修了','Flight School','チュートリアルを完了','Finish the tutorial'],['kill1','初撃墜','First Blood','敵機を初めて撃墜','Shoot down your first enemy'],['kill100','百機撃墜','Centurion','累計100機撃墜','100 total kills'],['kill1000','千機撃墜','Sky Reaper','累計1000機撃墜','1,000 total kills'],
  ['wave5','中堅パイロット','Seasoned Pilot','ノーマルでWAVE 5到達','Reach WAVE 5 in Normal'],['wave10','全WAVE制覇','Sky Champion','ノーマルで全10WAVEクリア','Clear all 10 waves in Normal'],['wave15','終わりなき空','Endless Sky','ノーマルでWAVE 15到達','Reach WAVE 15 in Normal'],
  ['sd30','サドンデス30','Survivor','サドンデスで30機撃墜','30 kills in Sudden Death'],['sd100','生ける伝説','Living Legend','サドンデスで100機撃墜','100 kills in Sudden Death'],['carrier','空母キラー','Carrier Killer','大型空母を撃沈','Sink a supercarrier'],['battleship','戦艦キラー','Battleship Killer','敵戦艦を撃沈','Sink a battleship'],
  ['rtb','無事帰還','Home Safe','空母へ帰還する','Return to base'],['skim','水切り','Wave Skimmer','海面で機体を跳ねさせる','Skip off the water'],['adv','キャニオンランナー','Canyon Runner','アドベンチャーをクリア','Clear Adventure'],['duel','エース撃墜','Ace Slayer','VS ACEで勝利','Win VS ACE'],['duel70','完全勝利','Flawless Duel','VS ACEで機体70%以上を残して勝利','Win VS ACE with 70%+ hull'],
  ['fort','要塞陥落','Fortress Breaker','要塞攻略をクリア','Clear Fortress Assault'],['fort4','電撃戦','Blitz','要塞攻略を4分以内にクリア','Clear Fortress Assault within 4 min'],['naval','海戦の覇者','Admiral','大規模海戦で勝利','Win the Naval Battle'],['naval5','撃沈王','Ship Hunter','大規模海戦で自機5隻以上撃沈して勝利','Win the Naval Battle sinking 5+ ships yourself'],['nodmg','無傷の空域','Untouchable','ノーマルでWAVE3以降を、ダメージを受けずにクリア','In Normal, clear WAVE 3 or later without taking damage'],
- ['gacha','初ガチャ','First Pull','ガチャを初めて引く','Pull the gacha for the first time'],['star5','★5獲得','Jackpot','★5を手に入れる','Get a ★5'],['maxup','フルチューン','Fully Tuned','全ての強化をMAXに','Max out every upgrade'],['secret','成層圏へ','Edge of Space','隠しステージを解放','Unlock the secret stage'],['mmkill','ひと休みの一撃','Coffee Break Kill','メインメニューで敵機を撃墜','Shoot down an enemy on the main menu'],['mmace','背景の亡霊を討つ','Backdrop Ace','メインメニューでBANSHEEを撃墜','Shoot down BANSHEE on the main menu'],['mmgold','黄金の翼','Golden Wing','メインメニューで黄金機《AURUM》を撃墜','Shoot down the golden 《AURUM》 on the main menu']].map(a=>({id:a[0],n:JX(a[1],a[2]),d:JX(a[3],a[4]),pt:ACHPT[a[0]]||20}));
+ ['gacha','初ガチャ','First Pull','ガチャを初めて引く','Pull the gacha for the first time'],['star5','★5獲得','Jackpot','★5を手に入れる','Get a ★5'],['maxup','フルチューン','Fully Tuned','全ての強化をMAXに','Max out every upgrade'],['secret','成層圏へ','Edge of Space','隠しステージを解放','Unlock the secret stage'],['mmkill','ひと休みの一撃','Coffee Break Kill','メインメニューで敵機を撃墜','Shoot down an enemy on the main menu'],['mmace','背景の亡霊を討つ','Backdrop Ace','メインメニューでBANSHEEを撃墜','Shoot down BANSHEE on the main menu'],['mmgold','黄金の翼','Golden Wing','メインメニューで黄金機《AURUM》を撃墜','Shoot down the golden 《AURUM》 on the main menu'],
+ ['wave20','果てなき迎撃','Endless Intercept','ノーマルでWAVE20に到達','Reach WAVE 20 in Normal'],['sd60','鉄壁の防空','Iron Sky','サドンデスで60機撃墜','Shoot down 60 in Sudden Death'],
+ ['allmaps','全空域制覇','All Skies','5つのマップすべてでWAVE10をクリア','Clear WAVE 10 on all five maps'],['mdplat','白金の翼章','Platinum Ace','ノーマル全6マップで白金翼章を獲得','Earn Platinum Wings on all six Normal maps'],
+ ['upfirst','初めての整備','First Tune-up','格納庫で機体を強化する','Upgrade your plane in the hangar'],['rich','大富豪','Tycoon','所持クレジットが100,000 CRに到達','Hold 100,000 CR'],['md10','勲章コレクター','Medal Collector','勲章・トロフィーを10個集める','Collect 10 medals or trophies'],
+ ['navplay','出撃！連合艦隊','Fleet Sortie','大規模海戦に出撃する','Sortie in the Naval Battle'],
+ ['rg1','未知への一歩','Into the Unknown','SKY ROGUEに出撃する','Sortie in SKY ROGUE'],['rg10','十分間の死闘','Ten-Minute War','SKY ROGUEで10分生き延びる','Survive 10 minutes in SKY ROGUE'],['rg20','二十分間の地獄','Twenty in Hell','SKY ROGUEで20分生き延びる','Survive 20 minutes in SKY ROGUE'],
+ ['rg30','凱旋','Triumphant Return','SKY ROGUEで30分間生き延びて凱旋する','Survive all 30 minutes of SKY ROGUE'],['rgk','千機斬り','Thousand Down','SKY ROGUEの1回の出撃で1000機撃墜','Down 1,000 in one SKY ROGUE run']].map(a=>({id:a[0],n:JX(a[1],a[2]),d:JX(a[3],a[4]),pt:ACHPT[a[0]]||20,pay:ACHPAY.includes(a[0])}));
 let ACHD={},BEST={},ACHC={};try{ACHC=JSON.parse(STORE.get('pixsky_achc')||'{}')||{};}catch(e){}
 const achUnc=()=>ACH.filter(a=>ACHD[a.id]&&!ACHC[a.id]);
 function achClaim(ids){let t=0;for(const id of ids){const a=ACH.find(x=>x.id===id);if(!a||!ACHD[id]||ACHC[id])continue;ACHC[id]=1;t+=achCR(a);}if(!t)return 0;STORE.set('pixsky_achc',JSON.stringify(ACHC));CR+=t;saveUp();try{crText();}catch(e){}try{$('mmCrV').textContent=CR.toLocaleString()+' CR';}catch(e){}
  if(on()){tone(1320,.05,'square',.035);setTimeout(()=>tone(1760,.06,'square',.035),70);setTimeout(()=>tone(2350,.12,'square',.03),150);}return t;}
 try{ACHD=JSON.parse(STORE.get('pixsky_ach')||'{}')||{};BEST=JSON.parse(STORE.get('pixsky_best')||'{}')||{};}catch(e){}
 let GCA=false;if(PN)NBR.call('gcAuth').then(r=>{GCA=!!(r&&r.authed);if(GCA){for(const id in ACHD)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});for(const k in BEST)NBR.call('gcSubmit',{board:'pixsky.lb.'+k,value:BEST[k]});}});
-function ach(id){if(id==='full'||id==='crpack')return;if(ACHD[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;ACHD[id]=Date.now();STORE.set('pixsky_ach',JSON.stringify(ACHD));try{if(ACH.every(a=>ACHD[a.id]))mdGive('allach','gold');}catch(e){}if(PN)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});
+function ach(id){if(id==='full'||id==='crpack')return;if(ACHD[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;ACHD[id]=Date.now();STORE.set('pixsky_ach',JSON.stringify(ACHD));try{if(ACH.every(a=>a.pay||ACHD[a.id]))mdGive('allach','gold');}catch(e){}if(PN)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});
  const t=$('achT');t.innerHTML='<div class="aMd">'+medalSVG('gold')+'</div><div class="aTx"><em>'+JX('実績解除','ACHIEVEMENT UNLOCKED')+'</em><b>'+a.n+'</b><small>'+a.d+'</small><i>🎁 '+JX('実績画面で +'+achCR(a).toLocaleString()+' CR 受け取れます','Claim +'+achCR(a).toLocaleString()+' CR in Achievements')+'</i></div>';t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),4200);SFX.ach();if(on()){setTimeout(()=>tone(1319,.09,'square',.035),180);setTimeout(()=>tone(1760,.18,'square',.035),300);}}
 let KTOT=+(STORE.get('pixsky_kills')||0);
 function achKill(e){if(e.type==='weak'||e.type==='fpart'||e.nv)return;KTOT++;if(KTOT%5===0||KTOT<=1)STORE.set('pixsky_kills',KTOT);ach('kill1');if(KTOT>=100)ach('kill100');if(KTOT>=1000)ach('kill1000');
- if(e.type==='carrier')ach('carrier');if(e.type==='battleship')ach('battleship');if(G.mode==='sd'){if(G.kills>=30)ach('sd30');if(G.kills>=100)ach('sd100');}}
+ if(e.type==='carrier')ach('carrier');if(e.type==='battleship')ach('battleship');if(G.mode==='sd'){if(G.kills>=30)ach('sd30');if(G.kills>=60)ach('sd60');if(G.kills>=100)ach('sd100');}}
 function lbPost(list){let nb=[];for(const[k,v]of list||[]){const L=LB.find(x=>x.id===k);if(!L||!(v>0))continue;const old=BEST[k];if(old==null||(L.low?v<old:v>old)){BEST[k]=v;nb.push(k);}if(PN)NBR.call('gcSubmit',{board:'pixsky.lb.'+k,value:Math.round(v)});}if(nb.length)STORE.set('pixsky_best',JSON.stringify(BEST));return nb;}
 const lbFmt=(L,v)=>v==null?'—':L.u==='t'?Math.floor(v/60)+':'+String(Math.round(v)%60).padStart(2,'0'):L.u==='s'?v+JX('秒',' s'):L.u==='WAVE'?'WAVE '+v:L.u==='kill'?v+JX('機',' kills'):fmt(v);
 let RKT=1;
@@ -5825,7 +5832,7 @@ $('lnb').onclick=()=>{if(G.selMode==='sd'&&isLocked('sdb'))G.selMode='normal';co
 function modeBtn(){}
 // ===== 解放条件：ミッション＝ノーマルでWAVE5を1度クリア、サドンデス＝WAVE10を1度クリア =====
 const maxWave=()=>Math.max(+(STORE.get('pixsky_maxw')||0),STORE.get('pixsky_clear')==='1'?10:0,['pixsky_adv1','pixsky_fort1','pixsky_duel1'].some(k=>STORE.get(k)==='1')?5:0); // 既にミッションをクリア済みの人は解放扱い
-function markWave(w){{const gi=mapGi(G.map);if(G.mode==='normal'&&w>=10&&gi>=0&&gi<5){const b=w10Bits();if(!(b>>gi&1)){STORE.set('pixsky_w10',String(b|1<<gi));stCheck();}}
+function markWave(w){{const gi=mapGi(G.map);if(G.mode==='normal'&&w>=10&&gi>=0&&gi<5){const b=w10Bits();if(!(b>>gi&1)){STORE.set('pixsky_w10',String(b|1<<gi));stCheck();}if(w10Bits()===31)ach('allmaps');}
  if(G.mode==='normal'&&w>=5&&gi===mapLv()-1&&gi<4){STORE.set('pixsky_mapl',String(gi+2));const nm=MGRP[gi+1];G.sq.push({t:G.time+6.5,fn:()=>msg('UNLOCKED',tr('🗺 新マップ「')+nm.ic+' '+nm.n+tr('」が解放された！'),3.5)});}}
  if(G.mode==='normal'&&w>maxWave()){STORE.set('pixsky_maxw',w);if(w===5)G.sq.push({t:G.time+3.5,fn:()=>msg('UNLOCKED',tr('🎯 ミッションが解放された！'),3.5)});if(w===10)G.sq.push({t:G.time+3.5,fn:()=>msg('UNLOCKED',tr('☠ サドンデスが解放された！'),3.5)});}}
 const UNL={msb:{w:5,n:tr('🎯 ミッション')},sdb:{w:10,n:tr('☠ サドンデス')}},isLocked=id=>maxWave()<UNL[id].w;
@@ -7357,7 +7364,7 @@ function rgSelUI(){let el=$('rgSel');if(!el){el=document.createElement('div');el
  el.innerHTML='<div class="box"><h4>'+JX('強化を選択','CHOOSE AN UPGRADE')+'<small>'+JX('のこり ','left ')+RG.pend+'</small></h4><div class="cs">'+cards+'</div>'+(RG.pk.some(c=>c[0]==='h')?'<label class="mxa"><input type="checkbox" id="rgMxA"> '+JX('今後もこれを選ぶ（自動で受け取る）','Always pick this from now on')+'</label>':'')+(RG.pk.some(c=>c[0]==='h')?'':(RG.rr>0?'<button class="rr" id="rgRR">🎲 '+JX('引き直し','REROLL')+'（'+RG.rr+'）</button>':''))+'<div class="inv"><div>'+inv(RG.w,RGW,6)+'</div><div>'+inv(RG.p,RGP,4)+'</div></div></div>';
  el.classList.add('show');el.querySelectorAll('.cs button').forEach(b=>b.onclick=()=>rgPick(+b.dataset.i));const rr=$('rgRR');if(rr)rr.onclick=()=>{RG.rr--;tone(500,.05,'square',.04);rgOffer();};}
 // ---- 終了 ----
-function rgFinish(ok){if(!RG.on)return;const f=RG.frame,m=Math.floor(RG.t/60);
+function rgFinish(ok){if(!RG.on)return;const f=RG.frame,m=Math.floor(RG.t/60);ach('rg1');if(RG.t>=600)ach('rg10');if(RG.t>=1200)ach('rg20');if(ok)ach('rg30');if(RG.kills>=1000)ach('rgk');
  if(ok){RGS.clr=(RGS.clr||0)+1;RGS.cf=RGS.cf||[];if(!RGS.cf.includes(f))RGS.cf.push(f);}
  const b=RGS.best||{};if(RG.t>(b.t||0)||RG.kills>(b.k||0))RGS.best={t:Math.max(RG.t,b.t||0),k:Math.max(RG.kills,b.k||0)};rgSave();
  const rw=Math.round((RG.kills*25+m*2500+RG.boss*5000+(ok?60000:0))*1.1*(1+.1*rgU('grd')));CR+=rw;saveUp();const kills=RG.kills,boss=RG.boss,lv=RG.lv,t=RG.t;rgEnd();
@@ -7529,7 +7536,7 @@ function loop0(t){const rdt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
  const showT=TOUCH&&G.state==='play'&&!G.pause&&!G.kc&&!(OB.on&&(OB.cine||OB.freeze));if(tp.style.display!==(showT?'block':'none'))tp.style.display=showT?'block':'none';
  if(DK.on){DK.t+=rdt;DK.fx=Math.max(0,DK.fx-rdt);if(!DK.drag){DK.idle+=rdt;if(DK.idle>2.5)DK.yaw+=rdt*.22;}}
  if(ZK.on)zkTick(rdt);camera(G.pause?0:rdt*G.ts);if(!G.pause)rpRec();radioTick();render();hud();radioHud();tutOverlay();audioTick();requestAnimationFrame(loop);}
-function crText(){if(typeof lockRefresh==='function')lockRefresh();$('crd').textContent=tr('所持クレジット ')+CR+' CR';const n=UPG.filter(u=>(UO[u.id]|0)<u.cost.length&&CR>=u.cost[UO[u.id]|0]).length;$('hgCr').textContent=tr('所持 ')+CR.toLocaleString()+' CR';const b=$('hgBadge');b.textContent=n?tr('強化可 ×')+n:'';b.classList.toggle('on',n>0);$('hgb').classList.toggle('glow',n>0);}
+function crText(){if(CR>=100000)ach('rich');if(typeof lockRefresh==='function')lockRefresh();$('crd').textContent=tr('所持クレジット ')+CR+' CR';const n=UPG.filter(u=>(UO[u.id]|0)<u.cost.length&&CR>=u.cost[UO[u.id]|0]).length;$('hgCr').textContent=tr('所持 ')+CR.toLocaleString()+' CR';const b=$('hgBadge');b.textContent=n?tr('強化可 ×')+n:'';b.classList.toggle('on',n>0);$('hgb').classList.toggle('glow',n>0);}
 function exRow(){const ok=exUnlocked(),c=UPG.filter(u=>UO[u.id]>=u.cost.length).length;
  return tr('<div class="row" style="border-top:2px solid #4af"><div><h4 style="color:#8cf">EX武装：オービター<small>EX</small></h4><div class="lvs">')+(ok?['OFF','ON'].map((t,k)=>'<button class="lvb exb'+((EXON?1:0)===k?' on':'')+'" data-ex="'+k+'">'+t+'</button>').join(''):tr('<span style="color:#f99;font-size:12px">🔒 全ての強化をMAXまで購入すると解放（')+c+'/'+UPG.length+'）</span>')
   +tr('</div><p>漏斗型ユニットを3機射出。直線移動を繰り返して敵に近づき、停止してビームで攻撃。停止中はその場から動かない。倒したら次の敵へ。6機撃墜か20秒で消える。1出撃3回（30秒で1回分回復）、同時に最大30機（覚醒中は回数無制限）。PC：B キー／スマホ：オービター ボタン</p></div></div>');}
@@ -7595,7 +7602,7 @@ function statHTML(prev){const L={};UPG.forEach(u=>L[u.id]=UL[u.id]|0);const pw=p
  return '<div class="stc"><div class="stp"><span>'+JX('戦闘力','POWER')+'</span><b id="pwN" data-v="'+pw+'">'+pw.toLocaleString()+'</b>'+(nx&&pw2>pw?'<em>▲ '+(pw2-pw).toLocaleString()+'</em>':'')+'</div><div class="stg">'
   +UPG.map(u=>{const l=L[u.id],mx=u.cost.length,n=nx&&nx[u.id]>l?nx[u.id]:l;return '<div class="sti'+(prev&&prev.id===u.id?' hl':'')+'"><span>'+pxImg(u.id,14)+lb[u.id]+'</span><i>'+Array.from({length:mx},(_,k)=>'<s class="'+(k<l?'on':k<n?'nx':k<(UO[u.id]|0)?'own':'')+'"></s>').join('')+'</i><b>'+STV[u.id](l)+'</b></div>';}).join('')+'</div></div>';}
 // ===== ハンガー本体：強化（DK.mode='up'）／スキン変更（DK.mode='skin'） =====
-function renderHangar(){$('hg').classList.toggle('skin',DK.mode==='skin');DK.vw=null;document.querySelectorAll('#hg>#toGacha').forEach(e=>e.remove());if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin'||DK.sel==='gacha')DK.sel=DK.lastUp||'frame';if(DK.sel!=='skin')G.sePrev=null;try{if(exUnlocked())ach('maxup');}catch(e){}
+function renderHangar(){$('hg').classList.toggle('skin',DK.mode==='skin');DK.vw=null;document.querySelectorAll('#hg>#toGacha').forEach(e=>e.remove());if(DK.mode==='skin')DK.sel='skin';else if(DK.sel==='skin'||DK.sel==='gacha')DK.sel=DK.lastUp||'frame';if(DK.sel!=='skin')G.sePrev=null;try{if(exUnlocked())ach('maxup');if(Object.values(UO).some(v=>v>0))ach('upfirst');}catch(e){}
  $('hgcr').innerHTML=(DBG?'<span style="color:#ff3d6e">DEBUG </span>':'')+'<i class="coin">C</i><b>'+CR.toLocaleString()+'</b> CR';$('hgx').textContent=JX('◀ メニュー','◀ MENU');
  $('hg').classList.toggle('skm',DK.mode==='skin');document.querySelector('#hg .dk-title').innerHTML=DK.mode==='skin'?JX('スキン変更','SKINS')+'<span>COLLECTION</span>':'HANGAR<span>'+JX('機体強化','UPGRADE')+'</span>';
  $('dkTabs').innerHTML='';let h='';
@@ -8330,6 +8337,10 @@ if(STORE.get('pixsky_mapu')==='1'){if(!STORE.get('pixsky_mapl'))STORE.set('pixsk
 function mapLv(){return clamp(+(STORE.get('pixsky_mapl')||1),1,5);}
 const w10Bits=()=>(+(STORE.get('pixsky_w10')||0))&31,stratoOpen=()=>w10Bits()===31&&duelWon(),mapOpen=i=>i<5?i<mapLv():stratoOpen(); // 隠しステージ：全5マップでWAVE10クリア＋VS ACE勝利
 try{if(stratoOpen())ach('secret');}catch(e){}
+function achMd(){const k=Object.keys(MDL).filter(x=>MDL[x]);if(k.length>=10)ach('md10');if(['island','city','ruins','ty','sky','strato'].every(m=>MDL['n_'+m+':plat']))ach('mdplat');}
+function achSweep(){try{if(w10Bits()===31)ach('allmaps');if(+(STORE.get('pixsky_maxw')||0)>=20)ach('wave20');if(CR>=100000)ach('rich');if(Object.values(UO).some(v=>v>0))ach('upfirst');achMd();
+ const b=RGS&&RGS.best;if(b){if(b.t>0)ach('rg1');if(b.t>=600)ach('rg10');if(b.t>=1200)ach('rg20');if(b.k>=1000)ach('rgk');}if(RGS&&RGS.clr)ach('rg30');if(STORE.get('pixsky_nav1')==='1')ach('navplay');}catch(e){}}
+setTimeout(achSweep,1500);
 function stCheck(){if(stratoOpen()&&!STORE.get('pixsky_stn')){STORE.set('pixsky_stn','1');ach('secret');G.sq.push({t:G.time+5,fn:()=>msg('UNLOCKED',tr('🛰 隠しステージ「成層圏」が解放された！'),4.5)});return true;}return false;}
 const mapGi=k=>MGRP.indexOf(mgOf(k)),crMul=()=>(G.mode==='normal'||G.mode==='sd')?MCRMUL[Math.max(0,mapGi(G.map))]+(MAPDEF[G.map]&&MAPDEF[G.map].night?.15:0):1; // 夜戦は+0.15
 if(!mapOpen(mapGi(G.map)))G.map='island'; // 未解放のマップは島に戻す
@@ -8759,12 +8770,12 @@ function mdUnseen(){return Object.keys(MDL).filter(k=>MDL[k]&&!MDSEEN[k]);}
 function mdSeeAll(){for(const k in MDL)if(MDL[k])MDSEEN[k]=1;try{STORE.set('pixsky_mdseen',JSON.stringify(MDSEEN));}catch(e){}}
 function mdSave(){try{STORE.set('pixsky_mdl',JSON.stringify(MDL));}catch(e){}}
 /* 上位を取ったら、その系列の下位もまとめて獲得 */
-function mdGive(id,t){const S=MDSETS().find(x=>x.id===id);if(!S||!S.tiers.includes(t))return 0;let n=0;const ti=MDT.indexOf(t);for(const x of S.tiers)if(MDT.indexOf(x)<=ti&&!MDL[id+':'+x]){MDL[id+':'+x]=Date.now();n++;}if(n)mdSave();return n;}
+function mdGive(id,t){const S=MDSETS().find(x=>x.id===id);if(!S||!S.tiers.includes(t))return 0;let n=0;const ti=MDT.indexOf(t);for(const x of S.tiers)if(MDT.indexOf(x)<=ti&&!MDL[id+':'+x]){MDL[id+':'+x]=Date.now();n++;}if(n){mdSave();try{achMd();}catch(e){}}return n;}
 const mdBase=m=>String(m||'').replace(/N$/,'');
 function mdSetNow(){const m=G.mode;if(m==='normal')return'n_'+mdBase(CURMAP);if(m==='sd')return's_'+mdBase(CURMAP);return m;}
 function mdArt(id,t){const S=MDSETS().find(x=>x.id===id);return S?S.art(t):'';}
 /* これまでの記録から一度だけ配る */
-try{if(ACH.every(a=>ACHD[a.id]))mdGive('allach','gold');}catch(e){}
+try{if(ACH.every(a=>a.pay||ACHD[a.id]))mdGive('allach','gold');}catch(e){}
 (function(){if(STORE.get('pixsky_mdseed'))return;try{if(ACHD.fort)mdGive('fort','gold');if(ACHD.fort4)mdGive('fort','plat');if(ACHD.duel)mdGive('duel','gold');if(ACHD.duel70)mdGive('duel','plat');if(ACHD.naval)mdGive('naval','gold');if(ACHD.naval5)mdGive('naval','plat');if(ACHD.adv)mdGive('adv','gold');
  if(RGS&&RGS.best){const t=RGS.best.t||0;mdGive('rg',t>=1800?'plat':t>=1200?'gold':t>=600?'silver':'bronze');}}catch(e){}STORE.set('pixsky_mdseed','1');})();
 /* ===== 勲章室 ===== */
@@ -8808,14 +8819,15 @@ function mdRoom(){let el=$('mdr');if(!el){el=document.createElement('div');el.id
 
 
 /* ===== 実績ページ（最上部に勲章室への入口） ===== */
-const ACIC={tutorial:'🎓',kill1:'✈',kill100:'💯',kill1000:'💀',wave5:'🌊',wave10:'🏆',wave15:'♾',sd30:'☠',sd100:'👑',carrier:'🚢',battleship:'⚓',rtb:'🛬',skim:'💦',adv:'🏔',duel:'⚔',duel70:'🛡',fort:'🏰',fort4:'⚡',naval:'🎖',naval5:'🎯',nodmg:'🪶',gacha:'🎰',star5:'⭐',maxup:'🔧',secret:'🛰',mmkill:'☕',mmace:'👻',mmgold:'🌟'};
-const ACCAT=()=>[['bt',JX('戦闘','COMBAT'),['kill1','kill100','kill1000','carrier','battleship','nodmg','skim','rtb']],['md',JX('作戦','MISSIONS'),['wave5','wave10','wave15','sd30','sd100','adv','duel','duel70','fort','fort4','naval','naval5']],['cl',JX('コレクション','COLLECTION'),['tutorial','gacha','star5','maxup','secret','mmkill','mmace','mmgold']]];
+const ACIC={wave20:'🌌',sd60:'🧱',allmaps:'🗺',mdplat:'💠',upfirst:'🔩',rich:'💰',md10:'🎖',navplay:'🚢',rg1:'🛩',rg10:'⏱',rg20:'🔥',rg30:'🏅',rgk:'🗡',tutorial:'🎓',kill1:'✈',kill100:'💯',kill1000:'💀',wave5:'🌊',wave10:'🏆',wave15:'♾',sd30:'☠',sd100:'👑',carrier:'🚢',battleship:'⚓',rtb:'🛬',skim:'💦',adv:'🏔',duel:'⚔',duel70:'🛡',fort:'🏰',fort4:'⚡',naval:'🎖',naval5:'🎯',nodmg:'🪶',gacha:'🎰',star5:'⭐',maxup:'🔧',secret:'🛰',mmkill:'☕',mmace:'👻',mmgold:'🌟'};
+const ACCAT=()=>[['bt',JX('戦闘','COMBAT'),['kill1','kill100','kill1000','carrier','battleship','nodmg','skim','rtb']],['md',JX('作戦','MISSIONS'),['wave5','wave10','wave15','wave20','allmaps','sd30','sd60','sd100','duel','duel70','secret','mdplat']],['cl',JX('コレクション','COLLECTION'),['tutorial','upfirst','maxup','rich','md10','mmkill','mmace','mmgold']],
+ ['pay',JX('製品版','FULL VERSION'),['adv','fort','fort4','navplay','naval','naval5','rg1','rg10','rg20','rg30','rgk','gacha','star5']]];
 let ACF='all';
 function acOpen(){let el=$('acv');if(!el){el=document.createElement('div');el.id='acv';el.className='pk pg';document.body.appendChild(el);}acRender();el.classList.add('show');tone(700,.04,'square',.04);}
 function acRender(){const el=$('acv'),S=MDSETS(),all=[];S.forEach(x=>x.tiers.forEach(t=>all.push([x,t])));const got=all.filter(([x,t])=>MDL[x.id+':'+t]),gN=got.length;
  const TO=['bronze','silver','gold','plat'],bs={};got.forEach(([x,t])=>{const k=MDL[x.id+':'+t];if(!bs[x.id]||TO.indexOf(t)>TO.indexOf(bs[x.id][1]))bs[x.id]=[x,t,Math.max(k,bs[x.id]?bs[x.id][2]:0)];});
  const recent=Object.values(bs).sort((a,b)=>b[2]-a[2]||TO.indexOf(b[1])-TO.indexOf(a[1])).slice(0,2).reverse();
- const done=ACH.filter(a=>ACHD[a.id]),U=achUnc(),uCR=U.reduce((q,a)=>q+achCR(a),0),ptG=done.reduce((q,a)=>q+a.pt,0);
+ const done=ACH.filter(a=>ACHD[a.id]&&!a.pay),BASE=ACH.filter(a=>!a.pay),U=achUnc(),uCR=U.reduce((q,a)=>q+achCR(a),0),ptG=done.reduce((q,a)=>q+a.pt,0);
  let h='<div class="pgH"><button class="bk" id="acX">◀ '+JX('戻る','BACK')+'</button><div class="tt">'+JX('実績','AWARDS')+'<small>ACHIEVEMENTS</small></div><div class="cr"><i>C</i><span>'+CR.toLocaleString()+' CR</span></div></div><div class="acW">';
  /* 入室券：木の札＋金のプレート、右に半券 */
  const nU=mdUnseen().length;
@@ -8824,14 +8836,14 @@ function acRender(){const el=$('acv'),S=MDSETS(),all=[];S.forEach(x=>x.tiers.for
   +'<div class="st"><small>ADMIT ONE</small><b>'+JX('入室券','TICKET')+'</b><i>'+JX('入室','ENTER')+'▶</i></div></button>';
  /* 達成目録 */
  h+='<div class="acPp"><div class="fh"><span>FILE — SERVICE RECORD / '+JX('達成目録','RECORD')+'</span><span>PILOT No.01</span></div>'
-  +'<div class="acFx"><div class="sum"><span>'+JX('達成','DONE')+' <b>'+done.length+'</b>/'+ACH.length+'</span><span>'+ptG+'pt</span>'+(U.length?'<button id="acAll">🎁 '+JX('まとめて受け取る','CLAIM ALL')+'<small>+'+uCR.toLocaleString()+'</small></button>':'<em>'+JX('受け取り待ちなし','Nothing to claim')+'</em>')+'</div>'
+  +'<div class="acFx"><div class="sum"><span>'+JX('達成','DONE')+' <b>'+done.length+'</b>/'+BASE.length+'</span><span>'+ptG+'pt</span>'+(U.length?'<button id="acAll">🎁 '+JX('まとめて受け取る','CLAIM ALL')+'<small>+'+uCR.toLocaleString()+'</small></button>':'<em>'+JX('受け取り待ちなし','Nothing to claim')+'</em>')+'</div>'
   +'<div class="acTab">'+[['all',JX('すべて','All')],['claim',JX('受取待ち','Claim')+(U.length?' '+U.length:'')],['done',JX('達成','Done')],['todo',JX('未達成','Locked')]].map(([k,l])=>'<button data-f="'+k+'" class="'+(ACF===k?'on':'')+'">'+l+'</button>').join('')+'</div>'
   +'<div class="acNt" id="acNt">'+JX('スタンプをタップすると詳しく見られます','Tap a stamp for details')+'</div></div>';
  let any=0;
  for(const[ck,cl,ids]of ACCAT()){const L=ids.map(id=>ACH.find(a=>a.id===id)).filter(Boolean).filter(a=>ACF==='all'||(ACF==='claim'?ACHD[a.id]&&!ACHC[a.id]:ACF==='done'?ACHD[a.id]:!ACHD[a.id]));if(!L.length)continue;any=1;const dn=ids.filter(id=>ACHD[id]).length;
-  h+='<div class="acSc">■ '+cl+'　'+dn+' / '+ids.length+'</div><div class="acSG">';
+  const PL=ck==='pay'&&!isFull();h+='<div class="acSc'+(ck==='pay'?' pay':'')+'">'+(ck==='pay'?(PL?'🔒 ':'★ '):'■ ')+cl+'　'+dn+' / '+ids.length+(PL?'<small>'+JX('製品版で解放','Unlocked with the full version')+'</small>':'')+'</div><div class="acSG">';
   L.forEach((a,i)=>{const on=!!ACHD[a.id],c=!!ACHC[a.id],st=on?(c?'got':'can'):'lk';
-   h+='<div class="acS '+st+'" data-a="'+a.id+'"><div class="acI" style="--r:'+(((i*37)%23)-14)+'deg">'+(on?ACIC[a.id]||'🏅':'？')+'</div><b>'+(on||a.id!=='secret'?a.n:'？？？')+'</b><small>'+(st==='can'?JX('受け取る','CLAIM'):a.pt+'pt')+'</small></div>';});
+   h+='<div class="acS '+st+(PL&&!on?' pl':'')+'" data-a="'+a.id+'"><div class="acI" style="--r:'+(((i*37)%23)-14)+'deg">'+(on?ACIC[a.id]||'🏅':PL?'🔒':'？')+'</div><b>'+(on||a.id!=='secret'?a.n:'？？？')+'</b><small>'+(st==='can'?JX('受け取る','CLAIM'):a.pay?(achCR(a)/1000)+'k CR':a.pt+'pt')+'</small></div>';});
   h+='</div>';}
  if(!any)h+='<div class="emp">'+JX('該当する実績はありません','Nothing here')+'</div>';
  h+='</div></div>';el.innerHTML=h;
