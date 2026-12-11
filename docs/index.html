@@ -1229,6 +1229,26 @@ body.stpShk #lo{animation:stpShk .28s linear}
 body:has(#nvk.show) #msk .pks,body:has(#lo.ppr.show) #msk .pks,body:has(#lo.ppr.show) #nvk .pks{visibility:hidden}
 
 /* ===== ミッションのリザルト：作戦報告書（紙） ===== */
+#rsv.pp.vs{background:radial-gradient(ellipse at 50% 0%,#6a1a28,#260810 60%,#120408)!important}
+#rsC .vsr{position:relative;width:min(94vw,440px);margin:0 auto;padding-top:6px}
+#rsC .vsr .vsSp{position:absolute;left:50%;top:-40px;width:440px;height:420px;margin-left:-220px;background:conic-gradient(from 160deg at 50% 0,transparent 0 12deg,rgba(255,236,190,.16) 12deg 28deg,transparent 28deg);pointer-events:none}
+#rsC .vsr .vsTr{position:relative;width:200px;height:190px;margin:0 auto}#rsC .vsr .vsTr .mdStk>span{bottom:0}#rsC .vsr .vsTr .mdA{height:180px;width:auto;max-width:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))}#rsC .vsr .vsTr .lo .mdA{height:170px}
+#rsC .vsr .vsPed{width:56%;height:22px;margin:-4px auto 0;background:linear-gradient(#3a2416,#1d1009);border-top:2px solid #c9a24a;box-shadow:0 6px 10px rgba(0,0,0,.6)}
+#rsC .vsr .vsPl{width:max-content;margin:6px auto 0;padding:3px 14px;background:linear-gradient(135deg,#fff3c0,#d9a62a 40%,#fff0b0 55%,#b8861a);font:900 10px "Courier New",monospace;color:#3a2600;letter-spacing:2px;box-shadow:0 0 0 1px #5a3a00;text-align:center}#rsC .vsr .vsPl small{display:block;font:700 9px inherit;letter-spacing:1px}
+#rsC .vsL{position:relative;margin:14px 6px 8px;background:#f5d867;color:#2a1800;box-shadow:6px 9px 0 rgba(0,0,0,.45);padding:14px 14px 12px;border:9px solid transparent;border-image:repeating-linear-gradient(135deg,#c41e12 0 11px,#f5d867 11px 20px,#fff1b0 20px 27px,#f5d867 27px 36px) 9;transform:rotate(-1.2deg);animation:vsLin .6s cubic-bezier(.2,1.3,.4,1) .2s both}
+@keyframes vsLin{0%{transform:translateY(60px) rotate(6deg);opacity:0}}
+#rsC .vsL .vsPin{position:absolute;left:50%;top:-16px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#8a0e08);box-shadow:1px 2px 2px rgba(0,0,0,.6);z-index:2}
+#rsC .vsL .to{font:700 9px "Courier New",monospace;letter-spacing:1px;color:#6a3a10;border-bottom:1px solid #c41e12;padding:0 56px 3px 0}
+#rsC .vsL h1{font:900 22px "Courier New",monospace;letter-spacing:2px;margin:6px 0 0;color:#c41e12;line-height:1.1}
+#rsC .vsL .stm{position:absolute;right:10px;top:8px;width:48px;height:58px;background:#fff6cf;border:2px dashed #c41e12;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 8px monospace;color:#c41e12;text-align:center}
+#rsC .vsL .pm{position:absolute;right:40px;top:36px;width:68px;height:68px;border:2px solid rgba(40,20,0,.5);border-radius:50%;color:rgba(40,20,0,.6);display:flex;align-items:center;justify-content:center;font:900 8px monospace;text-align:center;transform:rotate(-12deg)}
+#rsC .vsL p{font:12px/1.6 "Courier New",monospace;margin:4px 0 6px}
+#rsC .vsL .vr{display:flex;justify-content:space-between;font:12px "Courier New",monospace;border-bottom:1px dotted #c41e12;padding:2px 0}#rsC .vsL .vr.sc b{font-size:18px;color:#c41e12}
+#rsC .vsL .rw{margin-top:8px;background:#fff1b0;padding:6px 8px;border-left:5px solid #c41e12}#rsC .vsL .rw>div{display:flex;justify-content:space-between;font-size:11px}#rsC .vsL .rw .tt{font:900 17px "Courier New",monospace;color:#c41e12}#rsC .vsL .rw .tt b{color:#c41e12}#rsC .vsL .rw .bl{font-size:10px;color:#6a5430}
+#rsC .vsL .vr>*,#rsC .vsL .rw>div>*{display:inline!important;margin:0!important;float:none!important;position:static!important;width:auto!important}#rsC .vsL .vr,#rsC .vsL .rw>div{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between;align-items:center!important;flex-direction:row!important}#rsC .vsL .vr>*,#rsC .vsL .rw>div>*{line-height:1.4!important;flex:0 0 auto!important;transform:none!important}
+#rsC .vsL .nt{margin-top:4px;font-size:11px;color:#6a3a10;text-align:center}#rsC .vsL .nt.best{color:#c41e12;font-weight:900}
+#rsC .vsL .sig{text-align:right;font:italic 900 16px serif;color:#c41e12;margin-top:4px}
+#mdz .cd .rec{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(201,162,74,.45)}#mdz .cd .rec>span{display:block;font:900 10px "Courier New",monospace;color:#c9a24a;letter-spacing:1px;margin-bottom:2px}#mdz .cd .rec>div{display:flex;justify-content:space-between;font-size:12px;padding:1px 0}#mdz .cd .rec i{font-style:normal;color:#d8c8a8}#mdz .cd .rec b{color:#ffd98a;font-family:"Courier New",monospace}
 #rsv.pp{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),linear-gradient(180deg,#3a4232,#262c20)!important}
 #rsv.pp .rsvb{width:440px;max-width:94vw;padding:26px 12px 14px!important;background:none!important;border:none!important;box-shadow:none!important}
 #rsv .rp{position:relative;background:linear-gradient(180deg,#efe3c2,#e0d0a4);box-shadow:5px 8px 0 rgba(0,0,0,.45);transform:rotate(-.7deg);padding:18px 16px 16px;color:#2a2010;text-align:left;animation:pprIn .45s cubic-bezier(.2,1.15,.4,1) both}
@@ -1620,7 +1640,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v32.4</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5702,7 +5722,7 @@ setTimeout(()=>{try{
  const s_=S_();if(s_.won&&!s_.skt){s_.skt=1;styS();} /* すでにバンシーを倒しているデータにも、スキンの案内を一度だけ */}catch(e){}},0);
 /* 実績の進み具合：[今, 目標] */
 function achProg(id){const pc=v=>{let c=0;for(let i=0;i<5;i++)if(v>>i&1)c++;return c;},mw=+(STORE.get('pixsky_maxw')||0),b=RGS&&RGS.best||{};
- const T={kill100:[KTOT,100],kill1000:[KTOT,1000],wave5:[mw,5],wave10:[mw,10],wave15:[mw,15],wave20:[mw,20],allmaps:[pc(+(STORE.get('pixsky_w10')||0)),5],
+ const sdk=+(STORE.get('pixsky_sdk')||0);const T={sd30:[sdk,30],sd60:[sdk,60],sd100:[sdk,100],kill100:[KTOT,100],kill1000:[KTOT,1000],wave5:[mw,5],wave10:[mw,10],wave15:[mw,15],wave20:[mw,20],allmaps:[pc(+(STORE.get('pixsky_w10')||0)),5],
   mdplat:[['island','city','ruins','ty','sky','strato'].filter(m=>MDL['n_'+m+':plat']).length,6],rich:[CR,100000],md10:[Object.keys(MDL).filter(k=>MDL[k]).length,10],
   maxup:[UPG.reduce((a,u)=>a+Math.min(UO[u.id]||0,u.cost.length),0),UPG.reduce((a,u)=>a+u.cost.length,0)],rg10:[Math.floor((b.t||0)/60),10],rg20:[Math.floor((b.t||0)/60),20],rgk:[b.k||0,1000]}[id];
  return T?[Math.min(T[0],T[1]),T[1]]:null;}
@@ -6001,9 +6021,23 @@ function mdStackSfx(n,tok){for(let i=0;i<=n;i++){const top=i===n;setTimeout(()=>
   if(top){osc('triangle',1568,1568,.18,.07,MS);osc('triangle',2093,2093,.3,.06,MS,.06);osc('sine',2637,2637,.45,.04,MS,.12);nz(.08,.12,'highpass',6000,6000,.7,MS,.02);osc('sine',140,60,.18,.3,MS);}
   else{const f=1100+i*260;osc('triangle',f,f,.12,.06,MS);osc('triangle',f*1.5,f*1.5,.09,.035,MS,.02);nz(.03,.12,'bandpass',4200,4200,2,MS);}
   try{navigator.vibrate&&navigator.vibrate(top?25:10);}catch(_){}},(350+i*300+(top?120:0))+260);}}
+function vsReport(o,rw,tot,before,md,hiNew,nbL,tok){const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0'),big=(o.st||[]).find(x=>x[2]),sm=(o.st||[]).filter(x=>!x[2]),MST=mdStackH(md.t,1);
+ let h='<div class="vsr"><div class="vsSp"></div><div class="vsTr">'+MST.h+'</div><div class="vsPed"></div><div class="vsPl">'+md.en+'<small>'+md.n+'</small></div>'
+  +'<div class="vsL"><i class="vsPin"></i><div class="to">AIR MAIL · PAR AVION — TO: '+String(stName()).toUpperCase()+'</div><div class="stm">🛩<br>VS ACE</div><div class="pm">HORIZON<br>'+ds+'<br>✦ ACE ✦</div>'
+  +'<h1>MISSION<br>COMPLETE</h1><p>'+JX('親愛なる '+stName()+' へ<br>《BANSHEE》撃墜の報せ、確かに受け取った。<br>次の空でも、また会おう。','Dear '+stName()+',<br>Word of BANSHEE\'s fall has reached us.<br>See you in the next sky.')+'</p>'
+  +sm.map(x=>'<div class="vr"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+(big?'<div class="vr sc"><span>'+big[0]+(hiNew?' <em class="rsNew">NEW!</em>':'')+'</span><b data-n="'+big[1]+'">0</b></div>':'')
+  +'<div class="rw">'+rw.filter(r=>r[1]>0).map(r=>'<div><span>'+r[0]+'</span><span>+'+fmt(r[1])+'</span></div>').join('')+'<div class="tt"><span>'+JX('支給額','PAYOUT')+'</span><b id="rsT">+<span>0</span> CR</b></div><div class="bl"><span>'+JX('所持','BALANCE')+' '+fmt(before)+' →</span><span><b id="rsW">'+fmt(before)+'</b> CR</span></div></div>'
+  +(o.notes||[]).map(n=>'<div class="nt">'+n+'</div>').join('')+(nbL.length?'<div class="nt best">🏆 '+JX('自己ベスト更新：','New personal best: ')+nbL.map(k=>{const L=LB.find(x=>x.id===k);return JX(L.j,L.e);}).join(' / ')+'</div>':'')
+  +'<div class="sig">— Sky Control</div></div></div>';
+ $('rsC').innerHTML=h;$('rsv').classList.remove('ng');$('rsv').classList.add('show');document.body.classList.add('rsOn');rpRsBtn();$('rsv').scrollTop=0;$('ovMsg').textContent='HI SCORE '+G.hi;
+ if(AC)SFX.rsOk();try{sfxPaper();}catch(e){}if(MST.h.includes('mdStk'))mdStackSfx(MST.n,tok);
+ const t0=performance.now()+900,D=1100,sc=$('rsC').querySelector('[data-n]'),tv=$('rsT').querySelector('span'),wv=$('rsW');let lt=0,stp=0;
+ const step=now=>{if(tok!==RSTOK)return;const k=clamp((now-t0)/D,0,1),e=1-Math.pow(1-k,3);if(sc)sc.textContent=fmt(+sc.dataset.n*e);tv.textContent=fmt(tot*e);wv.textContent=fmt(before+tot*e);if(k>0&&k<1&&now-lt>70&&tot>0){lt=now;SFX.rsTick(e);}
+  if(k<1)requestAnimationFrame(step);else if(!stp){stp=1;if(tot>0){$('rsT').classList.add('done');SFX.rsDone();}}};requestAnimationFrame(step);}
 function resultShow(o){const nbL=lbPost(o.lb);const tok=++RSTOK,sb=G.earned||0,rw=(o.rw||[]).filter(r=>r[1]>0);if(o.scoreRow!==false)rw.push([tr('スコアボーナス'),sb,'SCORE÷10＋WAVE×30'+(crMul()!==1?' ×'+(+crMul().toFixed(2)):'')]);
  let MST=null;const tot=rw.reduce((a,r)=>a+r[1],0),after=CR,before=Math.max(0,after-tot),hiNew=G.score>0&&G.score>(G.hi0||0),md=o.medal||(o.ok?{t:'gold',n:tr('任務達成章'),en:'MISSION MEDAL'}:{t:'steel',n:tr('作戦記録'),en:'SERVICE RECORD'});if(o.medal)try{mdGive(mdSetNow(),md.t);}catch(e){}
- G.rsMode=G.mode;const PPR=['adv','fort','duel','naval','rg'].includes(G.mode);$('rsv').classList.toggle('pp',PPR);$('rsv').classList.remove('fl');
+ G.rsMode=G.mode;const PPR=['adv','fort','duel','naval','rg'].includes(G.mode);$('rsv').classList.toggle('pp',PPR);$('rsv').classList.remove('fl');$('rsv').classList.toggle('vs',G.mode==='duel'&&!!o.ok);
+ if(PPR&&G.mode==='duel'&&o.ok){vsReport(o,rw,tot,before,md,hiNew,nbL,tok);return;}
  if(PPR){const ok=o.ok||o.soft,dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0'),big=(o.st||[]).find(x=>x[2]),sm=(o.st||[]).filter(x=>!x[2]);
   let h='<div class="rp'+(ok?'':' ng')+(o.tier?' rt'+o.tier:'')+'">'+(o.tier===3?'<div class="rpTk">PREMIUM No.'+String(Math.random()*1e6|0).padStart(6,'0')+'</div>':'')+(o.tier===3?'<div class="rpSpk">'+Array.from({length:22},(_,i)=>'<i style="left:'+(4+Math.random()*92).toFixed(1)+'%;top:'+(3+Math.random()*94).toFixed(1)+'%;--c:'+['#ff4a5a','#3a8aff','#ffd23f','#3ad06a'][i%4]+';animation-delay:'+(Math.random()*2.4).toFixed(2)+'s;transform:scale('+(.6+Math.random()*.8).toFixed(2)+')"></i>').join('')+'</div>':'')+'<div class="rpHd"><div><small>AFTER ACTION REPORT</small><b>'+JX('作戦報告書','MISSION REPORT')+'</b></div><div class="rpMd">'+o.mode+'<br>'+ds+'</div></div>'
    +'<div class="rpRes"><span>'+JX('結果','RESULT')+'</span><b>'+o.title+'</b>'+(o.sub?'<small>'+o.sub+'</small>':'')+(o.prog||'')+'</div>'
@@ -9059,10 +9093,21 @@ function mdLore(id,t){const MT={bronze:JX('ブロンズ製','Bronze'),silver:JX(
  if(id==='rg')return t==='plat'?JX('最終防衛海域を30分間守り抜き、凱旋した者だけの白金のトロフィー。月桂樹を巻いた金の輪を、白金の機体がくぐり抜ける。','The platinum trophy for those who held the last line for 30 minutes and returned in triumph: a platinum jet flying through a laurel-wrapped gold ring.'):JX('最終防衛海域で生き延びた時間をたたえる蓋付きの優勝杯。頂きには翼の生えた星、首元には'+{bronze:'緑',silver:'青',gold:'赤'}[t]+'のリボン。'+MT+'。','A lidded cup honouring how long you held the last line, topped with a winged star and tied with a '+{bronze:'green',silver:'blue',gold:'red'}[t]+' ribbon. '+MT+'.');
  if(id==='allach')return JX('すべての実績を解除した者だけに与えられる、栄光の優勝杯。黒い台座の金のプレートには「WINNER」の文字。','The Grand Champion Cup, given only to those who unlocked every achievement. "WINNER" is engraved on the gold plate.');
  return '';}
+/* そのモードの自己記録 */
+function mdRecH(id){const B=k=>BEST[k],f=v=>v==null?'—':fmt(v),t=v=>v==null?'—':mT(Math.round(v)),R_=[];
+ if(id.startsWith('n_')){const m=id.slice(2),gi=MGRP.findIndex(g=>g.day===m||mdBase(g.day)===m);R_.push([JX('ノーマル 到達WAVE','Normal — best wave'),B('normal_wave')!=null?'WAVE '+B('normal_wave'):'—'],[JX('ノーマル スコア','Normal — score'),f(B('normal_score'))]);if(gi>=0)R_.push([JX('このマップの WAVE10','WAVE 10 on this map'),((+(STORE.get('pixsky_w10')||0))>>gi&1)?JX('クリア済み ★★★','Cleared ★★★'):JX('未クリア','Not yet')]);}
+ else if(id.startsWith('s_'))R_.push([JX('サドンデス 撃墜数','Sudden Death — kills'),f(B('sd_kills'))],[JX('サドンデス スコア','Sudden Death — score'),f(B('sd_score'))]);
+ else if(id==='adv')R_.push([JX('最長の残り時間','Best time left'),B('adv_time')!=null?B('adv_time')+JX('秒','s'):'—']);
+ else if(id==='duel')R_.push([JX('最速撃墜','Fastest kill'),t(B('duel_time'))]);
+ else if(id==='fort')R_.push([JX('最速撃破','Fastest clear'),t(B('fort_time'))]);
+ else if(id==='naval')R_.push([JX('ハイスコア','High score'),f(B('naval_score'))]);
+ else if(id==='rg'){const b=RGS&&RGS.best||{};R_.push([JX('最長生存','Longest survival'),b.t?mT(Math.floor(b.t)):'—'],[JX('最多撃墜','Most kills'),b.k?fmt(b.k):'—'],[JX('凱旋回数','Clears'),String(RGS&&RGS.clr||0)]);}
+ else if(id==='allach')R_.push([JX('達成した実績','Achievements'),ACH.filter(a=>!a.pay&&ACHD[a.id]).length+' / '+ACH.filter(a=>!a.pay).length]);
+ return R_.length?'<div class="rec"><span>'+JX('記録','RECORDS')+'</span>'+R_.map(r=>'<div><i>'+r[0]+'</i><b>'+r[1]+'</b></div>').join('')+'</div>':'';}
 /* 長押しで手に取って、アップで見る */
 function mdZoom(id,t,on){const x=MDSETS().find(q=>q.id===id);if(!x)return;let z=$('mdz');if(!z){z=document.createElement('div');z.id='mdz';document.body.appendChild(z);}const sv=x.art(t),d=MDL[id+':'+t],G_=MDG().find(g=>g[0]===x.g)||['','',''];
  z.innerHTML='<div class="sp"></div><div class="stg'+(on?'':' lkd')+'"><span class="aw">'+sv+'<i class="'+(on?'gl':'sil')+'" style="-webkit-mask-image:url(&quot;'+mdMask(sv)+'&quot;);mask-image:url(&quot;'+mdMask(sv)+'&quot;)"></i></span></div>'
-  +'<div class="cd"><small>'+G_[1]+' '+G_[2]+' · '+(MDTN[t]?JX(MDTN[t][0],MDTN[t][1]):'')+'</small><b>'+(on?x.n(t):'？？？')+'</b>'+(on?'<p>'+mdLore(id,t)+'</p>':'')+'<div class="cn"><span>'+JX('獲得条件','HOW TO EARN')+'</span>'+x.c(t)+'</div><em>'+(on?JX('獲得 ','Earned ')+new Date(d).toLocaleDateString():JX('未獲得','Not yet earned'))+'</em></div><div class="x">'+JX('タップで閉じる','TAP TO CLOSE')+'</div>';
+  +'<div class="cd"><small>'+G_[1]+' '+G_[2]+' · '+(MDTN[t]?JX(MDTN[t][0],MDTN[t][1]):'')+'</small><b>'+(on?x.n(t):'？？？')+'</b>'+(on?'<p>'+mdLore(id,t)+'</p>':'')+'<div class="cn"><span>'+JX('獲得条件','HOW TO EARN')+'</span>'+x.c(t)+'</div>'+mdRecH(id)+'<em>'+(on?JX('獲得 ','Earned ')+new Date(d).toLocaleDateString():JX('未獲得','Not yet earned'))+'</em></div><div class="x">'+JX('タップで閉じる','TAP TO CLOSE')+'</div>';
  z.classList.add('show');z.onclick=()=>{z.classList.remove('show');tone(520,.04,'square',.03);};
  if(on){try{initAudio();}catch(e){}tone(1760,.06,'triangle',.05);setTimeout(()=>tone(2640,.08,'triangle',.04),90);}else tone(300,.06,'square',.03);}
 function mdRoom(){let el=$('mdr');if(!el){el=document.createElement('div');el.id='mdr';el.className='pk pg';document.body.appendChild(el);}
