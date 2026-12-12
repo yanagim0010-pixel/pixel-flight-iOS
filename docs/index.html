@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v34.9</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.0</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -7786,7 +7786,7 @@ const RGE={ // 武器進化：武器Lv5＋対応パッシブLv5 → 進化（Lv1
  drn:{p:'thr',ic:'🛰',n:['編隊ドローン','Drone Squadron'],d:['ドローンが増え、連射が速くなる','More drones that fire faster']},
  grv:{p:'are',ic:'🕳',n:['ブラックホール','Black Hole'],d:['より大きく長く吸い込んで大爆発','Pulls wider and longer, then a huge blast']},
  bmr:{p:'bst',ic:'🌀',n:['サイクロンカッター','Cyclone Cutter'],d:['刃が増え、当たり判定が大きくなる','More blades with a wider cut']},
- orb:{p:'luk',ic:'☀',n:['天罰','Judgement'],d:['巨大な金の光柱が敵を追いかけて焼き尽くす','Huge golden pillars chase enemies and burn them down']},
+ orb:{p:'luk',ic:'☀',n:['天罰','Judgement'],d:['近くの敵に巨大な金の光柱。追いかけて焼き、柱の中の敵ミサイルを撃ち落とす（機銃弾も半分消す）','Huge golden pillars chase nearby enemies, burn them, and shoot down missiles inside (and half the bullets)']},
  npm:{p:'thr',ic:'🌋',n:['獄炎','Inferno'],d:['より大きく長く燃える炎の帯','Bigger, longer-burning fire trail']}};
 const rgEv=k=>(RG.ev&&RG.ev[k])||0;
 /* ===== スカイローグのアイテムアイコン（32×32 のドット絵。ゲーム内の見た目に合わせて描く） ===== */
@@ -8250,9 +8250,12 @@ function rgWeapons(dt){RGDT=dt;if(!P.alive)return;const EN=E.filter(e=>!e.dead&&
    b.p=add(add(madd(lerp(b.o,P.p,k),b.d,out),mul(r,side)),[0,0,0]);for(const e of EN)if(dist(rgC(e),b.p)<(b.hr||10)*am+rgR(e))rgHit(e,b.dm,b.p,b.id,.4);}
   RG.boom=RG.boom.filter(b=>!b.dead);}
  // 光柱
- {const l=rgL('orb'),ev=rgEv('orb');if(l&&EN.length&&rgCdReady('orb',ev?3.6:[4.8,4.6,4.4,4.2,4][l-1])){const n=ev?(ev>=3?3:2):(l>=5?2:1),near=EN.filter(e=>dist(e.p,P.p)<1000);
-   for(let i=0;i<n&&near.length;i++){const e=near.splice(Math.random()*near.length|0,1)[0];RG.orb.push({ev,tg:e,p:rgC(e).slice(),t:0,k:0,T:ev?4.2:3.2,R:(ev?80+ev*8:[34,40,47,55,64][l-1])*am,dps:(ev?24+ev*5:[8,10,13,16,20][l-1])*rgMt()});}}
+ {const l=rgL('orb'),ev=rgEv('orb');if(l&&EN.length&&rgCdReady('orb',ev?3.6:[4.8,4.6,4.4,4.2,4][l-1])){const n=ev?(ev>=3?3:2):(l>=5?2:1),near=ev?EN.slice().sort((a,b)=>dist(rgC(a),P.p)-dist(rgC(b),P.p)).slice(0,20):EN.filter(e=>dist(e.p,P.p)<1000); /* 天罰：自機に近い20体からランダム */
+   for(let i=0;i<n&&near.length;i++){const e=near.splice(Math.random()*near.length|0,1)[0];RG.orb.push({ev,tg:e,p:rgC(e).slice(),t:0,k:0,T:ev?4.2:3.2,R:(ev?120+ev*12:[34,40,47,55,64][l-1])*am,dps:(ev?24+ev*5:[8,10,13,16,20][l-1])*rgMt()});}}
   for(const o of RG.orb){o.t+=dt;if(o.ev&&o.tg&&!o.tg.dead){const w=sub(rgC(o.tg),o.p);w[1]*=.5;o.p=madd(o.p,w,Math.min(1,dt*1.2));}o.k-=dt;
+   if(o.ev&&o.t>.2){const R2=o.R*o.R,inP=q=>{const dx=q[0]-o.p[0],dz=q[2]-o.p[2];return dx*dx+dz*dz<R2&&q[1]<o.p[1]+380;}; /* 天罰の柱の中：敵ミサイルは撃ち落とし、機銃弾は1/2で消す */
+    for(const m of MSL)if(m.en&&m.life>0&&inP(m.p)){m.life=0;m.shot=1;part(m.p,[0,6,0],.4,1.4,[1,.9,.5],1);}
+    for(const b of BL)if(b.en&&b.life>0&&!b.jd&&inP(b.p)){b.jd=1;if(Math.random()<.5){b.life=0;part(b.p,[0,4,0],.25,.8,[1,.95,.7],1);}}}
    if(o.k<=0&&o.t>.2){o.k=.25;for(const e of EN){const c=rgC(e),dx=c[0]-o.p[0],dz=c[2]-o.p[2];if(dx*dx+dz*dz<(o.R+rgR(e))**2&&c[1]<o.p[1]+380)rgHit(e,o.dps*.25,null);}}}
   RG.orb=RG.orb.filter(o=>o.t<o.T);}
  // ナパーム
