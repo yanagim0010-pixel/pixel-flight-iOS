@@ -1731,7 +1731,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v33.6</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v33.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3929,9 +3929,9 @@ function drawBeams(kc){hx.lineCap='round';const L=kc?[[5,'90,200,255',.28],[2.2,
   for(const[w,c,k]of L){hx.lineWidth=w*(b.wm||1);for(let i=1;i<pp.length;i++){const A_=pp[i-1],B_=pp[i];if(A_.w<=.5||B_.w<=.5)continue;
     const age=G.time-b.pts[i].t,a=g*k*clamp(1-age/FT,0,1);if(a<=.01)continue;hx.strokeStyle='rgba('+(b.col&&k<1?b.col:c)+','+a+')';hx.beginPath();hx.moveTo(A_.x,A_.y);hx.lineTo(B_.x,B_.y);hx.stroke();}}}
  hx.lineCap='butt';hx.lineWidth=1.5;}
-function eMissile(p,f,o){if(!(o&&o.nocap)&&MSL.filter(m=>m.en).length>=CFG.mslMax)return;const m={p:p.slice(),f:f.slice(),spd:60,tgt:P,life:7.5,en:true};if(o)Object.assign(m,o);MSL.push(m);m.snd=mslVoice();
+function eMissile(p,f,o){if(G.mode==='rg'&&rgEz())return;if(!(o&&o.nocap)&&MSL.filter(m=>m.en).length>=CFG.mslMax)return;const m={p:p.slice(),f:f.slice(),spd:60,tgt:P,life:7.5,en:true};if(o)Object.assign(m,o);MSL.push(m);m.snd=mslVoice();
  spatial(p,(v,lp,pan)=>SFX.mlaunch(v*.7,lp,pan));}
-function eBullet(p,spd,spread){const d=dist(P.p,p),tp=madd(P.p,P.f,P.spd*d/spd);BL.push({p:p.slice(),v:mul(norm(add(norm(sub(tp,p)),mul(rdir(),spread))),spd),life:2.2,en:true});}
+function eBullet(p,spd,spread){const d=dist(P.p,p),tp=madd(P.p,P.f,P.spd*d/spd),b={p:p.slice(),v:mul(norm(add(norm(sub(tp,p)),mul(rdir(),spread))),spd),life:2.2,en:true};if(G.mode==='rg'&&rgEz())b.dmg=CFG.dmgBullet*.45;BL.push(b);}
 
 // ================= kill cam (last fighter / last ground target / boss) =================
 const KCTXT={target:['MISSION TARGET DESTROYED','ENEMY REACTOR DOWN','#ffd23f'],fighter:['ENEMY FIGHTER DOWN','ALL FIGHTERS DESTROYED','#ff5a5a'],turret:['TARGET DESTROYED','ALL GROUND TARGETS DESTROYED','#ffb040'],
@@ -4251,7 +4251,7 @@ function camera(dt){if(ZK.on){zkCam();return;}if(G.state==='brief'){advBriefCam(
  G.fogD=G.kc&&G.kc.ph==='cam'&&G.kc.type!=='scramble'&&G.kc.type!=='samIntro'?FOGD*.35:FOGD*(ENV.fd||1);
  const cr=cross(sub(ctr,eye),cup);if(len(cr)>1e-6)camR=norm(cr);}
 function drawEnt(e,T){ // 敵1体の描画（図鑑の展示でも使う）
-  if(e.type==='fighter'){if(e.ace){if(!MESH.ace)MESH.ace=aceJetM();draw(MESH.ace,mdl(e.r,e.u,e.f,e.p,1.05),T);}else draw(MESH['ef'+(e.mv||(e.mv='ABC'[Math.random()*3|0]))],mdl(e.r,e.u,e.f,e.p),T);}
+  if(e.type==='fighter'){if(e.gold){draw(mmFlyMesh(MMGOLD),mdl(e.r,e.u,e.f,e.p,PJS),T);try{jetAB(e.p,e.r,e.u,e.f,1,PJS);}catch(_){}}else if(e.ace){if(!MESH.ace)MESH.ace=aceJetM();draw(MESH.ace,mdl(e.r,e.u,e.f,e.p,1.05),T);}else draw(MESH['ef'+(e.mv||(e.mv='ABC'[Math.random()*3|0]))],mdl(e.r,e.u,e.f,e.p),T);}
   else if(e.type==='turret'){draw(MESH.tb,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);if(e.plat&&MESH.plat)draw(MESH.plat,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);const b=basisF(e.aim);draw(MESH.th,mdl(b.r,b.u,e.aim,add(e.p,[0,10,0])),T);}
   else if(e.type==='carrier'){draw(MESH.cv,mdl(e.r,e.u,e.f,e.p),T);if(ST.on&&MESH.skC)draw(MESH.skC,mdl(e.r,e.u,e.f,e.p),T);}
   else if(e.type==='battleship'){draw(MESH.bs,mdl(e.r,e.u,e.f,e.p),T);if(ST.on&&MESH.skB)draw(MESH.skB,mdl(e.r,e.u,e.f,e.p),T);BST.forEach((o,i)=>{const wp=add(add(add(e.p,mul(e.r,o[0])),mul(e.u,o[1])),mul(e.f,o[2])),b=basisF(e.ta[i]);draw(MESH.bst,mdl(b.r,b.u,e.ta[i],wp),T);});}
@@ -7751,7 +7751,7 @@ const rgOpen=()=>DBG||SKINS.filter(s=>!s.ban).every(s=>SKD.own[s.id]); // モー
 const rgN=o=>JX(o.n[0],o.n[1]),rgD=o=>JX(o.d[0],o.d[1]);
 const rgL=k=>(RG.w&&RG.w[k])||0,rgPL=k=>(RG.p&&RG.p[k])||0;
 const rgCdm=()=>(1-.06*rgPL('cdr'))*(1-.03*rgU('cdr')),rgAm=()=>(1+.1*rgPL('are'))*(1+.05*rgU('are')),rgHs=()=>(1+.08*rgPL('hst'))*(1+.04*rgU('hst')),rgMt=()=>1+.05*rgU('mgt');
-const rgNeed=L=>L<4?2+L*2:3+L*3; // 序盤ほど上がりやすい // Lv L → L+1 に必要な経験値
+const rgNeed=L=>L<8?[0,3,4,5,7,9,12,16][L]:L<12?Math.round(2+L*2.5):3+L*3; /* 序盤は軽く：Lv1→2 は3、Lv7→8 で16 */ // 序盤ほど上がりやすい // Lv L → L+1 に必要な経験値
 function rgStart(){const f=RGF.find(x=>x.id===RG.frame)||RGF[0];
  RG.rr=rgU('rrl');RG.revU=0;Object.assign(RG,{on:true,sel:false,t:0,xp:0,lvX:0,lv:1,pend:0,w:{},p:{},cd:{},it:[],fx:[],mines:[],boom:[],grv:[],npm:[],orb:[],cl:[],cb:[],cx:[],hitT:new Map(),kills:0,boss:0,nextBoss:240,nextB:100,phI:0,phE:0,ev:{},spT:0,landCd:2,done:false,ang:0,dr:[],cntT:0,pk:[]});
  if(f.w)RG.w[f.w]=1;
@@ -7802,14 +7802,18 @@ function rgWinTick(rdt){const W=RG.win;W.t+=rdt;
  return 1;}
 function rgEnd(){RG.on=false;RG.win=null;if(P)P.rgRet=false;$('rgWin')&&$('rgWin').remove();RG.sel=false;SKOV=null;$('rgBx')&&$('rgBx').remove();$('rgSel')&&$('rgSel').classList.remove('show');}
 // ---- 敵の出現 ----
-function rgSpawnF(){spawnFighter();const e=E[E.length-1];const m=RG.t/60;e.hp=e.max=Math.round(CFG.fHp*.7+m*1.2);e.cd=rnd(9,15)-Math.min(6,m*.25);e.rg=1;e.sc=100;e.p[1]=rnd(200,430);}
+const RG_EZ=480;function rgEz(){return G.mode==='rg'&&RG.on&&RG.t<RG_EZ;} // 最初の8分は「機銃だけ・弾は弱い・体力は半分以下」
+function rgSpawnF(){spawnFighter();const e=E[E.length-1];const m=RG.t/60;e.hp=e.max=Math.max(1,Math.round((CFG.fHp*.7+m*1.2)*(RG.t<RG_EZ?.42:1)));e.cd=rnd(9,15)-Math.min(6,m*.25);e.rg=1;e.sc=100;e.p[1]=rnd(200,430);
+ if(RG.t>40&&!E.some(o=>o.gold&&!o.dead)&&Math.random()<.012){e.gold=1;e.passive=true;e.hp=e.max=Math.round(CFG.fHp*2.2+m*3);e.sc=2000;e.p[1]=rnd(300,520); // まれに黄金機《AURUM》：攻撃してこない。倒すと大量の経験値
+  mmBanner2(JX('✨ 黄金機《AURUM》出現！ 撃墜で大量の経験値','✨ Golden AURUM sighted! Big XP if you down it'));try{mmGoldSnd();}catch(_){}}}
 function rgSpawnB(){spawnFighter();const e=E[E.length-1],m=RG.t/60,a=rnd(0,6.28),R=HALF*.8;e.p=[Math.cos(a)*R,rnd(700,860),Math.sin(a)*R];e.f=norm([-Math.cos(a)+rnd(-.3,.3),0,-Math.sin(a)+rnd(-.3,.3)]);ebasis(e);
  e.rgB=1;e.mv='C';e.hp=e.max=Math.round(30+m*8);e.spd=42;e.passive=true;e.sc=400;e.rad=9;
  if(!G._rgbMsg||G.time>G._rgbMsg){G._rgbMsg=G.time+25;msg('',JX('▲ 高空に重爆撃機 ― 経験値が多い','▲ Heavy bomber high above ― lots of XP'),2.4);}}
 function rgBomb(e,dt){e.p=madd(e.p,e.f,e.spd*dt);if(Math.hypot(e.p[0],e.p[2])>HALF*.92){e.f=norm([-e.p[0],0,-e.p[2]]);ebasis(e);}e.bank=0;}
 // ---- 撃破時 ----
 function rgKill(e,c){if(!RG.on)return;G.kills++;RG.kills++;const lk=(1+.25*rgPL('luk'))*(1+.08*rgU('luk'));
- const xv=e.type==='boss'?25:e.rgB?6:1;rgDrop('xp',c,xv);
+ const xv=e.type==='boss'?25:e.gold?Math.max(40,rgNeed(RG.lv||1)*3):e.rgB?6:1;rgDrop('xp',c,xv);
+ if(e.gold){for(let k=0;k<40;k++)part(c,mul(rdir(),rnd(10,45)),rnd(.8,1.6),rnd(.6,1.3),[1,.85,.3],1,-6,0,1.2);try{zkMark('gold');}catch(_){}msg('',JX('✨ 黄金機を撃墜！ 大量の経験値','✨ Golden jet down! Huge XP'),2.6);}
  if(e.type==='boss'){RG.boss++;RGS.boss=(RGS.boss||0)+1;rgSave();rgDrop('box',c,1);msg('',JX('📦 コンテナ投下！ 回収して強化','📦 Container dropped! Grab it'),3);}
  else if(Math.random()<.025*lk)rgDrop('hp',c,20);
  if(RG.kills>=800&&!RGS.k800){RGS.k800=1;rgSave();}}
@@ -7818,7 +7822,7 @@ function rgDrop(k,p,v){if(k==='xp'&&RG.it.length>220){let b=null,bd=1e9;for(cons
 function rgTick(dt){if(!RG.on||G.state!=='play')return;if(RG.win){rgItems(dt);return;}RG.t+=dt;G.wave=1+Math.floor(RG.t/60);P.ms=0;
  
  // 出現：時間とともに増える（上限 RG_CAP）
- const m_=RG.t/60,fin=RG.t>=1500,fl=fin?Math.min(5,Math.floor((RG.t-1500)/60)+1):0,ph=RG.phE>RG.t||fin,bg=!fin&&RG.phB,want=Math.min(ph?RG_CAP+(fin?40+fl*12:bg?52:32):RG_CAP,Math.round(3+m_*1.6+m_*m_*.07+(ph?(fin?20+m_*2+fl*12:bg?26+m_*2.6:16+m_*1.6):0))),nf=E.filter(e=>!e.dead&&e.type==='fighter').length;RG.spT-=dt; // 敵の数：序盤は少なく、後半ほど急に増える
+ const m_=RG.t/60,fin=RG.t>=1500,fl=fin?Math.min(5,Math.floor((RG.t-1500)/60)+1):0,ph=RG.phE>RG.t||fin,bg=!fin&&RG.phB,want=Math.min(ph?RG_CAP+(fin?40+fl*12:bg?52:32):RG_CAP,Math.round(3+m_*1.6+m_*m_*.07+(ph?(fin?20+m_*2+fl*12:bg?26+m_*2.6:16+m_*1.6)*(RG.t<RG_EZ?.7:1):0))),nf=E.filter(e=>!e.dead&&e.type==='fighter').length;RG.spT-=dt; // 敵の数：序盤は少なく、後半ほど急に増える
  
  if(nf<want&&RG.spT<=0){RG.spT=ph?.07:RG.t<60?.5:.22;rgSpawnF();}
  if(fin&&fl!==RG.fl){RG.fl=fl;rgBoss();mmBanner2(fl===1?JX('⚠ 最終ラッシュ開始！ 残り5分','⚠ FINAL RUSH! 5 minutes left'):JX('⚠ ラッシュ激化 Lv'+fl,'⚠ RUSH INTENSIFIES Lv'+fl));SFX.wave();}
@@ -7830,8 +7834,9 @@ function rgTick(dt){if(!RG.on||G.state!=='play')return;if(RG.win){rgItems(dt);re
  rgItems(dt);rgWeapons(dt);
  // 着艦：空母上空のリングに入ると強化を選ぶ
  RG.landCd=Math.max(0,RG.landCd-dt);if(RG.pend>0&&RG.landCd<=0&&P.alive)rgLand(); // その場で強化を選ぶ
+ for(const e of E)if(e.gold&&!e.dead){e.sp=(e.sp||0)-dt;if(e.sp<=0){e.sp=.06;try{mmSpark(e);}catch(_){}}}
  RG.fx=RG.fx.filter(f=>(f.life-=dt)>0);}
-function rgBoss(){if(E.filter(e=>!e.dead&&e.type==='boss').length>=2)return;try{spawnBoss();}catch(e){}setTimeout(()=>{if(RG.on)msg('WARNING',JX('⚠ 空中要塞 接近 ― 撃破でコンテナ','⚠ AIR FORTRESS ― drops a container'),3);},1800);}
+function rgBoss(){if(E.filter(e=>!e.dead&&e.type==='boss').length>=2)return;try{spawnBoss();if(RG.t<RG_EZ){const b=E[E.length-1];b.hp=b.max=Math.round(b.max*.5);}}catch(e){}setTimeout(()=>{if(RG.on)msg('WARNING',JX('⚠ 空中要塞 接近 ― 撃破でコンテナ','⚠ AIR FORTRESS ― drops a container'),3);},1800);}
 function rgItems(dt){const M=(55+(RG.pend>0?0:0))*(1+.3*rgPL('mag'));
  for(const o of RG.it){o.t+=dt;if(o.k==='box'){o.p[0]+=Math.sin(o.t*.25+o.b)*dt*5;o.p[2]+=Math.cos(o.t*.21+o.b)*dt*5;}const d=dist(o.p,P.p),R=o.k==='box'?0:M;
   if(o.k==='xp'&&P.alive){if(o.t<.25)o.p[1]+=dt*12;else{o.vs=Math.min(1400,(o.vs||P.spd*.5)+dt*1500);o.p=madd(o.p,norm(sub(P.p,o.p)),Math.min(d,o.vs*dt));}} // 経験値ジェム：どこからでも自機へ吸い込まれる
