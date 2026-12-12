@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v34.6</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v34.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -7758,7 +7758,7 @@ const RGW={ // 武器（自動攻撃）
  sab:{ic:'🗡',n:['セイバー','Saber'],d:['土星の輪のように回る剣。盾より強いダメージ','Blades circling like Saturn’s rings. Hits harder than shields']},
  shk:{ic:'⚡',n:['電撃','Shockwave'],d:['周囲の敵すべてに雷を落とす。クールタイム長め','Strikes every nearby enemy. Long cooldown']},
  agn:{ic:'🔫',n:['オートガン','Auto Gun'],d:['最も近い敵を自動で撃ち続ける機銃','A turret that keeps firing at the nearest enemy']},
- obt:{ic:'',n:['オービター','Orbiters'],d:['敵へ飛んで行って撃つ小型砲台。Lvで数が増える（2→8基）','Mini turrets fly out to enemies and shoot them. More per level (2→8)']},
+ obt:{ic:'',n:['オービター','Orbiters'],d:['敵へ飛んで行って撃つ小型砲台。Lvで数が増える（1→5基）','Mini turrets fly out to enemies and shoot them. More per level (1→5)']},
  drn:{ic:'🛸',n:['僚機ドローン','Wing Drones'],d:['周りを飛ぶ小型機が敵を撃つ','Small drones fly with you and shoot enemies']},
  grv:{ic:'🌀',n:['重力弾','Gravity Bomb'],d:['前方に重力球。敵を吸い寄せてから爆発','A gravity orb that pulls enemies in, then explodes']},
  bmr:{ic:'🪃',n:['ブーメラン','Boomerang'],d:['前に投げた刃が弧を描いて戻る。行きも帰りも当たる','Blades fly out and come back, hitting both ways']},
@@ -7782,7 +7782,7 @@ const RGE={ // 武器進化：武器Lv5＋対応パッシブLv5 → 進化（Lv1
  sab:{p:'ram',ic:'⚔',n:['デュランダル','Durandal'],d:['剣が増え、ブースト中は輪が大きく広がる','More blades; the ring widens while boosting']},
  shk:{p:'are',ic:'🌩',n:['雷神','Thunder God'],d:['広範囲に2連続で雷を落とす','Strikes a wide area twice']},
  agn:{p:'hst',ic:'🔩',n:['ガトリングタレット','Gatling Turret'],d:['2つの敵を同時に高速連射','Rapid-fires at two enemies at once']},
- obt:{p:'mag',ic:'',n:['ハイオービター','High Orbiters'],d:['1基で5体を同時に撃ち抜く（狙った敵＋そのまわりの4体）。2→6基','Each one hits 5 enemies at once (target + 4 around it). 2→6 units']},
+ obt:{p:'mag',ic:'',n:['ハイオービター','High Orbiters'],d:['1基で5体を同時に撃ち抜く（狙った敵＋そのまわりの4体）。★で威力アップ、★5で2基','Each one hits 5 enemies at once (target + 4 around it). Damage grows with ★; 2 units at ★5']},
  drn:{p:'thr',ic:'🛰',n:['編隊ドローン','Drone Squadron'],d:['ドローンが増え、連射が速くなる','More drones that fire faster']},
  grv:{p:'are',ic:'🕳',n:['ブラックホール','Black Hole'],d:['より大きく長く吸い込んで大爆発','Pulls wider and longer, then a huge blast']},
  bmr:{p:'bst',ic:'🌀',n:['サイクロンカッター','Cyclone Cutter'],d:['刃が増え、当たり判定が大きくなる','More blades with a wider cut']},
@@ -8214,8 +8214,8 @@ function rgWeapons(dt){RGDT=dt;if(!P.alive)return;const EN=E.filter(e=>!e.dead&&
    rgTrl(RG.sbT||(RG.sbT=[]),i,q,ev?[1,.8,.28]:[.92,.96,1],ev?1.15:.7,ev?.42:.3);}
   }if(RG.sbT)for(let i=RG.sb.length;i<RG.sbT.length;i++)rgTrlOff(RG.sbT,i);}
  // オービター：通常のEXオービターと同じ動き。待機中は自機のまわりの輪を回り、敵がいれば飛んで行って近くで止まって撃つ。進化（ハイオービター）は1発で5体（狙った敵＋その敵に近い4体）
- {const l=rgL('obt'),ev=rgEv('obt');RG.obt=RG.obt||[];const n=l?(ev?[2,3,4,5,6][ev-1]:[2,3,4,6,8][l-1]):0;RG.obt.length=n;
-  const RR=(20+n*.9)*Math.min(1.4,am),TL=.35,e2=norm(add(mul(P.f,Math.cos(TL)),mul(P.u,Math.sin(TL)))),dm=ev?11+ev*2.5:6+l*1.5,cd=(ev?2.1:2.4)*(1-.06*rgPL('cdr'))/Math.max(.5,hs),seek=(ev?650:560)*am,AR=85,used=new Map();
+ {const l=rgL('obt'),ev=rgEv('obt');RG.obt=RG.obt||[];const n=l?(ev?[1,1,1,1,2][ev-1]:[1,2,3,4,5][l-1]):0;RG.obt.length=n; /* オービター1〜5基／ハイオービターは1基（★5で2基） */
+  const RR=(20+n*.9)*Math.min(1.4,am),TL=.35,e2=norm(add(mul(P.f,Math.cos(TL)),mul(P.u,Math.sin(TL)))),dm=ev?10+ev*3:6+l*1.5,cd=(ev?2.1:2.4)*(1-.06*rgPL('cdr'))/Math.max(.5,hs),seek=(ev?650:560)*am,AR=85,used=new Map();
   for(let i=0;i<n;i++){const o=RG.obt[i]||(RG.obt[i]={cd:rnd(0,1),st:'ring',v:0}),a=RG.ang*2.2+i*6.2832/n,rp=add(P.p,add(mul(P.r,Math.cos(a)*RR),mul(e2,Math.sin(a)*RR)));o.ev=ev;if(!o.p){o.p=rp.slice();o.f=P.f.slice();}
    if(o.tgt&&(o.tgt.dead||dist(rgC(o.tgt),P.p)>seek*1.4))o.tgt=null;
    if(!o.tgt&&o.st!=='aim'){let b=null,bd=1e18;for(const e of EN){const d=dist(rgC(e),P.p);if(d>seek)continue;const sc=dist(rgC(e),o.p)*(1+(used.get(e)||0)*1.5);if(sc<bd){bd=sc;b=e;}}o.tgt=b;if(b)o.st='move';else o.st='ring';}
