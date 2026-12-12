@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v34.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v34.8</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8020,7 +8020,11 @@ function rgEvoBook(){let el=$('rgEvBk');if(!el){el=document.createElement('div')
    :'<div class="r lk">'+it('w',Q,'???','')+'<em>+</em>'+it('p',Q,'???','')+'<em class="ar">▶</em>'+it('e',Q,'???','')+'</div>').join('')
   +'</div><div class="lg"><span><i style="background:#ff4a3a"></i>'+JX('武器','Weapon')+'</span><span><i style="background:#3ea0ff"></i>'+JX('パッシブ','Passive')+'</span><span><i style="background:#ffd23f"></i>'+JX('進化後','Evolved')+'</span></div><button class="cl">'+JX('閉じる','CLOSE')+'</button></div>';
  el.classList.add('show');el.onclick=e=>{if(e.target===el||e.target.closest('.cl')){el.classList.remove('show');tone(500,.04,'square',.04);}};tone(760,.05,'square',.04);}
-function rgSuspend(){if(!RG.on)return;RGS.sus={v:1,frame:RG.frame,t:RG.t,xp:RG.xp,lv:RG.lv,pend:RG.pend,w:RG.w,p:RG.p,ev:RG.ev,kills:RG.kills,boss:RG.boss,phI:RG.phI,fl:RG.fl||0,nextB:RG.nextB,rr:RG.rr,revU:RG.revU,hp:P.hp};rgSave();
+function rgSnap(){return{v:1,frame:RG.frame,t:RG.t,xp:RG.xp,lv:RG.lv,pend:RG.pend,w:Object.assign({},RG.w),p:Object.assign({},RG.p),ev:Object.assign({},RG.ev),kills:RG.kills,boss:RG.boss,phI:RG.phI,fl:RG.fl||0,nextB:RG.nextB,rr:RG.rr,revU:RG.revU,hp:P.hp};}
+/* 自動保存：出撃中は5秒ごと＋アプリが隠れた・閉じられたときに、中断と同じデータを残す（撃墜・クリア・帰還で消える） */
+function rgAutoSave(){try{if(G.mode==='rg'&&RG.on&&!RG.win&&!RG.done&&P&&P.alive&&G.state==='play'){RGS.sus=rgSnap();RGS.sus.auto=1;rgSave();}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rgAutoSave();});window.addEventListener('pagehide',rgAutoSave);
+function rgSuspend(){if(!RG.on)return;RGS.sus=rgSnap();rgSave();
  G.pause=false;try{if(AC)AC.resume();radioStop();}catch(e){}G.kc=null;G.kcQ=[];MSL=[];BL=[];E=[];P.inv=1e9;rgEnd();G.state='title';$('pz').style.display='none';G.mode='normal';G.score=0;G.earned=0;G.wave=0;showOver();setTimeout(()=>{if($('rsv').classList.contains('show'))rsClose();},60);}
 function rgResume(){const S=RGS.sus;if(!S)return;delete RGS.sus;rgSave();for(const k in S.w||{})if(!RGW[k])delete S.w[k];for(const k in S.ev||{})if(!RGE[k])delete S.ev[k];RG.frame=S.frame;G.mode='rg';start();RG.mini=S.t>=60?1:0;RG.goldNx=S.t+120;
  Object.assign(RG,{t:S.t,xp:S.xp,lv:S.lv,pend:S.pend,w:S.w,p:S.p,ev:S.ev,kills:S.kills,boss:S.boss,phI:S.phI,fl:S.fl,nextB:S.nextB,rr:S.rr,revU:S.revU,phE:0,phB:false,landCd:2});P.hp=S.hp;
@@ -8069,6 +8073,7 @@ function rgTick(dt){if(!RG.on||G.state!=='play')return;if(RG.win){rgItems(dt);re
  if(RG.t>=RG.nextB){RG.nextB=RG.t+rnd(22,34);rgSpawnB();}
  
  if(RG.t>=300&&!RGS.t5){RGS.t5=1;rgSave();}
+ RG.asT=(RG.asT||0)+dt;if(RG.asT>=5){RG.asT=0;rgAutoSave();}
  if(RG.t>=RG_RUN&&!RG.done&&P.alive){RG.done=true;rgWin();return;}
  rgItems(dt);rgWeapons(dt);
  // 着艦：空母上空のリングに入ると強化を選ぶ
@@ -8140,7 +8145,7 @@ function rgSelUI(){let el=$('rgSel');if(!el){el=document.createElement('div');el
  el.innerHTML='<div class="box"><h4>'+JX('強化を選択','CHOOSE AN UPGRADE')+'<small>'+JX('のこり ','left ')+RG.pend+'</small></h4><div class="cs">'+cards+'</div>'+(RG.pk.some(c=>c[0]==='h')?'<label class="mxa"><input type="checkbox" id="rgMxA"> '+JX('今後もこれを選ぶ（自動で受け取る）','Always pick this from now on')+'</label>':'')+(RG.pk.some(c=>c[0]==='h')?'':(RG.rr>0?'<button class="rr" id="rgRR">🎲 '+JX('引き直し','REROLL')+'（'+RG.rr+'）</button>':''))+'<div class="inv"><div>'+inv(RG.w,RGW,6)+'</div><div>'+inv(RG.p,RGP,4)+'</div></div></div>';
  el.classList.add('show');el.querySelectorAll('.cs button').forEach(b=>b.onclick=()=>rgPick(+b.dataset.i));const rr=$('rgRR');if(rr)rr.onclick=()=>{RG.rr--;tone(500,.05,'square',.04);rgOffer();};}
 // ---- 終了 ----
-function rgFinish(ok){if(!RG.on)return;const f=RG.frame,m=Math.floor(RG.t/60);ach('rg1');if(RG.t>=600)ach('rg10');if(RG.t>=1200)ach('rg20');if(ok)ach('rg30');if(RG.kills>=1000)ach('rgk');
+function rgFinish(ok){if(!RG.on)return;delete RGS.sus; /* 撃墜・クリア・帰還で終わったら自動保存は消す */const f=RG.frame,m=Math.floor(RG.t/60);ach('rg1');if(RG.t>=600)ach('rg10');if(RG.t>=1200)ach('rg20');if(ok)ach('rg30');if(RG.kills>=1000)ach('rgk');
  if(ok){RGS.clr=(RGS.clr||0)+1;RGS.cf=RGS.cf||[];if(!RGS.cf.includes(f))RGS.cf.push(f);}
  const b=RGS.best||{};if(RG.t>(b.t||0)||RG.kills>(b.k||0))RGS.best={t:Math.max(RG.t,b.t||0),k:Math.max(RG.kills,b.k||0)};rgSave();
  const rw=Math.round((RG.kills*25+m*2500+RG.boss*5000+(ok?60000:0))*1.1*(1+.1*rgU('grd')));CR+=rw;saveUp();const kills=RG.kills,boss=RG.boss,lv=RG.lv,t=RG.t;rgEnd();
@@ -9171,7 +9176,7 @@ ARTS.rg=`<defs><linearGradient id="rgA" x1="0" y1="0" x2="0" y2="1"><stop offset
  <circle cx="96" cy="40" r="3" fill="#ffe06a"/><circle cx="205" cy="64" r="3" fill="#5effa0"/><circle cx="118" cy="80" r="2.5" fill="#5effa0"/><circle cx="188" cy="30" r="2.5" fill="#5effa0"/>`;
 function rgCard(){const c=document.querySelector('#msk .pkc.soon');if(!c||$('rgb'))return;c.id='rgb';c.classList.remove('soon');c.disabled=false;
  c.innerHTML='<b>🛩 '+JX('スカイローグ','SKY ROGUE')+'<span class="dif dif2">'+JX('超高難易度','EXTREME')+'</span></b><small>SKY ROGUE<br>'+JX('強化を重ねて30分間 生き延びろ','Stack upgrades and survive 30 minutes')+'</small>';
- c.onclick=()=>{if(!rgOpen()){askBox('LOCKED','<div class="ds" style="text-align:center">'+JX('🔒 すべてのスキンを手に入れると解放されます','🔒 Unlocks when you own every skin')+'<br><small style="color:#9ab">'+SKINS.filter(s=>!s.ban&&SKD.own[s.id]).length+' / '+SKINS.filter(s=>!s.ban).length+'</small></div>',JX('🎰 ガチャへ','🎰 TO GACHA'),()=>styToGacha(),'OK',()=>{});return;}if(RGS.sus){const S=RGS.sus;askBox(JX('中断データ','SUSPENDED RUN'),'<div class="ds" style="text-align:center">'+JX('中断したプレイがあります','You have a suspended run')+'<br><b style="font-size:20px">'+Math.floor(S.t/60)+':'+String(Math.floor(S.t%60)).padStart(2,'0')+'　LV '+S.lv+'</b></div>',JX('▶ 再開','▶ RESUME'),()=>{$('msk').classList.remove('show');rgResume();},JX('破棄して新しく','DISCARD'),()=>setTimeout(()=>askBox(JX('破棄','DISCARD'),'<div class="ds">'+JX('中断データを消して、新しく始めますか？','Delete the suspended run and start over?')+'</div>',JX('破棄する','DELETE'),()=>{delete RGS.sus;rgSave();rgoOpen(1);}),80));return;}rgoOpen(1);};
+ c.onclick=()=>{if(!rgOpen()){askBox('LOCKED','<div class="ds" style="text-align:center">'+JX('🔒 すべてのスキンを手に入れると解放されます','🔒 Unlocks when you own every skin')+'<br><small style="color:#9ab">'+SKINS.filter(s=>!s.ban&&SKD.own[s.id]).length+' / '+SKINS.filter(s=>!s.ban).length+'</small></div>',JX('🎰 ガチャへ','🎰 TO GACHA'),()=>styToGacha(),'OK',()=>{});return;}if(RGS.sus){const S=RGS.sus;askBox(JX('中断データ','SUSPENDED RUN'),'<div class="ds" style="text-align:center">'+(S.auto?JX('前回のプレイが途中で終わっています','Your last run was interrupted'):JX('中断したプレイがあります','You have a suspended run'))+'<br><b style="font-size:20px">'+Math.floor(S.t/60)+':'+String(Math.floor(S.t%60)).padStart(2,'0')+'　LV '+S.lv+'</b></div>',JX('▶ 再開','▶ RESUME'),()=>{$('msk').classList.remove('show');rgResume();},JX('破棄して新しく','DISCARD'),()=>setTimeout(()=>askBox(JX('破棄','DISCARD'),'<div class="ds">'+JX('中断データを消して、新しく始めますか？','Delete the suspended run and start over?')+'</div>',JX('破棄する','DELETE'),()=>{delete RGS.sus;rgSave();rgoOpen(1);}),80));return;}rgoOpen(1);};
  c.classList.toggle('locked',!rgOpen());}
 function rgkOpenOld(){let el=$('rgk');if(!el){el=document.createElement('div');el.id='rgk';el.className='pk';document.body.appendChild(el);}
  if(!RGF.find(f=>f.id===RG.frame&&f.ok(RGS)))RG.frame='std';
