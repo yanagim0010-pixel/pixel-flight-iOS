@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.2</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -7982,7 +7982,7 @@ const rgL=k=>(RG.w&&RG.w[k])||0,rgPL=k=>(RG.p&&RG.p[k])||0;
 const rgCdm=()=>(1-.06*rgPL('cdr'))*(1-.03*rgU('cdr')),rgAm=()=>(1+.1*rgPL('are'))*(1+.05*rgU('are')),rgHs=()=>(1+.08*rgPL('hst'))*(1+.04*rgU('hst')),rgMt=()=>1+.05*rgU('mgt');
 const rgNeed=L=>L<8?[0,3,4,5,7,9,12,16][L]:L<12?Math.round(2+L*2.5):3+L*3; /* 序盤は軽く：Lv1→2 は3、Lv7→8 で16 */ // 序盤ほど上がりやすい // Lv L → L+1 に必要な経験値
 function rgStart(){const f=RGF.find(x=>x.id===RG.frame)||RGF[0];
- RG.rr=rgU('rrl');RG.revU=0;Object.assign(RG,{on:true,sel:false,t:0,xp:0,lvX:0,lv:1,pend:0,w:{},p:{},cd:{},it:[],fx:[],mines:[],boom:[],grv:[],npm:[],orb:[],cl:[],cb:[],cx:[],hitT:new Map(),kills:0,boss:0,nextBoss:240,nextB:100,phI:0,phE:0,ev:{},spT:0,landCd:2,done:false,ang:0,dr:[],cntT:0,pk:[],mini:0,goldNx:120,obt:[]});[RG.gdT,RG.sbT,RG.obT].forEach(A=>{if(A)A.forEach((o,i)=>rgTrlOff(A,i));});RG.gdT=[];RG.sbT=[];RG.obT=[];
+ RG.rr=rgU('rrl');RG.revU=0;Object.assign(RG,{on:true,sel:false,t:0,xp:0,lvX:0,lv:1,pend:0,w:{},p:{},cd:{},it:[],fx:[],mines:[],boom:[],grv:[],npm:[],orb:[],cl:[],cb:[],cx:[],hitT:new Map(),kills:0,boss:0,nextBoss:240,nextB:100,phI:0,phE:0,ev:{},spT:0,landCd:2,done:false,ang:0,dr:[],cntT:0,pk:[],mini:0,goldNx:120,obt:[],mx:null});if(RGS.mx){delete RGS.mx;rgSave();} /* 旧版の「ずっと自動」は消す */[RG.gdT,RG.sbT,RG.obT].forEach(A=>{if(A)A.forEach((o,i)=>rgTrlOff(A,i));});RG.gdT=[];RG.sbT=[];RG.obT=[];
  if(f.w)RG.w[f.w]=1;
  DUEL.ul=Object.assign({},UL);for(const k in UL)UL[k]=0; // 格納庫の強化は使わない（このモードは機体の初期装備＋拾った強化だけ）
  SKOV=f.id==='std'?null:(SKINS.find(s=>s.id===f.id)||null); /* 標準機は装備中のスキン、他は機体のスキン */
@@ -8020,14 +8020,14 @@ function rgEvoBook(){let el=$('rgEvBk');if(!el){el=document.createElement('div')
    :'<div class="r lk">'+it('w',Q,'???','')+'<em>+</em>'+it('p',Q,'???','')+'<em class="ar">▶</em>'+it('e',Q,'???','')+'</div>').join('')
   +'</div><div class="lg"><span><i style="background:#ff4a3a"></i>'+JX('武器','Weapon')+'</span><span><i style="background:#3ea0ff"></i>'+JX('パッシブ','Passive')+'</span><span><i style="background:#ffd23f"></i>'+JX('進化後','Evolved')+'</span></div><button class="cl">'+JX('閉じる','CLOSE')+'</button></div>';
  el.classList.add('show');el.onclick=e=>{if(e.target===el||e.target.closest('.cl')){el.classList.remove('show');tone(500,.04,'square',.04);}};tone(760,.05,'square',.04);}
-function rgSnap(){return{v:1,frame:RG.frame,t:RG.t,xp:RG.xp,lv:RG.lv,pend:RG.pend,w:Object.assign({},RG.w),p:Object.assign({},RG.p),ev:Object.assign({},RG.ev),kills:RG.kills,boss:RG.boss,phI:RG.phI,fl:RG.fl||0,nextB:RG.nextB,rr:RG.rr,revU:RG.revU,hp:P.hp};}
+function rgSnap(){return{v:1,frame:RG.frame,t:RG.t,xp:RG.xp,lv:RG.lv,pend:RG.pend,w:Object.assign({},RG.w),p:Object.assign({},RG.p),ev:Object.assign({},RG.ev),kills:RG.kills,boss:RG.boss,phI:RG.phI,fl:RG.fl||0,nextB:RG.nextB,rr:RG.rr,revU:RG.revU,hp:P.hp,mx:RG.mx||null};}
 /* 自動保存：出撃中は5秒ごと＋アプリが隠れた・閉じられたときに、中断と同じデータを残す（撃墜・クリア・帰還で消える） */
 function rgAutoSave(){try{if(G.mode==='rg'&&RG.on&&!RG.win&&!RG.done&&P&&P.alive&&G.state==='play'){RGS.sus=rgSnap();RGS.sus.auto=1;rgSave();}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rgAutoSave();});window.addEventListener('pagehide',rgAutoSave);
 function rgSuspend(){if(!RG.on)return;RGS.sus=rgSnap();rgSave();
  G.pause=false;try{if(AC)AC.resume();radioStop();}catch(e){}G.kc=null;G.kcQ=[];MSL=[];BL=[];E=[];P.inv=1e9;rgEnd();G.state='title';$('pz').style.display='none';G.mode='normal';G.score=0;G.earned=0;G.wave=0;showOver();setTimeout(()=>{if($('rsv').classList.contains('show'))rsClose();},60);}
 function rgResume(){const S=RGS.sus;if(!S)return;delete RGS.sus;rgSave();for(const k in S.w||{})if(!RGW[k])delete S.w[k];for(const k in S.ev||{})if(!RGE[k])delete S.ev[k];RG.frame=S.frame;G.mode='rg';start();RG.mini=S.t>=60?1:0;RG.goldNx=S.t+120;
- Object.assign(RG,{t:S.t,xp:S.xp,lv:S.lv,pend:S.pend,w:S.w,p:S.p,ev:S.ev,kills:S.kills,boss:S.boss,phI:S.phI,fl:S.fl,nextB:S.nextB,rr:S.rr,revU:S.revU,phE:0,phB:false,landCd:2});P.hp=S.hp;
+ Object.assign(RG,{t:S.t,xp:S.xp,lv:S.lv,pend:S.pend,w:S.w,p:S.p,ev:S.ev,kills:S.kills,boss:S.boss,phI:S.phI,fl:S.fl,nextB:S.nextB,rr:S.rr,revU:S.revU,phE:0,phB:false,landCd:2,mx:S.mx||null});P.hp=S.hp;
  msg('SKY ROGUE',JX('中断したところから再開','Resumed'),2.5);}
 /* 30分生存：特大ヒットストップ → 敵機全滅 → 凱旋しながら空母へ */
 function rgWin(){RG.win={t:0,ph:0,boom:0,fw:0};document.querySelectorAll('.mmBn').forEach(x=>x.remove());G.msgT=0;P.inv=1e9;BL=[];MSL=MSL.filter(m=>!m.en);for(const k in K)K[k]=0;try{tcReset();}catch(e){}
@@ -8129,9 +8129,9 @@ function rgOffer(){const ws=Object.keys(RG.w).length,ps=Object.keys(RG.p).length
  // 持っている物の強化を最低1枚は混ぜる
  const own=C.filter(c=>(c[0]==='w'?rgL(c[1]):rgPL(c[1]))>0),pick=C.slice(0,3);if(own.length&&!pick.some(c=>own.includes(c)))pick[2]=own[0];
  if(EV.length)pick[0]=EV[0]; // 進化できるなら必ず出す
- if(!pick.length){if(RGS.mx){rgMax(RGS.mx);RG.pend--;RG.lv++;if(RG.pend>0)rgOffer();else rgLaunch();return;}RG.pk=[['h','hp'],['c','cr']];}else RG.pk=pick;rgSelUI();}
+ if(!pick.length){if(RG.mx){rgMax(RG.mx);RG.pend--;RG.lv++;if(RG.pend>0)rgOffer();else rgLaunch();return;}RG.pk=[['h','hp'],['c','cr']];}else RG.pk=pick;rgSelUI();}
 const RG_MXCR=500;function rgMax(k){if(k==='c'){CR+=RG_MXCR;saveUp();G.pops.push({p:madd(P.p,P.u,10),t:1.2,s:'+'+RG_MXCR+' CR'});}else{P.hp=Math.min(100,P.hp+30);G.pops.push({p:madd(P.p,P.u,10),t:1.2,s:'+30 HP'});}}
-function rgPick(i){const c=RG.pk[i];if(!c)return;if(c[0]==='w')RG.w[c[1]]=rgL(c[1])+1;else if(c[0]==='p')RG.p[c[1]]=rgPL(c[1])+1;else if(c[0]==='e'||c[0]==='E'){RG.ev[c[1]]=rgEv(c[1])+1;rgEvoRec(c[1]);if(c[0]==='e'){msg('EVOLUTION',RGE[c[1]].ic+' '+rgN(RGE[c[1]]),2.4);try{SFX.clear();}catch(e){}}}else{rgMax(c[0]);const a=$('rgMxA');if(a&&a.checked){RGS.mx=c[0];rgSave();}}
+function rgPick(i){const c=RG.pk[i];if(!c)return;if(c[0]==='w')RG.w[c[1]]=rgL(c[1])+1;else if(c[0]==='p')RG.p[c[1]]=rgPL(c[1])+1;else if(c[0]==='e'||c[0]==='E'){RG.ev[c[1]]=rgEv(c[1])+1;rgEvoRec(c[1]);if(c[0]==='e'){msg('EVOLUTION',RGE[c[1]].ic+' '+rgN(RGE[c[1]]),2.4);try{SFX.clear();}catch(e){}}}else{rgMax(c[0]);const a=$('rgMxA');if(a&&a.checked)RG.mx=c[0];} /* 自動選択はこのランの間だけ */
  RG.pend--;RG.lv++;tone(990,.06,'square',.05);setTimeout(()=>tone(1320,.08,'square',.05),70);
  if(RG.pend>0)rgOffer();else rgLaunch();}
 function rgLaunch(){$('rgSel')&&$('rgSel').classList.remove('show');RG.sel=false;RG.landCd=.3;P.inv=Math.max(P.inv,1.2);last=performance.now();}
@@ -8142,7 +8142,7 @@ function rgSelUI(){let el=$('rgSel');if(!el){el=document.createElement('div');el
   const o=(c[0]==='w'?RGW:RGP)[c[1]],l=c[0]==='w'?rgL(c[1]):rgPL(c[1]);
   return '<button data-i="'+i+'" class="'+(l?'':'nw')+'"><u class="stm '+(l?'su':'sn')+'">'+(l?JX('強化','UPGRADE'):JX('入手','NEW'))+'</u><i class="'+(c[0]==='w'?'fw':'fp')+'">'+o.ic+'</i><b>'+rgN(o)+'</b><em>'+(l?'Lv'+l+' → '+(l+1):JX('NEW ・ ','NEW ・ ')+(c[0]==='w'?JX('武器','WEAPON'):JX('パッシブ','PASSIVE')))+'</em><small>'+rgD(o)+'</small>'+rgEvoHint(c[0],c[1])+'</button>';}).join('');
  const inv=(o,M,n)=>{const ks=Object.keys(o);let h='';for(let i=0;i<n;i++){const k=ks[i],ev=M===RGW&&k&&rgEv(k);h+='<span class="'+(ev?'ev':M===RGW?'w':'p')+'">'+(k?(ev?RGE[k].ic+'<u>★'+ev+'</u>':M[k].ic+'<u>'+o[k]+'</u>'):'')+'</span>';}return h;};
- el.innerHTML='<div class="box"><h4>'+JX('強化を選択','CHOOSE AN UPGRADE')+'<small>'+JX('のこり ','left ')+RG.pend+'</small></h4><div class="cs">'+cards+'</div>'+(RG.pk.some(c=>c[0]==='h')?'<label class="mxa"><input type="checkbox" id="rgMxA"> '+JX('今後もこれを選ぶ（自動で受け取る）','Always pick this from now on')+'</label>':'')+(RG.pk.some(c=>c[0]==='h')?'':(RG.rr>0?'<button class="rr" id="rgRR">🎲 '+JX('引き直し','REROLL')+'（'+RG.rr+'）</button>':''))+'<div class="inv"><div>'+inv(RG.w,RGW,6)+'</div><div>'+inv(RG.p,RGP,4)+'</div></div></div>';
+ el.innerHTML='<div class="box"><h4>'+JX('強化を選択','CHOOSE AN UPGRADE')+'<small>'+JX('のこり ','left ')+RG.pend+'</small></h4><div class="cs">'+cards+'</div>'+(RG.pk.some(c=>c[0]==='h')?'<label class="mxa"><input type="checkbox" id="rgMxA"> '+JX('このランの間はこれを選ぶ（自動で受け取る）','Auto-pick this for the rest of this run')+'</label>':'')+(RG.pk.some(c=>c[0]==='h')?'':(RG.rr>0?'<button class="rr" id="rgRR">🎲 '+JX('引き直し','REROLL')+'（'+RG.rr+'）</button>':''))+'<div class="inv"><div>'+inv(RG.w,RGW,6)+'</div><div>'+inv(RG.p,RGP,4)+'</div></div></div>';
  el.classList.add('show');el.querySelectorAll('.cs button').forEach(b=>b.onclick=()=>rgPick(+b.dataset.i));const rr=$('rgRR');if(rr)rr.onclick=()=>{RG.rr--;tone(500,.05,'square',.04);rgOffer();};}
 // ---- 終了 ----
 function rgFinish(ok){if(!RG.on)return;delete RGS.sus; /* 撃墜・クリア・帰還で終わったら自動保存は消す */const f=RG.frame,m=Math.floor(RG.t/60);ach('rg1');if(RG.t>=600)ach('rg10');if(RG.t>=1200)ach('rg20');if(ok)ach('rg30');if(RG.kills>=1000)ach('rgk');
@@ -9252,7 +9252,7 @@ function rgoRender(){const B=$('rgoB'),st=RGO.st,W=k=>k?RGW[k].ic+' '+rgN(RGW[k]
    +'<h3>'+JX('永続強化','PERMANENT UPGRADES')+'</h3><div class="rgS">'+JX('CRで機体を恒久的に強化する。効果はこのミッションでのみ有効','Spend CR on lasting upgrades for this mission only')+'</div>'
    +'<div class="rgUL">'+RGU.map(u=>{const l=rgU(u.id),mx=l>=u.mx,c=rgUC(u),can=!mx&&CR>=c;const m_=(u.d[0].match(/([+-]\d+)(%|回)/)||[]),st_=m_[1]?+m_[1]:0,un=m_[2]||'',fv=v=>st_?((v*st_>0?'+':'')+(v*st_)+un):(v?JX('あり','ON'):JX('なし','OFF'));
    return '<button data-u="'+u.id+'" class="'+(mx?'mx':can?'ok':'ng')+'"><i>'+u.ic+'</i><b>'+rgN(u)+'<u>Lv '+l+'<s>/'+u.mx+'</s></u></b><span class="bar">'+Array.from({length:u.mx},(_,j)=>'<span class="sg'+(j<l?' on':'')+'"></span>').join('')+'</span><span class="ef">'+(mx?'<b>'+fv(l)+'</b> <em class="mxB">MAX</em>':'<b>'+fv(l)+'</b> ▶ <b class="nx">'+fv(l+1)+'</b>')+'</span><span class="cost">'+(mx?'':c.toLocaleString()+' CR')+'</span></button>';}).join('')+'</div>'
-   +(RGS.mx?'<div class="rgMx">'+JX('全強化後の自動選択：','Auto pick when maxed: ')+'<b>'+(RGS.mx==='c'?JX('クレジット','Credits'):JX('修理','Repair'))+'</b> <button id="rgMxOff">'+JX('解除','OFF')+'</button></div>':'')+'<div class="rgSig">'+JX('整備班長','CHIEF MECHANIC')+'</div>';
+   +'<div class="rgSig">'+JX('整備班長','CHIEF MECHANIC')+'</div>';
   if($('rgMxOff'))$('rgMxOff').onclick=()=>{delete RGS.mx;rgSave();tone(500,.05,'square',.04);rgoRender();};
   B.querySelectorAll('.rgUL button').forEach(b=>b.onclick=()=>{const u=RGU.find(x=>x.id===b.dataset.u),l=rgU(u.id),c=rgUC(u);if(l>=u.mx)return;if(CR<c){tone(200,.08,'square',.05);return;}
    askBox(rgN(u),'<div class="ds" style="text-align:center">Lv'+l+' → '+(l+1)+'<br>'+c.toLocaleString()+' CR</div>',JX('購入','BUY'),()=>{CR-=c;saveUp();RGS.up=RGS.up||{};RGS.up[u.id]=l+1;rgSave();try{SFX.save();}catch(e){}const y=B.scrollTop;rgoRender();B.scrollTop=y;});});}}
