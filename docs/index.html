@@ -1731,7 +1731,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v34.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v34.3</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -1992,7 +1992,7 @@ const TBF=new Float32Array(120000),TBC=new Float32Array(60000),TDB=gl.createBuff
 const RB=new Float32Array(160000*8),RDB=gl.createBuffer(),TL=1.6;let TRAILS=[];
 const TWC=[.96,.98,1],hueC=h=>{h=((h%1)+1)%1*6;const x=1-Math.abs(h%2-1),c=h<1?[1,x,0]:h<2?[x,1,0]:h<3?[0,1,x]:h<4?[0,x,1]:h<5?[x,0,1]:[1,0,x];return c.map(v=>.35+.65*v);};
 function drawTrails(){let o=0;
- for(const t of TRAILS){const L=t.pts;for(let i=1;i<L.length;i++){const a0=L[i-1],a1=L[i];if(a0.brk||a1.brk)continue;if(o+48>RB.length)break;
+ for(const t of TRAILS){const L=t.pts;for(let i=1;i<L.length;i++){const a0=L[i-1],a1=L[i];if(a0.brk||a1.brk)continue;if(o+48>RB.length)break;if(a0.lp&&P){a0.p=add(P.p,add(add(mul(P.r,a0.lp[0]),mul(P.u,a0.lp[1])),mul(P.f,a0.lp[2])));}if(a1.lp&&P){a1.p=add(P.p,add(add(mul(P.r,a1.lp[0]),mul(P.u,a1.lp[1])),mul(P.f,a1.lp[2])));}
   const tl=t.tl||TL,wm=t.wm||1,g0=G.time-a0.t,g1=G.time-a1.t,s=norm(cross(sub(a1.p,a0.p),sub(eye,a0.p))),gw=t.gw||1.15,ae=t.ae||1.6,w0=(.16+g0*gw)*wm,w1=(.16+g1*gw)*wm,
    al0=a0.a*Math.pow(clamp(1-g0/tl,0,1),ae)*.75,al1=a1.a*Math.pow(clamp(1-g1/tl,0,1),ae)*.75;
   const V=[[a0.p,-w0,al0,-1,a0],[a0.p,w0,al0,1,a0],[a1.p,w1,al1,1,a1],[a0.p,-w0,al0,-1,a0],[a1.p,w1,al1,1,a1],[a1.p,-w1,al1,-1,a1]],tc=t.col;
@@ -3898,7 +3898,11 @@ function upOrbiters(dt){G.fnRA=((G.fnRA||0)+dt*4.6)%(Math.PI*2);const RL=G.fn.fi
     G.beams.push({pts:[{p:src.slice(),t:G.time}],h:src.slice(),f:w,tgt:u.tgt,spd:1500,life:.6,hit:0,fade:0,ft:.7,col:'110,150,255',own:u,dmg:CFG.exDmg});
     spatial(u.p,(v,lp,pan)=>SFX.exShot(v,lp,pan),1800,80,0);}}}
   const gy=ground(u.p[0],u.p[2])+15;if(u.p[1]<gy)u.p[1]=gy;
-  trailEmit(u,[u.p],u.st==='aim'?0:.8);if(!u.trc&&u.tr){u.tr[0].wm=.8;u.tr[0].tl=1.2;u.trc=1;}
+  {const lc=u.st==='ring'&&d<=14&&P&&P.alive; /* 自機のまわりを回っている間の軌跡は自機基準で持つ（自機が動いても綺麗な円のまま） */
+   if(lc){if(!u.tr)trailEmit(u,[u.p],0);const L=u.tr[0].pts,last=L[L.length-1],rel=sub(u.p,P.p),lp=[dot(rel,P.r),dot(rel,P.u),dot(rel,P.f)];
+    if(!last||last.brk||!last.lp)L.push({brk:1,t:G.time});if(!last||!last.lp||Math.hypot(last.lp[0]-lp[0],last.lp[1]-lp[1],last.lp[2]-lp[2])>1.3)L.push({p:u.p.slice(),lp,t:G.time,a:.8});}
+   else{const L=u.tr&&u.tr[0].pts,last=L&&L[L.length-1];if(last&&last.lp)L.push({brk:1,t:G.time});trailEmit(u,[u.p],u.st==='aim'?0:.8);}}
+  if(!u.trc&&u.tr){u.tr[0].wm=.8;u.tr[0].tl=1.2;u.trc=1;}
   if((u.kills>=CFG.exKills||u.life<=0)&&!(G.kc&&G.kc.fu===u)){u.gone=1;orphan(u);for(let i=0;i<8;i++)part(u.p,mul(rdir(),rnd(10,25)),rnd(.3,.5),.5,[.5,.8,1],1);}}
  G.fn=G.fn.filter(u=>!u.gone);
  if(P&&P.alive&&exAvail()&&P.exc<CFG.exAmmo){P.exT=(P.exT||0)+dt;if(P.exT>=CFG.exRefill){P.exT=0;P.exc++;}}}
@@ -5525,7 +5529,7 @@ $('msk').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // 提供割合（確率表示）
 function oddsOpen(){const pct=x=>(Math.round(x*1000)/1000)+'%',rows=[];
  const tw=SKR[5].w+SKR[4].w+SKR[3].w;
- let h='<div class="ds" style="text-align:left;font-size:12px">'+JX('1回ごとの提供割合です。10連の10回目は、それまでに★4以上が出ていない場合のみ ★4以上確定（★5 16%・★4 84%）。被りはクレジットに変換。スキンは見た目のみ（レールガンを除く）。','Rates per pull. On a ×10 pull, the 10th pull is guaranteed ★4+ only if no ★4+ appeared before it (★5 16% / ★4 84%). Duplicates convert to credits. Skins are cosmetic (except the railgun).')+'</div><div style="max-height:46vh;overflow:auto"><table class="odt">';
+ let h='<div class="ds" style="text-align:left;font-size:12px">'+JX('1回ごとの提供割合です。10連の10回目は、それまでに★4以上が出ていない場合のみ ★4以上確定（★5 7%・★4 93%）。被りはクレジットに変換。スキンは見た目のみ（レールガンを除く）。','Rates per pull. On a ×10 pull, the 10th pull is guaranteed ★4+ only if no ★4+ appeared before it (★5 7% / ★4 93%). Duplicates convert to credits. Skins are cosmetic (except the railgun).')+'</div><div style="max-height:46vh;overflow:auto"><table class="odt">';
  for(const r of[5,4,3]){const pool=SKINS.filter(s=>s.r===r),rp=SKR[r].w/tw*100;h+='<tr class="h"><td>'+'★'.repeat(r)+' ('+pool.length+')</td><td>'+pct(rp)+'</td></tr>';for(const s of pool)h+='<tr><td>'+s.n+'</td><td>'+pct(rp/pool.length)+'</td></tr>';}
  h+='</table></div><div class="ds" style="font-size:11px;color:#9ab">'+JX('天井：ガチャを '+PITY+' 回引くごとに、好きな★5を1つ選んで交換できます。','Pity: every '+PITY+' pulls, you can exchange for any ★5 of your choice.')+'</div>';
  askBox(JX('提供割合','DROP RATES'),h,'OK',()=>{});$('dkcNo').style.display='none';}
@@ -8233,7 +8237,7 @@ const SKINS=[
  {id:'x_raptor',r:5,k:'body',n:'F-2X《VELOCI》',mesh:'raptor',se:'stealth',d:tr('制空ステルス戦闘機。菱形の主翼と外傾した双尾翼')},
  {id:'x_biplane',r:5,k:'body',n:tr('複葉機《SCARLET》'),mesh:'biplane',se:'prop',d:tr('真っ赤な複葉機。2枚プロペラのレシプロ音')},
  {id:'x_blue',r:5,k:'body',n:tr('アクロ《BLUE WAVE》'),mesh:'t4',se:'t4',smoke:1,d:tr('曲技飛行隊風の練習機。尾部から白いスモーク')},];
-const SKR={3:{c:'#7fb8ff',w:75,dup:600},4:{c:'#c58bff',w:21,dup:2000},5:{c:'#ffd23f',w:4,dup:8000}},GC1=3000,GC10=27000;
+const SKR={3:{c:'#7fb8ff',w:72,dup:600},4:{c:'#c58bff',w:21,dup:2000},5:{c:'#ffd23f',w:7,dup:8000}},GC1=3000,GC10=27000;
 let SKD=(()=>{try{const o=JSON.parse(STORE.get('pixsky_skin')||'null');if(o&&o.own)return Object.assign({own:{},eq:{}},o);}catch(e){}return{own:{},eq:{}};})(),SKOV=null;
 const skSave=()=>STORE.set('pixsky_skin',JSON.stringify(SKD)),skById=id=>SKINS.find(s=>s.id===id),skLockK=k=>typeof G!=='undefined'&&G.state!=='title'&&(G.mode==='duel'||(G.mode==='naval'&&k!=='body')),skEq=k=>{if(skLockK(k))return null;const id=SKD.eq[k],s=id&&skById(id);return s&&(SKD.own[id]||DBG)?s:null;};
 const skinBody=()=>SKOV?(SKOV.k==='body'?SKOV:null):(NAV&&NAV.on&&NAV.sk!==undefined?NAV.sk:skEq('body')),skinSE=()=>{const b=skinBody();return b&&b.se||'';},trailSk=()=>null,trailCol=()=>null,flameId=()=>{const f=skEq('flame');if(f)return f.fl;const b=skinBody();return b&&b.fl||'';};
