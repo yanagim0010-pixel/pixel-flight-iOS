@@ -1731,7 +1731,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v33.8</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v33.9</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8905,7 +8905,7 @@ function rgCard(){const c=document.querySelector('#msk .pkc.soon');if(!c||$('rgb
  c.classList.toggle('locked',!rgOpen());}
 function rgkOpenOld(){let el=$('rgk');if(!el){el=document.createElement('div');el.id='rgk';el.className='pk';document.body.appendChild(el);}
  if(!RGF.find(f=>f.id===RG.frame&&f.ok(RGS)))RG.frame='std';
- const W=k=>k?RGW[k].ic+' '+rgN(RGW[k]):JX('機銃のみ','Gun only');
+ const W=k=>k?RGW[k].ic+' '+rgN(RGW[k]):JX('機銃＋ミサイル','Gun + missiles');
  el.innerHTML='<div class="pkb"><div class="pkh">🛩 SKY ROGUE <small>β</small></div><div class="rgI">'+JX('30分間 生き延びろ。3・5・7・10・15・20分に大編隊が襲来し、最後の5分はずっとラッシュ。敵を倒すと<b>経験値ジェム</b>が自機に吸い込まれ、レベルが上がるとその場で強化を選べる。武器6枠・パッシブ4枠。体力は自然回復しない。','Survive 30 minutes; swarms hit at 3, 5, 7, 10, 15, 20 min and the last 5 minutes are a nonstop rush. Kills turn into <b>XP gems</b> that fly to you; level up to pick an upgrade on the spot. 6 weapons, 4 passives. No natural HP regen.')+'</div>'
   +'<div class="rgF">'+RGF.map(f=>{const ok=f.ok(RGS);return '<button data-id="'+f.id+'" class="'+(ok?'':'lk')+(RG.frame===f.id?' on':'')+'"><b>'+f.n()+'</b><small>'+(ok?JX('初期装備：','Starts with: ')+W(f.w):'🔒 '+f.c())+'</small></button>';}).join('')+'</div>'
   +'<button class="rgUpB" id="rgUpB">⚙ '+JX('永続強化','POWER UPS')+'<small>'+RGU.reduce((a,u)=>a+rgU(u.id),0)+' / '+RGU.reduce((a,u)=>a+u.mx,0)+'</small></button>'
@@ -8944,7 +8944,7 @@ function rgoOpen(st){let d=$('rgo');if(!d){d=document.createElement('div');d.id=
 function rgoStep(st){const d=$('rgo'),B=$('rgoB'),K_=$('rgoBk');RGO.busy=1;
  if(st===2){K_.innerHTML=B.innerHTML;K_.scrollTop=B.scrollTop;d.classList.add('st2','bkF','bkN');void K_.offsetWidth;d.classList.remove('bkN');requestAnimationFrame(()=>d.classList.remove('bkF'));RGO.st=2;rgoRender();B.scrollTop=0;pprIn(d,B);setTimeout(()=>{RGO.busy=0;},450);}
  else{d.classList.add('bkF');pprOut(d,B,()=>{RGO.st=1;rgoRender();B.scrollTop=K_.scrollTop;setTimeout(()=>{d.classList.add('bkN');d.classList.remove('st2','bkF');void K_.offsetWidth;d.classList.remove('bkN');RGO.busy=0;},110);});}}
-function rgoRender(){const B=$('rgoB'),st=RGO.st,W=k=>k?RGW[k].ic+' '+rgN(RGW[k]):JX('機銃のみ','Gun only'),f=RGF.find(x=>x.id===RG.frame)||RGF[0],up=RGU.reduce((a,u)=>a+rgU(u.id),0),upM=RGU.reduce((a,u)=>a+u.mx,0);
+function rgoRender(){const B=$('rgoB'),st=RGO.st,W=k=>k?RGW[k].ic+' '+rgN(RGW[k]):JX('機銃＋ミサイル','Gun + missiles'),f=RGF.find(x=>x.id===RG.frame)||RGF[0],up=RGU.reduce((a,u)=>a+rgU(u.id),0),upM=RGU.reduce((a,u)=>a+u.mx,0);
  $('rgoX').textContent=st===2?JX('◀ 司令書','◀ ORDER'):JX('◀ 戻る','◀ BACK');$('rgoT').innerHTML=JX('作戦準備','BRIEFING')+'<small>SKY ROGUE</small>';$('rgoCr').textContent=CR.toLocaleString()+' CR';
  if(st===1){$('rgoPL').textContent='AIRFRAME';$('rgoPw').textContent=f.n().replace(/《.*》/,'').replace(/ 標準機| Standard/,'');$('rgoGo').firstChild.textContent=JX('整備へ ▶','NEXT ▶');
   const X=m=>(12+m/30*316).toFixed(1),FT='<path d="M3 13h18l-2 4H5z M7 13V9h10v4 M10 9V6h4v3"/>';
@@ -8961,7 +8961,7 @@ function rgoRender(){const B=$('rgoB'),st=RGO.st,W=k=>k?RGW[k].ic+' '+rgN(RGW[k]
    +'<div><i>'+RGI.gem+'→'+RGI.up+'</i><b>'+JX('撃墜で成長','Kill to grow')+'</b></div>'
    +'<div><i>'+RGI.m1+'→'+RGI.m3+'</i><b>'+JX('武装進化','Evolve')+'</b></div>'
    +'<div><i>'+RGI.fortX+'→'+RGI.box+'</i><b>'+JX('ボス撃破で補給','Boss = supplies')+'</b></div></div>'
-   +'<div class="sec">'+JX('使用機体','AIRFRAME')+'</div><div class="af">'+RGF.map(x=>{const ok=x.ok(RGS),nm=x.n().replace(/.*《(.*)》.*/,'$1').replace(/ 標準機| Standard/,'');let im='';try{im=rgTop(x.id);}catch(e){}return '<button data-id="'+x.id+'" class="'+(ok?'':'lk')+(RG.frame===x.id?' on':'')+'">'+(im?'<img src="'+im+'">':RGSV[SV[x.id]||'jet'])+'<b>'+nm+'</b><small>'+(ok?(x.w?RGW[x.w].ic+' '+rgN(RGW[x.w]):JX('機銃のみ','Gun only')):'🔒 '+x.c())+'</small></button>';}).join('')+'</div>'
+   +'<div class="sec">'+JX('使用機体','AIRFRAME')+'</div><div class="af">'+RGF.map(x=>{const ok=x.ok(RGS),nm=x.n().replace(/.*《(.*)》.*/,'$1').replace(/ 標準機| Standard/,'');let im='';try{im=rgTop(x.id);}catch(e){}return '<button data-id="'+x.id+'" class="'+(ok?'':'lk')+(RG.frame===x.id?' on':'')+'">'+(im?'<img src="'+im+'">':RGSV[SV[x.id]||'jet'])+'<b>'+nm+'</b><small>'+(ok?(x.w?RGW[x.w].ic+' '+rgN(RGW[x.w]):JX('機銃＋ミサイル','Gun + missiles')):'🔒 '+x.c())+'</small></button>';}).join('')+'</div>'
    +(RGS.best?'<div class="best">BEST '+Math.floor(RGS.best.t/60)+':'+String(Math.floor(RGS.best.t%60)).padStart(2,'0')+'　KILLS '+RGS.best.k+'　CLEAR '+(RGS.clr||0)+'</div>':'')+'</div>';
   B.querySelectorAll('.af button').forEach(b=>b.onclick=()=>{if(b.classList.contains('lk')){tone(200,.06,'square',.04);return;}RG.frame=b.dataset.id;B.querySelectorAll('.af button').forEach(x=>x.classList.toggle('on',x===b));$('rgoPw').textContent=b.querySelector('b').textContent;tone(700,.04,'square',.04);});}
  else{$('rgoPL').textContent=JX('永続強化','POWER UPS');$('rgoPw').textContent=up+' / '+upM;$('rgoGo').firstChild.textContent='▶ '+JX('出撃','LAUNCH');
