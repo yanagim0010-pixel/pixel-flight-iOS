@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.6</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.7</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2684,7 +2684,7 @@ const toP=sub(P.p,e.p),d=len(toP)||1,dP=mul(toP,1/d),behind=dot(e.f,dP)<-.2&&d<9
  if(e.p[1]<ground(e.p[0],e.p[2])+4){hurtE(e,e.hp+1,e.p);return;}
  // 機銃：正面に捉えたら短い連射
  e.cd-=dt;if(P.alive&&!e.man&&e.cd<=0&&d<480&&dot(e.f,dP)>.986){e.burst=.55;e.cd=rnd(1.4,2.4);}
- if(e.burst>0){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.07;eBullet(madd(e.p,e.f,5),430,.016);spatial(e.p,(v,lp,pan)=>SFX.gun(v*.7,lp,pan),1500);}}
+ if(e.burst>0&&!(e.ngT>G.time)){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.07;eBullet(madd(e.p,e.f,5),430,.016);spatial(e.p,(v,lp,pan)=>SFX.gun(v*.7,lp,pan),1500);}}
  // ロックオン→ミサイル
  DUEL.mcd-=dt;const inCone=P.alive&&d<1300&&d>200&&dot(e.f,dP)>.94;DUEL.lk=inCone?DUEL.lk+dt:Math.max(0,DUEL.lk-dt*2);
  if(DUEL.lk>.4&&inCone&&(G.time*4|0)%2===0&&DUEL.tw<=0){tone(1250,.05,'square',.03);DUEL.tw=.25;}DUEL.tw-=dt;
@@ -2842,7 +2842,7 @@ function allyTick(dt){if(!ALLY.want||G.state!=='play'||G.intro||!P||!P.alive)ret
   if(dl<70||e.form&&dl<110){e.form=1;const k=Math.min(1,dt*(dl<20?3.2:1.6)); // 編隊：自機の姿勢に合わせ、所定の位置（右後方）へ滑らかに寄せる
    e.p=add(madd(e.p,P.f,P.spd*dt),mul(sub(add(slot,mul(P.f,P.spd*dt)),madd(e.p,P.f,P.spd*dt)),k));const sw=Math.sin(G.time*.9)*.25;e.f=norm(lerp(e.f,P.f,Math.min(1,dt*5)));e.U=norm(lerp(e.U,add(P.u,mul(P.r,sw*.1)),Math.min(1,dt*5)));e.U=norm(sub(e.U,mul(e.f,dot(e.U,e.f))));e.r=norm(cross(e.f,e.U));e.u=e.U;e.r0=e.r;e.spd=P.spd;
    trailEmit(e,[tipPos(e,6.1,-3),tipPos(e,-6.1,-3)],Math.max(.05,P.ti));return;}e.form=0;}
- if(e.burst>0){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.07;BL.push({p:madd(e.p,e.f,6),v:madd(mul(norm(add(e.f,mul(rdir(),.008))),540),e.f,e.spd),life:1.4,en:false});e.hitT=G.time;}}
+ if(e.burst>0&&!(e.ngT>G.time)){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.07;BL.push({p:madd(e.p,e.f,6),v:madd(mul(norm(add(e.f,mul(rdir(),.008))),540),e.f,e.spd),life:1.4,en:false});e.hitT=G.time;}}
  if(e.p[1]<140)want=norm([want[0],Math.max(want[1],.6),want[2]]);if(e.p[1]>1250)want=norm([want[0],Math.min(want[1],-.3),want[2]]);if(Math.hypot(e.p[0],e.p[2])>HALF*1.02)want=norm([-e.p[0],0,-e.p[2]]);
  if(OBST()){const L=Math.max(180,e.spd*1.3);if(clearDist(e.p,want,L)<L)want=avoidDir(e,want,L);}
  aceFly(e,want,e.turn,dt);const jn=e.join&&G.time-e.join<6;if(jn)spdT=Math.max(spdT,P.spd+(dot(sub(e.p,P.p),P.f)<-30?80:0));e.spd+=(spdT-e.spd)*Math.min(1,dt*1.3);e.spd=clamp(e.spd,50,jn?260:175);if(e.roll){const c=Math.cos(e.roll),sn=Math.sin(e.roll);e.u=norm(add(mul(e.u,c),mul(e.r,sn)));e.r=norm(cross(e.f,e.u));}e.p=madd(e.p,e.f,e.spd*dt);if(solidAt(e.p,2))e.p[1]+=6;
@@ -4194,7 +4194,7 @@ function upEnemies(dt){for(const e of E){e.flash=Math.max(0,e.flash-dt*6);if(e.n
   if(G.mode!=='tut'&&!e.passive&&P.alive&&G.state==='play'){const inC=d<1000&&d>180&&dot(norm(sub(P.p,e.p)),e.f)>.93;e.mlk=inC?(e.mlk||0)+dt:Math.max(0,(e.mlk||0)-dt*1.5);e.mcd2=(e.mcd2||rnd(4,9))-dt; // 雑魚敵もロックオン→ミサイル
    if(e.mlk>(ST.on?1.8:2.4)&&e.mcd2<=0){e.mlk=0;e.mcd2=rnd(11,16);eMissile(madd(e.p,e.f,5),e.f.slice());}}
   if(P.alive&&e.ev<=0&&e.cd<=0&&d<CFG.fRange&&dot(norm(sub(P.p,e.p)),e.f)>CFG.fCone){e.burst=CFG.fBurst;e.cd=rnd(...CFG.fCd)-Math.min(.8,G.wave*.05);}
-  if(e.burst>0){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.09;eBullet(madd(e.p,e.f,4),390,CFG.fSpread);spatial(e.p,(v,lp,pan)=>SFX.gun(v*.6,lp,pan),1500);}}
+  if(e.burst>0&&!(e.ngT>G.time)){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.09;eBullet(madd(e.p,e.f,4),390,CFG.fSpread);spatial(e.p,(v,lp,pan)=>SFX.gun(v*.6,lp,pan),1500);}}
   if(Math.random()<dt*8)part(madd(e.p,e.f,-3),[0,0,0],.12,.5,[1,.4,.2],1);
   if(e.hp<3&&Math.random()<dt*20)part(e.p,[0,4,0],rnd(1.2,1.8),.8,[.2,.2,.21],0,-2,2.2,0,0,.5);
   const w=angRate(e.pf,e.f,dt);e.pf=e.f.slice();e.ti+=(clamp((w*e.spd-38)/45,0,1)-e.ti)*Math.min(1,dt*8);
@@ -8272,8 +8272,8 @@ function rgWeapons(dt){RGDT=dt;if(!P.alive)return;const EN=E.filter(e=>!e.dead&&
   d.cd-=dt*hs;if(d.cd<=0){d.cd=ev?.2:.34;const tg=rgNear(EN,d.p,650);if(tg){const c=rgC(tg),v=mul(norm(sub(madd(c,tg.vm||[0,0,0],dist(c,d.p)/700),d.p)),700),rd=(ev?4+ev*.8:2+l*.6)*rgMt();BL.push({p:d.p.slice(),v,life:1.1,en:false,rd});if(ev)BL.push({p:madd(d.p,P.r,1.6),v,life:1.1,en:false,rd});d.f=norm(v);}}
   if(ev){d.mt=(d.mt||rnd(0,2.6))-dt;if(d.mt<=0){d.mt=2.6;const tg=rgNear(EN,d.p,900);if(tg)MSL.push({rgCl:0,p:d.p.slice(),f:norm(sub(rgC(tg),d.p)),spd:260,tgt:tg,life:3.2,en:false,drn:1,rgD:(10+ev*2)*rgMt()});}} /* 編隊ドローンは小型ミサイルも撃つ */}}
  // 重力弾
- {const l=rgL('grv'),ev=rgEv('grv');if(l&&rgCdReady('grv',ev?5:[8,7.5,7,6.5,6][l-1]))RG.grv.push({ev,p:madd(P.p,P.f,260),t:0,T:ev?3:1.8,R:(ev?260+ev*20:[160,180,200,220,250][l-1])*am,d:ev?30+ev*6:[12,15,18,22,28][l-1]});
-  for(const g of RG.grv){g.t+=dt;for(const e of EN){if(e.type==='boss')continue;const w=sub(g.p,e.p),d=len(w);if(d<g.R&&d>4)e.p=madd(e.p,w,Math.min(1,dt*2.2*(1-d/g.R)+dt*.6));}
+ {const l=rgL('grv'),ev=rgEv('grv');if(l&&rgCdReady('grv',ev?5:[8,7.5,7,6.5,6][l-1]))RG.grv.push({ev,p:madd(P.p,P.f,ev?420:380),t:0,T:ev?3:1.8,R:(ev?260+ev*20:[160,180,200,220,250][l-1])*am,d:ev?30+ev*6:[12,15,18,22,28][l-1]});
+  for(const g of RG.grv){g.t+=dt;for(const e of EN){if(e.type==='boss')continue;const w=sub(g.p,e.p),d=len(w);if(d<g.R){e.ngT=G.time+.3;e.burst=0;e.cd=Math.max(e.cd||0,.3);e.gcd=Math.max(e.gcd||0,.3); /* 吸い込まれている間は機銃を撃てない */if(d>4)e.p=madd(e.p,w,Math.min(1,dt*2.2*(1-d/g.R)+dt*.6));}}
    for(const m of MSL){if(!m.en||m.life<=0)continue;const w=sub(g.p,m.p),d=len(w);if(d<g.R){m.p=madd(m.p,w,Math.min(1,dt*3*(1-d/g.R)+dt*.9));if(d<g.R*.18){m.life=0;m.shot=1;part(m.p,[0,0,0],.3,1.2,[.7,.5,1],1);}}} /* 周りの敵ミサイルも吸い込んで消す */
    if(g.t>(g.T||1.8)){g.dead=1;rgBurst(EN,g.p,g.R*.6,g.d);explode(g.p,g.ev?3.2:1.6,g.ev?[[1,.85,.5],[1,.5,.2],[.3,.1,.05]]:[[.8,.5,1],[.5,.2,.9],[.2,.05,.4]],1);addLight(g.p,g.ev?3:1.6,g.ev?[1,.7,.4]:[.7,.5,1],.3);}}
   RG.grv=RG.grv.filter(g=>!g.dead);}
