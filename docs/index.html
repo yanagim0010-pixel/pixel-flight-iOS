@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.0</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.1</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4250,7 +4250,7 @@ function upShots(dt){if(dt>0)for(const e of E){if(e.pp0){const iv=mul(sub(e.p,e.
  const n0=PT.length;for(let i=0;i<n0;i++){const t=PT[i];if(t.deb&&t.life>0&&Math.random()<dt*28)part(t.p,[rnd(-1,1),rnd(1,3),rnd(-1,1)],rnd(1,1.8),.5,[.2,.19,.19],0,-1,1.6,.5,0,.5,1);}
  for(const t of PT){t.life-=dt;t.v[1]-=t.g*dt;if(t.drag){const k=Math.max(0,1-t.drag*dt);t.v=mul(t.v,k);}t.p=madd(t.p,t.v,dt);}
  PT=PT.filter(t=>t.life>0);}
-function update(dt){if(G.mode==='rg'&&RG.sel&&G.state==='play')return; // 強化選択中は止める
+function update(dt){if(G.mode==='rg'&&(RG.sel||RG.bx)&&G.state==='play')return; /* コンテナ画面中も止める（RG.bx） */ // 強化選択中は止める
  upLights(dt);flaresTick(dt);if(P){P.flCd=Math.max(0,(P.flCd||0)-dt);if(UL.flare>=2&&P.alive&&G.state==='play'&&!G.intro&&P.flCd<=0&&MSL.some(m=>{if(!m.en||m.tgt!==P||m.decoy)return false;const d=dist(m.p,P.p);return d<330||d<(m.spd||0)*1.15;})){doFlare();msg('','AUTO FLARE',1);}}if(FORT.st)fortTick(dt);{if(G._kcw&&!G.kc&&!G.intro)G.safeT=2.5;G._kcw=!!(G.kc||G.intro);G.safeT=Math.max(0,(G.safeT||0)-dt);}if(tyMap()&&eye)tyTick(dt);G.time+=dt;G.warpFx=Math.max(0,G.warpFx-dt);upBeams(dt);G.msgT-=dt;G.shake*=Math.pow(.02,dt);G.hurt=Math.max(0,G.hurt-dt*1.5);G.pops.forEach(p=>{p.t-=dt;p.p[1]+=dt*8});G.pops=G.pops.filter(p=>p.t>0);
  if(G.sq.length){const due=G.sq.filter(q=>q.t<=G.time);if(due.length){G.sq=G.sq.filter(q=>q.t>G.time);due.forEach(q=>q.fn());}}
  if(FI.on)fiTick(dt);
@@ -4267,7 +4267,7 @@ function update(dt){if(G.mode==='rg'&&RG.sel&&G.state==='play')return; // 強化
  awkTick(dt);if(G.state==='dead'){G.deadT+=dt;pFallTick(dt);if(P.landed&&G.deadT>5&&!$('ov').classList.contains('show')&&!DK.on)showOver();}}
 function audioTick(){if(!AC)return;const t=AC.currentTime,st=(n,v,k=.06)=>n.setTargetAtTime(v,t,k);
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);PF=1-.45*sa;st(SLF.frequency,20000-18800*Math.sqrt(sa),.08);
- const fly0=G.state==='play'&&P&&P.alive&&!(G.intro&&!G.intro.land&&G.intro.t<8.2)&&!(G.mode==='rg'&&RG.sel), /* ローグの強化選択・コンテナ画面では飛行音なし */pv=!fly0&&G.sePrev&&DK.on&&DK.sel==='skin'&&performance.now()<G.sePrev.t?G.sePrev:null,zf=!fly0&&typeof ZK!=='undefined'&&ZK.on&&ZK.cur&&!ZK.lock&&ZK.cur.ctx==='air'&&ZK.cur.k!=='bs',zab=zf&&ZK.act&&ZK.act.k==='ab'&&ZK.t-ZK.act.t0<2.4,fly=fly0||!!pv||zf,thr=fly0?clamp(P.spd/200,0,1):pv?.5:zf?(zab?.95:.42):0,ab=(fly0&&P.boosting)||zab?1:0,s=G.vs*G.vs*(3-2*G.vs),ck=fly0?1-s:0,ti=fly0?P.ti:0,dead=G.state==='dead'&&!DK.on&&!$('ov').classList.contains('show'); // メニュー/リザルト表示中は環境音を止める。pv：スキン選択時の飛行音プレビュー
+ const fly0=G.state==='play'&&P&&P.alive&&!(G.intro&&!G.intro.land&&G.intro.t<8.2)&&!(G.mode==='rg'&&(RG.sel||RG.bx)), /* ローグの強化選択・コンテナ画面では飛行音なし */pv=!fly0&&G.sePrev&&DK.on&&DK.sel==='skin'&&performance.now()<G.sePrev.t?G.sePrev:null,zf=!fly0&&typeof ZK!=='undefined'&&ZK.on&&ZK.cur&&!ZK.lock&&ZK.cur.ctx==='air'&&ZK.cur.k!=='bs',zab=zf&&ZK.act&&ZK.act.k==='ab'&&ZK.t-ZK.act.t0<2.4,fly=fly0||!!pv||zf,thr=fly0?clamp(P.spd/200,0,1):pv?.5:zf?(zab?.95:.42):0,ab=(fly0&&P.boosting)||zab?1:0,s=G.vs*G.vs*(3-2*G.vs),ck=fly0?1-s:0,ti=fly0?P.ti:0,dead=G.state==='dead'&&!DK.on&&!$('ov').classList.contains('show'); // メニュー/リザルト表示中は環境音を止める。pv：スキン選択時の飛行音プレビュー
  const se=pv?pv.se:zf?zkSE():skinSE(),SEP=({a10:[1.1,.4,1.6,.75],delta:[1.05,1.1,1.2,1.05],paper:[.12,0,0,1],ufo:[.55,0,.22,.32*(1+.06*Math.sin(performance.now()/180))],tomcat:[1.25,1.3,1.1,.85],prop:[.45,.25,0,1],stealth:[.55,.55,.35,.8],spirit:[1.3,.3,.3,.6],phoenix:[1,1.25,2,1.35],t4:[.7,.35,1.4,1.15],raven:[1,1,1.7,1.5]})[se]||[1,1,1,1],mR=SEP[0],mA=SEP[1],mW=SEP[2],fW=SEP[3]; // ☆5スキンのエンジン音
  st(EN.src.playbackRate,PF,.1);if(EBG&&typeof ZK!=='undefined'&&(zf||ZK.wasZ)){st(EBG.gain,zf?.35:1,.15);ZK.wasZ=zf;} // 図鑑ではエンジン音を半分以下に
  st(EN.rum.g.gain,(fly?.45+.35*thr+.3*ab:0)*mR);st(EN.rum.f.frequency,(70+70*thr)*PF);
@@ -7998,7 +7998,7 @@ const rgL=k=>(RG.w&&RG.w[k])||0,rgPL=k=>(RG.p&&RG.p[k])||0;
 const rgCdm=()=>(1-.06*rgPL('cdr'))*(1-.03*rgU('cdr')),rgAm=()=>(1+.1*rgPL('are'))*(1+.05*rgU('are')),rgHs=()=>(1+.08*rgPL('hst'))*(1+.04*rgU('hst')),rgMt=()=>1+.05*rgU('mgt');
 const rgNeed=L=>L<8?[0,3,4,5,7,9,12,16][L]:L<12?Math.round(2+L*2.5):3+L*3; /* 序盤は軽く：Lv1→2 は3、Lv7→8 で16 */ // 序盤ほど上がりやすい // Lv L → L+1 に必要な経験値
 function rgStart(){rgSfxWrap();const f=RGF.find(x=>x.id===RG.frame)||RGF[0];
- RG.rr=rgU('rrl');RG.revU=0;Object.assign(RG,{on:true,sel:false,t:0,xp:0,lvX:0,lv:1,pend:0,w:{},p:{},cd:{},it:[],fx:[],mines:[],boom:[],grv:[],npm:[],orb:[],cl:[],cb:[],cx:[],hitT:new Map(),kills:0,boss:0,nextBoss:240,nextB:100,phI:0,phE:0,ev:{},spT:0,landCd:2,done:false,ang:0,dr:[],cntT:0,pk:[],mini:0,goldNx:120,obt:[],mx:null,cl2:[]});if(RGS.mx){delete RGS.mx;rgSave();} /* 旧版の「ずっと自動」は消す */[RG.gdT,RG.sbT,RG.obT].forEach(A=>{if(A)A.forEach((o,i)=>rgTrlOff(A,i));});RG.gdT=[];RG.sbT=[];RG.obT=[];
+ RG.rr=rgU('rrl');RG.revU=0;Object.assign(RG,{on:true,sel:false,bx:0,t:0,xp:0,lvX:0,lv:1,pend:0,w:{},p:{},cd:{},it:[],fx:[],mines:[],boom:[],grv:[],npm:[],orb:[],cl:[],cb:[],cx:[],hitT:new Map(),kills:0,boss:0,nextBoss:240,nextB:100,phI:0,phE:0,ev:{},spT:0,landCd:2,done:false,ang:0,dr:[],cntT:0,pk:[],mini:0,goldNx:120,obt:[],mx:null,cl2:[]});if(RGS.mx){delete RGS.mx;rgSave();} /* 旧版の「ずっと自動」は消す */[RG.gdT,RG.sbT,RG.obT].forEach(A=>{if(A)A.forEach((o,i)=>rgTrlOff(A,i));});RG.gdT=[];RG.sbT=[];RG.obT=[];
  if(f.w)RG.w[f.w]=1;
  DUEL.ul=Object.assign({},UL);for(const k in UL)UL[k]=0; // 格納庫の強化は使わない（このモードは機体の初期装備＋拾った強化だけ）
  SKOV=f.id==='std'?null:(SKINS.find(s=>s.id===f.id)||null); /* 標準機は装備中のスキン、他は機体のスキン */
@@ -8063,7 +8063,7 @@ function rgWinTick(rdt){const W=RG.win;W.t+=rdt;
   if(tt>W.fw){W.fw=tt+.28;const q=add(madd(P.p,P.f,rnd(90,220)),[rnd(-160,160),rnd(40,170),rnd(-160,160)]),c=[[1,.85,.3],[.5,.9,1],[1,.5,.6],[.6,1,.6]][Math.random()*4|0];for(let j=0;j<6;j++)sparks(q,c,24);try{tone(rnd(500,900),.05,'triangle',.03);}catch(_){}}
   if(tt>8.5||dist(P.p,RG_CV)<120){W.ph=3;const el=$('rgWin');if(el)el.remove();P.rgRet=false;rgFinish(true);}return 1;}
  return 1;}
-function rgEnd(){RG.on=false;RG.win=null;if(P)P.rgRet=false;$('rgWin')&&$('rgWin').remove();RG.sel=false;SKOV=null;$('rgBx')&&$('rgBx').remove();$('rgSel')&&$('rgSel').classList.remove('show');}
+function rgEnd(){RG.on=false;RG.bx=0;RG.win=null;if(P)P.rgRet=false;$('rgWin')&&$('rgWin').remove();RG.sel=false;SKOV=null;$('rgBx')&&$('rgBx').remove();$('rgSel')&&$('rgSel').classList.remove('show');}
 // ---- 敵の出現 ----
 const RG_EZ=480,RG_NM=300;function rgEz(){return G.mode==='rg'&&RG.on&&RG.t<RG_NM;} // 最初の5分：敵はミサイルなし・機銃は弱い／最初の8分：敵の体力は半分以下
 function rgSpawnF(){spawnFighter();const e=E[E.length-1];const m=RG.t/60;e.hp=e.max=Math.max(1,Math.round((CFG.fHp*.7+m*1.2)*(RG.t<RG_EZ?.42:1)));e.cd=rnd(9,15)-Math.min(6,m*.25);e.rg=1;e.sc=100;e.p[1]=rnd(200,430);
@@ -8099,7 +8099,7 @@ function rgTick(dt){if(!RG.on||G.state!=='play')return;if(RG.win){rgItems(dt);re
  if(RG.t>=RG_RUN&&!RG.done&&P.alive){RG.done=true;rgWin();return;}
  rgItems(dt);rgWeapons(dt);
  // 着艦：空母上空のリングに入ると強化を選ぶ
- RG.landCd=Math.max(0,RG.landCd-dt);if(RG.pend>0&&RG.landCd<=0&&P.alive)rgLand(); // その場で強化を選ぶ
+ RG.landCd=Math.max(0,RG.landCd-dt);if(RG.pend>0&&RG.landCd<=0&&P.alive&&!RG.sel&&!RG.bx)rgLand(); /* コンテナと強化画面が同時に出ないように */ // その場で強化を選ぶ
  for(const e of E)if(e.gold&&!e.dead){e.sp=(e.sp||0)-dt;if(e.sp<=0){e.sp=.06;try{mmSpark(e);}catch(_){}}}
  RG.fx=RG.fx.filter(f=>(f.life-=dt)>0);}
 function rgBoss(){if(E.filter(e=>!e.dead&&e.type==='boss').length>=2)return;try{spawnBoss();if(RG.t<RG_EZ){const b=E[E.length-1];b.hp=b.max=Math.round(b.max*.5);}}catch(e){}setTimeout(()=>{if(RG.on)msg('WARNING',JX('⚠ 空中要塞 接近 ― 撃破でコンテナ','⚠ AIR FORTRESS ― drops a container'),3);},1800);}
@@ -8120,7 +8120,7 @@ function rgBoxPick(){const EV=[],UP=[],NW=[];for(const k in RGE){const e=rgEv(k)
 function rgApply(c){const[t,k]=c;if(t==='w'||t==='p'){const O=t==='w'?RGW:RGP,S=t==='w'?RG.w:RG.p,a=S[k]||0;S[k]=a+1;return{t:t,ic:O[k].ic,n:rgN(O[k]),s:a?'Lv'+a+' → '+(a+1):'NEW!',q:a?0:1,d:rgD(O[k])};}
  const a=rgEv(k);RG.ev[k]=a+1;rgEvoRec(k);return{t:'e',ic:RGE[k].ic,n:rgN(RGE[k]),s:t==='e'?JX('★ 進化','★ EVOLVED'):'★'+a+' → ★'+(a+1),q:t==='e'?2:0,d:rgD(RGE[k])};}
 /* コンテナ開封演出：揺れながら色が青→紫→金に変わり、開くと強化カードが1枚ずつめくれる */
-function rgBoxUI(n,got){RG.sel=true;for(const k in K)K[k]=0;try{tcReset();}catch(e){}let el=$('rgBx');if(el)el.remove();el=document.createElement('div');el.id='rgBx';
+function rgBoxUI(n,got){RG.sel=true;RG.bx=1;for(const k in K)K[k]=0;try{tcReset();}catch(e){}let el=$('rgBx');if(el)el.remove();el=document.createElement('div');el.id='rgBx';
  const L=got.length?got:[{ic:'⬆',n:JX('レベルアップ +1','Level up +1'),s:'',q:0,d:JX('次の強化を選べる','Pick another upgrade')}],RK=[JX('ノーマル','NORMAL'),JX('レア','RARE'),'SUPER RARE'][n-1];
  el.innerHTML='<div class="band"><h4><span class="t1">📦 '+JX('補給コンテナ','SUPPLY CONTAINER')+'<small>OPENING…</small></span><span class="t2">'+JX('補給物資','SUPPLIES')+' ×'+L.length+'<small><i class="rar r'+n+'">'+RK+'</i></small></span></h4>'
   +'<div class="op"><div class="cbx s1"><i class="fl"></i><i class="in"></i><i class="bd"></i><i class="rv_"></i><i class="tx">SUPPLY</i><i class="lp a"></i><i class="lp b"></i><i class="hL"></i><i class="hR"></i><i class="sh"></i></div><div class="stg"><span class="on">'+JX('スチール','STEEL')+'</span><span>'+JX('シルバー','SILVER')+'</span><span>'+JX('ゴールド','GOLD')+'</span></div><div class="tap">'+JX('▼ タップ','▼ TAP')+'</div></div>'
@@ -8133,7 +8133,7 @@ function rgBoxUI(n,got){RG.sel=true;for(const k in K)K[k]=0;try{tcReset();}catch
    if(stg===2){[880,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,.12,'triangle',.06),i*70));}else{[1047,1319,1568,2093,2637].forEach((f,i)=>setTimeout(()=>tone(f,.16,'triangle',.07),i*60));}busy=0;});};
  const open_=()=>{busy=1;cb.classList.remove('up','shk');cb.classList.add('opn');try{if(on()){nz(.5,.12,'lowpass',900,300,.7,MS);osc('square',140,90,.25,.05,MS);nz(.25,.1,'bandpass',2400,1200,1,MS,.35);}}catch(e){}at(650,()=>show(false));}; /* ハッチが重く開く：ゴゴッ＋プシュー */
  at(200,()=>{cb.classList.add('shk');tone(240,.05,'square',.04);});
- el.onclick=e=>{if(!el.classList.contains('rv')){if(busy)return;if(stg<n)up();else open_();return;}if(!done){T.forEach(clearTimeout);cs.forEach(c=>c.classList.add('on'));el.classList.add('end');done=true;return;}if(e.target.closest('.btn')){el.remove();RG.sel=false;RG.landCd=.4;P.inv=Math.max(P.inv,1.5);last=performance.now();}};}
+ el.onclick=e=>{if(!el.classList.contains('rv')){if(busy)return;if(stg<n)up();else open_();return;}if(!done){T.forEach(clearTimeout);cs.forEach(c=>c.classList.add('on'));el.classList.add('end');done=true;return;}if(e.target.closest('.btn')){el.remove();RG.sel=false;RG.bx=0;RG.landCd=.4;P.inv=Math.max(P.inv,1.5);last=performance.now();}};}
 // ---- 着艦して強化を選ぶ ----
 function rgLand(){RG.sel=true;for(const k in K)K[k]=0;try{tcReset();}catch(e){}tone(660,.08,'square',.05);setTimeout(()=>tone(990,.1,'square',.05),90);rgOffer();}
 function rgTrl(A,i,p,col,wm,tl){const o=A[i]||(A[i]={});if(!o.t||o.t.orphan){o.t={pts:[]};TRAILS.push(o.t);}const t=o.t;t.col=col;t.wm=wm;t.tl=tl;t.ae=1.2;const L=t.pts,rel=sub(p,P.p),lp=[dot(rel,P.r),dot(rel,P.u),dot(rel,P.f)],last=L[L.length-1];
