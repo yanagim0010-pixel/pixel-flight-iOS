@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8210,15 +8210,16 @@ function rgWeapons(dt){RGDT=dt;if(!P.alive)return;const EN=E.filter(e=>!e.dead&&
    try{tone(1700,.08,'sawtooth',.03);}catch(e){}}}
   else if(l&&!ev&&EN.length&&rgCdReady('lsr',[2.4,2.1,1.8,1.5,1.2][l-1])){const tg=rgNear(EN,P.p,900);if(tg){const a=madd(P.p,P.f,4),dir=norm(sub(rgC(tg),a)),b=madd(a,dir,1000);
   rgSegHitAll(EN,a,b,9*am,[6,8,10,12,15][l-1],null);RG.fx.push({k:'beam',a,b,life:.22,col:'120,230,255',w:1+l*.25});try{SFX.laser?SFX.laser():tone(1500,.08,'sawtooth',.03);}catch(e){}}}}
- // 湾曲レーザーの弾：狙った敵へ曲がりながら飛ぶ。当たったら（外れても）その敵のまわり200m・近い20体からランダムに次へ。5回で終わり、あとはまっすぐ消える
+ // 湾曲レーザーの弾：狙った敵へ曲がりながら飛ぶ。当たったら（外れても）その敵のまわり500m・近い20体からランダムに次へ。命中5回で終わり（着弾前に落ちた・途中で貫通撃破・時間切れは数えない）、あとはまっすぐ消える
  for(const q of RG.cl2){const sp=900,o0=q.p.slice();q.lt+=dt;
-  const nxt=base=>{q.st++;q.lt=0;if(q.st>=5){q.tg=null;q.end=1e-3;return;}const nx=rgPick20(EN,base,200,q.hit);if(!nx){q.tg=null;q.end=1e-3;return;}q.tg=nx;};
+  const nxt=(base,free)=>{if(free){q.rt=(q.rt||0)+1;if(q.rt>20){q.tg=null;q.end=1e-3;return;}}else q.st++;q.lt=0;if(q.st>=5){q.tg=null;q.end=1e-3;return;}const nx=rgPick20(EN,base,500,q.hit);if(!nx){q.tg=null;q.end=1e-3;return;}q.tg=nx;};
   if(q.end){q.end+=dt;q.p=madd(q.p,q.d,sp*dt);}
-  else{if(!q.tg||q.tg.dead){if(q.tg)nxt(rgC(q.tg));else{q.end=1e-3;}}
+  else{if(!q.tg||q.tg.dead){if(q.tg)nxt(rgC(q.tg),1); /* 着弾前に目標が落ちた→回数を使わず次へ */else{q.end=1e-3;}}
    if(q.tg){const c=rgC(q.tg),w=norm(sub(c,q.p));q.d=w;q.p=madd(q.p,q.d,sp*dt); /* 目標へまっすぐ（折れ線で進む） */
     const ab=sub(q.p,o0),t=clamp(dot(sub(c,o0),ab)/Math.max(1e-6,dot(ab,ab)),0,1),cl=add(o0,mul(ab,t));
+    q.ps=q.ps||new Set();for(const e of EN){if(e===q.tg||e.dead||q.hit.has(e)||q.ps.has(e))continue;const ce=rgC(e),te=clamp(dot(sub(ce,o0),ab)/Math.max(1e-6,dot(ab,ab)),0,1);if(dist(add(o0,mul(ab,te)),ce)<6+rgR(e)){q.ps.add(e);rgHit(e,q.dm,ce);}} /* 途中の敵は貫通ダメージ（回数に数えない） */
     if(dist(cl,c)<8+rgR(q.tg)){rgHit(q.tg,q.dm,c);q.hit.add(q.tg);part(c,[0,0,0],.25,1.6,[1,.5,.95],1);nxt(c);}
-    else if(q.lt>.9)nxt(c);}
+    else if(q.lt>.9)nxt(c,1);} /* 時間切れも回数に数えない */
    else q.p=madd(q.p,q.d,sp*dt);}
   q.h.push({p:q.p.slice(),t:G.time});while(q.h.length&&G.time-q.h[0].t>.7)q.h.shift();}
  RG.cl2=RG.cl2.filter(q=>!q.end||q.end<.8);
