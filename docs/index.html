@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.8</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v35.9</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8036,14 +8036,19 @@ function rgEvoBook(){let el=$('rgEvBk');if(!el){el=document.createElement('div')
    :'<div class="r lk">'+it('w',Q,'???','')+'<em>+</em>'+it('p',Q,'???','')+'<em class="ar">▶</em>'+it('e',Q,'???','')+'</div>').join('')
   +'</div><div class="lg"><span><i style="background:#ff4a3a"></i>'+JX('武器','Weapon')+'</span><span><i style="background:#3ea0ff"></i>'+JX('パッシブ','Passive')+'</span><span><i style="background:#ffd23f"></i>'+JX('進化後','Evolved')+'</span></div><button class="cl">'+JX('閉じる','CLOSE')+'</button></div>';
  el.classList.add('show');el.onclick=e=>{if(e.target===el||e.target.closest('.cl')){el.classList.remove('show');tone(500,.04,'square',.04);}};tone(760,.05,'square',.04);}
-function rgSnap(){return{v:1,frame:RG.frame,t:RG.t,xp:RG.xp,lv:RG.lv,pend:RG.pend,w:Object.assign({},RG.w),p:Object.assign({},RG.p),ev:Object.assign({},RG.ev),kills:RG.kills,boss:RG.boss,phI:RG.phI,fl:RG.fl||0,nextB:RG.nextB,rr:RG.rr,revU:RG.revU,hp:P.hp,mx:RG.mx||null};}
+function rgSnap(){return{v:1,frame:RG.frame,t:RG.t,xp:RG.xp,lv:RG.lv,pend:RG.pend,w:Object.assign({},RG.w),p:Object.assign({},RG.p),ev:Object.assign({},RG.ev),kills:RG.kills,boss:RG.boss,phI:RG.phI,fl:RG.fl||0,nextB:RG.nextB,rr:RG.rr,revU:RG.revU,hp:P.hp,mx:RG.mx||null,phR:Math.max(0,(RG.phE||0)-RG.t),phB:!!RG.phB, /* 敵の数も保存（中断で敵が減る抜け道をふさぐ） */nf:E.filter(e=>!e.dead&&e.type==='fighter'&&!e.gold&&!e.rgB).length,nb:E.filter(e=>!e.dead&&e.rgB).length,bs:E.filter(e=>!e.dead&&e.type==='boss').map(e=>Math.max(.05,e.hp/e.max))};}
 /* 自動保存：出撃中は5秒ごと＋アプリが隠れた・閉じられたときに、中断と同じデータを残す（撃墜・クリア・帰還で消える） */
 function rgAutoSave(){try{if(G.mode==='rg'&&RG.on&&!RG.win&&!RG.done&&P&&P.alive&&G.state==='play'){RGS.sus=rgSnap();RGS.sus.auto=1;rgSave();}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rgAutoSave();});window.addEventListener('pagehide',rgAutoSave);
 function rgSuspend(){if(!RG.on)return;RGS.sus=rgSnap();rgSave();
  G.pause=false;try{if(AC)AC.resume();radioStop();}catch(e){}G.kc=null;G.kcQ=[];MSL=[];BL=[];E=[];P.inv=1e9;rgEnd();G.state='title';$('pz').style.display='none';G.mode='normal';G.score=0;G.earned=0;G.wave=0;showOver();setTimeout(()=>{if($('rsv').classList.contains('show'))rsClose();},60);}
+/* 再開時：保存した数の敵を戻す。戦闘機は自機から450〜1000mのまわりに置く。要塞は残り体力の割合で戻す */
+function rgRestoreEnemies(S){try{const n=Math.min(S.nf||0,170);for(let i=0;i<n;i++){rgSpawnF();const e=E[E.length-1],a=rnd(0,6.28),r=rnd(450,1000);e.p=[P.p[0]+Math.cos(a)*r,rnd(200,430),P.p[2]+Math.sin(a)*r];e.f=norm(sub([P.p[0],e.p[1],P.p[2]],e.p));ebasis(e);}
+ for(let i=0;i<Math.min(S.nb||0,8);i++)rgSpawnB();
+ for(const fr of (S.bs||[]).slice(0,2)){const k=E.length;rgBoss();if(E.length>k){const b=E[E.length-1];b.hp=Math.max(1,Math.round(b.max*fr));}}}catch(e){}}
 function rgResume(){const S=RGS.sus;if(!S)return;delete RGS.sus;rgSave();for(const k in S.w||{})if(!RGW[k])delete S.w[k];for(const k in S.ev||{})if(!RGE[k])delete S.ev[k];RG.frame=S.frame;G.mode='rg';start();RG.mini=S.t>=60?1:0;RG.goldNx=S.t+120;
- Object.assign(RG,{t:S.t,xp:S.xp,lv:S.lv,pend:S.pend,w:S.w,p:S.p,ev:S.ev,kills:S.kills,boss:S.boss,phI:S.phI,fl:S.fl,nextB:S.nextB,rr:S.rr,revU:S.revU,phE:0,phB:false,landCd:2,mx:S.mx||null});P.hp=S.hp;
+ Object.assign(RG,{t:S.t,xp:S.xp,lv:S.lv,pend:S.pend,w:S.w,p:S.p,ev:S.ev,kills:S.kills,boss:S.boss,phI:S.phI,fl:S.fl,nextB:S.nextB,rr:S.rr,revU:S.revU,phE:S.phR>0?S.t+S.phR:0,phB:!!S.phB,landCd:2,mx:S.mx||null});P.hp=S.hp;
+ rgRestoreEnemies(S);
  msg('SKY ROGUE',JX('中断したところから再開','Resumed'),2.5);}
 /* 30分生存：特大ヒットストップ → 敵機全滅 → 凱旋しながら空母へ */
 function rgWin(){RG.win={t:0,ph:0,boom:0,fw:0};document.querySelectorAll('.mmBn').forEach(x=>x.remove());G.msgT=0;P.inv=1e9;BL=[];MSL=MSL.filter(m=>!m.en);for(const k in K)K[k]=0;try{tcReset();}catch(e){}
