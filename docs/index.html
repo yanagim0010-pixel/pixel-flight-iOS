@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.5</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4401,7 +4401,7 @@ function tcButtons(all){const[VW,VH]=tcArea();const o=[
  if(UL.tonbo||all)o.push({id:'tonbo',x:VW-77,y:VH-206,r:19,l:tr('とんぼ'),c:'#9f6',lk:!UL.tonbo});
  if(!all&&typeof rbSkin==='function'&&rbSkin()&&rbModeOK()){o.push({id:'tfm',x:VW-222,y:VH-150,r:21,l:HG.tf?JX('人型へ','ROBOT'):JX('飛行へ','JET'),c:'#ffd23f'});
   if(HG.tf===0){for(let i=o.length-1;i>=0;i--){const b=o[i];if(b.id==='turn'){b.id='lkc';b.l=JX('ロック変更','LOCK');b.c='#ff6a5a';}else if(['back','tonbo','warp'].includes(b.id))o.splice(i,1);}
-   o.push({id:'vfree',x:VW-77,y:VH-206,r:19,l:HG.free?JX('自動ロック','AUTO'):JX('視点フリー','FREE'),c:'#9cf'});}} // 可変機《羆》：変形・ロック変更・視点フリー
+   o.push({id:'vfree',x:VW-77,y:VH-206,r:19,l:HG.free?JX('自動ロック','AUTO'):JX('視点フリー','FREE'),c:'#9cf'});}} // 可変強襲機：変形・ロック変更・視点フリー
  const L=tlyCur();SR=48*((L.stick&&L.stick.s)||1);
  for(const b of o){const t=L[b.id==='tor'?'warp':b.id];if(t){b.x+=t.dx||0;b.y+=t.dy||0;if(!b.lever)b.r*=t.s||1;}const hw=b.lever?24:b.r+2,hh=b.lever?LV_T+22:b.r+2;b.x=clamp(b.x,hw,VW-hw);b.y=clamp(b.y,hh,VH-hh);}return G.mode==='rg'&&!all?o.filter(b=>b.id!=='ex'):o;}
 // ===== タッチ操作のボタン配置：縦・横画面それぞれに、位置（初期位置からのずれ）と大きさを保存 =====
@@ -8511,7 +8511,7 @@ function openConf(u){$('dkcNo').style.display='';const o=UO[u.id];if(o>=u.cost.l
 function confOk(){if(DK.askFn){const f=DK.askFn;DK.askFn=null;$('dkConf').classList.remove('show');f();return;}const u=DK.conf;$('dkConf').classList.remove('show');DK.conf=null;if(!u)return;const o=UO[u.id];if(o>=u.cost.length||CR<u.cost[o])return;
  CR-=u.cost[o];UO[u.id]=o+1;UL[u.id]=o+1;DK.fx=1.4;DK.fxf&&DK.fxf(1);}
 // ===== 機体スキン＆装飾品ガチャ《SKY GALLERY》：☆3/☆4/☆5。☆5はフォルムから違う専用機体（専用エンジン音つき） =====
-// ===================== ★5 可変機 MX-01B《羆 HIGUMA-II》 =====================
+// ===================== ★5 可変強襲機 試作型 =====================
 // 強襲形態（人型）⇄ 巡航形態（飛行）。巡航形態は他の機体とまったく同じ飛び方。
 // 骨格：固い部品の組み合わせ。関節ごとに行列を掛けて描く（スキニングなし）。
 class RMB extends MB{
@@ -8747,7 +8747,7 @@ const SKINS=[
  {id:'x_raptor',r:5,k:'body',n:'F-2X《VELOCI》',mesh:'raptor',se:'stealth',d:tr('制空ステルス戦闘機。菱形の主翼と外傾した双尾翼')},
  {id:'x_biplane',r:5,k:'body',n:tr('複葉機《SCARLET》'),mesh:'biplane',se:'prop',d:tr('真っ赤な複葉機。2枚プロペラのレシプロ音')},
  {id:'x_blue',r:5,k:'body',n:tr('アクロ《BLUE WAVE》'),mesh:'t4',se:'t4',smoke:1,d:tr('曲技飛行隊風の練習機。尾部から白いスモーク')},
- {id:'x_higuma',r:5,k:'body',n:'MX-01B《羆 HIGUMA-II》',mesh:'higuma',se:'a10',d:JX('可変機。強襲形態（人型）と巡航形態（飛行）に変形できる（通常出撃・フリー・サドンデス）','Transformable. Switches between ASSAULT (robot) and CRUISE (jet) — Sortie, Free and Sudden Death')},];
+ {id:'x_higuma',r:5,k:'body',n:JX('可変強襲機 試作型','Prototype Transformable Assault Craft'),mesh:'higuma',se:'a10',d:JX('可変機。強襲形態（人型）と巡航形態（飛行）に変形できる（通常出撃・フリー・サドンデス）','Transformable. Switches between ASSAULT (robot) and CRUISE (jet) — Sortie, Free and Sudden Death')},];
 const SKR={3:{c:'#7fb8ff',w:72,dup:600},4:{c:'#c58bff',w:21,dup:2000},5:{c:'#ffd23f',w:7,dup:8000}},GC1=3000,GC10=27000;
 let SKD=(()=>{try{const o=JSON.parse(STORE.get('pixsky_skin')||'null');if(o&&o.own)return Object.assign({own:{},eq:{}},o);}catch(e){}return{own:{},eq:{}};})(),SKOV=null;
 const skSave=()=>STORE.set('pixsky_skin',JSON.stringify(SKD)),skById=id=>SKINS.find(s=>s.id===id),skLockK=k=>typeof G!=='undefined'&&G.state!=='title'&&(G.mode==='duel'||(G.mode==='naval'&&k!=='body')),skEq=k=>{if(skLockK(k))return null;const id=SKD.eq[k],s=id&&skById(id);return s&&(SKD.own[id]||DBG)?s:null;};
