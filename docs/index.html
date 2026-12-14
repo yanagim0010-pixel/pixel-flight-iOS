@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.15</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.16</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4595,10 +4595,10 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
  if(P.alive&&G.state==='play'&&s<.5){if(rbSkin())rbCockpit(1-s*2);else drawCockpit(1-s*2);}
  if(sa>.01){hx.fillStyle='rgba(60,120,255,'+(.10*sa)+')';hx.fillRect(0,0,VW,VH);const g=hx.createRadialGradient(cx,cy,Math.min(VW,VH)*.33,cx,cy,Math.max(VW,VH)*.62);
   g.addColorStop(0,'rgba(0,10,40,0)');g.addColorStop(1,'rgba(0,10,40,'+(.45*sa)+')');hx.fillStyle=g;hx.fillRect(0,0,VW,VH);}
- if(P.alive&&s<.98&&!rbSkin()){hx.globalAlpha=(1-s)*(TOUCH?.7:1);hx.fillStyle='#161a24';hx.beginPath();hx.moveTo(0,VH);hx.lineTo(0,VH-60);hx.lineTo(VW*.22,VH-42);hx.lineTo(VW*.78,VH-42);hx.lineTo(VW,VH-60);hx.lineTo(VW,VH);hx.fill();
+ if(P.alive&&s<.98&&!rbAs()){const NC=!rbSkin();if(NC){hx.globalAlpha=(1-s)*(TOUCH?.7:1);hx.fillStyle='#161a24';hx.beginPath();hx.moveTo(0,VH);hx.lineTo(0,VH-60);hx.lineTo(VW*.22,VH-42);hx.lineTo(VW*.78,VH-42);hx.lineTo(VW,VH-60);hx.lineTo(VW,VH);hx.fill();
   hx.fillStyle='#2c3448';hx.fillRect(VW*.22,VH-44,VW*.56,3);hx.strokeStyle='#0d1018';hx.lineWidth=7;hx.beginPath();hx.moveTo(VW*.06,VH-54);hx.lineTo(VW*.24,0);hx.moveTo(VW*.94,VH-54);hx.lineTo(VW*.76,0);hx.stroke();
   if(!TOUCH)for(let i=0;i<3;i++){const x=VW*(.36+i*.14);hx.fillStyle='#05080c';hx.fillRect(x-22,VH-36,44,28);hx.fillStyle=['#3f8','#fc3','#f55'][i];
-   hx.fillRect(x-18,VH-14-20*[P.spd/200,P.p[1]/1400,1-P.hp/100][i],8,3);hx.fillRect(x+4,VH-20,(G.time*7+i*3|0)%3*4+3,3);}
+   hx.fillRect(x-18,VH-14-20*[P.spd/200,P.p[1]/1400,1-P.hp/100][i],8,3);hx.fillRect(x+4,VH-20,(G.time*7+i*3|0)%3*4+3,3);}}
   hx.globalAlpha=1;hx.lineWidth=1.5;
   hx.strokeStyle=C;hx.fillStyle=C;const hd=norm([P.f[0],1e-4,P.f[2]]),rh=norm(cross(hd,UP));hx.globalAlpha=(1-s)*.8;
   for(let a=-60;a<=60;a+=10){const t=a*Math.PI/180,dv=add(mul(hd,Math.cos(t)),[0,Math.sin(t),0]),pc=add(eye,mul(dv,100)),A_=proj(madd(pc,rh,-14)),B_=proj(madd(pc,rh,14));
@@ -4625,7 +4625,7 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
   for(let i=0;i<36;i++){const a=i/36*6.283+i,r0=Math.min(VW,VH)*.12,r1=Math.max(VW,VH)*.8;hx.beginPath();hx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);hx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);hx.stroke();}hx.lineWidth=1.5;}
  if(P.alive&&P.od>0){hx.strokeStyle='rgba(255,210,63,'+(.5+.3*Math.sin(G.time*10))+')';hx.lineWidth=6;hx.strokeRect(3,3,VW-6,VH-6);hx.lineWidth=1.5;T('OVERDRIVE '+P.od.toFixed(1),cx,portrait?VH*.3:VH-70,'#ffd23f',14,'center');}
  else if(P.alive&&P.odR&&(G.time*3|0)%2)T('OVERDRIVE READY'+(TOUCH?' [OD]':' [H]'),cx,portrait?VH*.3:VH-70,'#ffd23f',12,'center');
- const RBF=P.alive&&s<.5&&rbSkin(); // 強襲形態のFPS：専用の全天周モニター表示
+ const RBF=P.alive&&s<.5&&rbAs(); // 強襲形態のFPS：専用の全天周モニター表示
  if(RBF)rbFpsHud(cx,cy,portrait);else{
  // panels
  T('SCORE '+String(G.score).padStart(7,'0'),12,20,'#fff',portrait?12:14);T('HI    '+String(G.hi).padStart(7,'0'),12,35,'#9ab',11);
@@ -8652,7 +8652,7 @@ const rbSkin=()=>{const b=skinBody();return!!(b&&b.mesh==='higuma');};
 const rbThr=()=>HG.sT==null?clamp(P.spd/200,0,1):HG.sT,rbAb=()=>(HG.sAb||0)>.5;
 const rbModeOK=()=>['normal','free','sd','fort'].includes(G.mode);
 const rbAs=()=>rbSkin()&&rbModeOK()&&HG.tf===0&&P&&P.alive&&G.state==='play'; // 強襲形態の操作中
-function rbReset(){Object.assign(HG,{tf:1,m:1,v:[0,0,0],gnd:0,hov:0,air:1,boost:0,land:0,aimT:0,lock:null,free:0,mz:null,mm:null,gate:0});if(P){HG.yaw=HG.cy=Math.atan2(P.f[0],P.f[2]);HG.jf=P.f.slice();HG.ju=P.u.slice();}}
+function rbReset(){Object.assign(HG,{tf:1,m:1,mdP:1,mdV:1,v:[0,0,0],gnd:0,hov:0,air:1,boost:0,land:0,aimT:0,lock:null,free:0,mz:null,mm:null,gate:0});if(P){HG.yaw=HG.cy=Math.atan2(P.f[0],P.f[2]);HG.jf=P.f.slice();HG.ju=P.u.slice();}}
 // ---- 変形 ----
 function rbToggle(){if(!rbSkin()||!rbModeOK()||!P||!P.alive||G.state!=='play'||G.kc||G.intro||P.man)return;
  if(HG.tf===1){ // 巡航→強襲：その場で人型に。前の勢いは少しだけ残す
@@ -8674,6 +8674,8 @@ function rbTick(dt){if(!rbSkin())return;const k=Math.min(1,dt*5);HG.t+=dt;
  if(!rbModeOK()&&HG.tf===0)HG.tf=1;
  HG.m=clamp(HG.m+(HG.tf?1:-1)*dt/1.25,0,1);
  HG.recL=Math.max(0,HG.recL-dt*7);HG.recR=Math.max(0,HG.recR-dt*7);HG.mslL=Math.max(0,HG.mslL-dt*1.4);HG.mslR=Math.max(0,HG.mslR-dt*1.4);HG.land=Math.max(0,HG.land-dt*2.2);
+ {const tg=HG.tf?1:0,p0=HG.mdP||0;HG.mdP=clamp(p0+(tg?1:-1)*dt/.5,0,1);const d=HG.mdP;HG.mdV=tg?(d>=1?1:rEob(d)):(d<=0?0:1-rEob(1-d)); // モニターの上げ下げ
+  if((p0<1&&HG.mdP>=1||p0>0&&HG.mdP<=0)&&G.vs<.5&&P&&P.alive)try{tone(60,.12,'square',.08);tone(130,.05,'square',.05);}catch(e){}}
  HG.spin+=HG.spinV*dt;HG.spinV=Math.max(0,HG.spinV-dt*30);HG.safeT=Math.max(0,(HG.safeT||0)-dt);
  if(P){const sp=clamp(P.spd/200,0,1),r=clamp(.35+.35*clamp(Math.hypot(HG.v[0],HG.v[2])/90,0,1)+.6*HG.boost,0,1),tg=sp*HG.m+r*(1-HG.m);HG.sT=HG.sT==null?tg:HG.sT+(tg-HG.sT)*Math.min(1,dt*1.1); // エンジン音はゆっくり変わる
   HG.sAb=(HG.sAb||0)+(((HG.m<.5&&HG.boost>.4)?1:0)-(HG.sAb||0))*Math.min(1,dt*2.5);}
@@ -8749,14 +8751,14 @@ function rbCam(dt){if(!rbSkin()||!rbModeOK()||!P||!P.alive||G.state!=='play'||G.
  const c=add(e,cf);eye=lerp(eye,e,s);ctr=lerp(ctr,c,s);cup=norm(lerp(cup,[0,1,0],s));const fv=1.1+(1-vs)*.25;fov=fov+(fv-fov)*s;camF=norm(lerp(camF,cf,s));}
 // ---- 強襲形態のFPS：全天周モニターのコックピット（下にパイロットの腕・脚・操縦桿・モニター） ----
 function rbRR(h,x,y,w,hh,r){h.beginPath();if(h.roundRect)h.roundRect(x,y,w,hh,r);else h.rect(x,y,w,hh);}
-function rbCockpit(a){if(a<=.01)return;const W=VW,H=VH,h=hx,m=Math.min(W,H),cx=W/2;h.save();h.globalAlpha=a;
+function rbCockpit(a){if(a<=.01)return;const W=VW,H=VH,h=hx,m=Math.min(W,H),cx=W/2;h.save();h.globalAlpha=a;const md=HG.mdV||0; // 巡航形態ではモニターが下がる
  const sx=clamp((TC.on?TC.sx:0)+(((K.KeyD||K.ArrowRight)?1:0)-((K.KeyA||K.ArrowLeft)?1:0)),-1,1),sy=clamp((TC.on?TC.sy:0)+(((K.KeyS||K.ArrowDown)?1:0)-((K.KeyW||K.ArrowUp)?1:0)),-1,1);
  const shk=HG.recR*2.5+HG.land*7,ox=sx*3+(Math.random()-.5)*shk,oy=HG.land*9+(Math.random()-.5)*shk;
  // 全天周モニター：六角形のパネル（ごく薄く）と、縁のわずかな減光
  h.strokeStyle='rgba(190,220,255,.07)';h.lineWidth=1;const hs=m*.16,hh=hs*Math.sqrt(3)/2;
  for(let r=-1;r*hh<H+hh;r++)for(let c=-1;c*hs*1.5<W+hs;c++){const x=c*hs*1.5,y=r*hh*2+(c&1?hh:0);h.beginPath();for(let k=0;k<=6;k++){const t=k/6*6.2832;h.lineTo(x+Math.cos(t)*hs*.98,y+Math.sin(t)*hh*.98*1.155);}h.stroke();}
  {const g=h.createRadialGradient(cx,H*.45,m*.35,cx,H*.45,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,8,20,0)');g.addColorStop(1,'rgba(0,8,20,.38)');h.fillStyle=g;h.fillRect(0,0,W,H);}
- h.translate(ox,oy);
+ h.translate(ox,oy+md*H*.2);
  const by=H*.62; // 操縦席の上端
  // 座席と床（暗い金属、上辺に細い光）
  {const g=h.createLinearGradient(0,by+m*.18,0,H);g.addColorStop(0,'rgba(18,22,30,.0)');g.addColorStop(.25,'rgba(14,17,24,.88)');g.addColorStop(1,'rgba(8,10,14,.98)');h.fillStyle=g;h.beginPath();h.moveTo(cx-W*.48,H);h.lineTo(cx-m*.42,by+m*.2);h.lineTo(cx+m*.42,by+m*.2);h.lineTo(cx+W*.48,H);h.closePath();h.fill();}
