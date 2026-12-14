@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.6</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3182,6 +3182,14 @@ function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitA
  EN={src,rum:lay('lowpass',90,.9),roar:lay('bandpass',450,.6),ab:lay('lowpass',650,1.2),wind:lay('bandpass',1400,.5),hiss:lay('highpass',5000,.7)};
  const o1=AC.createOscillator(),o2=AC.createOscillator(),wg=AC.createGain();o1.type='sine';o2.type='triangle';o1.frequency.value=2600;o2.frequency.value=3900;wg.gain.value=0;
  o1.connect(wg);o2.connect(wg);wg.connect(eb);o1.start();o2.start();EN.wh={o1,o2,g:wg};
+ {// 可変強襲機の専用エンジン音：重い動力炉のうなり（脈動つき）＋ホバー用タービンの甲高い鳴き＋噴射の吹き出し
+  const mo=AC.createOscillator(),mo2=AC.createOscillator(),mf=AC.createBiquadFilter(),mam=AC.createGain(),mg=AC.createGain(),ml=AC.createOscillator(),mlg=AC.createGain();
+  mo.type='sawtooth';mo.frequency.value=46;mo2.type='square';mo2.frequency.value=93;mf.type='lowpass';mf.frequency.value=260;mf.Q.value=4;mam.gain.value=.6;ml.frequency.value=10;mlg.gain.value=.4;
+  ml.connect(mlg);mlg.connect(mam.gain);mo.connect(mf);mo2.connect(mf);mf.connect(mam);mam.connect(mg);mg.gain.value=0;mg.connect(eb);mo.start();mo2.start();ml.start();
+  const wo=AC.createOscillator(),wl=AC.createOscillator(),wlg=AC.createGain(),wf=AC.createBiquadFilter(),wgn=AC.createGain();wo.type='sawtooth';wo.frequency.value=1100;wl.frequency.value=6.5;wlg.gain.value=35;
+  wl.connect(wlg);wlg.connect(wo.frequency);wf.type='bandpass';wf.frequency.value=1400;wf.Q.value=6;wo.connect(wf);wf.connect(wgn);wgn.gain.value=0;wgn.connect(eb);wo.start();wl.start();
+  const hf=AC.createBiquadFilter(),hg=AC.createGain();hf.type='bandpass';hf.frequency.value=2200;hf.Q.value=1.4;hg.gain.value=0;src.connect(hf);hf.connect(hg);hg.connect(eb);
+  EN.mech={mo,mo2,mf,mg,ml,wo,wf,wg:wgn,hf,hg};}
  {const po=AC.createOscillator(),po2=AC.createOscillator(),pf=AC.createBiquadFilter(),pg=AC.createGain(),am=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain();po.type='sawtooth';po2.type='square';po.frequency.value=60;po2.frequency.value=30;pf.type='lowpass';pf.frequency.value=650;pf.Q.value=2.5;pg.gain.value=0;am.gain.value=.55;lfo.frequency.value=15;lg.gain.value=.45;lfo.connect(lg);lg.connect(am.gain);po.connect(pf);po2.connect(pf);pf.connect(am);am.connect(pg);pg.connect(eb);po.start();po2.start();lfo.start();EN.prop={po,po2,pf,g:pg,lfo};} // ☆5レシプロ機用：星型エンジンのバタバタ音
  const fs=AC.createBufferSource();fs.buffer=NB;fs.loop=true;fs.start(0,.7);const ff=AC.createBiquadFilter();ff.type='bandpass';ff.Q.value=1.1;ff.frequency.value=900;
  const fg=AC.createGain();fg.gain.value=0;const fp=mkPan();fs.connect(ff);ff.connect(fg);fg.connect(fp.in);fp.out.connect(MS);FB={f:ff,g:fg,p:fp};
@@ -4158,7 +4166,7 @@ function upPlayer(dt){const inv=G.inv?-1:1;rbTick(dt);const RBA=rbAs();if(RBA)rb
   if(rbSkin()){HG.recR=1;HG.spinV=26;}const ml=rbSkin()&&HG.mz&&HG.drawT>G.time-.15?(d=>[dot(d,P.r),dot(d,P.u),dot(d,P.f)])(sub(HG.mz,P.p)):muzzleL(),o=add(P.p,add(add(mul(P.r,ml[0]),mul(P.u,ml[1])),mul(P.f,ml[2]))),ad=gunAimDir(o);let rt=GAT,rad=null;if(RG){rt=null;let bc=Math.cos(.087),bp=null;for(const e of E){if(e.dead||e.hp<=0||e.type==='fpart'||(G.mode==='naval'&&e.type==='nship'))continue;const c=hitSpheres(e)[0][0],d=sub(c,o),L=len(d);if(L>1300||L<8)continue;const k=dot(d,P.f)/L;if(k>bc){bc=k;rt=e;bp=c;}}if(rt){const vt=rt.vm||(rt.f&&rt.spd?mul(rt.f,rt.spd):[0,0,0]),rv=sub(vt,mul(P.f,P.spd*0));let ap=bp,t=len(sub(bp,o))/1100;for(let q=0;q<4;q++){ap=madd(bp,rv,t);t=len(sub(ap,o))/1100;}rad=rotTo(P.f,norm(sub(ap,o)),.247);}rt=null;}BL.push({p:o,o:o.slice(),v:RG?mul(rad||P.f,1100+P.spd):madd(mul(norm(add(ad||P.f,mul(rdir(),ad?.0025:.006))),540),P.f,P.spd),life:RG?1300/(1100+P.spd):1.6,en:false,h:RG?0:GAT?UV.gunAim().hm:0,tg:rt,od:P.od>0,rg:RG?1:0,rd:RG?7:1});
   MF.push({lo:ml,t0:G.time,life:.055,ang:rnd(0,6.283),sz:rnd(.85,1.15)*(gunCat()==='r'?1.15:gunCat()==='m'?.8:1)});if(MF.length>12)MF.shift();
   if(Math.random()<.5)part(madd(o,P.f,1.5),add(mul(P.f,P.spd*.35),mul(rdir(),2)),rnd(.35,.55),rnd(.35,.55),[.78,.78,.8],0,0,2.2,2,0,.22);
-  {const gk=gunCat(),pn=P.gs*.12;if(RG){railFx();try{G.shake=Math.max(G.shake,.08);}catch(e){}}else if(gk==='r')SFX.gunR(1.1,20000,pn);else if(gk==='m')SFX.gunM(1,20000,pn);else{SFX.gun(skinSE()==='prop'?1.15:1,skinSE()==='a10'?2600:20000,pn);if(skinSE()==='a10')SFX.gunA10();}}}
+  {const gk=gunCat(),pn=P.gs*.12;if(RG){railFx();try{G.shake=Math.max(G.shake,.08);}catch(e){}}else if(gk==='r')SFX.gunR(1.1,20000,pn);else if(gk==='m')SFX.gunM(1,20000,pn);else{SFX.gun(skinSE()==='prop'?1.15:1,skinSE()==='a10'||skinSE()==='mech'?2600:20000,pn);if(skinSE()==='a10'||skinSE()==='mech')SFX.gunA10();}}}
  if(P.ms<6&&G.mode!=='duel'){P.msT+=dt;if(P.msT>(G.mode==='naval'?4:2.6)){P.ms++;P.msT=0;}}
  let best=null,bc=Math.cos(UV.lockCone());if(P.lockE&&!P.lockE.dead){const d=sub(hitSpheres(P.lockE)[0][0],P.p),L=len(d);if(L<(P.lockE.type==='weak'?WEAK_LOCK*1.1:1500*UV.mslRange())&&dot(d,P.f)/L>Math.cos(.42))best=P.lockE;}
  if(!best)for(const e of E){const d=sub(hitSpheres(e)[0][0],P.p),L=len(d);if(L>(e.type==='weak'?WEAK_LOCK:1400*UV.mslRange()))continue;const c=dot(d,P.f)/L;if(c>bc){bc=c;best=e;}}
@@ -4269,13 +4277,18 @@ function update(dt){if(G.mode==='rg'&&(RG.sel||RG.bx)&&G.state==='play')return; 
 function audioTick(){if(!AC)return;const t=AC.currentTime,st=(n,v,k=.06)=>n.setTargetAtTime(v,t,k);
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);PF=1-.45*sa;st(SLF.frequency,20000-18800*Math.sqrt(sa),.08);
  const fly0=G.state==='play'&&P&&P.alive&&!(G.intro&&!G.intro.land&&G.intro.t<8.2)&&!(G.mode==='rg'&&(RG.sel||RG.bx)), /* ローグの強化選択・コンテナ画面では飛行音なし */pv=!fly0&&G.sePrev&&DK.on&&DK.sel==='skin'&&performance.now()<G.sePrev.t?G.sePrev:null,zf=!fly0&&typeof ZK!=='undefined'&&ZK.on&&ZK.cur&&!ZK.lock&&ZK.cur.ctx==='air'&&ZK.cur.k!=='bs',zab=zf&&ZK.act&&ZK.act.k==='ab'&&ZK.t-ZK.act.t0<2.4,fly=fly0||!!pv||zf,thr=fly0?clamp(P.spd/200,0,1):pv?.5:zf?(zab?.95:.42):0,ab=(fly0&&P.boosting)||zab?1:0,s=G.vs*G.vs*(3-2*G.vs),ck=fly0?1-s:0,ti=fly0?P.ti:0,dead=G.state==='dead'&&!DK.on&&!$('ov').classList.contains('show'); // メニュー/リザルト表示中は環境音を止める。pv：スキン選択時の飛行音プレビュー
- const se=pv?pv.se:zf?zkSE():skinSE(),SEP=({a10:[1.1,.4,1.6,.75],delta:[1.05,1.1,1.2,1.05],paper:[.12,0,0,1],ufo:[.55,0,.22,.32*(1+.06*Math.sin(performance.now()/180))],tomcat:[1.25,1.3,1.1,.85],prop:[.45,.25,0,1],stealth:[.55,.55,.35,.8],spirit:[1.3,.3,.3,.6],phoenix:[1,1.25,2,1.35],t4:[.7,.35,1.4,1.15],raven:[1,1,1.7,1.5]})[se]||[1,1,1,1],mR=SEP[0],mA=SEP[1],mW=SEP[2],fW=SEP[3]; // ☆5スキンのエンジン音
+ const se=pv?pv.se:zf?zkSE():skinSE(),SEP=({mech:[.55,.7,.25,.8],a10:[1.1,.4,1.6,.75],delta:[1.05,1.1,1.2,1.05],paper:[.12,0,0,1],ufo:[.55,0,.22,.32*(1+.06*Math.sin(performance.now()/180))],tomcat:[1.25,1.3,1.1,.85],prop:[.45,.25,0,1],stealth:[.55,.55,.35,.8],spirit:[1.3,.3,.3,.6],phoenix:[1,1.25,2,1.35],t4:[.7,.35,1.4,1.15],raven:[1,1,1.7,1.5]})[se]||[1,1,1,1],mR=SEP[0],mA=SEP[1],mW=SEP[2],fW=SEP[3]; // ☆5スキンのエンジン音
  st(EN.src.playbackRate,PF,.1);if(EBG&&typeof ZK!=='undefined'&&(zf||ZK.wasZ)){st(EBG.gain,zf?.35:1,.15);ZK.wasZ=zf;} // 図鑑ではエンジン音を半分以下に
- st(EN.rum.g.gain,(fly?.45+.35*thr+.3*ab:0)*mR);st(EN.rum.f.frequency,(70+70*thr)*PF);
- st(EN.roar.g.gain,(fly?.06+.22*thr+.15*ab:0)*mR);st(EN.roar.f.frequency,(300+800*thr)*PF);
+ const MK=EN.mech&&fly0&&typeof rbSkin==='function'&&rbSkin()?1:0,MA=MK?1-HG.m:0,MJ=MK?HG.m:0,mvv=MK?clamp(Math.hypot(HG.v[0],HG.v[2])/80,0,1):0,mup=MK?HG.boost:0,gS=1-MA*.85; // 可変強襲機
+ if(EN.mech){const M=EN.mech;st(M.mg.gain,MK?(MA*(.34+.22*mvv+.32*mup)+MJ*(.18+.2*thr+.12*ab)):0);st(M.mo.frequency,(MA?44+26*mvv+38*mup:56+60*thr)*PF,.15);st(M.mo2.frequency,(MA?89+52*mvv+76*mup:113+120*thr)*PF,.15);
+  st(M.mf.frequency,(MA?220+380*mvv+600*mup:320+700*thr)*PF,.15);st(M.ml.frequency,MA?8+9*mvv+12*mup:14+10*thr,.2);
+  st(M.wg.gain,MK?(MA*(.03+.03*mvv+.05*mup)+MJ*(.02+.025*thr)):0);st(M.wo.frequency,(MA?850+650*mvv+1400*mup:1300+1600*thr)*PF,.15);st(M.wf.frequency,(MA?1100+800*mvv+1500*mup:1600+1800*thr)*PF,.15);
+  st(M.hg.gain,MK?MA*(.05+.08*mvv+.16*mup):0);st(M.hf.frequency,(1800+1600*mup)*PF,.15);}
+ st(EN.rum.g.gain,(fly?.45+.35*thr+.3*ab:0)*mR*gS);st(EN.rum.f.frequency,(70+70*thr)*PF);
+ st(EN.roar.g.gain,(fly?.06+.22*thr+.15*ab:0)*mR*gS);st(EN.roar.f.frequency,(300+800*thr)*PF);
  st(EN.ab.g.gain,ab*(.35+.4*Math.random())*mA,.02);
  {const pf=(46+44*thr+16*ab)*PF;st(EN.prop.g.gain,se==='prop'&&fly?(.1+.1*thr+.07*ab)*(1-.35*ck):0);st(EN.prop.po.frequency,pf,.2);st(EN.prop.po2.frequency,pf/2,.2);st(EN.prop.lfo.frequency,pf/3.5,.2);st(EN.prop.pf.frequency,(500+600*thr)*PF,.2);}st(EN.ab.f.frequency,(450+500*Math.random())*PF,.02);
- st(EN.wind.g.gain,(fly?.015+.22*thr*thr+.25*ti:dead?.05:0)*(1-.4*ck));st(EN.wind.f.frequency,(900+1800*thr+800*ti)*PF);
+ st(EN.wind.g.gain,(fly?.015+.22*thr*thr+.25*ti:dead?.05:0)*(1-.4*ck)*gS);st(EN.wind.f.frequency,(900+1800*thr+800*ti)*PF);
  st(EN.hiss.g.gain,fly?.01+.05*thr:dead?.01:0);
  st(EN.wh.o1.frequency,(1900+2600*thr)*PF*fW,.15);st(EN.wh.o2.frequency,(2850+3900*thr)*PF*fW,.15);st(EN.wh.g.gain,(fly?(.006+.014*thr)*(1+ck*.6):0)*mW);
  st(CKF.frequency,9000-7300*ck,.1);
@@ -8654,10 +8667,10 @@ function rbMove(dt){const inv=1;let sx=0,sy=0;
  sx+=((K.KeyD||K.ArrowRight)?1:0)-((K.KeyA||K.ArrowLeft)?1:0);sy+=((K.KeyS||K.ArrowDown)?1:0)-((K.KeyW||K.ArrowUp)?1:0);sx=clamp(sx,-1,1);sy=clamp(sy,-1,1);
  let th=(K.ShiftLeft||K.ShiftRight||MO.ab||TC.boost)?1:K.KeyX?-1:(TC.lv?TC.lv.pos:(TC.thr||0));if(Math.abs(th)<.06)th=0;P.th=0;
  const f=[Math.sin(HG.cy),0,Math.cos(HG.cy)],r=[Math.cos(HG.cy),0,-Math.sin(HG.cy)],mv=add(mul(f,-sy),mul(r,-sx)),ml=Math.min(1,len(mv));
- const sp=HG.gnd?34:28,tv=mul(ml>.05?norm(mv):[0,0,0],sp*ml),ac=HG.gnd?2.6:2.0;HG.v[0]+=(tv[0]-HG.v[0])*Math.min(1,dt*ac);HG.v[2]+=(tv[2]-HG.v[2])*Math.min(1,dt*ac);
+ const sp=HG.gnd?58:80,tv=mul(ml>.05?norm(mv):[0,0,0],sp*ml),ac=HG.gnd?3.6:3.4; // 俊敏に：地上58・空中80HG.v[0]+=(tv[0]-HG.v[0])*Math.min(1,dt*ac);HG.v[2]+=(tv[2]-HG.v[2])*Math.min(1,dt*ac);
  const up=th>.3&&P.boost>.02;
- if(up){HG.v[1]=Math.min(26,HG.v[1]+70*dt);P.boost=Math.max(0,P.boost-dt*UV.bdrain()*.55);HG.gnd=0;}
- else{if(!HG.gnd)HG.v[1]=Math.max(th<-.3?-42:-24,HG.v[1]-24*dt);P.boost=Math.min(1,P.boost+dt*(HG.gnd?.4:.1));}
+ if(up){HG.v[1]=Math.min(62,HG.v[1]+(HG.v[1]<0?260:150)*dt);P.boost=Math.max(0,P.boost-dt*UV.bdrain()*.55);HG.gnd=0;}
+ else{if(!HG.gnd)HG.v[1]=Math.max(th<-.3?-60:-30,HG.v[1]-(HG.v[1]>0?60:30)*dt);P.boost=Math.min(1,P.boost+dt*(HG.gnd?.4:.1));}
  P.p=madd(P.p,HG.v,dt);const H0=HG.H0*HG.S,gy=ground(P.p[0],P.p[2])+H0;
  if(HG.gnd&&P.p[1]>gy+.3)HG.gnd=0; // 崖から出た
  if(P.p[1]<=gy){if(!HG.gnd&&HG.v[1]<-8){HG.land=1;G.shake=Math.max(G.shake,.25);try{tone(70,.2,'triangle',.12);}catch(e){}for(let i=0;i<10;i++)part(add(P.p,[rnd(-3,3),-H0+.5,rnd(-3,3)]),[rnd(-8,8),rnd(1,5),rnd(-8,8)],.7,rnd(1,2),[.6,.55,.45],0,0,2,1);}
@@ -8747,12 +8760,12 @@ const SKINS=[
  {id:'x_raptor',r:5,k:'body',n:'F-2X《VELOCI》',mesh:'raptor',se:'stealth',d:tr('制空ステルス戦闘機。菱形の主翼と外傾した双尾翼')},
  {id:'x_biplane',r:5,k:'body',n:tr('複葉機《SCARLET》'),mesh:'biplane',se:'prop',d:tr('真っ赤な複葉機。2枚プロペラのレシプロ音')},
  {id:'x_blue',r:5,k:'body',n:tr('アクロ《BLUE WAVE》'),mesh:'t4',se:'t4',smoke:1,d:tr('曲技飛行隊風の練習機。尾部から白いスモーク')},
- {id:'x_higuma',r:5,k:'body',n:JX('可変強襲機 試作型','Prototype Transformable Assault Craft'),mesh:'higuma',se:'a10',d:JX('可変機。強襲形態（人型）と巡航形態（飛行）に変形できる（通常出撃・フリー・サドンデス）','Transformable. Switches between ASSAULT (robot) and CRUISE (jet) — Sortie, Free and Sudden Death')},];
+ {id:'x_higuma',r:5,k:'body',n:JX('可変強襲機 試作型','Prototype Transformable Assault Craft'),mesh:'higuma',se:'mech',d:JX('可変機。強襲形態（人型）と巡航形態（飛行）に変形できる（通常出撃・フリー・サドンデス）','Transformable. Switches between ASSAULT (robot) and CRUISE (jet) — Sortie, Free and Sudden Death')},];
 const SKR={3:{c:'#7fb8ff',w:72,dup:600},4:{c:'#c58bff',w:21,dup:2000},5:{c:'#ffd23f',w:7,dup:8000}},GC1=3000,GC10=27000;
 let SKD=(()=>{try{const o=JSON.parse(STORE.get('pixsky_skin')||'null');if(o&&o.own)return Object.assign({own:{},eq:{}},o);}catch(e){}return{own:{},eq:{}};})(),SKOV=null;
 const skSave=()=>STORE.set('pixsky_skin',JSON.stringify(SKD)),skById=id=>SKINS.find(s=>s.id===id),skLockK=k=>typeof G!=='undefined'&&G.state!=='title'&&(G.mode==='duel'||(G.mode==='naval'&&k!=='body')),skEq=k=>{if(skLockK(k))return null;const id=SKD.eq[k],s=id&&skById(id);return s&&(SKD.own[id]||DBG)?s:null;};
 const skinBody=()=>SKOV?(SKOV.k==='body'?SKOV:null):(NAV&&NAV.on&&NAV.sk!==undefined&&(typeof G==='undefined'||G.mode==='naval')?NAV.sk:skEq('body')) /* 海戦の機体は海戦中だけ（他のモードで海戦の機体に化けないように） */,skinSE=()=>{const b=skinBody();return b&&b.se||'';},trailSk=()=>null,trailCol=()=>null,flameId=()=>{const f=skEq('flame');if(f)return f.fl;const b=skinBody();return b&&b.fl||'';};
-const gunRate=()=>({a10:.55,tomcat:.95,prop:.62,stealth:1.12,spirit:.85,phoenix:1.05,t4:1.08,raven:1.15})[skinSE()]||1,hasProp=()=>{const b=skinBody();return b&&!!PROPC[b.mesh];};
+const gunRate=()=>({mech:.55,a10:.55,tomcat:.95,prop:.62,stealth:1.12,spirit:.85,phoenix:1.05,t4:1.08,raven:1.15})[skinSE()]||1,hasProp=()=>{const b=skinBody();return b&&!!PROPC[b.mesh];};
 const NOZ={a10:{x:1.38,y:1.38,z:-5.5,r:.34},mirage:{x:0,z:-6.9,r:.5},flanker:{x:1.3,z:-7.8,r:.44},tomcat:{x:1.72,z:-8.1,r:.4},stealth:{x:.62,z:-6.64,r:.34},raptor:{x:.72,z:-7.5,r:.34}}; // 専用機体ごとのノズル位置（無いものは炎なし）
 // ---- ☆4 の装飾（dockJetM の座標系：機首+z、主翼上面 y≈.1）----
 function skinDeco(m,sk,C1,C2,C3,ac){const d=sk.deco,R=(a,b)=>a+hash2(a*31+b*7,b*13+5)*(b-a);
