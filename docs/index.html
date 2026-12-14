@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.23</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.24</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8689,13 +8689,30 @@ function rbFortTop(x,z,fy){if(!(FORT.on&&FORT.r&&FORT.u&&FORT.f))return null;con
  const S=[[-740,110,40,-70],[-600,140,55,-100],[-300,150,62,-120],[150,150,62,-120],[450,120,55,-100],[680,70,40,-70],[840,8,12,-12]];if(lz<S[0][0]||lz>S[S.length-1][0])return null;
  let i=0;while(i<S.length-2&&lz>S[i+1][0])i++;const k=(lz-S[i][0])/(S[i+1][0]-S[i][0]),hw=S[i][1]+(S[i+1][1]-S[i][1])*k,t=S[i][2]+(S[i+1][2]-S[i][2])*k,b=S[i][3]+(S[i+1][3]-S[i][3])*k,ax=Math.abs(lx);
  if(ax>hw)return null;const ly=ax<hw*.6?t:t-(t-b)*.28*(ax-hw*.6)/(hw*.4);return{y:fW([lx,ly,lz])[1],b:fW([lx,b,lz])[1],lx,lz,hw};}
+// 大型の敵（空母・戦艦・空中戦艦）の形から作る足場の高さ地図（機体の座標で1.5mごと。上面の高さと下面の高さ）
+const RHF=new Map();
+function rbHF(m){if(!m||!m.d)return null;let H=RHF.get(m);if(H)return H;const d=m.d,C=1.5;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+ for(let i=0;i<d.length;i+=10){x0=Math.min(x0,d[i]);x1=Math.max(x1,d[i]);z0=Math.min(z0,d[i+2]);z1=Math.max(z1,d[i+2]);}
+ const nx=Math.ceil((x1-x0)/C)+1,nz=Math.ceil((z1-z0)/C)+1,T=new Float32Array(nx*nz).fill(-1e9),B=new Float32Array(nx*nz).fill(1e9);
+ for(let i=0;i+29<d.length;i+=30){const ax=d[i],ay=d[i+1],az=d[i+2],bx=d[i+10],by=d[i+11],bz=d[i+12],cx=d[i+20],cy=d[i+21],cz=d[i+22],ny=d[i+4],den=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(Math.abs(den)<1e-6)continue;
+  const g0=Math.max(0,Math.floor((Math.min(ax,bx,cx)-x0)/C)),g1=Math.min(nx-1,Math.ceil((Math.max(ax,bx,cx)-x0)/C)),h0=Math.max(0,Math.floor((Math.min(az,bz,cz)-z0)/C)),h1=Math.min(nz-1,Math.ceil((Math.max(az,bz,cz)-z0)/C));
+  for(let gz=h0;gz<=h1;gz++)for(let gx=g0;gx<=g1;gx++){const px=x0+gx*C,pz=z0+gz*C,w1=((bz-cz)*(px-cx)+(cx-bx)*(pz-cz))/den,w2=((cz-az)*(px-cx)+(ax-cx)*(pz-cz))/den,w3=1-w1-w2;if(w1<-.02||w2<-.02||w3<-.02)continue;
+   const y=w1*ay+w2*by+w3*cy,k=gz*nx+gx;if(ny>.3&&y>T[k])T[k]=y;if(y<B[k])B[k]=y;}}
+ H={C,x0,z0,nx,nz,T,B};RHF.set(m,H);return H;}
+const rbMH=e=>rbHF(e.type==='carrier'?MESH.cv:e.type==='battleship'?MESH.bs:e.type==='boss'?MESH['bs'+(e.mv||'A')]:null);
+function rbMTop(e,x,z,fy){const H=rbMH(e),F=H&&rbFrame(e);if(!F)return null;const d=[x-e.p[0],0,z-e.p[2]],ru=1-F.r[1]*F.r[1]||1,fu=1-F.f[1]*F.f[1]||1,lx=dot(d,F.r)/ru,lz=dot(d,F.f)/fu,gx=Math.round((lx-H.x0)/H.C),gz=Math.round((lz-H.z0)/H.C);
+ if(gx<0||gz<0||gx>=H.nx||gz>=H.nz)return null;const k=gz*H.nx+gx,t=H.T[k];if(t<-1e8)return null;const w=y=>e.p[1]+F.r[1]*lx+F.u[1]*y+F.f[1]*lz;return{t:w(t),b:w(H.B[k])};}
+// 壁の判定：段差（1m）＋45度より急な上りは登れない
+function rbBlocked(x,z,fy,st){if(ground(x,z)>fy+st)return true;const bh=HG.H0*HG.S*2;
+ for(const e of E){if(!rbBigE(e)||e.type==='fpart'||Math.abs(e.p[0]-x)>260||Math.abs(e.p[2]-z)>260)continue;const q=rbMTop(e,x,z,fy);if(q&&q.t>fy+st&&q.b<fy+bh)return true;}return false;}
 function rbSupport(x,z,fy){let h=ground(x,z),o=null;
- for(const e of E){if(!rbBigE(e)||Math.abs(e.p[0]-x)>200||Math.abs(e.p[2]-z)>200)continue;for(const[c,r]of hitSpheres(e)){const dx=x-c[0],dz=z-c[2],hd2=dx*dx+dz*dz;if(hd2>=r*r)continue;const top=c[1]+Math.sqrt(r*r-hd2);if(fy>=top-3&&top>h){h=top;o=e;}}}
+ for(const e of E){if(!rbBigE(e)||Math.abs(e.p[0]-x)>260||Math.abs(e.p[2]-z)>260)continue;if(rbMH(e)){const q=rbMTop(e,x,z,fy);if(q&&fy>=q.t-3&&q.t>h){h=q.t;o=e;}continue;}
+  for(const[c,r]of hitSpheres(e)){const dx=x-c[0],dz=z-c[2],hd2=dx*dx+dz*dz;if(hd2>=r*r)continue;const top=c[1]+Math.sqrt(r*r-hd2);if(fy>=top-3&&top>h){h=top;o=e;}}}
  const ft=rbFortTop(x,z,fy);if(ft&&fy>=ft.y-3&&ft.y>h){h=ft.y;o=FORT;}
  return{h,o};}
 // 大型の敵・要塞の横からぶつかったら押し出す（強襲形態ではぶつかっても撃墜されない）
 function rbPush(p,H0){const fy=p[1]-H0;
- for(const e of E){if(!rbBigE(e)||dist(e.p,p)>260)continue;for(const[c,r]of hitSpheres(e)){const d=sub(p,c),L=len(d);if(L>=r+2||L<1e-3)continue;const dx=p[0]-c[0],dz=p[2]-c[2],hd2=dx*dx+dz*dz,top=hd2<r*r?c[1]+Math.sqrt(r*r-hd2):-1e9;if(fy>=top-3)continue;
+ for(const e of E){if(!rbBigE(e)||rbMH(e)||dist(e.p,p)>260)continue;for(const[c,r]of hitSpheres(e)){const d=sub(p,c),L=len(d);if(L>=r+2||L<1e-3)continue;const dx=p[0]-c[0],dz=p[2]-c[2],hd2=dx*dx+dz*dz,top=hd2<r*r?c[1]+Math.sqrt(r*r-hd2):-1e9;if(fy>=top-3)continue;
   const hz=Math.hypot(dx,dz)||1;p[0]=c[0]+dx/hz*(r+2);p[2]=c[2]+dz/hz*(r+2);HG.v[0]*=.3;HG.v[2]*=.3;}}
  const ft=rbFortTop(p[0],p[2],fy);if(ft&&fy<ft.y-3&&p[1]>ft.b){const sx=Math.sign(ft.lx)||1,q=fW([sx*(ft.hw+3),0,ft.lz]);p[0]=q[0];p[2]=q[2];HG.v[0]*=.3;HG.v[2]*=.3;}}
 // ---- 強襲形態の移動（ホバー・上昇・落下・着地） ----
@@ -8707,13 +8724,16 @@ function rbMove(dt){const inv=1;let sx=0,sy=0;
  const sp=HG.gnd?75:90,tv=mul(ml>.05?norm(mv):[0,0,0],sp*ml),hv0=Math.hypot(HG.v[0],HG.v[2]),ac=ml>.05?(hv0>sp*1.05?1.0:HG.gnd?3.6:2.4):(HG.gnd?3.0:.45);/* 地上75・空中90。空中で手を離すと慣性で流れる */HG.v[0]+=(tv[0]-HG.v[0])*Math.min(1,dt*ac);HG.v[2]+=(tv[2]-HG.v[2])*Math.min(1,dt*ac);
  // 着地アシスト：動いている大型の敵（ボス・艦）の真上に近づいたら、その速度に合わせる
  {const fy=P.p[1]-HG.H0*HG.S;for(const e of E){if(!rbBigE(e)||e.type==='fpart')continue;const ev=e._rbp&&dt>0?mul(sub(e.p,e._rbp),1/dt):[0,0,0];e._rbp=e.p.slice();
-  if(HG.gnd)continue;const dx=P.p[0]-e.p[0],dz=P.p[2]-e.p[2],hd=Math.hypot(dx,dz),dy=fy-e.p[1];if(hd<(e.type==='boss'?32:70)&&dy>-5&&dy<45){const k=Math.min(1,dt*5);HG.v[0]+=(ev[0]+tv[0]*.5-HG.v[0])*k;HG.v[2]+=(ev[2]+tv[2]*.5-HG.v[2])*k;if(HG.v[1]<ev[1]-25)HG.v[1]=ev[1]-25;}}}
+  if(HG.gnd)continue;const dx=P.p[0]-e.p[0],dz=P.p[2]-e.p[2],hd=Math.hypot(dx,dz),dy=fy-e.p[1];const ov=rbMTop(e,P.p[0],P.p[2],fy);if((ov||hd<(e.type==='boss'?32:70))&&dy>-5&&dy<45){const k=Math.min(1,dt*(ov?9:5)); /* 機体の真上（翼・甲板の上も含む）なら速度を合わせる */HG.v[0]+=(ev[0]+tv[0]*.5-HG.v[0])*k;HG.v[2]+=(ev[2]+tv[2]*.5-HG.v[2])*k;if(HG.v[1]<ev[1]-25)HG.v[1]=ev[1]-25;}}}
  const up=th>.12&&P.boost>.02;
  if(up){const vm=62;HG.v[1]=HG.v[1]<vm?Math.min(vm,HG.v[1]+(HG.v[1]<0?260:150)*dt):HG.v[1]-60*dt;P.boost=Math.max(0,P.boost-dt*UV.bdrain()*(.25+.4*th));HG.gnd=0;HG.ride=null;}
  else{if(!HG.gnd)HG.v[1]=Math.max(-110,HG.v[1]-(HG.v[1]>0?60:45)*dt); /* ブーストなしは慣性で落ちる */P.boost=Math.min(1,P.boost+dt*(HG.gnd?.4:.1));}
  if(HG.gnd&&HG.ride){const o=HG.ride.o,B=rbFrame(o);if(B&&(o===FORT?FORT.on:!o.dead)){const L=HG.ride.l;P.p=add(B.p,add(add(mul(B.r,L[0]),mul(B.u,L[1])),mul(B.f,L[2])));}else HG.ride=null;}
- P.p=madd(P.p,HG.v,dt);const H0=HG.H0*HG.S;rbPush(P.p,H0);const SUP=rbSupport(P.p[0],P.p[2],P.p[1]-H0),gy=SUP.h+H0;
- if(HG.gnd&&HG.ride&&SUP.o===HG.ride.o)P.p[1]=gy;else if(HG.gnd&&P.p[1]>gy+.3)HG.gnd=0; // 崖から出た（乗り物の上なら上面に吸着）
+ const H0=HG.H0*HG.S,o0=P.p.slice();P.p=madd(P.p,HG.v,dt);rbPush(P.p,H0);
+ {const fyT=Math.max(o0[1],P.p[1])-H0,st=1+Math.hypot(P.p[0]-o0[0],P.p[2]-o0[2]); /* 垂直な壁（ビル・艦の側面など）はホバーで登れない。ずらせる方向へは滑らせる */
+  if(!rbBlocked(o0[0],o0[2],o0[1]-H0,1)&&rbBlocked(P.p[0],P.p[2],fyT,st)){if(!rbBlocked(P.p[0],o0[2],fyT,st)){P.p[2]=o0[2];HG.v[2]=0;}else if(!rbBlocked(o0[0],P.p[2],fyT,st)){P.p[0]=o0[0];HG.v[0]=0;}else{P.p[0]=o0[0];P.p[2]=o0[2];HG.v[0]=HG.v[2]=0;}}}
+ const hd=Math.hypot(P.p[0]-o0[0],P.p[2]-o0[2]);const SUP=rbSupport(P.p[0],P.p[2],P.p[1]-H0),gy=SUP.h+H0;
+ if(HG.gnd&&HG.ride&&SUP.o===HG.ride.o)P.p[1]=gy;else if(HG.gnd&&P.p[1]>gy+.3){if(!up&&P.p[1]-gy<=1+hd)P.p[1]=gy;else HG.gnd=0;} // 45度までの下り坂は地面に沿って下りる。それより急なら落ちる（乗り物の上なら上面に吸着）
  if(P.p[1]<=gy){if(!HG.gnd&&HG.v[1]<-8){HG.land=1;G.shake=Math.max(G.shake,.25);try{tone(70,.2,'triangle',.12);}catch(e){}for(let i=0;i<10;i++)part(add(P.p,[rnd(-3,3),-H0+.5,rnd(-3,3)]),[rnd(-8,8),rnd(1,5),rnd(-8,8)],.7,rnd(1,2),[.6,.55,.45],0,0,2,1);}
   P.p[1]=gy;HG.v[1]=0;if(SUP.o&&!HG.gnd){HG.v[0]=0;HG.v[2]=0;}HG.gnd=1;} /* 乗り物に着地：以降の速度は乗り物に対する相対速度 */
  if(HG.gnd&&SUP.o){const B=rbFrame(SUP.o);if(B){const d=sub(P.p,B.p);HG.ride={o:SUP.o,l:[dot(d,B.r),dot(d,B.u),dot(d,B.f)]};}}else if(HG.gnd)HG.ride=null;
