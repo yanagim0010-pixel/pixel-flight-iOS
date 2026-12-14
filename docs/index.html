@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.19</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.20</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8667,7 +8667,7 @@ function rbToggle(){if(!rbSkin()||!rbModeOK()||!P||!P.alive||G.state!=='play'||G
 // ---- 自動ロック（強襲形態だけ）：近い敵を自動で。撃墜されたらその敵に最も近い敵へ。ロック変更は自分に最も近い敵へ ----
 const rbCand=()=>E.filter(e=>!e.dead&&e.hp>0&&e.type!=='fpart'&&!(G.mode==='naval'&&e.type==='nship')&&dist(hitSpheres(e)[0][0],P.p)<1500);
 function rbLockAuto(){let from=P.p;if(HG.lock&&(HG.lock.dead||HG.lock.hp<=0)){from=HG.lock.p.slice();HG.lock=null;}else if(HG.lock&&dist(HG.lock.p,P.p)>1650)HG.lock=null;
- if(!HG.lock){const c=rbCand();if(c.length){HG.lock=c.sort((a,b)=>dist(a.p,from)-dist(b.p,from))[0];HG.lkT=0;try{SFX.lock();}catch(e){}}}}
+ if(!HG.lock){const c=rbCand();if(c.length){if(c.some(e=>dist(e.p,P.p)<200))from=P.p; /* 自機の200m以内に敵がいれば、自機に最も近い敵を優先 */HG.lock=c.sort((a,b)=>dist(a.p,from)-dist(b.p,from))[0];HG.lkT=0;try{SFX.lock();}catch(e){}}}}
 function rbLockNext(){if(!rbAs())return;HG.free=0;const c=rbCand();if(!c.length)return;HG.lock=c.sort((a,b)=>dist(a.p,P.p)-dist(b.p,P.p))[0];HG.lkT=0;try{SFX.lock();}catch(e){}}
 function rbFree(){if(!rbAs())return;HG.free=HG.free?0:1;if(HG.free)HG.lock=null;msg('',HG.free?JX('視点フリー','FREE LOOK'):JX('自動ロック','AUTO LOCK'),.7);}
 function rbLook(dx,dy){if(!rbAs()||(HG.lock&&!HG.free))return;HG.cy-=dx*.009;HG.cp=clamp(HG.cp-dy*.007,-1.45,1.45);}
