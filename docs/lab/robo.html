@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;background:#0b0f18;overflow:hidden;font-family:"H
  <div class="cb" id="bG" style="right:92px;bottom:56px">機銃</div>
  <div class="cb" id="bM" style="right:14px;bottom:56px">ミサイル</div>
  <div class="cb" id="bT" style="right:92px;bottom:140px">⇄変形</div>
- <div class="cb" id="bL" style="right:14px;bottom:224px;font-size:11px">ロック<br>切替</div>
+ <div class="cb" id="bL" style="right:14px;bottom:224px;font-size:11px">ロック<br>変更</div>
  <div class="cb" id="bF" style="right:92px;bottom:224px;font-size:11px">視点<br>フリー</div>
 </div>
 <script>
@@ -297,10 +297,13 @@ function groundAt(x,z){return(Math.abs(x)<300&&z<150&&z>-450)?30:0;}
 function sbReset(){Object.assign(SB,{p:[0,30,95],v:[0,0,0],yaw:0,cy:0,cp:-.1,gnd:1,gauge:1,spd:0,roll:0,pit:0,lock:null});ST.m=0;ST.tf=0;
  SB.tg=[];for(let i=0;i<8;i++)SB.tg.push({p:[rnd(-180,180),rnd(34,75),rnd(-260,260)],ph:rnd(0,6),hp:4,id:i});}
 // ロックオン（強襲形態だけ）：近い敵を自動で。切り替えで次に近い敵へ
-function lockAuto(){const s=SB,al=s.tg.filter(t=>t.hp>0&&len(sub(t.p,s.p))<420);if(s.lock&&(s.lock.hp<=0||len(sub(s.lock.p,s.p))>460))s.lock=null;
- if(!s.lock&&al.length){s.lock=al.sort((a,b)=>len(sub(a.p,s.p))-len(sub(b.p,s.p)))[0];s.lkT=0;snd('lock');}}
+function lockAuto(){const s=SB,al=s.tg.filter(t=>t.hp>0&&len(sub(t.p,s.p))<420);let from=s.p;
+ if(s.lock&&s.lock.hp<=0){from=s.lock.p.slice();s.lock=null;} // 撃墜：その敵から最も近い敵へ
+ else if(s.lock&&len(sub(s.lock.p,s.p))>460)s.lock=null;
+ if(!s.lock&&al.length){s.lock=al.sort((a,b)=>len(sub(a.p,from))-len(sub(b.p,from)))[0];s.lkT=0;snd('lock');}}
+// ロック変更：自分から最も近い敵をロックし直す
 function lockNext(){const s=SB,al=s.tg.filter(t=>t.hp>0&&len(sub(t.p,s.p))<420).sort((a,b)=>len(sub(a.p,s.p))-len(sub(b.p,s.p)));if(!al.length)return;
- const i=s.lock?al.indexOf(s.lock):-1;s.lock=al[(i+1)%al.length];s.lkT=0;snd('lock');}
+ s.lock=al[0];s.lkT=0;snd('lock');}
 
 // ===== 入力 =====
 const $=id=>document.getElementById(id);
