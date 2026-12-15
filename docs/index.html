@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.36</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.37</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3336,7 +3336,7 @@ Object.assign(SFX,{ // 画面・演出の効果音（すべて名前を付けて
  torpReady:()=>tone(740,.08,'square',.04),torpRun:()=>tone(300,.12,'sine',.05),
  cvHold:()=>tone(90,.9,'sawtooth',.05),cvShot:()=>{if(!on())return;osc('square',180,180,.3,.05,MS);osc('sawtooth',260,260,.5,.04,MS,.12);},trap:()=>{if(!on())return;osc('sawtooth',110,110,.5,.06,MS);osc('square',70,70,.6,.05,MS,.08);},touchdown:()=>tone(80,.28,'square',.09),
  horn:()=>{if(!on())return;for(const o of[0,1.9]){osc('sawtooth',98,98,o?1:1.6,.05,MS,o);osc('sawtooth',147,147,o?1:1.6,.03,MS,o);}},tutOk:()=>tone(1100,.08,'triangle',.06),
- firework:()=>tone(rnd(300,700),.25,'triangle',.05),ending:()=>{if(!on())return;[523,659,784,1047].forEach((f,i)=>osc('triangle',f,f,.5,.08,MS,i*.22));},bomb:()=>tone(220,.25,'square',.08),
+ firework:()=>tone(rnd(300,700),.25,'triangle',.05),trophy:()=>{if(!on())return;[392,523,659,784].forEach((f,i)=>osc('triangle',f,f,.22,.09,MS,i*.13));[523,659,784,1047].forEach(f=>osc('triangle',f,f,1.6,.07,MS,.62));[1047,1319,1568].forEach((f,i)=>osc('sine',f*2,f*2,.5,.03,MS,.9+i*.12));nz(.8,.12,'highpass',6000,9000,.6,MS,.6,.05);},ending:()=>{if(!on())return;[523,659,784,1047].forEach((f,i)=>osc('triangle',f,f,.5,.08,MS,i*.22));},bomb:()=>tone(220,.25,'square',.08),
  fxFirework:()=>tone(rnd(500,900),.15,'triangle',.03),fxVoid:()=>{if(!on())return;osc('sawtooth',160,160,.45,.03,MS);osc('sine',90,90,.4,.08,MS,.5);},
  tyPing:()=>tone(1800,.04,'sawtooth',.02),flare:()=>{if(!on())return;osc('sawtooth',900,900,.06,.03,MS);osc('sawtooth',700,700,.05,.02,MS,.09);},
  aceWhoosh:()=>{if(!on())return;osc('sawtooth',180,180,.5,.05,MS);osc('sawtooth',120,120,.6,.04,MS,.12);},join:()=>tone(1320,.12,'square',.05),railOn:()=>tone(1500,.08,'sawtooth',.04),
@@ -10245,6 +10245,30 @@ function trAll(){const k='w'+(AID++),c=RM.gold,O=c[4];let s='<svg viewBox="0 0 1
  s+='<path d="M56 50h18l-2 14q-7 6-14 0z" fill="none" stroke="'+O+'" stroke-width=".8" opacity=".5"/><text x="65" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="900" fill="'+O+'" opacity=".45">★</text></g>';
  return s+'<path d="M12 40l3-8 3 8-8-3 8-3zM112 52l2-6 2 6-6-2 6-2z" fill="#fff"/></svg>';}
 
+
+/* ===== トロフィー獲得の演出（全実績解除＝栄光の優勝杯など）。プレイ中は終わるまで待ち、出撃画面・メニューに戻ったら表示 ===== */
+const TRPOP=['allach:gold'];
+function trPopShow(key){const [id,t]=key.split(':'),S=MDSETS().find(x=>x.id===id);if(!S)return;STORE.set('pixsky_trs_'+id+'_'+t,'1');
+ let d=$('trPop');if(!d){d=document.createElement('div');d.id='trPop';document.body.appendChild(d);
+  const st=document.createElement('style');st.textContent=`#trPop{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(52,34,0,.9),rgba(0,0,0,.96) 70%);opacity:0;transition:opacity .4s;overflow:hidden}
+#trPop.on{opacity:1}#trPop .rays{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,220,120,.16) 0 6deg,rgba(255,220,120,0) 6deg 18deg);animation:trSpin 18s linear infinite;-webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%)}
+@keyframes trSpin{to{transform:rotate(360deg)}}#trPop .bx{position:relative;text-align:center;color:#fff;padding:20px;max-width:340px}
+#trPop .get{font:900 15px/1 "Courier New",monospace;letter-spacing:.35em;color:#ffd75a;text-shadow:0 0 12px rgba(255,200,60,.8);opacity:0;transform:translateY(-10px);animation:trIn .5s .35s forwards}
+#trPop .cup{width:190px;height:248px;margin:12px auto 6px;transform:scale(.2) rotate(-12deg);opacity:0;animation:trCup .9s .15s cubic-bezier(.2,1.6,.4,1) forwards;filter:drop-shadow(0 0 26px rgba(255,210,90,.55))}
+#trPop .cup svg{width:100%;height:100%}
+@keyframes trCup{to{transform:none;opacity:1}}@keyframes trIn{to{opacity:1;transform:none}}
+#trPop .tier{display:inline-block;font:700 11px/1 "Courier New",monospace;letter-spacing:.2em;color:#3a2600;background:linear-gradient(#ffe48a,#d9a326);padding:4px 10px;border-radius:2px;opacity:0;animation:trIn .4s .9s forwards}
+#trPop h2{margin:10px 0 4px;font-size:24px;color:#fff3c4;text-shadow:0 2px 0 #6b4a00,0 0 16px rgba(255,200,80,.6);opacity:0;animation:trIn .5s 1s forwards}
+#trPop p{margin:0 0 4px;font-size:13px;color:#e8dcc0;opacity:0;animation:trIn .5s 1.15s forwards}#trPop p.d{font-size:12px;color:#bfb39a;line-height:1.6;margin-top:8px}
+#trPop button{margin-top:16px;padding:11px 34px;font-weight:900;font-size:15px;color:#2a1a00;background:linear-gradient(#ffe48a,#e0a822);border:2px solid #fff3c4;border-radius:4px;box-shadow:0 4px 0 #7a5200;opacity:0;animation:trIn .4s 1.5s forwards}
+#trPop i{position:absolute;top:-14px;width:7px;height:12px;opacity:.9;animation:trCf linear forwards}@keyframes trCf{to{transform:translateY(110vh) rotate(720deg)}}`;document.head.appendChild(st);}
+ let cf='';const C=['#ffd75a','#fff3c4','#ff7a5a','#7fd0ff','#b6ff8a'];for(let i=0;i<46;i++)cf+='<i style="left:'+(Math.random()*100)+'%;background:'+C[i%5]+';animation-duration:'+(2.4+Math.random()*2.6)+'s;animation-delay:'+(.6+Math.random()*1.6)+'s"></i>';
+ let lore='';try{lore=mdLore(id,t)||'';}catch(e){}
+ d.innerHTML='<div class="rays"></div>'+cf+'<div class="bx"><div class="get">TROPHY GET!</div><div class="cup">'+S.art(t)+'</div><span class="tier">'+JX(MDTN[t][0],MDTN[t][1])+(id==='allach'?' · '+JX('全実績解除','ALL ACHIEVEMENTS'):'')+'</span><h2>'+S.n(t)+'</h2><p>'+S.c(t)+'</p><p class="d">'+lore+'<br>'+JX('勲章室に飾られました','Now displayed in the Hall of Honor')+'</p><button>'+JX('受け取る','CLAIM')+'</button></div>';
+ d.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));try{SFX.trophy();setTimeout(()=>{try{SFX.firework();SFX.firework();}catch(e){}},900);}catch(e){}
+ d.querySelector('button').onclick=()=>{try{SFX.uiTap();}catch(e){}d.classList.remove('on');setTimeout(()=>{d.style.display='none';d.innerHTML='';},400);};}
+setInterval(()=>{try{if(G.state==='play'||($('res')&&$('res').style.display!=='none')||($('trPop')&&$('trPop').style.display==='flex'))return;
+ for(const k of TRPOP){if(MDL[k]&&!STORE.get('pixsky_trs_'+k.replace(':','_'))){trPopShow(k);break;}}}catch(e){}},900);
 /* ===== 勲章・トロフィー（図鑑の勲章室・作戦報告書で共通の絵） ===== */
 const MDT=['bronze','silver','gold','plat'],MDTN={bronze:['銅','BRONZE'],silver:['銀','SILVER'],gold:['金','GOLD'],plat:['白金','PLATINUM']};
 const MDM={bronze:['#ffe4c0','#d58c4c','#8e4c1e','#4e2408'],silver:['#ffffff','#dde3ea','#8f9aa8','#454d5a'],gold:['#fff7cc','#f4c94a','#b57a10','#5e3a00'],plat:['#ffffff','#eef4ff','#a9bcd6','#56688a']};
