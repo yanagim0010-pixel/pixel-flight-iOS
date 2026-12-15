@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.27</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.28</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -1893,13 +1893,16 @@ function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf
 function fbm(x,y){let s=0,a=.5,f=1,t=0;for(let i=0;i<5;i++){s+=vn(x*f,y*f)*a;t+=a;a*=.5;f*=2.03;}return s/t;}
 
 // ================= GL =================
+const FOL=(m,s0)=>{for(let i=s0+9;i<m.a.length;i+=10)m.a[i]=-1;}; // 木の目印：人型の視界をふさぐ近くの木を透かすため
+
 const VS=`attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;uniform mat4 uM;uniform mat4 uVP;uniform vec4 uT;
 varying vec3 vN;varying vec3 vW;varying vec4 vC;
-void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vC=vec4(mix(aC.rgb,uT.rgb,uT.a),max(aC.a,uT.a));gl_Position=uVP*w;}`;
+void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vC=vec4(mix(aC.rgb,uT.rgb,uT.a),aC.a<-.5&&uT.a<=0.?-1.:max(aC.a,uT.a));gl_Position=uVP*w;}`;
 const FS=`precision highp float;varying vec3 vN;varying vec3 vW;varying vec4 vC;
 uniform vec3 uCam;uniform vec3 uL;uniform vec3 uFog;uniform float uFD;uniform float uLv;uniform float uAmb;uniform float uSun;uniform vec4 uPL[4];uniform vec3 uPC[4];
 float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(.5,a.y*.75)));}
-void main(){vec3 N=normalize(vN);vec3 V=uCam-vW;float d=length(V);if(dot(N,V)<0.)N=-N;
+uniform float uNear;
+void main(){vec3 N=normalize(vN);vec3 V=uCam-vW;float d=length(V);if(vC.a<-.5&&d<uNear&&fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)<.9)discard;if(dot(N,V)<0.)N=-N;
 float l=max(dot(N,uL),0.)*.75*uSun+(.3+.12*N.y)*uAmb;vec3 pl=vec3(0.);for(int i=0;i<4;i++){vec3 dv=uPL[i].xyz-vW;pl+=uPC[i]/(1.+dot(dv,dv)/(uPL[i].w*uPL[i].w));}
 vec3 c=mix(vC.rgb*(vec3(l)+pl),vC.rgb,clamp(vC.a,0.,1.));
 c=mix(c,uFog,clamp(1.-exp(-d*d*uFD),0.,1.));
@@ -1909,7 +1912,7 @@ function mkProg(vs,fs,attrs){const p=gl.createProgram();gl.attachShader(p,sh(gl.
  attrs.forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));return p;}
 const prog=mkProg(VS,FS,['aP','aN','aC']);gl.useProgram(prog);
 const A={P:0,N:1,C:2};
-const U={};['uM','uVP','uT','uCam','uL','uFog','uFD','uLv','uAmb','uSun','uPL','uPC'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+const U={};['uM','uVP','uT','uCam','uL','uFog','uFD','uLv','uAmb','uSun','uPL','uPC','uNear'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
 [0,1,2].forEach(a=>gl.enableVertexAttribArray(a));
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 const FOG=[.70,.82,.95],FOGD=5e-7,LDIR=norm([.45,.62,.35]),T0=new Float32Array([0,0,0,0]),I4=mdl([1,0,0],[0,1,0],[0,0,1],[0,0,0]);
@@ -2196,8 +2199,8 @@ function addClouds(m,night,cnt){const L=[];MAPCLOUD=L;
    const x=cx+Math.cos(ang)*t*len_-Math.sin(ang)*u*wid,z=cz+Math.sin(ang)*t*len_+Math.cos(ang)*u*wid,y=base+r*.55+Math.random()*mid*r*1.1*sz; // 底は平らに、中央ほど高く盛り上がる
    L.push({p:[x,y,z],sz:r,c:[cx,base+30*sz,cz],h:clamp((y-base)/(80*sz),0,1),seed:rnd(0,97)});}}}
 function islandMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF];
- const tree=(x,y,z,s)=>{m.box(x,y+1.5*s,z,.9*s,3*s,.9*s,[.4,.27,.15]);const g=[.12+rnd(0,.08),.38+rnd(0,.12),.15];
-  m.pyr(x,y+2.5*s,z,2.8*s,5*s,g);m.pyr(x,y+5*s,z,2*s,4.5*s,g.map(v=>v*1.15));};
+ const tree=(x,y,z,s)=>{const s0=m.a.length;m.box(x,y+1.5*s,z,.9*s,3*s,.9*s,[.4,.27,.15]);const g=[.12+rnd(0,.08),.38+rnd(0,.12),.15];
+  m.pyr(x,y+2.5*s,z,2.8*s,5*s,g);m.pyr(x,y+5*s,z,2*s,4.5*s,g.map(v=>v*1.15));FOL(m,s0);};
  const house=(x,y,z)=>{const w=rnd(6,11),d=rnd(6,11),h=rnd(4,8);m.box(x,y+h/2,z,w,h,d,[.9,.88,.82]);
   m.box(x,y+h+1.5,z,w+1,3,d+1,Math.random()<.5?[.75,.2,.18]:[.25,.35,.6]);m.box(x+w*.2,y+h*.45,z+d/2+.05,1.4,1.4,.1,[1,.9,.5],.8);};
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const Av=vt(i,j),Bv=vt(i+1,j),Cv=vt(i+1,j+1),Dv=vt(i,j+1);
@@ -2463,7 +2466,7 @@ function fiMesh(night){const m=new MB(),R=(a,b)=>a+Math.random()*(b-a);FI.isl=fi
   for(let i=0;i<LA;i++)for(let j=0;j<LO;j++)qOut(m,V(i,j),V(i,j+1),V(i+1,j+1),V(i+1,j),ctr,c.map(v=>Math.min(1,v*(.9+.12*i/LA))),e);};
  // 浮島
  const gr=night?[.16,.3,.22]:[.33,.62,.3],rk=night?[.22,.2,.24]:[.5,.42,.36],rk2=night?[.17,.15,.19]:[.4,.33,.28];
- const tree=(x,y,z,s)=>{m.box(x,y+3*s,z,1.6*s,6*s,1.6*s,[.4,.27,.15]);const g=night?[.1,.22,.16]:[.18+Math.random()*.08,.45+Math.random()*.1,.2];m.pyr(x,y+5*s,z,5.5*s,9*s,g);m.pyr(x,y+10*s,z,4*s,8*s,g.map(v=>v*1.12));};
+ const tree=(x,y,z,s)=>{const s0=m.a.length;m.box(x,y+3*s,z,1.6*s,6*s,1.6*s,[.4,.27,.15]);const g=night?[.1,.22,.16]:[.18+Math.random()*.08,.45+Math.random()*.1,.2];m.pyr(x,y+5*s,z,5.5*s,9*s,g);m.pyr(x,y+10*s,z,4*s,8*s,g.map(v=>v*1.12));FOL(m,s0);};
  const crystal=(x,y,z,s,dn)=>{const c=Math.random()<.5?[.45,.85,1]:[.75,.5,1];m.pyr(x,y,z,s*.45,dn?-s*2.4:s*2.4,c,night?1:.45);};
  for(const I of FI.isl){const RS=7,SG=22,[cx,cy,cz]=I.c,jit=[];for(let j=0;j<=SG;j++)jit.push(R(.9,1.08));jit[SG]=jit[0];
   const r0=I.lake||0,tp=(k,j)=>{const r=(r0+(I.R-r0)*k/RS)*(k===RS?jit[j]*.98:1),a=j/SG*6.2832,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;return[x,fiTop(I,x,z,1),z];};
@@ -2579,7 +2582,7 @@ function ruinsMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*
    if(ru){for(const s of[-1,1])B(x+s*w/2,RRY,z,3,h*R(.4,1),d,c);B(x,RRY,z+d/2,w,h*R(.3,.8),3,c);continue;}B(x,RRY,z,w,h,d,c,0,'bh');B(x,RRY+h-1,z,w+2,3,d+2,S3);if(Math.random()<.4)B(x+w*.2,RRY+h*.35,z+d/2+.6,w*.15,h*.25,1,night&&Math.random()<.5?[1,.7,.35]:[.2,.15,.1],night?1:0);
    if(Math.random()<.2)B(x,RRY+h+2,z,w*.5,8,d*.5,TERRA,0,'bh');}}
  // ヤシと緑（港と通り沿い）
- const palm=(x,y,z)=>{const h=R(14,22);m.box(x,y+h/2,z,1,h,1,[.45,.36,.25]);for(let k=0;k<6;k++){const a=k*1.05;m.box(x+Math.cos(a)*3,y+h,z+Math.sin(a)*3,Math.abs(Math.cos(a))*5+1,.5,Math.abs(Math.sin(a))*5+1,[.25,.5,.22]);}};
+ const palm=(x,y,z)=>{const h=R(14,22);const s0=m.a.length;m.box(x,y+h/2,z,1,h,1,[.45,.36,.25]);for(let k=0;k<6;k++){const a=k*1.05;m.box(x+Math.cos(a)*3,y+h,z+Math.sin(a)*3,Math.abs(Math.cos(a))*5+1,.5,Math.abs(Math.sin(a))*5+1,[.25,.5,.22]);};FOL(m,s0);};
  for(let k=0;k<70;k++){const x=R(-1800,1500),z=R(800,1250),g=groundRaw(x,z);if(g>2&&g<30&&!busy(x,z))palm(x,g,z);}for(let z=100;z<1100;z+=60)for(const s of[-1,1])palm(s*110,RRY,z+30);
  // 港の岸壁
  m.box(0,4,1225,700,8,30,S2);bhSet(0,1225,700,30,8); // 港の岸壁（船が下に入り込まないように）
@@ -2880,8 +2883,8 @@ function cityHM(){const H=new Float32Array(HM.length);for(let j=0;j<=N;j++)for(l
   const di=Math.hypot(x-ISL[0],z-ISL[1]);if(di<320){const k=1-di/320;h=Math.max(h,-8+k*30+Math.pow(k,1.4)*60+n2*30*k);}
   H[j*(N+1)+i]=h;}return H;}
 function cityMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF],R=(a,b)=>a+Math.random()*(b-a);
- const tree=(x,y,z,s)=>{m.box(x,y+1.5*s,z,.9*s,3*s,.9*s,[.4,.27,.15]);const g=[.12+R(0,.08),.38+R(0,.12),.15];m.pyr(x,y+2.5*s,z,2.8*s,5*s,g);m.pyr(x,y+5*s,z,2*s,4.5*s,g.map(v=>v*1.15));};
- const palm=(x,y,z)=>{const h=R(12,18);m.box(x,y+h/2,z,.8,h,.8,[.45,.36,.25]);for(let k=0;k<6;k++){const a=k*1.05;m.box(x+Math.cos(a)*2.6,y+h,z+Math.sin(a)*2.6,Math.abs(Math.cos(a))*4+1,.4,Math.abs(Math.sin(a))*4+1,[.2,.5,.2]);}}; // ヤシの木
+ const tree=(x,y,z,s)=>{const s0=m.a.length;m.box(x,y+1.5*s,z,.9*s,3*s,.9*s,[.4,.27,.15]);const g=[.12+R(0,.08),.38+R(0,.12),.15];m.pyr(x,y+2.5*s,z,2.8*s,5*s,g);m.pyr(x,y+5*s,z,2*s,4.5*s,g.map(v=>v*1.15));FOL(m,s0);};
+ const palm=(x,y,z)=>{const h=R(12,18);const s0=m.a.length;m.box(x,y+h/2,z,.8,h,.8,[.45,.36,.25]);for(let k=0;k<6;k++){const a=k*1.05;m.box(x+Math.cos(a)*2.6,y+h,z+Math.sin(a)*2.6,Math.abs(Math.cos(a))*4+1,.4,Math.abs(Math.sin(a))*4+1,[.2,.5,.2]);};FOL(m,s0);}; // ヤシの木
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const Av=vt(i,j),Bv=vt(i+1,j),Cv=vt(i+1,j+1),Dv=vt(i,j+1),tr=((i+j)&1)?[[Av,Bv,Cv],[Av,Cv,Dv]]:[[Av,Bv,Dv],[Bv,Cv,Dv]];
   tr.forEach((T,k)=>{const n=norm(cross(sub(T[1],T[0]),sub(T[2],T[0]))),ny=Math.abs(n[1]),h=(T[0][1]+T[1][1]+T[2][1])/3,cx=(T[0][0]+T[1][0]+T[2][0])/3,cz=(T[0][2]+T[1][2]+T[2][2])/3,r=hash2(i*7+k,j*13);let c;
    const inC=cx>CZ.x0&&cx<CZ.x1&&cz>CZ.z0&&cz<CZ.z1;
@@ -4348,7 +4351,7 @@ function drawEnt(e,T){ // 敵1体の描画（図鑑の展示でも使う）
   else if(e.type==='dummy')draw(MESH.dummy,mdl([1,0,0],[0,1,0],[0,0,1],add(e.p,[0,Math.sin(G.time*2+e.p[0])*.6,0]),1.4),T);
   else if(e.type==='target')draw(MESH.tgt,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);
   else draw(MESH['bs'+(e.mv||(e.mv='ABC'[Math.random()*3|0]))],mdl(e.r,e.u,e.f,e.p),T);}
-function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);gl.viewport(0,0,cv.width,cv.height);const FC=ENV.fog;gl.clearColor(FC[0],FC[1],FC[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);gl.uniform1f(U.uNear,typeof rbAs==='function'&&rbAs()?(RBSCP?70:30):0);gl.viewport(0,0,cv.width,cv.height);const FC=ENV.fog;gl.clearColor(FC[0],FC[1],FC[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const as=cv.width/cv.height;FYE=as<1?2*Math.atan(Math.tan(fov/2)/Math.max(as,.62)):fov; // portrait: widen vertical FOV so the horizontal view stays usable
  VP=mmul(persp(FYE,as,.9,4800),lookAt(eye,ctr,cup));gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3fv(U.uCam,eye);
  gl.depthMask(false);gl.uniform1f(U.uFD,ENV.skyF?-Math.log(1-ENV.skyF)/3600:0);if(!ST.on&&MAPDEF[CURMAP])drawSkyHD();else draw(sky,mdl([1,0,0],[0,1,0],[0,0,1],eye));gl.depthMask(true);gl.uniform1f(U.uFD,G.fogD);
@@ -4595,7 +4598,8 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
  if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on){if(PH.mode==='fps'&&P&&P.alive!==false){const L0=LOOK.yaw,L1=LOOK.pit;LOOK.yaw=PH.ly||0;LOOK.pit=-(PH.lp||0)*.5;try{drawCockpit(1);}finally{LOOK.yaw=L0;LOOK.pit=L1;}try{phFpsHud();}catch(e){}}return;}if(OB.on&&OB.cine&&G.state==='play'&&P){obHud();return;}
   if(G.state==='title'||G.state==='brief'||!P)return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(NAV.on&&NAV.cine){navCineHud();return;}const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#7dffa8':'#bff6ff',cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);
- if(P.alive&&G.state==='play'&&rbSnpOn())rbScope(cx,cy);else if(P.alive&&G.state==='play'&&s<.5){if(rbSkin())rbCockpit(1-s*2);else drawCockpit(1-s*2);}
+ if(P.alive&&G.state==='play'&&s<.5&&!rbSnpOn()){if(rbSkin())rbCockpit(1-s*2);else drawCockpit(1-s*2);}
+ if(P.alive&&G.state==='play'&&rbSnpOn())rbScope(cx,cy); // スナイパーのスコープ（外側は通常の視界）
  if(sa>.01){hx.fillStyle='rgba(60,120,255,'+(.10*sa)+')';hx.fillRect(0,0,VW,VH);const g=hx.createRadialGradient(cx,cy,Math.min(VW,VH)*.33,cx,cy,Math.max(VW,VH)*.62);
   g.addColorStop(0,'rgba(0,10,40,0)');g.addColorStop(1,'rgba(0,10,40,'+(.45*sa)+')');hx.fillStyle=g;hx.fillRect(0,0,VW,VH);}
  if(P.alive&&s<.98&&!rbAs()&&!(rbSkin()&&s<.5)){const NC=!rbSkin();if(NC){hx.globalAlpha=(1-s)*(TOUCH?.7:1);hx.fillStyle='#161a24';hx.beginPath();hx.moveTo(0,VH);hx.lineTo(0,VH-60);hx.lineTo(VW*.22,VH-42);hx.lineTo(VW*.78,VH-42);hx.lineTo(VW,VH-60);hx.lineTo(VW,VH);hx.fill();
@@ -8424,7 +8428,7 @@ function loop0(t){const rdt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
   if(rdt*G.ts>1e-5)update(rdt*G.ts);obTick(rdt*G.ts,rdt);}
  const showT=TOUCH&&G.state==='play'&&!G.pause&&!G.kc&&!(OB.on&&(OB.cine||OB.freeze));if(tp.style.display!==(showT?'block':'none'))tp.style.display=showT?'block':'none';
  if(DK.on){DK.t+=rdt;DK.fx=Math.max(0,DK.fx-rdt);if(!DK.drag){DK.idle+=rdt;if(DK.idle>2.5)DK.yaw+=rdt*.22;}}
- if(ZK.on)zkTick(rdt);camera(G.pause?0:rdt*G.ts);if(!G.pause)rpRec();radioTick();render();if(MD.on)try{mdCopy();}catch(e){}hud();radioHud();tutOverlay();audioTick();requestAnimationFrame(loop);}
+ if(ZK.on)zkTick(rdt);camera(G.pause?0:rdt*G.ts);if(!G.pause)rpRec();radioTick();try{rbScopePass();}catch(e){RBSCP=0;gl.disable(gl.SCISSOR_TEST);}render();if(MD.on)try{mdCopy();}catch(e){}hud();radioHud();tutOverlay();audioTick();requestAnimationFrame(loop);}
 function crText(){if(CR>=100000)ach('rich');if(typeof lockRefresh==='function')lockRefresh();$('crd').textContent=tr('所持クレジット ')+CR+' CR';const n=UPG.filter(u=>(UO[u.id]|0)<u.cost.length&&CR>=u.cost[UO[u.id]|0]).length;$('hgCr').textContent=tr('所持 ')+CR.toLocaleString()+' CR';const b=$('hgBadge');b.textContent=n?tr('強化可 ×')+n:'';b.classList.toggle('on',n>0);$('hgb').classList.toggle('glow',n>0);}
 function exRow(){const ok=exUnlocked(),c=UPG.filter(u=>UO[u.id]>=u.cost.length).length;
  return tr('<div class="row" style="border-top:2px solid #4af"><div><h4 style="color:#8cf">EX武装：オービター<small>EX</small></h4><div class="lvs">')+(!ok&&exQual()?'<button class="lvb exBuy'+(CR<ORB_COST?' no':'')+'">'+JX('🔓 試作武装を受領','🔓 ACQUIRE')+' <b>'+fmt(ORB_COST)+' CR</b></button>':ok?['OFF','ON'].map((t,k)=>'<button class="lvb exb'+((EXON?1:0)===k?' on':'')+'" data-ex="'+k+'">'+t+'</button>').join(''):tr('<span style="color:#f99;font-size:12px">🔒 全ての強化をMAXまで購入すると解放（')+c+'/'+UPG.length+'）</span>')
@@ -8987,7 +8991,7 @@ function rbMove(dt){const inv=1;let sx=0,sy=0;
 function rbBase(){const e0=clamp((HG.m-.05)/.55,0,1),e=e0*e0*(3-2*e0),fy=[Math.sin(HG.yaw),0,Math.cos(HG.yaw)],uy=[0,1,0];
  let f=norm(lerp(fy,HG.jf,e)),u=norm(lerp(uy,HG.ju,e));u=norm(sub(u,mul(f,dot(u,f))));const r=norm(cross(f,u)),S=HG.S,o=madd(P.p,u,-HG.H0*S);
  return new Float32Array([r[0]*S,r[1]*S,r[2]*S,0,u[0]*S,u[1]*S,u[2]*S,0,f[0]*S,f[1]*S,f[2]*S,0,o[0],o[1],o[2],1]);}
-function rbDraw(T){const MS=rbMeshes(),pose=rbBlend(rbRobotPose(HG),rbJetPose(HG),HG.m),W=rbSolve(pose,rbBase());HG.W=W;const hide=(rbAs()&&G.vs<.35||rbSnpOn())&&!PH.on; // FPSでは自機の中に視点があるので描かない
+function rbDraw(T){const MS=rbMeshes(),pose=rbBlend(rbRobotPose(HG),rbJetPose(HG),HG.m),W=rbSolve(pose,rbBase());HG.W=W;const hide=(rbAs()&&G.vs<.35||RBSCP)&&!PH.on; // FPSでは自機の中に視点があるので描かない
  if(!hide)for(let i=1;i<RJD.length;i++){const m=MS[RJD[i][0]];if(m)draw(m,W[i],T);}
  HG.mz=RDEF[RCUR].mz(W);HG.mm=RDEF[RCUR].mm(W);
  const ab=P.abk||0;
@@ -9000,8 +9004,8 @@ function rbCam(dt){if(!rbSkin()||!rbModeOK()||!P||!P.alive||G.state!=='play'||G.
  let e=add(add(piv,mul(cf,-24)),add(mul(rr,2.6),[0,3,0]));const gy=rbSupport(e[0],e[2],1e9).h+2; /* 地面・艦・要塞の上に視点を保つ */if(e[1]<gy)e[1]=gy;
  const vs=G.vs*G.vs*(3-2*G.vs); // FPS：胸のコックピット（全天周モニター）から
  if(vs<.999){const ce=HG.W?rP(HG.W[RJI.torso],RDEF[RCUR].cp):add(P.p,[0,3.5,0]);e=lerp(ce,e,vs);}
- let fv=1.1+(1-vs)*.25;if(rbSnpOn()&&HG.W){e=rP(HG.W[RJI.head],[0,.12,.45]);fv=2*Math.atan(Math.tan(.55)/HG.zm);} // スナイパー：頭のセンサーから覗く
- const c=add(e,cf);eye=lerp(eye,e,s);ctr=lerp(ctr,c,s);cup=norm(lerp(cup,[0,1,0],s));fov=rbSnpOn()?fv:fov+(fv-fov)*s;camF=norm(lerp(camF,cf,s));}
+ const fv=1.1+(1-vs)*.25;if(rbSnpOn()&&HG.W){const se=rP(HG.W[RJI.head],[0,.12,.45]);HG.sc={e:se,c:add(se,cf),f:2*Math.atan(Math.tan(.55)/HG.zm)};}else HG.sc=null; // スナイパー：頭のセンサーから覗く別のカメラ
+ const c=add(e,cf);eye=lerp(eye,e,s);ctr=lerp(ctr,c,s);cup=norm(lerp(cup,[0,1,0],s));fov=fov+(fv-fov)*s;camF=norm(lerp(camF,cf,s));}
 // ---- 強襲形態のFPS：全天周モニターのコックピット（下にパイロットの腕・脚・操縦桿・モニター） ----
 function rbRR(h,x,y,w,hh,r){h.beginPath();if(h.roundRect)h.roundRect(x,y,w,hh,r);else h.rect(x,y,w,hh);}
 function rbCockpit(a){if(a<=.01)return;const W=VW,H=VH,h=hx,m=Math.min(W,H),cx=W/2;h.save();h.globalAlpha=a;const md=HG.mdV||0; // 巡航形態ではモニターが下がる
@@ -9082,8 +9086,14 @@ function rbFpsHud(cx,cy,portrait){const AS=rbAs(),pitch=AS?HG.cp:Math.asin(clamp
  {const gw=Math.min(260,W*.62),gx=cx-gw/2,gy=H-7;h.fillStyle='rgba(0,0,0,.6)';h.fillRect(gx-2,gy-2,gw+4,9);h.fillStyle=P.boost<.25?R_:'#5ee0ff';h.fillRect(gx,gy,gw*P.boost,5);}
  h.restore();}
 // ---- スナイパーのスコープ表示：円の外を黒く、十字線とミルドット、右端に倍率のつまみ ----
+let RBSCP=0;const SCV=document.createElement('canvas'),SCX=SCV.getContext('2d');
+function rbScopePass(){if(!rbSnpOn()||!HG.sc)return;const W=cv.width,H=cv.height,k=W/VW,Rc=Math.ceil(Math.min(VW,VH)*.47*k),sz=Rc*2;
+ const sv=[eye,ctr,cup,fov];eye=HG.sc.e;ctr=HG.sc.c;cup=[0,1,0];fov=HG.sc.f;RBSCP=1;gl.enable(gl.SCISSOR_TEST);gl.scissor(Math.round(W/2-Rc),Math.round(H/2-Rc),sz,sz);
+ render();if(SCV.width!==sz){SCV.width=sz;SCV.height=sz;}SCX.drawImage(cv,Math.round(W/2-Rc),Math.round(H/2-Rc),sz,sz,0,0,sz,sz);
+ gl.disable(gl.SCISSOR_TEST);RBSCP=0;[eye,ctr,cup,fov]=sv;}
 function rbScope(cx,cy){const h=hx,W=VW,H=VH,R=Math.min(W,H)*.47,G_='rgba(150,255,170,.9)',z=HG.zm||4;h.save();
- h.fillStyle='#000';h.beginPath();h.rect(0,0,W,H);h.arc(cx,cy,R,0,7,true);h.fill('evenodd');
+ if(SCV.width>2){h.save();h.beginPath();h.arc(cx,cy,R,0,7);h.clip();h.drawImage(SCV,cx-R,cy-R,R*2,R*2);h.restore();}
+ h.strokeStyle='#0b0f0b';h.lineWidth=10;h.beginPath();h.arc(cx,cy,R+4,0,7);h.stroke();h.strokeStyle='rgba(150,255,170,.6)';h.lineWidth=1.5;h.beginPath();h.arc(cx,cy,R-1,0,7);h.stroke();
  const g=h.createRadialGradient(cx,cy,R*.78,cx,cy,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.75)');h.fillStyle=g;h.beginPath();h.arc(cx,cy,R,0,7);h.fill();
  h.strokeStyle='rgba(0,0,0,.85)';h.lineWidth=4;h.beginPath();h.moveTo(cx-R,cy);h.lineTo(cx-R*.35,cy);h.moveTo(cx+R*.35,cy);h.lineTo(cx+R,cy);h.moveTo(cx,cy+R*.35);h.lineTo(cx,cy+R);h.stroke();
  h.strokeStyle=G_;h.lineWidth=1;h.beginPath();h.moveTo(cx-R*.35,cy);h.lineTo(cx-6,cy);h.moveTo(cx+6,cy);h.lineTo(cx+R*.35,cy);h.moveTo(cx,cy-R);h.lineTo(cx,cy-6);h.moveTo(cx,cy+6);h.lineTo(cx,cy+R*.35);h.stroke();
