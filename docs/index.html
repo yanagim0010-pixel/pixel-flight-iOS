@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.37</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.38</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4582,6 +4582,9 @@ function drawCockpit(a){if(a<=.01)return;if(hasProp()){drawCockpitRetro(a);retur
 let ECV=null,ECX=null;function ecPrep(W,H,S){if(!ECV){ECV=document.createElement('canvas');ECV.id='ecv';document.body.appendChild(ECV);ECX=ctxLazy(ECV.getContext('2d'));}if(ECV.width!==W||ECV.height!==H){ECV.width=W;ECV.height=H;}ECX.setTransform(1,0,0,1,0,0);ECX.clearRect(0,0,W,H);ECX.setTransform(S,0,0,S,0,0);}
 const HUDB=()=>Math.min(viewW(),viewH())>=700?450:360; // iPad など大きい画面ではHUDの基準を広げて、ボタンや計器が大きくなりすぎないように
 // 撮影モードの一人称（FPS）：ピッチの目盛り・照準・敵の枠・LOCK・警報（画面外の三角は出さない）
+// 録画の可変機FPS：記録に無い値は既定値で埋めて、本編と同じ専用の表示を出す
+function phRbHud(){const D={heat:0,ms:6,boost:1,hp:100,flCd:0,over:false,spd:0},sv={};for(const k in D)if(P[k]===undefined||P[k]===null||Number.isNaN(P[k])){sv[k]=1;P[k]=D[k];}
+ try{const pt=VH>VW;rbFpsHud(VW/2,VH/2,pt);}finally{for(const k in sv)delete P[k];}}
 function phFpsHud(){if(!P)return;const C='#7dffa8',cx=VW/2,me=P._o||P;hx.lineWidth=1.5;hx.strokeStyle=C;hx.fillStyle=C;
  const hd=norm([P.f[0],1e-4,P.f[2]]),rh=norm(cross(hd,UP));hx.globalAlpha=.8;
  for(let a=-60;a<=60;a+=10){const t=a*Math.PI/180,dv=add(mul(hd,Math.cos(t)),[0,Math.sin(t),0]),pc=add(eye,mul(dv,100)),A_=proj(madd(pc,rh,-14)),B_=proj(madd(pc,rh,14));
@@ -4605,7 +4608,7 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
  const S=(W<H?W:H)/HUDB();hx.setTransform(S,0,0,S,0,0);VW=W/S;VH=H/S;tyHud(VW,VH);
  if(G.state!=='brief'&&!ADV.on&&!ENV.night&&!ENV.room&&!(ENV.ty&&TY.st+TY.w>.3))sunFlare();
  if(CMIST>0){hx.fillStyle=ENV.night?'rgba(40,46,62,'+(CMIST*.75)+')':'rgba(236,240,246,'+(CMIST*.8)+')';hx.fillRect(0,0,VW,VH);}
- if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on){if(PH.mode==='fps'&&P&&P.alive!==false){const L0=LOOK.yaw,L1=LOOK.pit;LOOK.yaw=PH.ly||0;LOOK.pit=-(PH.lp||0)*.5;try{drawCockpit(1);}finally{LOOK.yaw=L0;LOOK.pit=L1;}try{phFpsHud();}catch(e){}}return;}if(OB.on&&OB.cine&&G.state==='play'&&P){obHud();return;}
+ if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on){if(PH.mode==='fps'&&P&&P.alive!==false){const L0=LOOK.yaw,L1=LOOK.pit;LOOK.yaw=PH.ly||0;LOOK.pit=-(PH.lp||0)*.5;try{if(rbSkin())rbCockpit(1);else drawCockpit(1);}finally{LOOK.yaw=L0;LOOK.pit=L1;}try{if(rbSkin())phRbHud();else phFpsHud();}catch(e){}}return;}if(OB.on&&OB.cine&&G.state==='play'&&P){obHud();return;}
   if(G.state==='title'||G.state==='brief'||!P)return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(NAV.on&&NAV.cine){navCineHud();return;}const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#7dffa8':'#bff6ff',cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);
  if(P.alive&&G.state==='play'&&s<.5&&!rbSnpOn()){if(rbSkin())rbCockpit(1-s*2);else drawCockpit(1-s*2);}
@@ -7111,7 +7114,9 @@ function phFrame(rdt){const c=RP.clip;
   else if(PH.mode==='me'&&P){const fh=P.f;eye=add(madd(P.p,fh,-26),mul(P.u,7));ctr=madd(P.p,fh,30);cup=P.u.slice();fov=clamp(1.1*PH.zf,.3,2);phOrbit(P.p,PH.ly,PH.lp);}
   else if(PH.mode==='fol'&&P){const Rr=30*PH.zf,pt=clamp(.22+PH.lp,-1.35,1.35),yw=PH.ly;eye=add(P.p,[Math.cos(pt)*Math.sin(yw)*Rr,Math.sin(pt)*Rr,Math.cos(pt)*Math.cos(yw)*Rr]);ctr=P.p.slice();cup=[0,1,0];fov=1.1;} // 追従：中心は自機、向きはマップ基準で固定
   else if(PH.mode==='pin'&&P){eye=PH.pos.slice();let d=sub(P.p,eye);if(len(d)<.5)d=P.f.slice();d=norm(d);d=rotV(d,[0,1,0],PH.ly*.5);const r=norm(cross(d,[0,1,0]));if(len(cross(d,[0,1,0]))>1e-3)d=rotV(d,r,PH.lp*.5);ctr=add(eye,d);cup=[0,1,0];fov=clamp(1.1*PH.zf,.3,2);PH.yaw=Math.atan2(d[0],d[2]);PH.pit=Math.asin(clamp(d[1],-1,1));} // 定点追従：今いる場所に据えたまま自機を追い続ける（ズーム＝画角）
-  else if(PH.mode==='fps'&&P){eye=add(madd(P.p,P.f,3.5),mul(P.u,1.6));let d=rotV(P.f,P.u,PH.ly);const r=norm(cross(d,P.u));d=rotV(d,r,PH.lp);ctr=add(eye,d);cup=rotV(P.u,r,PH.lp);fov=clamp(1.2*PH.zf,.3,2);}
+  else if(PH.mode==='fps'&&P&&rbSkin()&&HG.tf===0&&HG.m<.5){const W=rbSolve(rbBlend(rbRobotPose(HG),rbJetPose(HG),HG.m),rbBase());eye=rP(W[RJI.torso],RDEF[RCUR].cp); /* 人型：胸のコックピットから、記録した視線の向きで */
+   const f0=[Math.sin(HG.cy)*Math.cos(HG.cp),Math.sin(HG.cp),Math.cos(HG.cy)*Math.cos(HG.cp)];let d=rotV(f0,UP,PH.ly);const r=norm(cross(d,UP));d=rotV(d,r,PH.lp);ctr=add(eye,d);cup=UP.slice();fov=clamp(1.1*PH.zf,.3,2);}
+  else if(PH.mode==='fps'&&P){eye=madd(madd(P.p,P.u,1.25),P.f,1);let d=rotV(P.f,P.u,PH.ly);const r=norm(cross(d,P.u));d=rotV(d,r,PH.lp);ctr=add(eye,d);cup=rotV(P.u,r,PH.lp);fov=clamp(1.2*PH.zf,.3,2);} /* 本編のFPSと同じ目の位置（特別仕様のコックピットの絵と合う） */
   else if(PH.mode==='tgt'){if(!PH.oaT||performance.now()-PH.oaT>1500)PH.oa+=rdt*.32;const tp=rpTgt(),ch=Math.cos(PH.oh),R_=PH.or;eye=add(tp,[Math.cos(PH.oa)*ch*R_,Math.sin(PH.oh)*R_,Math.sin(PH.oa)*ch*R_]);const gy=ground(eye[0],eye[2])+3;if(eye[1]<gy)eye[1]=gy;ctr=tp.slice();cup=[0,1,0];fov=clamp(1.1*PH.zf,.3,2);}
   if(A&&!orig&&P){const d=dist(eye,P.p),fo=Math.pow(clamp(1-(d-12)/150,0,1),2),sh=Math.min(.45,(A._sh||0)*.22*SHKF()*fo*(PH.mode==='fps'?.4:1));if(sh>.01){const t=RP.t*1.0;eye=add(eye,[Math.sin(t*71.3+1.3)*.6+Math.sin(t*43.7)*.4,Math.sin(t*67.1+4.1)*.6+Math.sin(t*39.3+2)*.4,Math.sin(t*59.9+2.7)*.6+Math.sin(t*47.9+5)*.4].map(v=>v*sh));}} // 画面揺れ：発生点（自機）からカメラまでの距離で減衰・設定に従う
   {const cr=cross(sub(ctr,eye),cup);if(len(cr)>1e-6)camR=norm(cr);}
@@ -9048,7 +9053,7 @@ function rbMove(dt){const inv=1;let sx=0,sy=0;
 function rbBase(){const e0=clamp((HG.m-.05)/.55,0,1),e=e0*e0*(3-2*e0),fy=[Math.sin(HG.yaw),0,Math.cos(HG.yaw)],uy=[0,1,0];
  let f=norm(lerp(fy,HG.jf,e)),u=norm(lerp(uy,HG.ju,e));u=norm(sub(u,mul(f,dot(u,f))));const r=norm(cross(f,u)),S=HG.S,o=madd(P.p,u,-HG.H0*S);
  return new Float32Array([r[0]*S,r[1]*S,r[2]*S,0,u[0]*S,u[1]*S,u[2]*S,0,f[0]*S,f[1]*S,f[2]*S,0,o[0],o[1],o[2],1]);}
-function rbDraw(T){const MS=rbMeshes(),pose=rbBlend(rbRobotPose(HG),rbJetPose(HG),HG.m),W=rbSolve(pose,rbBase());HG.W=W;if(!RBSCP)HG.wP=P.p.slice();const hide=(rbAs()&&G.vs<.35||RBSCP)&&!PH.on; // FPSでは自機の中に視点があるので描かない
+function rbDraw(T){const MS=rbMeshes(),pose=rbBlend(rbRobotPose(HG),rbJetPose(HG),HG.m),W=rbSolve(pose,rbBase());HG.W=W;if(!RBSCP)HG.wP=P.p.slice();const hide=(rbAs()&&G.vs<.35||RBSCP)&&!(PH.on&&PH.mode!=='fps'); // FPSでは自機の中に視点があるので描かない
  if(!hide)for(let i=1;i<RJD.length;i++){const m=MS[RJD[i][0]];if(m)draw(m,W[i],T);}
  HG.mz=RDEF[RCUR].mz(W);HG.mm=RDEF[RCUR].mm(W);
  const ab=P.abk||0;
