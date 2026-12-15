@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.35</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.36</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8687,7 +8687,7 @@ function rbRobotPoseH(s){const p=rP0(),a=s.air,b=s.boost,l=s.land,at=s.aimT,hv=s
   p['wing'+L].t=[S*.98,-1.05,.82];p['wing'+L].r=[0,S*1.05,-S*H/2];p['w'+L+'2'].r=[0,0,S*H*.98];}
  return p;}
 function rbJetPoseH(s){const p=rP0(),H=Math.PI;p.root.r=[H/2,0,0];p.head.t=[0,-.5,-.3];
- p.shL.r=[-H,0,-.08];p.shR.r=[-H,0,.08];p.shL.t=[-.3,.25,.1];p.shR.t=[.3,.25,.1];
+ p.shL.r=[0,0,-.08];p.shR.r=[0,0,.08];p.shL.t=[-.3,.1,.35];p.shR.t=[.3,.1,.35];p.faL.r=[-H*.97,0,0];p.faR.r=[-H*.97,0,0]; /* 腕は肘で折り畳み、前腕（ガトリング・ミサイル箱）を前へ */
  for(const L of['L','R']){p['ft'+L].r=[-H/2,0,0];p['ft'+L].t=[0,.55,-.05];p['ft'+L].s=[.7,.7,.7];}
  p.thL.t=[-.12,0,0];p.thR.t=[.12,0,0];p.wingL.t=[0,-1.45,.12];p.wingR.t=[0,-1.45,.12];p.pack.t=[0,-1.0,.1];
  for(const S of[1,-1]){const L=S===1?'L':'R',rec=S===1?s.recL:s.recR,ms=S===1?s.mslL:s.mslR;p['fa'+L].t=[0,-rec*.15,0];p['pod'+L].r=[-ms*1.6,0,0];p['brl'+L].r=[0,s.spin,0];}
@@ -9134,9 +9134,9 @@ function rbFpsHud(cx,cy,portrait){const AS=rbAs(),pitch=AS?HG.cp:Math.asin(clamp
  {const r=m*.035;h.strokeStyle=C;h.lineWidth=1.3;h.beginPath();h.arc(cx,cy,r,.3,Math.PI-.3);h.stroke();h.beginPath();h.arc(cx,cy,r,Math.PI+.3,-.3);h.stroke();
   for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){h.beginPath();h.moveTo(cx+a*r*1.4,cy+b*r*1.4);h.lineTo(cx+a*r*2.1,cy+b*r*2.1);h.stroke();}h.fillStyle=C;h.fillRect(cx-1,cy-1,2,2);}
  // 左右：姿勢のアーク（二重線＋目盛り。上下を向くと上下に動く）
- {const ay=clamp(cy+pitch*H*.4,H*.22,H*.52);h.save();h.translate(cx,cy);h.rotate(-bank);h.translate(-cx,-cy);h.strokeStyle=C2;h.lineWidth=1.2;for(const sd of[-1,1]){for(const o of[0,6]){h.beginPath();h.moveTo(cx+sd*m*.16,ay+o);h.quadraticCurveTo(cx+sd*m*.45,ay-m*.05+o,cx+sd*W*.56,ay+m*.06+o);h.stroke();}
-   for(let k=0;k<9;k++){const t=k/8,x=cx+sd*(m*.16+t*(W*.56-m*.16)),y=ay+(-m*.05*2*t*(1-t)+m*.06*t*t)+3;h.beginPath();h.moveTo(x,y-(k%2?3:6));h.lineTo(x,y+(k%2?3:6));h.stroke();}
-}h.restore();F('PITCH '+((pitch*57.3)|0)+'°'+(AS?'':'  BANK '+((bank*57.3)|0)+'°'),cx+m*.12,cy-m*.05,C2,9,'left',600);}
+ {const ay=clamp(cy+pitch*H*.4,H*.22,H*.52);h.save();h.translate(cx,cy);h.rotate(-bank);h.translate(-cx,-cy);h.strokeStyle=C2;h.lineWidth=1.2;for(const sd of[-1,1]){const x0=W*.19,x1=W*.56,yq=t=>ay-m*.035+m*.135*t*t; /* 中央から離れた所から画面の端へ、なだらかに下がる弧（中央付近には描かない） */for(const o of[0,6]){h.beginPath();for(let k=0;k<=16;k++){const t=k/16,x=cx+sd*(x0+t*(x1-x0)),y=yq(t)+o;k?h.lineTo(x,y):h.moveTo(x,y);}h.stroke();}
+    for(let k=1;k<9;k++){const t=k/8,x=cx+sd*(x0+t*(x1-x0)),y=yq(t)+3;h.beginPath();h.moveTo(x,y-(k%2?3:6));h.lineTo(x,y+(k%2?3:6));h.stroke();}
+ }h.restore();}
  // 左：高度と速度（縦の目盛り）
  {const x=portrait?14:22,y=cy+64,w=Math.min(m*.34,140),hp=clamp(P.hp/100,0,1),col=P.hp<35?((G.time*6|0)%2?R_:'#a33'):P.hp<60?A:'#7dffb0'; // 機体の耐久（HULL）
   F(JX('機体','HULL'),x,y,C2,9,'left',600);F((P.hp|0)+'%',x+w,y,col,12,'right',700);h.fillStyle='rgba(0,0,0,.45)';h.fillRect(x,y+5,w,9);h.fillStyle=col;h.fillRect(x+1,y+6,(w-2)*hp,7);h.fillStyle='rgba(0,0,0,.5)';for(let i=1;i<10;i++)h.fillRect(x+w*i/10,y+6,1,7);h.strokeStyle='rgba(160,220,255,.45)';h.lineWidth=1;h.strokeRect(x+.5,y+4.5,w-1,10);}
