@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.26</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.27</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6582,7 +6582,7 @@ tp.addEventListener('pointerdown',e=>{e.preventDefault();if(G.intro){if(INTRO&&I
    TC.lk=null;TC.pinch={a:ia,b:ib,d0:Math.max(8,Math.hypot(a.x-b.x,a.y-b.y)),cd0:G.cd};return;}}
  if(TC.pinch)return;
  if(x>=VW*.55&&y>VH*.16&&!TC.lk){TC.lk={id:e.pointerId,x,y,y0:LOOK.yaw,p0:LOOK.pit};return;} // 右側の空いている所をドラッグすると見回す（指を離すと正面に戻る）
- if(x<VW*.55&&(TC.sid===null||TC.sbtn)){TC.sbtn=0;TC.sid=e.pointerId; // 左側の通常操作を優先（加減速ボタンでの操縦は補助）
+ if(x<VW*.55&&(TC.sid===null||TC.sbtn)){TC.sbtn=0;TC.sid=e.pointerId;TC.st0=performance.now(); // 左側の通常操作を優先（加減速ボタンでの操縦は補助）
  TC.ox=clamp(x,SR+6,VW*.55-SR);TC.oy=clamp(y,VH*.28,tcArea()[1]-SR-6);tcStick(x,y);}},{passive:false});
 tp.addEventListener('pointermove',e=>{e.preventDefault();const[x,y]=tpos(e),f=TC.free.get(e.pointerId);if(f){f.x=x;f.y=y;}
  const pc=TC.pinch;if(pc&&(e.pointerId===pc.a||e.pointerId===pc.b)){const A=TC.free.get(pc.a),B=TC.free.get(pc.b);if(A&&B){const d=Math.hypot(A.x-B.x,A.y-B.y);
@@ -6594,7 +6594,7 @@ tp.addEventListener('pointermove',e=>{e.preventDefault();const[x,y]=tpos(e),f=TC
  if(TC.bp&&e.pointerId===TC.bp.id){TC.bp.x=x;TC.bp.y=y;}
  if(TC.lk&&e.pointerId===TC.lk.id){if(rbAs()){rbLook(x-(TC.lk.px==null?TC.lk.x:TC.lk.px),y-(TC.lk.py==null?TC.lk.y:TC.lk.py));TC.lk.px=x;TC.lk.py=y;}else{LOOK.yaw=TC.lk.y0-(x-TC.lk.x)*.016;LOOK.pit=TC.lk.p0-(y-TC.lk.y)*.016;lookClamp();}}
  if(e.pointerId===TC.sid)tcStick(x,y);},{passive:false});
-function tcUp(e){if(TC.zm&&e.pointerId===TC.zm.id){TC.zm=null;return;}if(TC.fd&&e.pointerId===TC.fd.id)TC.fd=null;if(HG.bp&&e.pointerId===HG.bp.id){HG.bp=null;HG.bHold=0;return;}if(TC.lv&&e.pointerId===TC.lv.id){lvUp();return;}TC.free.delete(e.pointerId);if(TC.lk&&e.pointerId===TC.lk.id)TC.lk=null;if(TC.pinch&&(e.pointerId===TC.pinch.a||e.pointerId===TC.pinch.b))TC.pinch=null;if(TC.bp&&e.pointerId===TC.bp.id)TC.bp=null;if(e.pointerId===TC.sid){TC.sid=null;TC.sx=TC.sy=0;TC.sbtn=0;if(TC.bp){TC.sid=TC.bp.id;TC.ox=TC.bp.x;TC.oy=TC.bp.y;TC.sbtn=1;}}const id=TC.ptr[e.pointerId];if(id){tcPress(id,false);delete TC.ptr[e.pointerId];}}
+function tcUp(e){if(TC.zm&&e.pointerId===TC.zm.id){TC.zm=null;return;}if(TC.fd&&e.pointerId===TC.fd.id)TC.fd=null;if(HG.bp&&e.pointerId===HG.bp.id){HG.bp=null;HG.bHold=0;return;}if(TC.lv&&e.pointerId===TC.lv.id){lvUp();return;}TC.free.delete(e.pointerId);if(TC.lk&&e.pointerId===TC.lk.id){TC.lk=null;if(rbAs())HG.manCam=0;} /* 指を離したらロックした敵へ視点を戻す */if(TC.pinch&&(e.pointerId===TC.pinch.a||e.pointerId===TC.pinch.b))TC.pinch=null;if(TC.bp&&e.pointerId===TC.bp.id)TC.bp=null;if(e.pointerId===TC.sid){if(TC.st0&&performance.now()-TC.st0<260&&Math.hypot(TC.sx,TC.sy)>.6)rbDash(TC.sx,TC.sy); /* 試作型：弾き入力でダッシュ */TC.st0=0;TC.sid=null;TC.sx=TC.sy=0;TC.sbtn=0;if(TC.bp){TC.sid=TC.bp.id;TC.ox=TC.bp.x;TC.oy=TC.bp.y;TC.sbtn=1;}}const id=TC.ptr[e.pointerId];if(id){tcPress(id,false);delete TC.ptr[e.pointerId];}}
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>tp.addEventListener(n,tcUp));
 
 // ===== 無線のドット絵ポートレート（32×32をコードで描く）：op=管制オペレーター / pl=自機パイロット / ace=敵エース《BANSHEE》 =====
@@ -8894,10 +8894,15 @@ function rbLockNext(){if(!rbAs())return;HG.free=0;HG.manCam=0;const c=rbCand();i
 function rbFree(){if(!rbAs())return;HG.free=HG.free?0:1;if(HG.free)HG.lock=null;msg('',HG.free?JX('視点フリー','FREE LOOK'):JX('自動ロック','AUTO LOCK'),.7);}
 function rbLook(dx,dy){if(!rbAs())return;if(dx||dy)HG.manCam=1;const z=rbSnpOn()?HG.zm:1;HG.cy-=dx*.009/z;HG.cp=clamp(HG.cp-dy*.007/z,-1.45,1.45);}
 // ---- スナイパー（可変重装甲機 槍の強襲形態だけ）：2〜8倍のスコープ。機銃は連射1/3・弾速2倍・威力3.5倍 ----
+// ---- ダッシュ（可変強襲機 試作型の強襲形態だけ）：スティックを弾いた方向へ一瞬すばやく移動 ----
+function rbDash(sx,sy){if(!(rbAs()&&RCUR==='higuma')||(HG.dashCd||0)>0||P.boost<.12)return;const f=[Math.sin(HG.cy),0,Math.cos(HG.cy)],r=[Math.cos(HG.cy),0,-Math.sin(HG.cy)],d=norm(add(mul(f,-sy),mul(r,-sx)));
+ HG.v[0]=d[0]*180;HG.v[2]=d[2]*180;if(!HG.gnd)HG.v[1]=Math.max(HG.v[1],0);HG.dashT=.18;HG.dashCd=.55;P.boost=Math.max(0,P.boost-.12);G.shake=Math.max(G.shake,.15);
+ try{tone(180,.12,'sawtooth',.06);tone(90,.18,'square',.05);}catch(e){}if(VIBOK)try{vib(15);}catch(e){}
+ for(let i=0;i<14;i++)part(add(P.p,[rnd(-2,2),-HG.H0*HG.S+rnd(.5,3),rnd(-2,2)]),[-d[0]*rnd(20,40)+rnd(-5,5),rnd(0,6),-d[2]*rnd(20,40)+rnd(-5,5)],.5,rnd(1,2.2),[.7,.68,.62],0,0,2,1);}
 const rbSnpOn=()=>!!HG.snp&&RCUR==='yari'&&rbAs();
 function rbSnipe(){if(!(rbAs()&&RCUR==='yari'))return;HG.snp=HG.snp?0:1;if(!HG.zm)HG.zm=4;try{tone(HG.snp?900:500,.06,'square',.04);tone(HG.snp?1400:300,.05,'square',.03);}catch(e){}}
 // ---- 毎フレーム：姿勢の時計 ----
-function rbTick(dt){if(HG.snp&&!(rbAs()&&RCUR==='yari'))HG.snp=0;if(!rbSkin())return;const k=Math.min(1,dt*5);HG.t+=dt;
+function rbTick(dt){if(HG.snp&&!(rbAs()&&RCUR==='yari'))HG.snp=0;HG.dashT=Math.max(0,(HG.dashT||0)-dt);HG.dashCd=Math.max(0,(HG.dashCd||0)-dt);if(!rbSkin())return;const k=Math.min(1,dt*5);HG.t+=dt;
  if(!rbModeOK()&&HG.tf===0)HG.tf=1;
  HG.m=clamp(HG.m+(HG.tf?1:-1)*dt/1.25,0,1);
  HG.recL=Math.max(0,HG.recL-dt*7);HG.recR=Math.max(0,HG.recR-dt*7);HG.mslL=Math.max(0,HG.mslL-dt*1.4);HG.mslR=Math.max(0,HG.mslR-dt*1.4);HG.land=Math.max(0,HG.land-dt*2.2);
@@ -8946,7 +8951,7 @@ function rbMove(dt){const inv=1;let sx=0,sy=0;
  sx+=((K.KeyD||K.ArrowRight)?1:0)-((K.KeyA||K.ArrowLeft)?1:0);sy+=((K.KeyS||K.ArrowDown)?1:0)-((K.KeyW||K.ArrowUp)?1:0);sx=clamp(sx,-1,1);sy=clamp(sy,-1,1);
  if(P.boost<=.02)HG.bLatch=0;const th=(K.ShiftLeft||K.ShiftRight||MO.ab||TC.boost||HG.bHold||HG.bLatch)?1:0;P.th=0; /* ブーストボタン：押している間だけ上昇。上へ払うと使い切るまで最大 */
  const f=[Math.sin(HG.cy),0,Math.cos(HG.cy)],r=[Math.cos(HG.cy),0,-Math.sin(HG.cy)],mv=add(mul(f,-sy),mul(r,-sx)),ml=Math.min(1,len(mv));
- const sp=HG.gnd?75:90,tv=mul(ml>.05?norm(mv):[0,0,0],sp*ml),hv0=Math.hypot(HG.v[0],HG.v[2]),ac=ml>.05?(hv0>sp*1.05?1.0:HG.gnd?3.6:2.4):(HG.gnd?3.0:.45);/* 地上75・空中90。空中で手を離すと慣性で流れる */HG.v[0]+=(tv[0]-HG.v[0])*Math.min(1,dt*ac);HG.v[2]+=(tv[2]-HG.v[2])*Math.min(1,dt*ac);
+ const sp=HG.gnd?75:90,tv=mul(ml>.05?norm(mv):[0,0,0],sp*ml),hv0=Math.hypot(HG.v[0],HG.v[2]),ac=(HG.dashT||0)>0?0:(HG.dashCd||0)>0&&hv0>sp*1.05?5:ml>.05?(hv0>sp*1.05?1.0:HG.gnd?3.6:2.4):(HG.gnd?3.0:.45);/* 地上75・空中90。空中で手を離すと慣性で流れる */HG.v[0]+=(tv[0]-HG.v[0])*Math.min(1,dt*ac);HG.v[2]+=(tv[2]-HG.v[2])*Math.min(1,dt*ac);
  // 着地アシスト：動いている大型の敵（ボス・艦）の真上に近づいたら、その速度に合わせる
  {const fy=P.p[1]-HG.H0*HG.S;for(const e of E){if(!rbBigE(e)||e.type==='fpart')continue;const ev=e._rbp&&dt>0?mul(sub(e.p,e._rbp),1/dt):[0,0,0];e._rbp=e.p.slice();
   if(HG.gnd)continue;const dx=P.p[0]-e.p[0],dz=P.p[2]-e.p[2],hd=Math.hypot(dx,dz),dy=fy-e.p[1];const ov=rbMTop(e,P.p[0],P.p[2],fy);if((ov||hd<(e.type==='boss'?32:70))&&dy>-5&&dy<45){const k=Math.min(1,dt*(ov?9:5)); /* 機体の真上（翼・甲板の上も含む）なら速度を合わせる */HG.v[0]+=(ev[0]+tv[0]*.5-HG.v[0])*k;HG.v[2]+=(ev[2]+tv[2]*.5-HG.v[2])*k;if(HG.v[1]<ev[1]-25)HG.v[1]=ev[1]-25;}}}
