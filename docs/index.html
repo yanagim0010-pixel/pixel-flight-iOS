@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.39</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.40</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8712,7 +8712,7 @@ function rbBakedM(id){id=id||'higuma';const key='rbBake_'+id;if(MESH[key])return
 function rbUse(id){if(RCUR===id||!RDEF[id])return;RCUR=id;const d=RDEF[id];RJD=d.JD;for(const k in RJI)delete RJI[k];RJD.forEach((j,i)=>RJI[j[0]]=i);RWIN=d.WIN;RFL=d.FL;HG.H0=d.H0;HG.S=d.S;HG.meshes=d.meshes||null;HG.raw=d.raw||null;}
 const RB0=()=>({air:0,boost:0,land:0,aimT:0,hov:0,mvF:0,mvR:0,aimY:0,aimP:0,recL:0,recR:0,mslL:0,mslR:0,spin:0,t:0});
 // ---- 録画用：姿勢の記録と差し替え ----
-const RBK=['tf','m','yaw','cy','cp','air','boost','land','aimT','hov','mvF','mvR','aimY','aimP','recL','recR','spin','mslL','mslR','t','gnd'];
+const RBK=['tf','m','yaw','cy','cp','air','boost','land','aimT','hov','mvF','mvR','aimY','aimP','recL','recR','spin','mslL','mslR','t','gnd','mdP','mdV']; /* mdP・mdV：巡航形態でモニターが下がる動きも録画で再現 */
 function rbSnap(){const o={};for(const k of RBK)o[k]=HG[k];o.jf=HG.jf.slice();o.ju=HG.ju.slice();return o;}
 function rbSwap(A){const sv={};for(const k of RBK)sv[k]=HG[k];sv.jf=HG.jf;sv.ju=HG.ju;sv.W=HG.W;sv.mz=HG.mz;sv.mm=HG.mm;for(const k of RBK)HG[k]=A[k];HG.jf=A.jf;HG.ju=A.ju;return sv;}
 // ---- 使えるか ----
