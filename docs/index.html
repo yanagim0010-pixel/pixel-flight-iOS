@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.42</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.43</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3496,7 +3496,7 @@ const CFG={
  clearHeal:40, regenDelay:4, regenRate:3, // ウェーブクリア回復・被弾後◯秒で自然回復(毎秒)
  slowScale:.3, // スローモーション倍率
  exAmmo:3, exMax:30, exKills:6, exLife:20, exHold:1.8, exPause:.7, exRefill:30, exSpd:400, exRange:80, exFire:.6, exDmg:12, // EXオービター: 回数/同時最大/撃墜で消える数/寿命秒/攻撃時に静止する最短秒/撃破後に静止する秒/1回分の回復秒/移動速度/攻撃距離/射撃間隔/ダメージ
- sdCount:10, sdDelay:[3,5], sdCapKills:1500, sdSpdCap:2300, sdPer:58, // サドンデス: この撃墜数以上で通常機の増加と撃墜演出を止める（ボスは出続ける） // 開始時の敵数（10機撃墜ごとに+1）/ 撃墜から増援までの秒数
+ sdCount:10, sdDelay:[3,5], sdCapKills:1900, sdSpdCap:2300, sdPer:58, // サドンデス: この撃墜数以上で通常機の増加と撃墜演出を止める（ボスは出続ける） // 開始時の敵数（10機撃墜ごとに+1）/ 撃墜から増援までの秒数
  laserDmg:12, laserN:3, // レーザー：ビーム1本の威力（ミサイル10の1.2倍）／最大ロック数。ロックが少ないほどビームが束ねられ1本が強くなる（合計威力は常に3本分）
  // サドンデス: 同時に出る敵の数 / 撃墜から増援までの秒数
  kcStop:.16, kcDur:2.6, kcSlow:.25 // 撃破演出: ヒットストップ秒 / 定点カメラ秒 / 演出中のスロー倍率
@@ -4032,7 +4032,7 @@ function eBullet(p,spd,spread){const d=dist(P.p,p),tp=madd(P.p,P.f,P.spd*d/spd),
 const KCTXT={target:['MISSION TARGET DESTROYED','ENEMY REACTOR DOWN','#ffd23f'],fighter:['ENEMY FIGHTER DOWN','ALL FIGHTERS DESTROYED','#ff5a5a'],turret:['TARGET DESTROYED','ALL GROUND TARGETS DESTROYED','#ffb040'],
  boss:['FORTRESS DESTROYED','THE SKY IS YOURS','#ff6bff'],carrier:['CARRIER SUNK','THE SEA IS SILENT','#ff9a40'],battleship:['BATTLESHIP SUNK','NAVAL THREAT ELIMINATED','#ff6a4a']};
 const sdFighters=()=>E.filter(e=>!e.dead&&e.type==='fighter').length;
-const SD_MAX=36,sdTarget=()=>Math.min(SD_MAX,Math.round((CFG.sdCount+Math.floor(Math.min(G.kills,CFG.sdCapKills)*(SD_MAX-CFG.sdCount)/CFG.sdCapKills))*(ST.on?1.4:1))); /* 同時出現数：1500機撃墜でちょうど上限36（約58機ごとに+1） */
+const SD_MAX=200,sdTarget=()=>Math.min(SD_MAX,Math.round((CFG.sdCount+Math.floor(Math.min(G.kills,CFG.sdCapKills)/10))*(ST.on?1.4:1))); /* 同時出現数：10機撃墜ごとに+1、1900機撃墜で上限200 */
 // サドンデスの敵の強さ：速さは2300機撃墜で頭打ち。耐久・旋回・射撃の間隔はその後も上がり続ける
 const sdSpW=()=>G.mode==='sd'?1+Math.floor(Math.min(G.kills,CFG.sdSpdCap)/10):G.wave;
 const sdQ=()=>G.mode==='sd'?Math.max(0,(G.kills-CFG.sdSpdCap)/800):0; /* 2300機撃墜からの攻撃の激化（3100機で1、その後も増える）：弾の威力・精度・射程・ミサイル */
