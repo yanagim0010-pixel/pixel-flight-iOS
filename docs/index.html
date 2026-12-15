@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.30</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.31</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8989,8 +8989,7 @@ function rbMove(dt){const inv=1;let sx=0,sy=0;
  // 視点と照準：ロック中はロックした敵へ視点を向ける
  if(!HG.free)rbLockAuto();else HG.lock=null;HG.lkT+=dt;
  let aim=[Math.sin(HG.cy)*Math.cos(HG.cp),Math.sin(HG.cp),Math.cos(HG.cy)*Math.cos(HG.cp)];
- if(HG.lock&&HG.snp&&!HG.manCam&&HG.sc){const d=sub(hitSpheres(HG.lock)[0][0],HG.sc.e);HG.cy=Math.atan2(d[0],d[2]);HG.cp=clamp(Math.atan2(d[1],Math.hypot(d[0],d[2])),-1.45,1.45);} /* スナイパー：照準のずれをなくす */
- if(HG.lock){const d=sub(hitSpheres(HG.lock)[0][0],add(P.p,[0,2,0])),hz=Math.hypot(d[0],d[2]);if(!HG.manCam&&!HG.snp)HG.cy=HG.cy+rAD(HG.cy,Math.atan2(d[0],d[2]))*Math.min(1,dt*5);if(!HG.manCam&&!HG.snp)HG.cp+=(clamp(Math.atan2(d[1],hz)-.06,-1.45,1.45)-HG.cp)*Math.min(1,dt*5);aim=norm(d);}
+  if(HG.lock){const d=sub(hitSpheres(HG.lock)[0][0],add(P.p,[0,2,0])),hz=Math.hypot(d[0],d[2]);if(!HG.manCam&&!HG.snp)HG.cy=HG.cy+rAD(HG.cy,Math.atan2(d[0],d[2]))*Math.min(1,dt*5);if(!HG.manCam&&!HG.snp)HG.cp+=(clamp(Math.atan2(d[1],hz)-.06,-1.45,1.45)-HG.cp)*Math.min(1,dt*5);aim=norm(d);}
  HG.yaw+=rAD(HG.yaw,HG.cy)*Math.min(1,dt*8);
  HG.aimY+=(clamp(rAD(HG.yaw,Math.atan2(aim[0],aim[2])),-1.2,1.2)-HG.aimY)*Math.min(1,dt*8);HG.aimP+=(clamp(Math.asin(clamp(aim[1],-1,1)),-1.2,1.3)-HG.aimP)*Math.min(1,dt*8);
  HG.aimT+=(((K.Space||K.KeyJ||K.M0||TC.fire)||HG.lock?1:.3)-HG.aimT)*Math.min(1,dt*8);
@@ -9008,7 +9007,9 @@ function rbDraw(T){const MS=rbMeshes(),pose=rbBlend(rbRobotPose(HG),rbJetPose(HG
   const fb=mul(dir,-1),rr=norm(cross(fb,Math.abs(fb[1])>.9?[1,0,0]:[0,1,0])),uu=cross(rr,fb);drawAB(pos,rr,uu,fb,Math.min(1.4,k*.8),.32*q[3]);}}
 // ---- 強襲形態のカメラ（肩越し）。変形中は普通のカメラとなめらかにつなぐ ----
 function rbCam(dt){if(!rbSkin()||!rbModeOK()||!P||!P.alive||G.state!=='play'||G.kc)return;const w=1-HG.m;if(w<=.001)return;const s=w*w*(3-2*w);
- let se=null;if(rbSnpOn()&&HG.W&&HG.wP){se=add(rP(HG.W[RJI.head],[0,.12,.45]),sub(P.p,HG.wP));if(HG.lock&&!HG.manCam&&!HG.lock.dead){const d=sub(hitSpheres(HG.lock)[0][0],se);HG.cy=Math.atan2(d[0],d[2]);HG.cp=clamp(Math.atan2(d[1],Math.hypot(d[0],d[2])),-1.45,1.45);}} // スナイパー：今の頭の位置から敵へ照準を合わせる
+ let se=null;if(rbSnpOn()&&HG.W&&HG.wP){se=add(rP(HG.W[RJI.head],[0,.12,.45]),sub(P.p,HG.wP));if(HG.lock&&!HG.manCam&&!HG.lock.dead){const d=sub(hitSpheres(HG.lock)[0][0],se),ty=Math.atan2(d[0],d[2]),tp=clamp(Math.atan2(d[1],Math.hypot(d[0],d[2])),-1.45,1.45);
+  if(HG.scLk!==HG.lock){HG.scLk=HG.lock;HG.scOn=0;} /* ロック先が変わったら、まずはなめらかに追いかける */
+  if(HG.scOn){HG.cy=ty;HG.cp=tp;}else{const k=Math.min(1,dt*5);HG.cy+=rAD(HG.cy,ty)*k;HG.cp+=(tp-HG.cp)*k;if(Math.abs(rAD(HG.cy,ty))+Math.abs(tp-HG.cp)<.006)HG.scOn=1;}}else HG.scOn=0;} // スナイパー：今の頭の位置から敵へ照準を合わせる
  const cf=[Math.sin(HG.cy)*Math.cos(HG.cp),Math.sin(HG.cp),Math.cos(HG.cy)*Math.cos(HG.cp)],rr=[-Math.cos(HG.cy),0,Math.sin(HG.cy)],piv=add(P.p,[0,2.2,0]);
  let e=add(add(piv,mul(cf,-24)),add(mul(rr,2.6),[0,3,0]));const gy=rbSupport(e[0],e[2],1e9).h+2; /* 地面・艦・要塞の上に視点を保つ */if(e[1]<gy)e[1]=gy;
  const vs=G.vs*G.vs*(3-2*G.vs); // FPS：胸のコックピット（全天周モニター）から
