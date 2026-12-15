@@ -1781,7 +1781,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.41</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.42</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -3927,6 +3927,7 @@ e.hp-=d;e.flash=1;if(p)sparks(p);if(!RG.q)SFX.hit();
   {const cvb=e.type==='carrier'||e.type==='battleship';if(e.type==='boss'||cvb)for(let i=1;i<=(cvb?14:6);i++)G.sq.push({t:G.time+i*.18,fn:()=>explode(cvb?add(madd(c,e.f,rnd(-80,80)),[rnd(-15,15),10,0]):madd(c,rdir(),rnd(10,30)),(cvb?2.6:2)*fr.boom,fr.pal)});}
   G.score+=e.sc;if(G.mode==='rg')rgKill(e,c);else radioKill(e);if(e.type==='carrier'||e.type==='battleship'){carrierBonus(e);addWreck(e);}if(UL.od&&P&&P.od<=0){P.odG=Math.min(1,P.odG+(e.type==='boss'?.5:.14)*UV.odGain());if(P.odG>=1&&!P.odR){P.odR=1;msg('','OVERDRIVE READY'+(TOUCH?'':' [H]'),1.5);}}G.pops.push({p:c.slice(),t:1.4,s:'+'+e.sc});
   if(G.mode==='sd'&&e.type==='fighter'&&G.state==='play'){G.kills++;G.wave=1+Math.floor(G.kills/10);
+   if(G.kills===CFG.sdSpdCap)G.sq.push({t:G.time+1,fn:()=>{if(G.mode==='sd'&&G.state==='play'){msg('WARNING',tr('敵の精鋭部隊 — 攻撃が激化していく'),3.5);SFX.wave();}}});
    if(G.kills%1000===0)radio('k1000',G.kills+" kills... Sky Control has never seen anything like this.",G.kills+tr('機撃墜…前代未聞だ。'),{pri:1,cd:0});else if(G.kills%100===0)radio('k100',G.kills+" kills! You're a living legend, Pixel One!",G.kills+tr('機撃墜！生ける伝説だ、ピクセル1！'),{pri:1,cd:0});
    if(G.kills%100===0)G.sq.push({t:G.time+2,fn:()=>{if(G.mode==='sd'&&G.state==='play'&&E.filter(o=>o.type==='boss'&&!o.dead).length<2){spawnBoss();msg('WARNING',tr('空中要塞 接近 — ')+G.kills+tr('機撃墜ボーナス'),3);SFX.wave();}}});
    const big=G.kills%100===0,lite=!big&&(G.kills<200?G.kills%10===0:G.kills<500?G.kills%50===0:false);
@@ -4034,6 +4035,7 @@ const sdFighters=()=>E.filter(e=>!e.dead&&e.type==='fighter').length;
 const SD_MAX=36,sdTarget=()=>Math.min(SD_MAX,Math.round((CFG.sdCount+Math.floor(Math.min(G.kills,CFG.sdCapKills)*(SD_MAX-CFG.sdCount)/CFG.sdCapKills))*(ST.on?1.4:1))); /* 同時出現数：1500機撃墜でちょうど上限36（約58機ごとに+1） */
 // サドンデスの敵の強さ：速さは2300機撃墜で頭打ち。耐久・旋回・射撃の間隔はその後も上がり続ける
 const sdSpW=()=>G.mode==='sd'?1+Math.floor(Math.min(G.kills,CFG.sdSpdCap)/10):G.wave;
+const sdQ=()=>G.mode==='sd'?Math.max(0,(G.kills-CFG.sdSpdCap)/800):0; /* 2300機撃墜からの攻撃の激化（3100機で1、その後も増える）：弾の威力・精度・射程・ミサイル */
 function sdBoost(e){if(G.mode!=='sd')return;const k=G.kills;e.hp=e.max=CFG.fHp+Math.floor(k/200);e.turn+=k/20000;e.sdCd=Math.min(1.2,k/4000);} // 同時出現数の上限（スマホの負荷対策） // サドンデス: 10機撃墜ごとに同時出現数+1
 function sdQueue(){G.sq.push({t:G.time+rnd(CFG.sdDelay[0],CFG.sdDelay[1]),fn:()=>{if(G.mode==='sd'&&G.state==='play'&&sdFighters()<sdTarget())spawnFighter();}});}
 function kcTrigger(type,pos,o){const k=Object.assign({type,tp:pos.slice(),wave:G.wave},o||{});const nm=G.mode==='normal'||G.mode==='sd'||G.mode==='free'; // 設定が効くのは通常戦（ノーマル・サドンデス）だけ。アドベンチャー・要塞・VS ACE などの演出はそのまま
@@ -4223,8 +4225,8 @@ function upEnemies(dt){for(const e of E){e.flash=Math.max(0,e.flash-dt*6);if(e.n
   e.p=madd(e.p,e.f,e.spd*dt);e.age=(e.age||0)+dt;if(OBST()&&solidAt(e.p,2)){if(e.age<2){e.p[1]+=40;}else{hurtE(e,e.hp+1,e.p);continue;}} // それでもぶつかったら墜落
   if(G.mode!=='tut'&&!e.passive&&P.alive&&G.state==='play'){const inC=d<1000&&d>180&&dot(norm(sub(P.p,e.p)),e.f)>.93;e.mlk=inC?(e.mlk||0)+dt:Math.max(0,(e.mlk||0)-dt*1.5);e.mcd2=(e.mcd2||rnd(4,9))-dt; // 雑魚敵もロックオン→ミサイル
    if(e.mlk>(ST.on?1.8:2.4)&&e.mcd2<=0){e.mlk=0;e.mcd2=rnd(11,16);eMissile(madd(e.p,e.f,5),e.f.slice());}}
-  if(P.alive&&e.ev<=0&&e.cd<=0&&d<CFG.fRange&&dot(norm(sub(P.p,e.p)),e.f)>CFG.fCone){e.burst=CFG.fBurst;e.cd=Math.max(.35,rnd(...CFG.fCd)-Math.min(.8,G.wave*.05)-(e.sdCd||0));}
-  if(e.burst>0&&!(e.ngT>G.time)){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.09;eBullet(madd(e.p,e.f,4),390,CFG.fSpread);spatial(e.p,(v,lp,pan)=>SFX.gun(v*.6,lp,pan),1500);}}
+  {const q=sdQ();if(P.alive&&e.ev<=0&&e.cd<=0&&d<CFG.fRange*(1+.6*Math.min(q,2))&&dot(norm(sub(P.p,e.p)),e.f)>CFG.fCone-.02*Math.min(q,2)){e.burst=CFG.fBurst;e.cd=Math.max(.35-.15*Math.min(q,1),rnd(...CFG.fCd)-Math.min(.8,G.wave*.05)-(e.sdCd||0));if(q>0&&Math.random()<.35*Math.min(q,2))eMissile(madd(e.p,e.f,6),e.f);}}
+  if(e.burst>0&&!(e.ngT>G.time)){e.burst-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.09;{const q=sdQ();eBullet(madd(e.p,e.f,4),390*(1+.5*Math.min(q,2)),CFG.fSpread/(1+2*q));if(q>0){const b=BL[BL.length-1];if(b&&b.en)b.dmg=(b.dmg||CFG.dmgBullet)*(1+2.5*q);}}spatial(e.p,(v,lp,pan)=>SFX.gun(v*.6,lp,pan),1500);}}
   if(Math.random()<dt*8)part(madd(e.p,e.f,-3),[0,0,0],.12,.5,[1,.4,.2],1);
   if(e.hp<3&&Math.random()<dt*20)part(e.p,[0,4,0],rnd(1.2,1.8),.8,[.2,.2,.21],0,-2,2.2,0,0,.5);
   const w=angRate(e.pf,e.f,dt);e.pf=e.f.slice();e.ti+=(clamp((w*e.spd-38)/45,0,1)-e.ti)*Math.min(1,dt*8);
