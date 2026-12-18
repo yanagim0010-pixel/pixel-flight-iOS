@@ -1782,7 +1782,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.44</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.45</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2977,7 +2977,7 @@ function efA(){const m=new MB(),{g1,g2,g3,dk,rd,rdk,gl,cn}=EP;
   slab(m,[[s*1.05,1.42],[s*4.85,-1.86],[s*4.85,-2.06],[s*1.05,1.0]],.085,.02,rd); // 赤い前縁
   slab(m,[[s*2.4,-.95],[s*4.4,-2.2],[s*4.4,-2.55],[s*2.4,-2.45]],.085,.02,g2); // 翼上の明るいパネル
   slab(m,[[s*.9,-2.6],[s*2.9,-3.6],[s*2.9,-4.15],[s*.9,-4.05]],.02,.1,g1); // 水平尾翼
-  const tw=y=>s*(.75+y*.36),tl=[[tw(.4),.4,-1.6],[tw(2.5),2.5,-3.05],[tw(2.5),2.5,-3.7],[tw(.4),.4,-3.6]];prism(m,tl,[s*.12,-.04,0],g2);
+  const tw=y=>s*(.7+y*.36),tl=[[tw(.15),.15,-1.6],[tw(2.5),2.5,-3.05],[tw(2.5),2.5,-3.7],[tw(.15),.15,-3.6]];prism(m,tl,[s*.12,-.04,0],g2);
   m.t(add(lerp(tl[1],tl[0],.25),[s*.07,0,0]),add(tl[1],[s*.07,0,0]),add(tl[2],[s*.07,0,0]),rd); // 尾翼の赤い先端
   m.box(s*1.02,-.26,.9,.62,.5,1.7,g1);m.box(s*1.02,-.26,1.76,.5,.38,.04,dk); // 吸気口
   m.box(s*1.12,.08,2.6,.04,.05,2.0,rd,.6); // チャインの赤いライン（光る）
@@ -2988,7 +2988,7 @@ function efA(){const m=new MB(),{g1,g2,g3,dk,rd,rdk,gl,cn}=EP;
 function efB(){const m=new MB(),{g1,g2,g3,dk,rd,rdk,gl,cn}=EP;
  tubeM(m,0,0,[[5.9,.02,.02],[5.0,.3,.28],[3.8,.58,.52],[2.2,.78,.7],[.4,.86,.74],[-1.8,.84,.7],[-3.3,.72,.62],[-3.9,.62,.55]],10,(i,k)=>i<1?rd:k<5?(k===1||k===2?g2:g1):(k>=6&&k<=8?dk:g1));
  tubeM(m,0,.5,[[3.9,.03,.03],[3.0,.4,.36],[1.6,.42,.38],[.3,.05,.05]],8,(i,k)=>k<4?(i===1&&k===2?[.6,.1,.07]:cn):g1);
- m.box(0,.95,-.6,.36,.24,2.6,g2); // 背骨
+ m.box(0,.8,-.6,.36,.3,2.6,g2); // 背骨
  m.mir(s=>{
   slab(m,[[s*.6,3.4],[s*2.0,2.55],[s*2.0,2.15],[s*.6,2.15]],.05,.08,g1); // カナード
   slab(m,[[s*.85,.3],[s*5.1,1.25],[s*5.15,.55],[s*.85,-2.1]],-.05,.15,rd,0,rdk); // 前進翼
@@ -2999,7 +2999,7 @@ function efB(){const m=new MB(),{g1,g2,g3,dk,rd,rdk,gl,cn}=EP;
   m.box(s*.8,-.3,1.5,.42,.55,1.8,g1);m.box(s*.8,-.3,2.42,.34,.46,.04,[.9,.25,.1],.5); // 吸気口（奥が赤く光る）
   m.box(s*2.9,-.36,-.3,.18,.18,1.9,[.82,.82,.85]);m.box(s*2.9,-.36,.66,.14,.14,.12,rd);m.box(s*2.9,-.2,-.3,.06,.18,1.1,dk); // ミサイル
   m.box(s*5.12,-.02,.9,.1,.1,.3,s>0?[.2,1,.4]:[1,.2,.2],1);});
- prism(m,[[0,.9,-1.1],[0,3.1,-3.0],[0,3.1,-3.7],[0,.9,-3.6]],[.14,0,0],rd,0,rdk); // 単垂直尾翼
+ prism(m,[[0,.7,-1.1],[0,3.1,-3.0],[0,3.1,-3.7],[0,.5,-3.6]],[.14,0,0],rd,0,rdk); // 単垂直尾翼
  prism(m,[[0,2.3,-2.3],[0,3.1,-3.0],[0,3.1,-3.7],[0,2.3,-3.3]],[.16,0,0],dk); // 尾翼の黒い先端
  m.box(0,3.12,-3.4,.1,.1,.1,[1,.2,.2],1);
  cylA(m,[0,0,-3.85],[0,0,-4.65],.55,k=>k%2?dk:[.16,.16,.18],10,0,dk);cylA(m,[0,0,-4.6],[0,0,-4.68],.42,gl,10,1,gl);return m.build();}
@@ -3008,7 +3008,7 @@ function efC(){const m=new MB(),{g1,g2,g3,dk,rd,rdk,gl,cn}=EP;
  tubeM(m,0,0,[[5.4,.02,.02],[4.3,.5,.22],[2.4,1.15,.42],[.4,1.5,.5],[-1.8,1.45,.46],[-3.4,1.1,.36]],8,(i,k)=>i===0?rd:k<4?(k===1||k===2?g2:g1):dk);
  tubeM(m,0,.38,[[3.3,.03,.03],[2.6,.3,.24],[1.4,.32,.26],[.6,.04,.04]],6,(i,k)=>k<3?cn:g1);
  m.box(0,.6,1.95,.34,.05,.4,gl,.8);
- m.box(0,.52,-1.2,.1,.05,3.6,rd,.9); // 背中の光る線
+ obox(m,[0,.43,-1.2],norm([0,.1,3.6]),UP,3.6,.1,.05,rd,.9); // 背中の光る線（胴体の傾きに沿わせる）
  m.mir(s=>{
   slab(m,[[s*1.1,2.6],[s*2.6,.2],[s*2.6,-3.3],[s*1.1,-3.1]],-.02,.16,g1,0,dk); // 内翼
   slab(m,[[s*2.6,.2],[s*5.3,-2.4],[s*5.1,-3.1],[s*3.8,-2.5]],-.02,.12,g1,0,dk); // 外翼
@@ -3016,7 +3016,7 @@ function efC(){const m=new MB(),{g1,g2,g3,dk,rd,rdk,gl,cn}=EP;
   slab(m,[[s*1.15,2.45],[s*2.6,.08],[s*5.2,-2.42],[s*5.25,-2.62]],.09,.02,rd); // 赤い前縁（つながった帯）
   slab(m,[[s*1.15,2.45],[s*1.5,2.45],[s*2.75,.32],[s*2.6,.08]],.09,.02,rd);
   m.box(s*2.0,.1,-1.0,.05,.03,3.0,rdk,.5);m.box(s*3.6,.07,-2.0,.05,.03,1.0,rdk,.5); // 翼の赤い筋
-  prism(m,[[s*1.6,.2,-1.6],[s*2.4,1.5,-2.7],[s*2.4,1.5,-3.2],[s*1.6,.2,-3.1]],[s*.1,-.06,0],g2); // 小さな外傾の安定板
+  prism(m,[[s*1.55,.03,-1.6],[s*2.4,1.5,-2.7],[s*2.4,1.5,-3.2],[s*1.55,.03,-3.1]],[s*.1,-.06,0],g2); // 小さな外傾の安定板
   m.t(add([s*2.4,1.5,-2.7],[s*.06,0,0]),add([s*2.4,1.5,-3.2],[s*.06,0,0]),add([s*2.1,1.1,-3.1],[s*.06,0,0]),rd);
   m.box(s*.95,-.35,1.2,.7,.32,1.6,g1);m.box(s*.95,-.35,2.02,.6,.24,.04,dk);
   m.box(s*.55,-.02,-3.42,.75,.34,.06,gl,1);m.box(s*.55,-.02,-3.25,.85,.42,.4,dk); // 平たいノズル
@@ -3044,19 +3044,19 @@ function bsA(){const m=new MB(),{h,hl,h2,dk,mg,mgd,cy,pu,rd}=BP;
 // ---- 案B《LEVIATHAN》：矢じり型の空中戦艦。背骨の上に艦橋の塔、翼にエンジン、マゼンタの双尾翼 ----
 function bsB(){const m=new MB(),{h,hl,h2,dk,mg,mgd,cy,pu,rd}=BP;
  tubeM(m,0,0,[[33,.2,.1],[24,4.6,3],[10,8.5,5.4],[-8,9.5,6],[-20,8.6,5.4],[-23,7.6,4.6]],6,(i,k)=>i===0?mg:(k===1)?hl:(k===0||k===2)?h:dk);
- m.box(0,7.4,-4,7,3.2,16,h);m.box(0,10.2,-6,5,2.6,9,hl);m.box(0,12.6,-7,3.6,2.4,4,dk); // 塔
+ m.box(0,6.1,-4,7,5.8,16,h);m.box(0,10.2,-6,5,2.6,9,hl);m.box(0,12.6,-7,3.6,2.4,4,dk); // 塔
  m.box(0,10.6,-1.4,5.2,1,.3,cy,1);m.box(0,12.9,-4.9,3.8,.8,.25,cy,1);m.box(0,15.4,-7,.4,4,.4,dk);m.box(0,16.5,-7,4,.3,.3,dk);
  m.mir(s=>{
   slab(m,[[s*8,8],[s*40,-14],[s*42,-20],[s*8,-16]],-1.2,2.4,h,0,h2);
   slab(m,[[s*8.2,8.4],[s*40.2,-13.6],[s*40.4,-14.8],[s*8.2,7]],.95,.12,mg,.9);
   for(const x of[19,31]){const z0=(x===19?-4:-12);cylA(m,[s*x,-2.4,z0+5],[s*x,-2.4,z0-9],2.4,k=>k%3?dk:h,10,0,dk);cylA(m,[s*x,-2.4,z0-9],[s*x,-2.4,z0-9.4],1.8,pu,10,1,pu);m.box(s*x,-.6,z0-2,1,1.2,10,h2);}
-  prism(m,[[s*3,5,-15],[s*8.5,15,-22],[s*8.5,15,-25.5],[s*3,5,-23]],[s*.6,0,0],mg,0,mgd); // 尾翼
+  prism(m,[[s*3,4.3,-15],[s*8.5,15,-22],[s*8.5,15,-25.5],[s*3,3.2,-23]],[s*.6,0,0],mg,0,mgd); // 尾翼
   m.box(s*8.6,15.3,-23.7,.6,.6,.6,rd,1);
   for(let z=-16;z<=18;z+=5)m.box(s*(z>8?6:9.1),1.2,z,.1,.6,2.6,[1,.7,.4],.8); // 舷窓
   m.box(s*8.8,-.5,6,.12,.3,24,mg,.8); // 舷側の光の帯
-  turret(m,s*5,6.2,8,1.1,1);turret(m,s*14,1.4,-2,.9,1);turret(m,s*6,-6.2,0,1.1,0);
+  turret(m,s*5,4.3,8,1.1,1);turret(m,s*14,.55,-2,.9,1);turret(m,s*6,-4.0,0,1.1,0);
   m.box(s*41,0,-17,.8,.8,.8,rd,1);});
- turret(m,0,6.4,14,1.2,1);
+ turret(m,0,4.9,14,1.2,1);
  for(const x of[-4.5,0,4.5]){cylA(m,[x,0,-22],[x,0,-24],2,dk,10,0,dk);cylA(m,[x,0,-24],[x,0,-24.3],1.5,pu,10,1,pu);}
  m.box(0,0,32.4,1.2,1.2,1.2,rd,1);return m.build();}
 // ---- 案C《TWIN CROWN》：双胴の空中要塞。2本の船体を中央翼でつなぎ、中央に艦橋、後ろにリング状のエンジン ----
@@ -3072,12 +3072,12 @@ function bsC(){const m=new MB(),{h,hl,h2,dk,mg,mgd,cy,pu,rd}=BP;
    qOut(m,P_(a,4.4,-22),P_(b,4.4,-22),P_(b,4.4,-25),P_(a,4.4,-25),[rc[0],0,-23.5],dk);qOut(m,P_(a,3,-25),P_(b,3,-25),P_(b,3,-22),P_(a,3,-22),[rc[0],0,-23.5],pu,1);
    m.q(P_(a,4.4,-25),P_(b,4.4,-25),P_(b,3,-25),P_(a,3,-25),h2);} // リング状エンジン
   m.box(s*15,0,-23.4,2.2,2.2,.3,[.95,.75,1],1);
-  turret(m,s*15,6.6,14,1,1);turret(m,s*15,6.6,-12,.9,1);turret(m,s*15,-6.2,4,1,0);
+  turret(m,s*15,5.5,14,1,1);turret(m,s*15,5.35,-12,.9,1);turret(m,s*15,-5.5,4,1,0);
   for(let z=-14;z<=18;z+=4)m.box(s*(15+5.45),.8,z,.1,.6,2,[1,.7,.4],.8);});
  slab(m,[[-10,14],[10,14],[10,-14],[-10,-14]],-1.2,2.4,h,0,h2); // 中央翼
  slab(m,[[-9.6,14.4],[9.6,14.4],[9.6,13.2],[-9.6,13.2]],.05,.12,mg,.9);
- tubeM(m,0,2.5,[[16,.2,.2],[12,4,2.4],[2,5.5,3.6],[-8,5,3.2],[-12,3,2]],8,(i,k)=>k<4?(k===1||k===2?hl:h):dk); // 中央の司令塔
- m.box(0,4.8,9.5,5.4,1.1,.3,cy,1);m.box(0,7.6,0,3,3,4,dk);m.box(0,9.4,0,4.6,.8,.3,cy,1);m.box(0,11,-.5,.4,3.4,.4,dk);m.box(0,12.6,-.5,3.6,.3,.3,dk);
+ tubeM(m,0,1.6,[[16,.2,.2],[12,4,2.4],[2,5.5,3.6],[-8,5,3.2],[-12,3,2]],8,(i,k)=>k<4?(k===1||k===2?hl:h):dk); // 中央の司令塔
+ m.box(0,3.9,9.5,5.4,1.1,.3,cy,1);m.box(0,6.1,0,3,3.4,4,dk);m.box(0,7.95,0,4.6,.8,.3,cy,1);m.box(0,9.5,-.5,.4,3.4,.4,dk);m.box(0,11.1,-.5,3.6,.3,.3,dk);
  return m.build();}
 function missileM(c,glow){const m=new MB();m.box(0,0,0,.45,.45,2.6,[.9,.9,.92]);m.box(0,0,1.35,.35,.35,.3,c);
  m.mir(s=>{m.t([.2*s,0,-.6],[.8*s,0,-1.3],[.2*s,0,-1.3],[.6,.6,.65]);m.t([0,.2*s,-.6],[0,.8*s,-1.3],[0,.2*s,-1.3],[.6,.6,.65]);});
@@ -5748,10 +5748,16 @@ function abFlameM(cm){cm=cm||(c=>c);const m=new MB(),n=12,ring=(z,r,k)=>[Math.co
  [[-.17,.3,1],[-.31,.25,.8],[-.45,.2,.6],[-.58,.15,.42],[-.7,.1,.28]].forEach(([z,r,b])=>cone([[z+.045,0],[z,r],[z-.045,0]],[[1*b,.85*b,.6*b],[.9*b,.7*b,.45*b]])); // ショックダイヤモンド
  cone([[.01,.98],[0,.6],[-.02,0]],[[.12,.2,.5],[.2,.3,.6]]); // ノズル出口の青いきらめき
  return m.build();}
-function drawAB(p,r,u,f,k,rad,flick){if(k<=.02)return;const fid=flameId(),mk='abf'+fid;if(!MESH[mk])MESH[mk]=abFlameM(FLM[fid]);const fl=1+(Math.random()-.5)*(flick||.18),L=(1.4+8*k)*fl,R=rad*(.75+.45*Math.min(k,1.2))*(1+(Math.random()-.5)*.08);
+// 全翼機《SPECTER》：加速するとエンジン後ろのフラップが持ち上がり、その下から青いバーナーが噴き出す
+const SPF={S:1.18,x:2.5,y:.235,z:-1.1,L:1.25,W:1.55};
+function spFlapM(){if(MESH.spFl)return MESH.spFl;const m=new MB(),GR=[.36,.38,.42],GB=[.24,.25,.28],{S,L,W}=SPF;m.box(0,0,-L*S/2,W*S,.06,L*S,GR);m.box(0,-.035,-L*S/2,W*S*.96,.02,L*S*.96,GB);for(const x of[-.3,.3])m.box(x*W*S,.035,-L*S/2,.03,.02,L*S*.95,[.29,.31,.35]);return MESH.spFl=m.build();}
+function spFlaps(p,r,u,f,k,sc){const{S,x,y,z}=SPF,e=clamp((k-.32)/.55,0,1),t=e*e*(3-2*e),a=-.09+t*.85,ca=Math.cos(a),sa=Math.sin(a),f2=sub(mul(f,ca),mul(u,sa)),u2=add(mul(f,sa),mul(u,ca)),M_=spFlapM();
+ for(const sd of[-1,1]){const h=add(add(madd(p,r,x*S*sd*sc),mul(u,y*S*sc)),mul(f,z*S*sc));draw(M_,mdl(r,u2,f2,h,sc));
+  if(t>.05)for(const o of[-.38,.38]){const q=add(add(madd(p,r,(x+o)*S*sd*sc),mul(u,(y-.02)*S*sc)),mul(f,(z-.55)*S*sc));drawAB(q,r,u,f,(k-.2)*t*1.05,.26*S*sc,.25,'blue');}}}
+function drawAB(p,r,u,f,k,rad,flick,fidO){if(k<=.02)return;const fid=fidO||flameId(),mk='abf'+fid;if(!MESH[mk])MESH[mk]=abFlameM(FLM[fid]);const fl=1+(Math.random()-.5)*(flick||.18),L=(1.4+8*k)*fl,R=rad*(.75+.45*Math.min(k,1.2))*(1+(Math.random()-.5)*.08);
  const br=clamp(.3+.7*k,0,1); // 明るさも炎の強さに合わせて徐々に（黒へのティントで加算量を下げる）
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);draw(MESH[mk],mdl(mul(r,R),mul(u,R),mul(f,L),p),br<.99?new Float32Array([0,0,0,1-br]):null);gl.depthMask(true);gl.disable(gl.BLEND);}
-function jetAB(p,r,u,f,k,sc){const sb=skinBody();if(sb&&sb.mesh){const nz=NOZ[sb.mesh];if(!nz)return;if(nz.x){for(const sd of[-1,1])drawAB(add(add(madd(p,r,nz.x*sd*sc),mul(f,nz.z*sc)),mul(u,(nz.y||0)*sc)),r,u,f,k*.85,nz.r*sc);}else drawAB(madd(p,f,nz.z*sc),r,u,f,k,nz.r*sc);return;}const bl=UL.boost||0;if(bl===3){for(const sd of[-1,1])drawAB(add(madd(p,r,.62*sd*sc),mul(f,-6.72*sc)),r,u,f,k*.9,.4*sc);}else drawAB(madd(p,f,(bl===0?-6.32:bl===1?-6.93:-7.33)*sc),r,u,f,k,(bl===0?.52:.48)*sc);}
+function jetAB(p,r,u,f,k,sc){const sb=skinBody();if(sb&&sb.mesh==='spirit'){spFlaps(p,r,u,f,k,sc);return;}if(sb&&sb.mesh){const nz=NOZ[sb.mesh];if(!nz)return;if(nz.x){for(const sd of[-1,1])drawAB(add(add(madd(p,r,nz.x*sd*sc),mul(f,nz.z*sc)),mul(u,(nz.y||0)*sc)),r,u,f,k*.85,nz.r*sc);}else drawAB(madd(p,f,nz.z*sc),r,u,f,k,nz.r*sc);return;}const bl=UL.boost||0;if(bl===3){for(const sd of[-1,1])drawAB(add(madd(p,r,.62*sd*sc),mul(f,-6.72*sc)),r,u,f,k*.9,.4*sc);}else drawAB(madd(p,f,(bl===0?-6.32:bl===1?-6.93:-7.33)*sc),r,u,f,k,(bl===0?.52:.48)*sc);}
 function introDraw(){const I=INTRO;if(!I)return;if(!MESH.fcv)MESH.fcv=fcarrierM();if(ST.on&&!MESH.fcvS)MESH.fcvS=fcarrierM(1);draw(ST.on?MESH.fcvS:MESH.fcv,mdl(I.cr,I.cu,I.cf,I.cp));if(ST.on&&MESH.skF)draw(MESH.skF,mdl(I.cr,I.cu,I.cf,I.cp));
  const TG=new Float32Array([.55,.6,.66,.55]);for(const[x,,z,a]of FC_PARK){const f=norm(add(mul(I.cf,Math.cos(a+Math.PI*.5)),mul(I.cr,Math.sin(a+Math.PI*.5)))),bb=basisF(f);draw(MESH.pj,mdl(bb.r,bb.u,f,IW(I,x,14.6,z),.9),TG);} // 駐機中の僚機
  if(I.ph==='elev'){draw(MESH.hole,mdl(I.cr,I.cu,I.cf,IW(I,-10,13.03,-55)));draw(MESH.elev,mdl(I.cr,I.cu,I.cf,IW(I,-10,I.ey-2.95,-55)));}
@@ -9317,7 +9323,7 @@ function skinMeshM(kind,ng){if(RDEF[kind])return rbBakedM(kind);const key='skm_'
    m.box(1.35*sd,-.15,1.2,.8,.5,2.6,B3);prism(m,[[1.0*sd,-.15,2.6],[1.8*sd,-.15,2.6],[1.8*sd,-.15,2.4]],[0,.5,0],B3);
    m.box(.62*sd,0,-6.35,.95,.42,.5,[.12,.12,.14]);m.box(.62*sd,0,-6.62,.75,.26,.05,[.4,.75,1],.9);
    m.box(6.3*sd,.05,-2.9,.06,.05,.5,sd>0?[.2,1,.3]:[1,.2,.2],1);gear(1.6*sd,-.2,-1.4,1.8);});
-  gear(0,-.2,4.6,1.8);m.box(0,.68,-1.5,.06,.03,4.2,[.25,.3,.35],.3);}
+  gear(0,-.2,4.6,1.8);obox(m,[0,.49,-1.5],norm([0,.1,4.2]),UP,4.2,.06,.03,[.25,.3,.35],.3);}
  else if(kind==='spirit'){ // 全翼機：鋸歯状の後縁（W字）・中央の盛り上がった操縦席・翼上のエンジン吸気口
   const S=1.18,GR=[.36,.38,.42],GD=[.29,.31,.35],GB=[.24,.25,.28],LE=x=>(6.2-.88*x),TEp=[[0,-3.6],[1.7,-2.2],[3.5,-3.6],[6.3,-.9],[9.7,-3.15],[10,-2.6]],TE=x=>{for(let i=0;i<TEp.length-1;i++){const[a,za]=TEp[i],[b,zb]=TEp[i+1];if(x<=b)return za+(zb-za)*(x-a)/(b-a);}return -2.6;};
   const XS=[0,.85,1.7,2.6,3.5,4.9,6.3,8,9.7,10],US=[0,.08,.25,.5,.75,1],TOP=[0,.75,1,.8,.4,.06],BOT=[0,-.4,-.45,-.35,-.18,-.03],th=x=>.16+1.05*Math.exp(-(x/2.3)*(x/2.3));
@@ -9409,8 +9415,8 @@ function skinMeshM(kind,ng){if(RDEF[kind])return rbBakedM(kind);const key='skm_'
    for(let i=0;i<secs.length-1;i++){const A=secs[i],B=secs[i+1],ctr=[(A[4]+B[4])/2,(A[5]+B[5])/2,(A[0]+B[0])/2];for(let k=0;k<n;k++){const a=k/n*6.2832+Math.PI/n,dn=Math.sin(a)<-.25;qOut(m,P_(A,k),P_(A,k+1),P_(B,k+1),P_(B,k),ctr,cf(i,k,dn));}}
    if(cap){const L=secs[secs.length-1],c=[L[4],L[5],L[0]];for(let k=0;k<n;k++)tOut(m,c,P_(L,k),P_(L,k+1),[L[4],L[5],L[0]+5],cap);}};
   // 前部胴体（レドーム→コクピット→パンケーキへ溶け込む）
-  SL([[9.3,.02,.02,2,0,-.02],[8.6,.24,.24,2,0,0],[7.6,.46,.46,2.1,0,.04],[6.4,.64,.64,2.3,0,.08],[5.0,.78,.8,2.6,0,.12],[3.4,.88,.9,3,0,.13],[2.0,.98,.86,3.4,0,.11],[.6,1.22,.72,4.2,0,.08],[-1.2,1.42,.56,5,0,.06],[-3.6,1.4,.44,6,0,.05],[-5.6,1.18,.32,6,0,.03],[-6.9,.9,.16,6,0,.0]],16,(i,k,dn)=>i<=1?RA:dn?GB:(i===3&&k>=3&&k<=6?[.16,.17,.19]:(i%2?G1:G2)));
-  prism(m,[[-.8,0,-6.7],[.8,0,-6.7],[.62,0,-8.1],[-.62,0,-8.1]],[0,.1,0],G2,0,GB); // ビーバーテイル
+  SL([[9.3,.02,.02,2,0,-.02],[8.6,.24,.24,2,0,0],[7.6,.46,.46,2.1,0,.04],[6.4,.64,.64,2.3,0,.08],[5.0,.78,.8,2.6,0,.12],[3.4,.88,.9,3,0,.13],[2.0,.98,.86,3.4,0,.11],[.6,1.22,.72,4.2,0,.08],[-1.2,1.42,.56,5,0,.06],[-3.6,1.45,.44,6,0,.05],[-5.6,1.4,.32,6,0,.03],[-6.9,1.3,.18,6,0,.0]],16,(i,k,dn)=>i<=1?RA:dn?GB:(i===3&&k>=3&&k<=6?[.16,.17,.19]:(i%2?G1:G2)));
+  prism(m,[[-1.3,0,-6.7],[1.3,0,-6.7],[.62,0,-8.1],[-.62,0,-8.1]],[0,.1,0],G2,0,GB); // ビーバーテイル
   m.box(0,.06,-8.12,.32,.06,.06,MT);
   // キャノピー（タンデムのバブル）と枠
   SL([[2.5,.03,.03,2,0,.88],[3.2,.4,.36,2,0,.96],[4.8,.44,.42,2,0,1.0],[5.8,.36,.32,2,0,.96],[6.5,.03,.03,2,0,.86]],14,(i,k,dn)=>dn?G1:(k%3?GL:[.26,.34,.44]));
@@ -9419,13 +9425,13 @@ function skinMeshM(kind,ng){if(RDEF[kind])return rbBakedM(kind);const key='skm_'
    // エンジンナセル：前は角型（インテーク）、後ろへ行くほど丸く
    SL([[3.5,.5,.7,9,xs*1.07,-.18],[2.4,.54,.72,8,xs*1.06,-.17],[.4,.6,.72,6,xs*1.03,-.15],[-2.2,.62,.67,4,xs,-.13],[-4.8,.58,.6,2.6,xs,-.12],[-6.6,.52,.53,2.1,xs,-.12],[-7.1,.5,.5,2,xs,-.12]],16,(i,k,dn)=>dn?GB:(i%2?G1:G2));
    // インテーク開口（上が前に出た斜めカット）と境界層分離板
-   obox(m,[xs*1.07,-.16,3.52],norm([1,0,0]),norm([0,1,.22]),.92,1.32,.04,[.03,.03,.04]);obox(m,[xs*1.07-.55*sd,-.16,3.0],[0,0,1],UP,1.2,1.3,.05,G2);
+   obox(m,[xs*1.07,-.16,3.52],norm([1,0,0]),norm([0,1,.22]),.92,1.32,.04,[.03,.03,.04]);prism(m,[[.8*sd,.25,4.6],[1.4*sd,.25,3.3],[1.3*sd,.25,-.6],[.95*sd,.25,-.6]],[0,.9,0].map((v,i)=>i===1?-.9:v),G2); // インテークと胴体をつなぐ側壁obox(m,[xs*1.07-.55*sd,-.16,3.0],[0,0,1],UP,1.2,1.3,.05,G2);
    // ターキーフェザーのノズル：花弁状に色を交互に
    SL([[-7.1,.5,.5,2,xs,-.12],[-7.55,.47,.47,2,xs,-.12],[-8.05,.42,.42,2,xs,-.12]],16,(i,k)=>k%2?MT:MT2,[.06,.05,.05]);
    for(let k=0;k<16;k+=2){const a=k/16*6.2832;m.box(xs+Math.cos(a)*.45,-.12+Math.sin(a)*.45,-7.6,.05,.05,.9,[.22,.2,.19]);}
    m.box(xs,-.12,-7.2,.98,.98,.06,[.2,.19,.18]);
    // 固定翼グローブ（コクピット横から主翼ピボットへ長く伸びる）
-   prism(m,[[1.05*sd,.3,5.4],[2.8*sd,.3,.6],[2.9*sd,.3,-.5],[2.8*sd,.3,-1.6],[1.35*sd,.3,-1.6]],[0,.16,0],G1,0,GB);
+   prism(m,[[.62*sd,.3,5.4],[2.8*sd,.3,.6],[2.9*sd,.3,-.5],[2.8*sd,.3,-1.6],[1.0*sd,.3,-1.6]],[0,.16,0],G1,0,GB);
    // 全遊動式の水平尾翼
    prism(m,[[2.25*sd,-.14,-4.5],[5.6*sd,-.14,-6.95],[5.65*sd,-.14,-7.75],[2.25*sd,-.14,-7.55]],[0,.1,0],G2,0,GB);
    // 外傾した双尾翼（ナセルの上）
@@ -9517,8 +9523,10 @@ function skinMeshM(kind,ng){if(RDEF[kind])return rbBakedM(kind);const key='skm_'
    SL([[4.0,.04,.04,2,0,1.0],[4.5,.5,.5,2,0,1.1],[5.6,.54,.54,2,0,1.16],[6.4,.42,.4,2,0,1.08],[6.85,.04,.04,2,0,.98]],14,(i,k,dn)=>dn?G1:(k%3?GL:[.42,.5,.58])); // 高い位置の大きなキャノピー
    for(const z of[5.0,6.2]){for(let k=0;k<7;k++){const a0=k/7*Math.PI,a1=(k+1)/7*Math.PI,w=.5;obox(m,[Math.cos((a0+a1)/2)*w,1.1+Math.sin((a0+a1)/2)*.52,z],norm([Math.cos(a1)-Math.cos(a0),Math.sin(a1)-Math.sin(a0),0]),[0,0,1],w*.46,.04,.06,[.3,.32,.34]);}}
    const wy=-.6,dh=.07,yo=wy-3.2*dh;
-   m.mir(sd=>{for(let k=0;k<6;k++){const z=7.25-k*.3;m.t([.62*sd,-.32,z],[.64*sd,-.32,z-.27],[.66*sd,-.1,z-.13],[1,1,1],.1);m.t([.62*sd,-.58,z],[.64*sd,-.58,z-.27],[.62*sd,-.78,z-.13],[1,1,1],.1);} // シャークマウス
-    obox(m,[.7*sd,-.45,6.2],norm([.06*sd,0,1]),UP,2.2,.24,.04,RD);m.box(.6*sd,.12,7.2,.04,.18,.22,[1,1,1],.2);m.box(.62*sd,.12,7.2,.04,.1,.1,DK);
+   const FS=[[7.9,.2,.24,2.,-.12],[7.3,.5,.62,2.2,-.04],[6.3,.72,.9,2.4,.04],[5.0,.82,1.02,2.7,.08]],fx=(z,y)=>{let i=0;while(i<FS.length-2&&z<FS[i+1][0])i++;const a=FS[i],b=FS[i+1],t=clamp((a[0]-z)/(a[0]-b[0]),0,1),w=a[1]+(b[1]-a[1])*t,h=a[2]+(b[2]-a[2])*t,pw=a[3]+(b[3]-a[3])*t,yo=a[4]+(b[4]-a[4])*t,q=Math.min(.999,Math.abs((y-yo)/h));return w*Math.pow(1-Math.pow(q,pw),1/pw)*.985+.012;}; // 機首の断面から表面の横位置を求める
+   m.mir(sd=>{for(let k=0;k<6;k++){const z=7.25-k*.3,X=(y,zz)=>fx(zz,y)*sd;m.t([X(-.32,z),-.32,z],[X(-.32,z-.27),-.32,z-.27],[X(-.1,z-.13)-.01*sd,-.1,z-.13],[1,1,1],.1);m.t([X(-.58,z),-.58,z],[X(-.58,z-.27),-.58,z-.27],[X(-.78,z-.13)-.01*sd,-.78,z-.13],[1,1,1],.1);} // シャークマウス（表面に沿わせる）
+     for(let k=0;k<4;k++){const z0=7.3-k*.55,z1=z0-.55,a=[fx(z0,-.45)*sd,-.45,z0],b=[fx(z1,-.45)*sd,-.45,z1];obox(m,lerp(a,b,.5),norm(sub(a,b)),UP,len(sub(a,b))+.02,.24,.04,RD);}
+     m.box((fx(7.2,.12)+.01)*sd,.12,7.2,.04,.18,.22,[1,1,1],.2);m.box((fx(7.2,.12)+.03)*sd,.12,7.2,.04,.1,.1,DK);
     wingP(m,[[.8*sd,1.45],[3.2*sd,1.4],[3.2*sd,-1.15],[.8*sd,-1.3]],wy,.22,G1,GB); // 中央翼（厚い）
     wingP(m,[[3.2*sd,1.4],[8.0*sd,.95],[8.3*sd,.65],[8.25*sd,-.55],[3.2*sd,-1.15]],yo,.18,G1,GB,dh); // 上反角のついた外翼
     obox(m,[8.35*sd,yo+8.3*dh-.05,.05],norm([.25*sd,-1,0]),[0,0,1],.4,.06,1.2,G2); // 下に垂れた翼端
@@ -9691,7 +9699,8 @@ function prism(m,pts,tv,col,em,ecol){const h=mul(tv,.5),T_=pts.map(q=>add(q,h)),
  for(let i=1;i<pts.length-1;i++){tOut(m,T_[0],T_[i],T_[i+1],c,col,em);tOut(m,B_[0],B_[i],B_[i+1],c,col,em);}
  for(let i=0;i<pts.length;i++){const j=(i+1)%pts.length;qOut(m,T_[i],T_[j],B_[j],B_[i],c,ecol||col,em);}}
 function loft(m,secs,n,col,colF,arc){for(let i=0;i<secs.length-1;i++){const r=(q,k)=>{const a=arc?Math.PI*k/n:Math.PI*2*k/n+Math.PI/n;return[q[1]*Math.cos(a),q[3]+q[2]*Math.sin(a),q[0]];};
-  const c=[0,(secs[i][3]+secs[i+1][3])/2,(secs[i][0]+secs[i+1][0])/2];for(let k=0;k<(arc?n:n);k++){const A=r(secs[i],k),B=r(secs[i],k+1),C=r(secs[i+1],k+1),D=r(secs[i+1],k);qOut(m,A,B,C,D,c,colF?colF(i,k):col);}}}
+  const c=[0,(secs[i][3]+secs[i+1][3])/2,(secs[i][0]+secs[i+1][0])/2];for(let k=0;k<(arc?n:n);k++){const A=r(secs[i],k),B=r(secs[i],k+1),C=r(secs[i+1],k+1),D=r(secs[i+1],k);qOut(m,A,B,C,D,c,colF?colF(i,k):col);}
+  if(arc){const d=.55,q0=secs[i],q1=secs[i+1],cc=[0,c[1]-d/2,c[2]],sc=colF?colF(i,0):col;for(const sd of[1,-1]){const P_=(q,dn)=>[sd*q[1]*(dn?.85:1),q[3]-(dn?d:0),q[0]];qOut(m,P_(q0,0),P_(q1,0),P_(q1,1),P_(q0,1),cc,sc);}}}} // キャノピーのすそ：胴体の中まで下ろして浮いて見えないように
 const DJM=[];
 // OBSIDIAN（機体フレームLv3）専用の迷彩パレット：明・中・暗・腹
 const CAMO=[{n:tr('オブシディアン'),a:[.7,.2,1],c:[[.17,.17,.2],[.07,.07,.085],[.025,.025,.03],[.2,.2,.23]]},{n:tr('ミッドナイト'),a:[.2,.75,1],c:[[.12,.16,.3],[.05,.07,.14],[.02,.025,.06],[.15,.18,.3]]},
@@ -9716,6 +9725,7 @@ function dockJetM(lv,bl,ng){const SK=skinBody();if(SK&&SK.mesh)return skinMeshM(
   {const W=[[1.1*sd,2.4],[3.7*sd,0],[2.4*sd,-1.2],[6.3*sd,-2.4],[4.9*sd,-2.9],[3*sd,-3.9],[6.3*sd,-3.5],[1.1*sd,-4.2]],y=.04;tri(W[0],W[1],W[2],C1,y);tri(W[1],W[3],W[4],C3,y);tri(W[2],W[4],W[5],C1,y);tri(W[4],W[6],W[5],C3,y);tri(W[0],W[2],[1.1*sd,-1],C3,y);} // 主翼上面の迷彩
   prism(m,[[1.0*sd,.05,-3.7],[4.1*sd,.05,-5.8],[4.1*sd,.05,-6.5],[1.0*sd,.05,-6.2]],[0,.18,0],C3); // 水平尾翼
   const cx=.75*sd,tx=1.65*sd;prism(m,[[cx,.9,-2.3],[cx,.9,-5.9],[tx,4.1,-6.4],[tx,4.1,-5]],[.18*Math.cos(.26),-.18*Math.sin(.26)*sd,0],C3); // 垂直尾翼（外傾）
+  prism(m,[[cx,.92,-2.3],[cx,.92,-5.9],[cx*.9,.3,-5.9]],[.18*Math.cos(.26),-.18*Math.sin(.26)*sd,0],C3); // 尾翼の付け根（胴体へ埋める）
   m.t([lerp([cx,.9,-3],[tx,4.1,-5.2],.5)[0]+.12*sd,2.4,-4.3],[lerp([cx,.9,-3],[tx,4.1,-5.2],.5)[0]+.12*sd,2.4,-5.6],[tx+.1*sd,3.6,-6],C1); // 尾翼の迷彩
   m.box(tx,4.15,-5.5,.24,.2,1.6,ac,.4);m.box(tx,4.2,-6.2,.18,.18,.18,[1,.2,.2],1); // 尾翼端・衝突防止灯
   m.box(6.35*sd,-.08,-2.95,.18,.34,1.3,ac,.25);m.box(6.4*sd,-.05,-2.4,.12,.12,.12,sd>0?[.2,1,.3]:[1,.2,.2],1); // 翼端・航法灯
