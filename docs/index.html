@@ -1782,7 +1782,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.46</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.47</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2077,7 +2077,19 @@ class MB{constructor(){this.a=[]}
   this.t(a,b,t,c,e);this.t(b,cc,t,c,e);this.t(cc,d,t,c,e);this.t(d,a,t,c,e);return this}
  mir(f){f(1);f(-1);return this}
  build(){const d=new Float32Array(this.a),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return{b,n:d.length/10,d}}}
-function draw(m,M,T){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(A.P,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(A.N,3,gl.FLOAT,false,40,12);
+// 軽量化：地形・建物の大きなメッシュを約600m四方のかたまりに分け、画面（視錐台）に入るものだけ描く。見た目は同じ
+const FRU=new Float32Array(24);
+function fruSet(V){for(let i=0;i<6;i++){const a=i>>1,sg=(i&1)?-1:1;let nx=V[3]+sg*V[a],ny=V[7]+sg*V[4+a],nz=V[11]+sg*V[8+a],d=V[15]+sg*V[12+a];const L=Math.hypot(nx,ny,nz)||1;FRU[i*4]=nx/L;FRU[i*4+1]=ny/L;FRU[i*4+2]=nz/L;FRU[i*4+3]=d/L;}}
+function fruIn(x,y,z,r){for(let i=0;i<24;i+=4)if(FRU[i]*x+FRU[i+1]*y+FRU[i+2]*z+FRU[i+3]<-r)return false;return true;}
+function wChunks(m){if(m.ch)return m.ch;const d=m.d,C=600,cells=new Map();if(!d||m.n<30000)return m.ch=[];
+ for(let t=0;t<m.n;t+=3){const o=t*10,cx=(d[o]+d[o+10]+d[o+20])/3,cz=(d[o+2]+d[o+12]+d[o+22])/3,k=Math.floor(cx/C)+','+Math.floor(cz/C);let c=cells.get(k);if(!c){c=[];cells.set(k,c);}c.push(o);}
+ const out=[];for(const L of cells.values()){const a=new Float32Array(L.length*30);let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];L.forEach((o,j)=>{a.set(d.subarray(o,o+30),j*30);for(let v=0;v<3;v++)for(let q=0;q<3;q++){const x=d[o+v*10+q];if(x<mn[q])mn[q]=x;if(x>mx[q])mx[q]=x;}});
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];out.push({b,n:L.length*3,c,r:Math.hypot(mx[0]-c[0],mx[1]-c[1],mx[2]-c[2])+1});}
+ return m.ch=out;}
+function drawWorld(m){const ch=wChunks(m);if(!ch.length){draw(m,I4);return;}for(const c of ch)if(fruIn(c.c[0],c.c[1],c.c[2],c.r))draw(c,I4);}
+let CULL=0;function mBS(m){const d=m.d;let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<d.length;i+=10)for(let q=0;q<3;q++){const x=d[i+q];if(x<mn[q])mn[q]=x;if(x>mx[q])mx[q]=x;}const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];return m.bs=[c[0],c[1],c[2],Math.hypot(mx[0]-c[0],mx[1]-c[1],mx[2]-c[2])+.5];}
+function draw(m,M,T){if(CULL&&m.d&&m.n>60){const b=m.bs||mBS(m),x=M[0]*b[0]+M[4]*b[1]+M[8]*b[2]+M[12],y=M[1]*b[0]+M[5]*b[1]+M[9]*b[2]+M[13],z=M[2]*b[0]+M[6]*b[1]+M[10]*b[2]+M[14],k=Math.sqrt(Math.max(M[0]*M[0]+M[1]*M[1]+M[2]*M[2],M[4]*M[4]+M[5]*M[5]+M[6]*M[6],M[8]*M[8]+M[9]*M[9]+M[10]*M[10]));if(!fruIn(x,y,z,b[3]*k))return;} // 画面外の物は描かない
+ gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(A.P,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(A.N,3,gl.FLOAT,false,40,12);
  gl.vertexAttribPointer(A.C,4,gl.FLOAT,false,40,24);gl.uniformMatrix4fv(U.uM,false,M);gl.uniform4fv(U.uT,T||T0);gl.drawArrays(gl.TRIANGLES,0,m.n);}
 
 // ================= world =================
@@ -4367,11 +4379,12 @@ function drawEnt(e,T){ // 敵1体の描画（図鑑の展示でも使う）
   else if(e.type==='dummy')draw(MESH.dummy,mdl([1,0,0],[0,1,0],[0,0,1],add(e.p,[0,Math.sin(G.time*2+e.p[0])*.6,0]),1.4),T);
   else if(e.type==='target')draw(MESH.tgt,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);
   else draw(MESH['bs'+(e.mv||(e.mv='ABC'[Math.random()*3|0]))],mdl(e.r,e.u,e.f,e.p),T);}
-function render(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);gl.uniform1f(U.uNear,typeof rbAs==='function'&&rbAs()?(RBSCP?70:30):0);gl.viewport(0,0,cv.width,cv.height);const FC=ENV.fog;gl.clearColor(FC[0],FC[1],FC[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+function render(){CULL=0;try{render0();}finally{CULL=0;}}
+function render0(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);gl.uniform1f(U.uNear,typeof rbAs==='function'&&rbAs()?(RBSCP?70:30):0);gl.viewport(0,0,cv.width,cv.height);const FC=ENV.fog;gl.clearColor(FC[0],FC[1],FC[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const as=cv.width/cv.height;FYE=as<1?2*Math.atan(Math.tan(fov/2)/Math.max(as,.62)):fov; // portrait: widen vertical FOV so the horizontal view stays usable
- VP=mmul(persp(FYE,as,.9,4800),lookAt(eye,ctr,cup));gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3fv(U.uCam,eye);
+ VP=mmul(persp(FYE,as,.9,4800),lookAt(eye,ctr,cup));gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3fv(U.uCam,eye);fruSet(VP);CULL=1;
  gl.depthMask(false);gl.uniform1f(U.uFD,ENV.skyF?-Math.log(1-ENV.skyF)/3600:0);if(!ST.on&&MAPDEF[CURMAP])drawSkyHD();else draw(sky,mdl([1,0,0],[0,1,0],[0,0,1],eye));gl.depthMask(true);gl.uniform1f(U.uFD,G.fogD);
- draw(world,I4);if(CURMAP==='ocean'||CURMAP==='rg'||(MAPC[CURMAP]&&MAPC[CURMAP].water))drawSea();if(FORT.st)drawFort();if(CURMAP==='room'&&ROOM.FM)drawFan();if(tyMap())drawEyewall();if(ST.on){drawStrato();drawAlly();}
+ drawWorld(world);if(CURMAP==='ocean'||CURMAP==='rg'||(MAPC[CURMAP]&&MAPC[CURMAP].water))drawSea();if(FORT.st)drawFort();if(CURMAP==='room'&&ROOM.FM)drawFan();if(tyMap())drawEyewall();if(ST.on){drawStrato();drawAlly();}
  if(G.intro)introDraw();
  if(P&&P.fall&&!P.landed&&G.state==='dead')draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),new Float32Array([.15,.1,.08,.35]));
  if(G.state==='dead')drawPWreck();drawAWK();
