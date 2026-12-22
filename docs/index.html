@@ -1786,7 +1786,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.73</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.74</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4764,7 +4764,7 @@ function render0(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);
  if(G.intro)introDraw();
  if(P&&P.fall&&!P.landed&&G.state==='dead')draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),new Float32Array([.15,.1,.08,.35]));
  if(G.state==='dead')drawPWreck();drawAWK();
- if(P&&P.alive&&!G.intro&&G.state!=='title'&&G.state!=='brief'&&(G.vs>.22||rbAs()||(G.kc&&G.kc.ph==='cam')||(NAV.on&&NAV.cine)||ADV.cine||(OB.on&&OB.cam))){const T_=P.od>0?new Float32Array([1,.85,.3,.2+.12*Math.sin(G.time*12)]):P.inv>0&&!ADV.cine&&(G.time*20|0)%2?new Float32Array([.5,.9,1,.5]):null;if(rbSkin()){rbDraw(T_);HG.drawT=G.time;}else{draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),T_);jetAB(P.p,P.r,P.u,P.f,P.abk||0,PJS);drawProp(P.p,P.r,P.u,P.f,PJS);}}
+ if(P&&P.alive&&!G.intro&&G.state!=='title'&&G.state!=='brief'&&(G.vs>.22||rbAs()||(G.kc&&G.kc.ph==='cam')||(NAV.on&&NAV.cine)||ADV.cine||(OB.on&&OB.cam))){const T_=P.od>0?new Float32Array([1,.85,.3,.2+.12*Math.sin(G.time*12)]):P.inv>0&&!ADV.cine&&!(NAV.on&&NAV.cine)&&(G.time*20|0)%2?new Float32Array([.5,.9,1,.5]):null;if(rbSkin()){rbDraw(T_);HG.drawT=G.time;}else{draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),T_);jetAB(P.p,P.r,P.u,P.f,P.abk||0,PJS);drawProp(P.p,P.r,P.u,P.f,PJS);}}
  if(G.state==='title'&&MMF.L.length)try{mmFlyDraw();}catch(e){}
  for(const e of E){if(e.type==='fpart'||e.type==='weak'||e.nv)continue;const T=e.flash>0?new Float32Array([1,1,1,e.flash]):null;
   drawEnt(e,T);}
