@@ -67,7 +67,7 @@ https://appstoreconnect.apple.com/
 | `pixsky.lb.normal_score` | ノーマル スコア | Normal — Score | 整数 | 高い順 |
 | `pixsky.lb.sd_kills` | サドンデス 撃墜数 | Sudden Death — Kills | 整数 | 高い順 |
 | `pixsky.lb.sd_score` | サドンデス スコア | Sudden Death — Score | 整数 | 高い順 |
-| `pixsky.lb.adv_time` | アドベンチャー 残り時間 | Adventure — Time Left | 整数（単位：秒） | 高い順 |
+| `pixsky.lb.adv_time` | 敵基地強襲 残り時間 | Base Strike — Time Left | 整数（単位：秒） | 高い順 |
 | `pixsky.lb.duel_time` | VS ACE 最速撃墜 | VS ACE — Fastest Kill | 経過時間（秒） | 低い順 |
 | `pixsky.lb.fort_time` | 要塞攻略 最速撃破 | Fortress — Fastest Clear | 経過時間（秒） | 低い順 |
 | `pixsky.lb.naval_score` | 大規模海戦 スコア | Naval Battle — Score | 整数 | 高い順 |
@@ -89,7 +89,7 @@ https://appstoreconnect.apple.com/
 | `pixsky.ach.battleship` | 戦艦キラー | Battleship Killer | 敵戦艦を撃沈 / Sink a battleship | 35 |
 | `pixsky.ach.rtb` | 無事帰還 | Home Safe | 空母へ帰還する / Return to base | 20 |
 | `pixsky.ach.skim` | 水切り | Wave Skimmer | 海面で機体を跳ねさせる / Skip off the water | 20 |
-| `pixsky.ach.adv` | キャニオンランナー | Canyon Runner | アドベンチャーをクリア / Clear Adventure | 35 |
+| `pixsky.ach.adv` | キャニオンランナー | Canyon Runner | 敵基地強襲をクリア / Clear Base Strike | 35 |
 | `pixsky.ach.duel` | エース撃墜 | Ace Slayer | VS ACEで勝利 / Win VS ACE | 35 |
 | `pixsky.ach.duel70` | 完全勝利 | Flawless Duel | VS ACEで機体70%以上を残して勝利 / Win VS ACE with 70%+ hull | 50 |
 | `pixsky.ach.fort` | 要塞陥落 | Fortress Breaker | 要塞攻略をクリア / Clear Fortress Assault | 35 |
@@ -158,7 +158,7 @@ TestFlight で確認したビルドを選んで「審査へ提出」。
 - ブラウザ（GitHub Pages）で開いた場合は **制限なし**（課金・ロックなし）、Game Center 部分は自己ベスト表示のみ。
   ストア版を出したら、Web 版は非公開にするか、体験版にするか、そのままにするかを決めてください。
 - iOS アプリでは無料で遊べるのは ノーマル／サドンデス／フリー飛行／チュートリアル（初回起動イベントを含む）。
-  製品版で ミッション4種（アドベンチャー・要塞攻略・VS ACE・大規模海戦）とスキンガチャが解放されます。
+  製品版で ミッション4種（敵基地強襲・要塞攻略・VS ACE・大規模海戦）とスキンガチャが解放されます。
 - ミッションは開始前に「出撃準備」画面（強化段階・スキンの選択、その場での強化購入）。VS ACE と大規模海戦は一部の強化・スキンが固定です。
 - アプリ版ではデバッグコード（全解放）を受け付けず、コード入力欄も表示しません（Web 版では従来どおり使えます）。
 - 言語は端末の言語設定で自動判定（日本語以外は英語）。タイトル画面の 🌐 ボタンで切替可。

@@ -25,7 +25,7 @@ PIXEL SKY
 ■ 多彩なモード
 ・ノーマル：押し寄せる敵編隊をウェーブごとに撃破。空母や戦艦も出現
 ・サドンデス：一撃も許されない緊張の勝負
-・アドベンチャー：狭い峡谷を超低空で抜け、敵基地を叩く
+・敵基地強襲：狭い峡谷を超低空で抜け、敵基地を叩く
 ・空中要塞攻略：エンジンを1基ずつ破壊し、巨大な要塞のコアを撃ち抜け
 ・VS ACE：謎のエース《BANSHEE》との1対1の決闘
 ・大規模海戦：空母から発艦し、敵艦隊を索敵・雷撃。空母・戦艦・重巡・駆逐艦が入り乱れる艦隊決戦
@@ -44,7 +44,7 @@ PIXEL SKY
 ランキング8種と実績25個。世界のパイロットとスコアを競おう。
 
 ■ 製品版について
-ダウンロードは無料。ノーマル・サドンデス・フリー飛行などをそのまま遊べます。製品版（買い切り）を購入すると、アドベンチャー・空中要塞攻略・VS ACE・大規模海戦の各ミッションとガチャが解放されます。
+ダウンロードは無料。ノーマル・サドンデス・フリー飛行などをそのまま遊べます。製品版（買い切り）を購入すると、敵基地強襲・空中要塞攻略・VS ACE・大規模海戦の各ミッションとガチャが解放されます。
 
 **キーワード**（100バイトまで・カンマ区切り。アプリ名の単語は入れない）
 戦闘機,空戦,シューティング,ドット絵,レトロ,3D,飛行機,空母,海戦,STG
@@ -76,7 +76,7 @@ Drag with your left thumb to fly, tap the right side to fire guns and missiles. 
 - MODES
 • Normal: clear wave after wave of enemy squadrons, with carriers and battleships joining the fight
 • Sudden Death: one hit and it's over
-• Adventure: thread a narrow canyon at low altitude and strike the enemy base
+• Base Strike: thread a narrow canyon at low altitude and strike the enemy base
 • Air Fortress Assault: knock out the engines one by one, then hit the fortress core
 • VS ACE: a one-on-one duel with the mysterious ace BANSHEE
 • Naval Battle: launch from your carrier, find the enemy fleet and attack with torpedoes in a battle of carriers, battleships, cruisers and destroyers
@@ -95,7 +95,7 @@ Pause and grab the camera. Rewind the last 10 seconds and replay it from chase, 
 8 leaderboards and 25 achievements.
 
 - FULL VERSION
-Free to download. Normal, Sudden Death and Free Flight are free to play. The one-time Full Version unlocks the Adventure, Air Fortress, VS ACE and Naval Battle missions plus the gacha.
+Free to download. Normal, Sudden Death and Free Flight are free to play. The one-time Full Version unlocks the Base Strike, Air Fortress, VS ACE and Naval Battle missions plus the gacha.
 
 **Keywords** (100 bytes, no app-name words)
 flight,shooter,jet,fighter,dogfight,pixel,retro,8bit,arcade,air combat,airplane,carrier,missile,ace
