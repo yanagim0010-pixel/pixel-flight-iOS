@@ -1785,7 +1785,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.58</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.59</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2070,7 +2070,7 @@ function drawTrails(){let o=0;
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,o/8);
  gl.depthMask(true);gl.disable(gl.BLEND);gl.useProgram(prog);}
 class MB{constructor(){this.a=[]}
- t(A_,B_,C_,c,e=0){const cr=cross(sub(B_,A_),sub(C_,A_)),n=len(cr)>1e-9?norm(cr):[0,1,0];for(const v of[A_,B_,C_])this.a.push(v[0],v[1],v[2],n[0],n[1],n[2],c[0],c[1],c[2],e);return this}
+ t(A_,B_,C_,c,e=0){if(this.mt)e=this.mt(c,e);const cr=cross(sub(B_,A_),sub(C_,A_)),n=len(cr)>1e-9?norm(cr):[0,1,0];for(const v of[A_,B_,C_])this.a.push(v[0],v[1],v[2],n[0],n[1],n[2],c[0],c[1],c[2],e);return this}
  q(a,b,c,d,col,e){this.t(a,b,c,col,e);this.t(a,c,d,col,e);return this}
  box(x,y,z,w,h,d,c,e=0){const X=[x-w/2,x+w/2],Y=[y-h/2,y+h/2],Z=[z-d/2,z+d/2],p=(i,j,k)=>[X[i],Y[j],Z[k]];
   this.q(p(0,0,1),p(1,0,1),p(1,1,1),p(0,1,1),c,e);this.q(p(1,0,0),p(0,0,0),p(0,1,0),p(1,1,0),c,e);
@@ -2214,25 +2214,23 @@ function addClouds(m,night,cnt){const L=[];MAPCLOUD=L;
   for(let i=0;i<n;i++){const t=rnd(-1,1),u=rnd(-1,1),mid=1-Math.abs(t)*.7,r=rnd(26,44)*sz*(.65+mid*.5);
    const x=cx+Math.cos(ang)*t*len_-Math.sin(ang)*u*wid,z=cz+Math.sin(ang)*t*len_+Math.cos(ang)*u*wid,y=base+r*.55+Math.random()*mid*r*1.1*sz; // 底は平らに、中央ほど高く盛り上がる
    L.push({p:[x,y,z],sz:r,c:[cx,base+30*sz,cz],h:clamp((y-base)/(80*sz),0,1),seed:rnd(0,97)});}}}
-function islandMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF];
- const tree=(x,y,z,s)=>{const s0=m.a.length;m.box(x,y+1.5*s,z,.9*s,3*s,.9*s,[.4,.27,.15]);const g=[.12+rnd(0,.08),.38+rnd(0,.12),.15];
-  m.pyr(x,y+2.5*s,z,2.8*s,5*s,g);m.pyr(x,y+5*s,z,2*s,4.5*s,g.map(v=>v*1.15));FOL(m,s0);};
- const house=(x,y,z)=>{const w=rnd(6,11),d=rnd(6,11),h=rnd(4,8);m.box(x,y+h/2,z,w,h,d,[.9,.88,.82]);
-  m.box(x,y+h+1.5,z,w+1,3,d+1,Math.random()<.5?[.75,.2,.18]:[.25,.35,.6]);m.box(x+w*.2,y+h*.45,z+d/2+.05,1.4,1.4,.1,[1,.9,.5],.8);};
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const Av=vt(i,j),Bv=vt(i+1,j),Cv=vt(i+1,j+1),Dv=vt(i,j+1);
-  const tr=((i+j)&1)?[[Av,Bv,Cv],[Av,Cv,Dv]]:[[Av,Bv,Dv],[Bv,Cv,Dv]];
-  tr.forEach((T,k)=>{const n=norm(cross(sub(T[1],T[0]),sub(T[2],T[0]))),ny=Math.abs(n[1]),h=(T[0][1]+T[1][1]+T[2][1])/3,r=hash2(i*7+k,j*13);let c;
-   if(h<0)c=[.62,.58,.42];else if(h<5)c=[.86,.8,.55];
-   else if(h>165&&ny>.6)c=[.93,.95,1];else if(ny<.72||h>125)c=[.48+r*.06,.45+r*.05,.42];
-   else{const t=clamp(h/120,0,1);c=[.30-t*.08+r*.05,.62-t*.15+r*.06,.24-t*.04];}
-   m.t(T[0],T[1],T[2],c);});
-  const hc_=HM[j*(N+1)+i],r2=hash2(i*31,j*17);
-  if(hc_>8&&hc_<110&&Math.abs(HM[j*(N+1)+i+1]-hc_)<9&&r2<.07){const x=i*CS-HALF+rnd(4,22),z=j*CS-HALF+rnd(4,22);tree(x,groundRaw(x,z)-.5,z,rnd(.8,1.5));
-   if(r2<.02){const x2=x+rnd(-10,10),z2=z+rnd(-10,10);tree(x2,groundRaw(x2,z2)-.5,z2,rnd(.8,1.4));}}
-  if(hc_>4&&hc_<40&&Math.abs(HM[j*(N+1)+i+1]-hc_)<3&&Math.abs(HM[(j+1)*(N+1)+i]-hc_)<3&&r2>.995){
-   for(let k=0;k<5;k++){const x=i*CS-HALF+rnd(-25,25),z=j*CS-HALF+rnd(-25,25);house(x,groundRaw(x,z)-1,z);}}}
- addWater(m,night);addClouds(m,night,64);
- return m.build();}
+function islandMesh(night){const m=new MB();m.trees=[];const g1=()=>[.10+rnd(0,.05),.27+rnd(0,.07),.11],g2=()=>{const w=rnd();return w<.035?[.42,.38,.14]:[.17+rnd(0,.09),.33+rnd(0,.09),.11];};
+ const WL=[[.90,.87,.80],[.86,.80,.70],[.80,.84,.86],[.92,.90,.88]],RC=[[.66,.27,.17],[.58,.23,.16],[.28,.35,.47],[.40,.34,.30]];const towns=[];
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const h=HM[j*(N+1)+i],x0=i*CS-HALF,z0=j*CS-HALF,r2=hash2(i*31,j*17),sl=slopeAt_(i,j);if(h<-3)continue;
+  if(h>7&&h<128&&sl<13){const f=fbm(i*.085+OX,j*.085+OZ+60),dn=f>.55?(r2<.2?2:r2<.9?1:0):f>.48?(r2<.3?1:0):r2<.04?1:0;for(let k=0;k<dn;k++){const x=x0+rnd(0,CS),z=z0+rnd(0,CS),y=groundRaw(x,z);if(y<6.5)continue;const con=fbm(i*.05+OX+9,j*.05+OZ)+h*.0022>.60;tree2(m,x,y-.5,z,rnd(.85,1.5),con?g1():g2(),con?0:1);}
+   if(h<16&&f>.42&&r2>.86){const x=x0+rnd(0,CS),z=z0+rnd(0,CS);palm2(m,x,groundRaw(x,z)-.4,z,rnd(9,14));}}
+  if(h>-2&&h<6&&r2<.05||h>60&&r2>.965||sl>14&&r2<.12)for(let k=0;k<2;k++){const x=x0+rnd(0,CS),z=z0+rnd(0,CS);rockV_(m,x,groundRaw(x,z),z,rnd(1.2,h<6?4:5.5),[.50,.47,.42]);} // 岩場・磯
+  if(h>4&&h<40&&sl<3&&r2>.995&&towns.length<16&&!towns.some(t=>Math.hypot(t[0]-x0,t[1]-z0)<110))towns.push([x0,z0]);}
+ for(const[x0,z0]of towns){const base=hash2(x0|0,z0|0)*6.28;let n=0;for(let q=0;q<26&&n<13;q++){const x=x0+rnd(-52,52),z=z0+rnd(-40,40),y=groundRaw(x,z);if(y<4.5||Math.abs(groundRaw(x+6,z)-y)>2.2||Math.abs(groundRaw(x,z+6)-y)>2.2)continue;m._h=m._h||[];if(m._h.some(p=>Math.hypot(p[0]-x,p[1]-z)<17))continue;m._h.push([x,z]);
+   house2(m,x,y,z,rnd(7,9.5),rnd(3.4,6.2),rnd(9,13),base+(n%2)*1.571+rnd(-.12,.12),WL[Math.random()*4|0],RC[Math.random()*4|0],night);if(rnd()<.5)tree2(m,x+rnd(8,10),groundRaw(x+9,z)-.4,z+rnd(-6,6),rnd(.6,.9),g2(),1);n++;}
+  // 海が近い村には桟橋と小舟
+  for(let a=0;a<16;a++){const c=Math.cos(a*.3927),s=Math.sin(a*.3927);let sea=0;for(let r=20;r<130;r+=6)if(groundRaw(x0+c*r,z0+s*r)<1){sea=r;break;}if(!sea||groundRaw(x0+c*(sea+30),z0+s*(sea+30))>-3)continue;const X=[c,0,s],p=r=>[x0+c*r,2.6,z0+s*r];obox(m,p(sea+14),X,UP,44,.5,4.2,[.52,.40,.27],mt_(14));for(let r=sea-4;r<sea+36;r+=6)for(const q of[-1.8,1.8])m.box(x0+c*r-s*q,.8,z0+s*r+c*q,.5,4.4,.5,[.34,.26,.18],mt_(14));
+   for(const[r,q,cl]of[[sea+18,5.6,[.82,.82,.80]],[sea+30,-5.6,[.20,.36,.52]]]){const o=[x0+c*r-s*q,.7,z0+s*r+c*q];obox(m,o,X,UP,9,1.5,2.8,cl,mt_(6));obox(m,add(o,mul(X,5.2)),X,UP,1.8,1.3,1.5,cl,mt_(6));obox(m,add(add(o,mul(X,-1.4)),[0,1.7,0]),X,UP,2.8,2,2,[.88,.87,.84],mt_(6));obox(m,add(add(o,mul(X,-.6)),[0,2.0,0]),X,UP,1.5,.8,2.06,[.12,.17,.22]);m.box(o[0],o[1]+4.4,o[2],.16,5,.16,[.7,.7,.7]);}break;}}
+ // 岬の灯台と、山頂の無線中継所
+ {let hi=null,cp=null;for(let j=8;j<N-8;j++)for(let i=8;i<N-8;i++){const h=HM[j*(N+1)+i],x=i*CS-HALF,z=j*CS-HALF;if(Math.hypot(x,z)>HALF*.85)continue;if(!hi||h>hi[1])hi=[x,h,z];if(h>9&&h<30&&slopeAt_(i,j)<4){let s=0;for(let a=0;a<8;a++)if(HM[(j+Math.round(Math.sin(a*.785)*5))*(N+1)+i+Math.round(Math.cos(a*.785)*5)]<0)s++;if(!cp||s>cp[3])cp=[x,h,z,s];}}
+  if(cp){lampTower_(m,cp[0],cp[1]-1,cp[2],24,3.2);house2(m,cp[0]+12,groundRaw(cp[0]+12,cp[2]+3),cp[2]+3,7,3.6,9,.4,WL[0],RC[0],night);}
+  if(hi){const[x,y,z]=hi;m.box(x,y-1,z,15,5,12,[.56,.55,.52],mt_(6));m.box(x-3,y+3.6,z,7,4.2,7,[.72,.71,.68],mt_(6));for(const a of[0,1,2,3]){const s=a&1?1:-1,t=a&2?1:-1;cylA(m,[x+4+s*2.2,y+1.5,z+t*2.2],[x+4+s*.5,y+30,z+t*.5],.22,a%2?[.75,.2,.15]:[.8,.8,.8],4,mt_(8));}for(let q=0;q<6;q++){const w=2.2-q*.3,yy=y+3+q*4.6;for(const s of[-1,1]){cylA(m,[x+4-w,yy,z+s*w],[x+4+w,yy+4,z+s*w],.12,[.7,.7,.7],3);cylA(m,[x+4+s*w,yy,z-w],[x+4+s*w,yy+4,z+w],.12,[.7,.7,.7],3);}}for(const[yy,d]of[[16,1],[22,-1]])cylA(m,[x+4,y+yy,z+d*1.4],[x+4,y+yy,z+d*2.4],1.5,[.88,.88,.86],12,0,[.80,.80,.80]);m.box(x+4,y+31,z,.8,1,.8,[1,.2,.15],1);}}
+ addWater(m,night);addClouds(m,night,64);const o=m.build();o.trees=m.trees;return o;}
 function buildSky(night,ns){if(night)return nightSky(ns);
  const s=new MB(),R=60,LA=18,LO=16,sc=e=>e<0?FOG.map(v=>v*.92):lerp(FOG,[.2,.4,.85],Math.pow(e,.55));
  for(let a=0;a<LA;a++)for(let b=0;b<LO;b++){const t0=-Math.PI/2+Math.PI*a/LA,t1=-Math.PI/2+Math.PI*(a+1)/LA,p0=Math.PI*2*b/LO,p1=Math.PI*2*(b+1)/LO,
@@ -2268,21 +2266,22 @@ const TYR={eye:1100,wall:1450},TY={W:null,rot:0,fl:0,pend:[],bolts:[],nt:2,zone:
 function tyHM(){const H=new Float32Array(HM.length),isl=[[220,-320,170,70],[-1700,900,330,120],[1500,-1500,260,90],[1900,700,200,60],[-600,1900,220,80]];
  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=i*CS-HALF,z=j*CS-HALF,n=fbm(i/N*7+OX,j/N*7+OZ+30);let h=-22+n*8;
   for(const[cx,cz,r,ht]of isl){const d=Math.hypot(x-cx,z-cz);if(d<r){const k=1-d/r;h=Math.max(h,-8+k*k*ht*1.4+n*30*k);}}H[j*(N+1)+i]=h;}return H;}
-function tyMesh(){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF];
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const A_=vt(i,j),B_=vt(i+1,j),C_=vt(i+1,j+1),D_=vt(i,j+1),h=(A_[1]+B_[1]+C_[1]+D_[1])/4;if(h<-12)continue;const r=hash2(i,j)*.06;
-  const c=h<-1?[.5,.5,.42]:h<3?[.82,.76,.58]:h<45?[.25+r,.45+r,.22]:[.45+r,.42+r,.38+r];m.q(A_,B_,C_,D_,c);}
+function tyMesh(){const m=new MB();m.trees=[];
  m.q([-HALF*3,-22,-HALF*3],[HALF*3,-22,-HALF*3],[HALF*3,-22,HALF*3],[-HALF*3,-22,HALF*3],[.3,.32,.3]);addWater(m,0);
- {const lh=[220,0,-320];lh[1]=groundRaw(lh[0],lh[2]);m.box(lh[0],lh[1]+16,lh[2],7,32,7,[.95,.95,.95]);m.box(lh[0],lh[1]+12,lh[2],7.3,4,7.3,[.85,.2,.15]);m.box(lh[0],lh[1]+34,lh[2],5,5,5,[1,.95,.6],1);} // 目の中の小島と灯台
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const h=HM[j*(N+1)+i],r2=hash2(i*31,j*17),x0=i*CS-HALF,z0=j*CS-HALF;if(h<-4)continue;const nl=Math.hypot(x0-220,z0+320)<26;
+  if(h>5&&h<42&&!nl)for(let k=0;k<(r2<.75?3:1);k++){const x=x0+rnd(0,CS),z=z0+rnd(0,CS),y=groundRaw(x,z);if(y>4.5)rnd()<.22?palm2(m,x,y-.4,z,rnd(8,12)):tree2(m,x,y-.5,z,rnd(.7,1.25),[.14+rnd(0,.07),.29+rnd(0,.08),.12],rnd()<.6?1:0);}
+  if((h<6||h>38)&&r2<.55)for(let k=0;k<2;k++){const x=x0+rnd(0,CS),z=z0+rnd(0,CS);rockV_(m,x,groundRaw(x,z),z,rnd(1.4,5),[.42,.41,.40]);}}
+ {const lh=[220,0,-320];lh[1]=groundRaw(lh[0],lh[2]);lampTower_(m,lh[0],lh[1],lh[2],33,3.8);m.box(lh[0],lh[1]-1.5,lh[2]+1,20,4,17,[.56,.55,.52],mt_(6));house2(m,lh[0]-12,lh[1]-1,lh[2]+3,6.4,3.8,9,.2,[.84,.82,.76],[.45,.22,.17],0);} // 目の中の小島と灯台
  // 暴風域の上を覆う暗い雲の天井（高度上限の上）
- const S=48;for(let k=0;k<S;k++){const a=k/S*6.2832,b=(k+1)/S*6.2832;for(const[r0,r1,y,c]of[[1500,2200,1480,[.32,.34,.38]],[2200,3600,1440,[.26,.28,.31]]])m.q([Math.cos(a)*r0,y,Math.sin(a)*r0],[Math.cos(b)*r0,y,Math.sin(b)*r0],[Math.cos(b)*r1,y-20,Math.sin(b)*r1],[Math.cos(a)*r1,y-20,Math.sin(a)*r1],c);}
- // アイウォール（回転する雲の壁）：もこもこの雲を円筒状に積み上げる。上に行くほど外へ広がる（スタジアム効果）
- const w=new MB(),puff=(cx,cy,cz,rx,ry,c,e)=>{const LA=5,LO=9,ctr=[cx,cy,cz],V=(i,j)=>{const t=-Math.PI/2+Math.PI*i/LA,p=6.2832*j/LO;return[cx+Math.cos(t)*Math.cos(p)*rx,cy+Math.sin(t)*ry,cz+Math.cos(t)*Math.sin(p)*rx];};
-  for(let i=0;i<LA;i++)for(let j=0;j<LO;j++){const A_=V(i,j),k=i/LA;qOut(w,A_,V(i,j+1),V(i+1,j+1),V(i+1,j),ctr,c.map(v=>Math.min(1,v*(.84+.2*k))),e);}};
+ const S=64,ce=mt_(15);for(let k=0;k<S;k++){const a=k/S*6.2832,b=(k+1)/S*6.2832;for(const[r0,r1,y,c]of[[1500,2200,1480,[.32,.34,.38]],[2200,3600,1440,[.26,.28,.31]]])m.q([Math.cos(a)*r0,y,Math.sin(a)*r0],[Math.cos(b)*r0,y,Math.sin(b)*r0],[Math.cos(b)*r1,y-20,Math.sin(b)*r1],[Math.cos(a)*r1,y-20,Math.sin(a)*r1],c,ce);}
+ // アイウォール（回転する雲の壁）：もこもこの雲を円筒状に積み上げる。法線をなめらかにして、陰影は描画側で細かく付ける
+ const w=new MB(),puff=(cx,cy,cz,rx,ry,c)=>{const LA=6,LO=11,V=(i,j)=>{const t=-Math.PI/2+Math.PI*i/LA,p=6.2832*j/LO,n=[Math.cos(t)*Math.cos(p),Math.sin(t),Math.cos(t)*Math.sin(p)];return[[cx+n[0]*rx,cy+n[1]*ry,cz+n[2]*rx],norm([n[0]/rx,n[1]/ry,n[2]/rx])];};
+  for(let i=0;i<LA;i++)for(let j=0;j<LO;j++){const A_=V(i,j),B_=V(i,j+1),C_=V(i+1,j+1),D_=V(i+1,j);for(const v of i===0?[A_,C_,D_]:i===LA-1?[A_,B_,C_]:[A_,B_,C_,A_,C_,D_])vx_(w,v[0],v[1],c,ce);}};
  for(let lv=0;lv<11;lv++){const y=-40+lv*200,R0=TYR.eye+60+y*.32,n=Math.round(R0*6.2832/150);for(let k=0;k<n;k++){const a=k/n*6.2832+lv*.37+rnd(-.05,.05),rr=R0+rnd(-40,90),s=rnd(130,200)*(1+lv*.04),sh=clamp(.74+lv*.025+rnd(-.04,.04),0,.98);
-   puff(Math.cos(a)*rr,y+rnd(-40,40),Math.sin(a)*rr,s,s*rnd(.8,1.1),[sh,sh+.01,sh+.04],.6);
-   if(Math.random()<.5)puff(Math.cos(a)*(rr+220),y+rnd(-60,60),Math.sin(a)*(rr+220),s*1.3,s,[.5,.52,.58],.45);}}
- for(let k=0;k<60;k++){const a=rnd(0,6.2832),rr=rnd(TYR.eye*.55,TYR.eye*.95);puff(Math.cos(a)*rr,rnd(-5,25),Math.sin(a)*rr,rnd(50,90),rnd(15,25),[.92,.93,.96],.4);} // 目の中の低い雲（海面付近の霧）
- TY.W=w.build();return m.build();}
+   puff(Math.cos(a)*rr,y+rnd(-40,40),Math.sin(a)*rr,s,s*rnd(.8,1.1),[sh,sh,sh]);
+   if(Math.random()<.5)puff(Math.cos(a)*(rr+220),y+rnd(-60,60),Math.sin(a)*(rr+220),s*1.3,s,[.5,.5,.5]);}}
+ for(let k=0;k<60;k++){const a=rnd(0,6.2832),rr=rnd(TYR.eye*.62,TYR.eye*.97);puff(Math.cos(a)*rr,rnd(-5,25),Math.sin(a)*rr,rnd(50,90),rnd(15,25),[.86,.86,.86]);} // 目の中の低い雲（海面付近の霧）
+ TY.W=w.build();const o=m.build();o.trees=m.trees;o.W=TY.W;return o;}
 function tyZone(p){const r=Math.hypot(p[0],p[2]),wa=smt(TYR.eye-120,TYR.eye+60,r)*(1-smt(TYR.wall-60,TYR.wall+120,r)),st=smt(TYR.wall-80,TYR.wall+120,r);return{r,wa,st};}
 function tyWind(p){const z=tyZone(p);if(z.r<1)return null;const sp=35*z.st+70*z.wa;if(sp<1)return null;return mul([-p[2]/z.r,0,p[0]/z.r],sp);}
 function tyTick(dt){if(!tyMap())return;const NT=MAPDEF[CURMAP].night,TE=NT?ENVTN:ENVT;TY.rot+=dt*.012;const cz=tyZone(eye);TY.w=cz.wa;TY.st=cz.st;
@@ -2310,7 +2309,7 @@ function tyHud(W,H){if(!tyMap()||DK.on)return;const rain=Math.min(1,TY.st*.8+TY.
  for(const b of TY.pend){const q=proj([b.q[0],1400,b.q[2]]);if(q.w>0&&Math.random()<.5){hx.fillStyle='rgba(200,215,255,.5)';hx.fillRect(q.x-6,q.y-3,12,6);}}
  if(P&&P.alive&&G.state==='play'&&(TY.w>.3||TY.st>.5)){const fh=norm([P.f[0],0,P.f[2]]),rh=norm(cross(fh,UP)),tc=[-P.p[0],0,-P.p[2]],a=Math.atan2(dot(tc,rh),dot(tc,fh)),cx=W/2,cy=H*.2;hx.save();hx.translate(cx,cy);hx.rotate(a-Math.PI/2);hx.fillStyle='rgba(120,220,255,.85)';hx.beginPath();hx.moveTo(14,0);hx.lineTo(-8,-9);hx.lineTo(-3,0);hx.lineTo(-8,9);hx.closePath();hx.fill();hx.restore();T(tr('台風の目へ'),cx,cy+22,'#8df',10,'center');} // 目への方向ガイド
  if(TY.fl>.02){hx.fillStyle='rgba(235,240,255,'+(TY.fl*.35)+')';hx.fillRect(0,0,W,H);}}
-function drawEyewall(){if(!TY.W)return;const a=TY.rot,c=Math.cos(a),s=Math.sin(a);const nt=MAPDEF[CURMAP]&&MAPDEF[CURMAP].night;draw(TY.W,mdl([c,0,-s],[0,1,0],[s,0,c],[0,0,0]),nt?(TYWT[3]=Math.max(.12,.62-TY.fl*.5),TYWT):null);}const TYWT=new Float32Array([.07,.09,.16,.62]);
+function drawEyewall(){if(!TY.W)return;const a=TY.rot,c=Math.cos(a),s=Math.sin(a);const nt=MAPDEF[CURMAP]&&MAPDEF[CURMAP].night;if(w2On()){w2Beg(null);w2Draw(TY.W,mdl([c,0,-s],[0,1,0],[s,0,c],[0,0,0]));w2End();}}const TYWT=new Float32Array([.07,.09,.16,.62]);
 // ===== 要塞攻略モード：巨大空中戦艦（全長約1.6km）。八角断面の装甲船体・後退翼・4基のジェットエンジン・3基の三連主砲・艦橋の上にコア =====
 // エンジン4基を壊すとコアのシールドが消え、コアを壊すと真っ二つになって墜落。艦載機は無尽蔵に発進し、船体の固定機銃・ミサイルは最後まで反撃する
 const FORT={on:false,st:'',t:0,a:0,R:820,y:800,p:[0,800,0],f:[0,0,1],r:[1,0,0],u:[0,1,0],roll:0,eng:4,M:null,XM:null,CM:null,SM:null,halves:null,lt:6,pa:0,t0:0,hc:0,hm:9,
@@ -2482,38 +2481,38 @@ function fiMesh(night){const m=new MB(),R=(a,b)=>a+Math.random()*(b-a);FI.isl=fi
   for(let i=0;i<LA;i++)for(let j=0;j<LO;j++)qOut(m,V(i,j),V(i,j+1),V(i+1,j+1),V(i+1,j),ctr,c.map(v=>Math.min(1,v*(.9+.12*i/LA))),e);};
  // 浮島
  const gr=night?[.16,.3,.22]:[.33,.62,.3],rk=night?[.22,.2,.24]:[.5,.42,.36],rk2=night?[.17,.15,.19]:[.4,.33,.28];
- const tree=(x,y,z,s)=>{const s0=m.a.length;m.box(x,y+3*s,z,1.6*s,6*s,1.6*s,[.4,.27,.15]);const g=night?[.1,.22,.16]:[.18+Math.random()*.08,.45+Math.random()*.1,.2];m.pyr(x,y+5*s,z,5.5*s,9*s,g);m.pyr(x,y+10*s,z,4*s,8*s,g.map(v=>v*1.12));FOL(m,s0);};
- const crystal=(x,y,z,s,dn)=>{const c=Math.random()<.5?[.45,.85,1]:[.75,.5,1];m.pyr(x,y,z,s*.45,dn?-s*2.4:s*2.4,c,night?1:.45);};
- for(const I of FI.isl){const RS=7,SG=22,[cx,cy,cz]=I.c,jit=[];for(let j=0;j<=SG;j++)jit.push(R(.9,1.08));jit[SG]=jit[0];
+ m.mt=(c,e)=>e>=.9||e<0?e:e>.02?mt_(13):mt_(7);const tree=(x,y,z,s)=>rnd()<.35?tree2(m,x,y,z,s*1.9,night?[.08,.20,.13]:[.11+rnd(0,.05),.29+rnd(0,.07),.12],0):tree2(m,x,y,z,s*1.8,night?[.12,.26,.15]:[.21+rnd(0,.10),.41+rnd(0,.10),.13],1);
+ const crystal=(x,y,z,s,dn)=>{const c=Math.random()<.5?[.45,.85,1]:[.75,.5,1];for(let q=0;q<4;q++){const w=q?s*R(.14,.24):s*.32,H=(q?s*R(.7,1.5):s*2.4)*(dn?-1:1),ox=q?R(-.7,.7)*s:0,oz=q?R(-.7,.7)*s:0,lx=ox*.5,lz=oz*.5,P_=(k,h,r)=>[x+ox+lx*h+Math.cos(k*1.047)*r,y+H*h,z+oz+lz*h+Math.sin(k*1.047)*r];for(let k=0;k<6;k++){const cc=c.map(v=>v*(k%2?1:.8));m.a.length;const mt0=m.mt;m.mt=null;m.q(P_(k+1,0,w),P_(k,0,w),P_(k,.72,w*.9),P_(k+1,.72,w*.9),cc,mt_(17));m.t(P_(k+1,.72,w*.9),P_(k,.72,w*.9),P_(0,1,0),cc,mt_(17));m.mt=mt0;}}};
+ for(const I of FI.isl){const RS=11,SG=48,[cx,cy,cz]=I.c,jit=[];for(let j=0;j<=SG;j++){const a=j/SG*6.2832;jit.push(.99+.045*Math.sin(a*3+I.ph*2)+.03*Math.sin(a*5+I.ph*5)+.018*Math.sin(a*11+I.ph)+R(-.008,.008));}jit[SG]=jit[0];
   const r0=I.lake||0,tp=(k,j)=>{const r=(r0+(I.R-r0)*k/RS)*(k===RS?jit[j]*.98:1),a=j/SG*6.2832,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;return[x,fiTop(I,x,z,1),z];};
-  for(let k=0;k<RS;k++)for(let j=0;j<SG;j++){const sh=hash2(k*31+j,I.ph*100|0)*.06,fl=!night&&Math.random()<.04;m.q(tp(k,j),tp(k+1,j),tp(k+1,j+1),tp(k,j+1),fl?[.95,.85,.4]:gr.map(v=>v+sh));}
-  const LV=12,dep=cy-I.yb,prof=t=>t<.08?1-t*.6:Math.pow(Math.max(0,1-(t-.08)/.92),.62)*.95,up=(l,j)=>{const t=l/LV,y=cy-4-dep*t,a=j/SG*6.2832,w=1+.13*Math.sin(a*3+I.ph+l*.7)+.08*Math.sin(a*7+l*1.3),r=l===0?I.R*jit[j]*.98:I.R*prof(t)*w*jit[(j+l)%SG];return[cx+Math.cos(a)*r,y+(l===0?4:R(-5,5)),cz+Math.sin(a)*r];};
+  
+  const LV=20,dep=cy-I.yb,prof=t=>t<.08?1-t*.6:Math.pow(Math.max(0,1-(t-.08)/.92),.62)*.95,up=(l,j)=>{const t=l/LV,y=cy-4-dep*t,a=j/SG*6.2832,w=1+.13*Math.sin(a*3+I.ph+l*.42)+.08*Math.sin(a*7+l*.8+I.ph)+.10*Math.sin(a*13+l*.5+I.ph*3),r=l===0?I.R*jit[j]*.98:I.R*prof(t)*w*jit[j]*(1-.07*(l%3===1?1:0)+(l>1?R(-.03,.03):0));return[cx+Math.cos(a)*r,y+(l===0?4:R(-2,2)),cz+Math.sin(a)*r];};
   const UV=[];for(let l=0;l<=LV;l++){UV.push([]);for(let j=0;j<=SG;j++)UV[l].push(j===SG?null:up(l,j));UV[l][SG]=UV[l][0];}
   const ST_=night?[[.24,.18,.15],[.2,.17,.19],[.28,.24,.22],[.16,.14,.17]]:[[.55,.4,.26],[.47,.38,.32],[.62,.52,.4],[.38,.31,.27],[.5,.43,.38]];
-  for(let l=0;l<LV;l++)for(let j=0;j<SG;j++){const b=ST_[(l+(hash2(j,l*7)<.25?1:0))%ST_.length],sh=.9+.2*hash2(j*13+l,I.ph*10|0),c=l===0?(night?[.2,.15,.1]:[.45,.32,.2]):b.map(v=>v*sh);qOut(m,UV[l][j],UV[l][j+1],UV[l+1][j+1],UV[l+1][j],[cx,UV[l][j][1]+20,cz],c);}
+  isleSkin_(m,I,night,tp,RS,SG,UV,LV,ST_,night?[.2,.15,.1]:[.36,.25,.16]);
   for(let j=0;j<SG;j++){const A_=UV[0][j],B_=UV[0][j+1],o=a=>[Math.cos(a)*2.2,-4.5,Math.sin(a)*2.2],a0=j/SG*6.2832,a1=(j+1)/SG*6.2832,gt=[A_[0],fiTop(I,A_[0],A_[2],1),A_[2]],gt2=[B_[0],fiTop(I,B_[0],B_[2],1),B_[2]];
-   qOut(m,gt,gt2,add(gt2,o(a1)),add(gt,o(a0)),[cx,cy-40,cz],night?[.1,.2,.14]:[.25,.5,.24]); // 縁に垂れる草
-   if(hash2(j,I.ph*31|0)<.55)for(let q=0;q<2;q++){const t=R(.1,.9),p=lerp(A_,B_,t),L=R(6,24);m.box(p[0]+Math.cos(a0)*1.2,p[1]-2-L/2,p[2]+Math.sin(a0)*1.2,.7,L,.7,night?[.12,.16,.1]:[.3,.38,.18]);}} // 垂れ下がる根・つる
-  for(let q=0;q<Math.round(I.R/22);q++){const a=R(0,6.28),t=R(.35,.85),y=cy-4-dep*t,r=I.R*prof(t)*R(.55,.9),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,s_=R(6,16)*(1.2-t);m.pyr(x,y,z,s_,-s_*R(2.2,3.6),ST_[q%ST_.length].map(v=>v*.92));} // 底のつらら状の岩
-  m.pyr(cx,I.yb+dep*.12,cz,I.R*.07,-dep*.25,ST_[1]);
+   qOut(m,gt,gt2,add(gt2,o(a1)),add(gt,o(a0)),[cx,cy-40,cz],night?[.10,.2,.12]:[.17,.30,.12],-1); // 縁に垂れる草
+   if(hash2(j,I.ph*31|0)<.55)for(let q=0;q<2;q++){const t=R(.1,.9),p=lerp(A_,B_,t),L=R(6,24);m.box(p[0]+Math.cos(a0)*1.2,p[1]-2-L/2,p[2]+Math.sin(a0)*1.2,.7,L,.7,night?[.10,.16,.09]:[.20,.29,.11],-1);}} // 垂れ下がる根・つる
+  for(let q=0;q<Math.round(I.R/22);q++){const a=R(0,6.28),t=R(.35,.85),y=cy-4-dep*t,r=I.R*prof(t)*R(.55,.9),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,s_=R(6,16)*(1.2-t);{const h=s_*R(2.4,4.2),c=ST_[q%ST_.length].map(v=>v*.92),mt0=m.mt;m.mt=null;frus_(m,x,z,y-h*.55,y+s_*.5,s_*.42,s_*1.25,8,c,mt_(12));frus_(m,x,z,y-h,y-h*.55,.05,s_*.42,8,c,mt_(12));m.mt=mt0;}} // 底のつらら状の岩
+  {const mt0=m.mt;m.mt=null;frus_(m,cx,cz,I.yb-dep*.13,I.yb+dep*.14,.1,I.R*.10,9,ST_[1],mt_(12));m.mt=mt0;}
   if(I.lake){for(let j=0;j<SG;j++){const a=j/SG*6.2832,b=(j+1)/SG*6.2832,y=I.c[1]-2;m.t([cx,y,cz],[cx+Math.cos(a)*(I.lake+4),y,cz+Math.sin(a)*(I.lake+4)],[cx+Math.cos(b)*(I.lake+4),y,cz+Math.sin(b)*(I.lake+4)],night?[.1,.16,.32]:[.22,.48,.78],night?.08:.2);}
-   for(let k=0;k<70;k++){const a=R(0,6.28),r=Math.sqrt(Math.random())*I.lake*.95;m.box(cx+Math.cos(a)*r,I.c[1]-1.6,cz+Math.sin(a)*r,R(6,20),.2,1.4,night?[.5,.6,.85]:[.75,.88,1],night?.3:.4);}} // 天空湖の水面
-  for(let k=0;k<Math.round((I.R*I.R-(I.lake||0)*(I.lake||0))/2600);k++){const a=R(0,6.28),r=I.lake?R(I.lake+20,I.R*.95):Math.sqrt(Math.random())*I.R*.85,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;tree(x,fiTop(I,x,z)-1,z,R(.8,1.5));}
+for(let k=0;k<70;k++){const a=R(0,6.28),r=I.lake+R(-3,9),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;rockV_(m,x,I.c[1]-2.4,z,R(1.5,5),night?[.3,.29,.32]:[.5,.46,.41]);}} // 天空湖の水面
+  for(let k=0;k<Math.round((I.R*I.R-(I.lake||0)*(I.lake||0))/900);k++){const a=R(0,6.28),r=I.lake?R(I.lake+20,I.R*.95):Math.sqrt(Math.random())*I.R*.85,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;tree(x,fiTop(I,x,z)-1,z,R(.8,1.5));}
   for(let k=0;k<Math.round(I.R/40);k++){const a=R(0,6.28),r=R(.25,.7)*I.R,y=R(I.yb+30,cy-30),rr=fiRad(I,y)*.9,x=cx+Math.cos(a)*rr,z=cz+Math.sin(a)*rr;crystal(x,y,z,R(6,14),1);}
   for(let k=0;k<Math.round(I.R/90);k++){const a=R(0,6.28),r=I.lake?R(I.lake+20,I.R*.92):R(0,.6)*I.R,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;crystal(x,fiTop(I,x,z)-1,z,R(5,10),0);}
   if(I.R>=200){const a=I.lake?2.2:R(0,6.28),wc=night?[.5,.66,.95]:[.86,.94,1],wd=night?[.32,.46,.78]:[.55,.75,.95],rv=night?[.12,.22,.45]:[.25,.55,.85],o=[Math.cos(a),0,Math.sin(a)],sd=[-Math.sin(a),0,Math.cos(a)];
    const rS=I.lake?I.lake-6:I.R*.45,rE=I.R*.985;for(let k=0;k<10;k++){const r1=rS+(rE-rS)*k/10,r2=rS+(rE-rS)*(k+1)/10,w1=7+k*.25,w2=7+(k+1)*.25,P_=(r,w)=>{const x=cx+o[0]*r+sd[0]*w,z=cz+o[2]*r+sd[2]*w;return[x,fiTop(I,cx+o[0]*r,cz+o[2]*r,1)+.7,z];};
-    m.q(P_(r1,-w1),P_(r1,w1),P_(r2,w2),P_(r2,-w2),rv,night?.2:.3);if(k%2)m.box(...add(P_((r1+r2)/2,R(-3,3)),[0,.15,0]),R(1,2),.15,R(4,7),wc,.5);} // 島の上を流れる川
+    m.q(P_(r1,-w1),P_(r1,w1),P_(r2,w2),P_(r2,-w2),rv,night?.2:.3);for(const s of[-1,1]){const q=P_((r1+r2)/2,s*(w1+1.5));rockV_(m,q[0],q[1]-.8,q[2],R(1.2,3.2),night?[.3,.29,.32]:[.5,.46,.41]);}} // 島の上を流れる川
    const lip=[cx+o[0]*rE,fiTop(I,cx+o[0]*rE,cz+o[2]*rE,1)+.5,cz+o[2]*rE],len_=Math.min(cy-I.yb+120,320),T=Math.sqrt(2*len_/30),N=20,arc=(t,wk)=>{const tt=T*t;return add(add(lip,mul(o,7*tt+1)),[0,-15*tt*tt,0]);};
    for(const[off,W0,cut,dk]of[[0,9,1,0],[-11,3,.72,1],[12,2.6,.6,1]])for(let k=0;k<N;k++){const t0=k/N,t1=(k+1)/N;if(t1>cut)break;const p0=add(arc(t0),mul(sd,off*(1+t0*.4))),p1=add(arc(t1),mul(sd,off*(1+t1*.4))),w0=W0*(1+t0*.8),w1=W0*(1+t1*.8),S=dk?2:6;
-    for(let q=0;q<S;q++){const u0=-1+2*q/S,u1=-1+2*(q+1)/S,c=(q+k)%2?wc:wd.map((v,i)=>v*.5+wc[i]*.5);m.q(add(p0,mul(sd,w0*u0)),add(p0,mul(sd,w0*u1)),add(p1,mul(sd,w1*u1)),add(p1,mul(sd,w1*u0)),c,night?.45:.75);}}
+    for(let q=0;q<S;q++){const u0=-1+2*q/S,u1=-1+2*(q+1)/S,c=(q+k)%2?wc:wd.map((v,i)=>v*.5+wc[i]*.5);m.q(add(p0,mul(sd,w0*u0)),add(p0,mul(sd,w0*u1)),add(p1,mul(sd,w1*u1)),add(p1,mul(sd,w1*u0)),c,mt_(16));}}
    (FI.wf=FI.wf||[]).push({lip,o,sd,len:len_,T,bot:arc(1)});}} // 滝
  // 中央の島の遺跡（柱と門）
- {const I=FI.isl[1],st=night?[.5,.5,.56]:[.85,.82,.74];for(let k=0;k<10;k++){const a=k/10*6.2832,x=I.c[0]+Math.cos(a)*120,z=I.c[2]+Math.sin(a)*120,y=fiTop(I,x,z)-2,h=k%3===0?40:R(70,95);m.box(x,y+h/2,z,14,h,14,st);BX(x-7,y,z-7,x+7,y+h,z+7);if(k%2===0)m.box(x,y+h+2,z,18,4,18,st);if(night&&k%2)m.box(x,y+h+4,z,4,4,4,[1,.8,.45],1);}
-  const gx=I.c[0],gz=I.c[2]-260,gy=fiTop(I,gx,gz)-2;for(const s of[-1,1]){m.box(gx+s*40,gy+50,gz,16,100,16,st);BX(gx+s*40-8,gy,gz-8,gx+s*40+8,gy+100,gz+8);}m.box(gx,gy+106,gz,110,14,20,st);BX(gx-55,gy+99,gz-10,gx+55,gy+113,gz+10);
-  m.box(I.c[0],fiTop(I,I.c[0],I.c[2])+2,I.c[2],60,4,60,st);crystal(I.c[0],fiTop(I,I.c[0],I.c[2])+4,I.c[2],22,0);}
+ {const I=FI.isl[1],st=night?[.5,.5,.56]:[.85,.82,.74];for(let k=0;k<10;k++){const a=k/10*6.2832,x=I.c[0]+Math.cos(a)*120,z=I.c[2]+Math.sin(a)*120,y=fiTop(I,x,z)-2,h=k%3===0?40:R(70,95);{const br=h<50;const mt0=m.mt;m.mt=null;col_(m,x,z,y,br?h+6:h+4,6.8,st,st.map(v=>v*.84),br?0:1);if(br)frus_(m,x,z,y+h-4,y+h-3,5.6,.1,14,st,mt_(7));m.mt=mt0;}BX(x-7,y,z-7,x+7,y+h,z+7);if(night&&k%2)m.box(x,y+h+4,z,4,4,4,[1,.8,.45],1);}
+  const gx=I.c[0],gz=I.c[2]-260,gy=fiTop(I,gx,gz)-2;for(const s of[-1,1]){m.box(gx+s*40,gy+50,gz,16,100,16,st);BX(gx+s*40-8,gy,gz-8,gx+s*40+8,gy+100,gz+8);}m.box(gx,gy+106,gz,110,14,20,st);m.box(gx,gy+114.5,gz,118,3,24,st);m.box(gx,gy+98,gz,104,2,18,st);for(const s of[-1,1]){m.box(gx+s*40,gy+2,gz,22,7,22,st);m.box(gx+s*40,gy+94,gz,20,4,20,st);}BX(gx-55,gy+99,gz-10,gx+55,gy+113,gz+10);
+  for(let q=0;q<4;q++)m.box(I.c[0],fiTop(I,I.c[0],I.c[2])+q*1.4-1,I.c[2],76-q*8,2.4,76-q*8,st);crystal(I.c[0],fiTop(I,I.c[0],I.c[2])+4,I.c[2],22,0);}
  // 浮遊する岩の輪（くぐれる）と小岩
- const rock=(c,s)=>{const X=norm(rdir()),Y=norm(cross(X,rdir()));obox(m,c,X,Y,s,s*R(.7,1),s*R(.7,1),Math.random()<.5?rk:rk2);};
+ const rock=(c,s)=>blob_(m,c,s*.62,Math.random()<.5?rk:rk2);
  for(const[cx,cy,cz,yaw]of[[-400,520,-950,.3],[700,700,-200,1.2],[-700,380,450,2.1],[1200,560,1450,.8]]){const ax=[Math.cos(yaw),0,Math.sin(yaw)],RR=130;
   for(let k=0;k<22;k++){const a=k/22*6.2832,c=add([cx,cy,cz],add(mul(ax,Math.cos(a)*RR),[0,Math.sin(a)*RR,0]));rock(c,R(34,46));FI.sph.push([c,24]);if(night&&k%4===0)crystal(c[0],c[1]+20,c[2],5,0);}}
  for(let k=0;k<70;k++){const c=[R(-HALF*1.05,HALF*1.05),R(150,1150),R(-HALF*1.05,HALF*1.05)];if(fiHit(c,60))continue;const s=R(12,40);rock(c,s);FI.sph.push([c,s*.55]);}
@@ -2544,13 +2543,8 @@ function ruinsHM(){const H=new Float32Array(HM.length);for(let j=0;j<=N;j++)for(
 function ruinsMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF],R=(a,b)=>a+Math.random()*(b-a);BOXES=[];
  const BX=(x0,y0,z0,x1,y1,z1)=>BOXES.push([x0,y0,z0,x1,y1,z1]);
  const B=(x,y,z,w,h,d,c,e,co)=>{m.box(x,y+h/2,z,w,h,d,c,e||0);if(co==='bh')bhSet(x,z,w,d,y+h);else if(co==='bx')BX(x-w/2,y,z-d/2,x+w/2,y+h,z+d/2);};
- const S1=[.84,.72,.52],S2=[.74,.62,.45],S3=[.6,.5,.38],GOLD=[.95,.78,.3],TERRA=[.72,.42,.3],MOSS=[.45,.5,.3];
+ const S1=[.84,.72,.52],S2=[.74,.62,.45],S3=[.6,.5,.38],GOLD=[.95,.78,.3],TERRA=[.72,.42,.3],MOSS=[.45,.5,.3],GLY=[.80,.68,.50];m.trees=[];let hs_=0;m.mt=(c,e)=>e>=.9||e<0?e:c===GOLD?mt_(10):c===TERRA?mt_(4):c===GLY?mt_(22):e>.15?mt_(13):c[0]+c[1]+c[2]<.75?mt_(6):hs_&&c!==S3?mt_(19):mt_(7);
  const fire=(x,y,z)=>{B(x,y,z,5,6,5,S3);if(night){B(x,y+6,z,3.5,3.5,3.5,[1,.62,.2],1);}else B(x,y+6,z,3,1,3,[.2,.18,.16]);};
- // 地形
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const Av=vt(i,j),Bv=vt(i+1,j),Cv=vt(i+1,j+1),Dv=vt(i,j+1),tr=((i+j)&1)?[[Av,Bv,Cv],[Av,Cv,Dv]]:[[Av,Bv,Dv],[Bv,Cv,Dv]];
-  tr.forEach((T,k)=>{const n=norm(cross(sub(T[1],T[0]),sub(T[2],T[0]))),ny=Math.abs(n[1]),h=(T[0][1]+T[1][1]+T[2][1])/3,cx=(T[0][0]+T[1][0]+T[2][0])/3,cz=(T[0][2]+T[1][2]+T[2][2])/3,r=hash2(i*7+k,j*13)*.05;let c;
-   const inC=cx>RZC.x0&&cx<RZC.x1&&cz>RZC.z0&&cz<RZC.z1;
-   if(h<-1)c=[.55,.52,.4];else if(h<5)c=[.9,.82,.6];else if(inC)c=[.8+r,.72+r,.55+r];else if(ny<.75)c=[.68+r,.45+r,.32+r];else if(h>200)c=[.78+r,.55+r,.38+r];else c=[.88+r,.76+r,.54+r];m.t(T[0],T[1],T[2],c);});}
  addWater(m,night);
  // 石畳の大通り（北の大階段ピラミッドから南の港まで）
  m.q([-46,RRY+1.2,-60],[46,RRY+1.2,-60],[46,RRY+1.2,1180],[-46,RRY+1.2,1180],[.7,.64,.52]);for(let z=-40;z<1180;z+=40)m.q([-46,RRY+2.4,z],[46,RRY+2.4,z],[46,RRY+2.4,z+3],[-46,RRY+2.4,z+3],[.62,.56,.45]);
@@ -2566,11 +2560,11 @@ function ruinsMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*
  {const P2=[-560,-560];B(P2[0],RRY,P2[1],330,30,330,S2,0,'bh');B(P2[0],RRY+30,P2[1],260,14,260,S1,0,'bh');const y0=RRY+44;spire(P2[0],P2[1],y0,270,64);for(const sx of[-1,1])for(const sz of[-1,1])spire(P2[0]+sx*85,P2[1]+sz*85,y0,170,44);
   for(let k=0;k<30;k++)B(P2[0],RRY+k*1.45,P2[1]+165+k*1.6,60,1.6,3,S1);}
  // オベリスクの並木と列柱
- for(let z=120;z<=1080;z+=120)for(const s of[-1,1]){const x=s*72;B(x,RRY,z,24,8,24,S3,0,'bh');B(x,RRY+8,z,14,150,14,[.78,.66,.48],0,'bh');m.pyr(x,RRY+158,z,7,14,GOLD,.3);bhSet(x,z,14,14,RRY+172);if(night)fire(x+s*-20,RRY,z);}
- for(const s of[-1,1]){const x=s*150;for(let z=160;z<=1000;z+=46){if(Math.random()<.12){m.box(x+R(-10,10),RRY+4,z,9,8,40,S2);continue;}B(x,RRY,z,12,4,12,S3,0,'bh');B(x,RRY+4,z,9,88,9,S1,0,'bh');B(x,RRY+92,z,14,5,14,S3,0,'bh');}
+ for(let z=120;z<=1080;z+=120)for(const s of[-1,1]){const x=s*72;B(x,RRY,z,24,8,24,S3,0,'bh');bhSet(x,z,14,14,RRY+158);{const P_=(q,h,k)=>[x+(k&1^k>>1?1:-1)*q,h,z+(k&2?1:-1)*q];for(let k=0;k<4;k++)qOut(m,P_(7.4,RRY+8,k),P_(7.4,RRY+8,(k+1)%4),P_(5.6,RRY+158,(k+1)%4),P_(5.6,RRY+158,k),[x,RRY+80,z],GLY,0);}B(x,RRY+4,z,19,8,19,S2);m.pyr(x,RRY+158,z,5.6,14,GOLD,.3);bhSet(x,z,14,14,RRY+172);if(night)fire(x+s*-20,RRY,z);}
+ for(const s of[-1,1]){const x=s*150;for(let z=160;z<=1000;z+=46){if(Math.random()<.12){for(let q=0;q<4;q++){const zz=z-15+q*10+R(-2,2),xx=x+R(-5,5);cylA(m,[xx,RRY+3.4,zz-3.6],[xx+R(-1.5,1.5),RRY+3.4,zz+3.6],4.4,k=>k%2?S1:S2,12,0,S2);}frus_(m,x,z,RRY,RRY+R(9,26),5,4.7,14,S1,0);top_(m,x,z,8,8,RRY+9,S2,7);bhSet(x,z,12,12,RRY+4);continue;}bhSet(x,z,12,12,RRY+4);bhSet(x,z,9,9,RRY+92);bhSet(x,z,14,14,RRY+97);col_(m,x,z,RRY,97,4.9,S1,S3);}
   B(x,RRY+96,580,16,11,860,S2,0,'bx');}
  // 凱旋門（くぐれる）
- const gate=(x,z,rot,W,H)=>{const P=W*.24,sx=rot?P:W/2,sz=rot?W/2:P;for(const s of[-1,1]){const px=x+(rot?0:s*(W/2-P/2)),pz=z+(rot?s*(W/2-P/2):0);B(px,RRY,pz,rot?P*1.1:P,H,rot?P:P*1.1,S1,0,'bh');B(px,RRY+H*.35,pz+(rot?0:P*.6),rot?P*.4:P*.5,H*.3,1,[.66,.56,.42]);}
+ const gate=(x,z,rot,W,H)=>{const P=W*.24,sx=rot?P:W/2,sz=rot?W/2:P;for(const s of[-1,1]){const px=x+(rot?0:s*(W/2-P/2)),pz=z+(rot?s*(W/2-P/2):0);B(px,RRY,pz,rot?P*1.1:P,H,rot?P:P*1.1,S1,0,'bh');B(px,RRY+H*.35,pz+(rot?0:P*.6),rot?P*.4:P*.5,H*.3,1,GLY);}
   B(x,RRY+H,z,rot?P*1.2:W,H*.32,rot?W:P*1.2,S2,0,'bx');B(x,RRY+H*1.32,z,rot?P*1.3:W+10,6,rot?W+10:P*1.3,S3,0,'bx');m.box(x,RRY+H*1.16,z+(rot?0:P*.62),rot?1:W*.5,H*.1,rot?W*.5:1,GOLD,.2);};
  gate(0,1110,0,190,120);gate(-760,120,1,170,110);gate(760,120,1,170,110);
  // 水道橋（アーチをくぐれる・上は当たり判定のある床）
@@ -2579,10 +2573,9 @@ function ruinsMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*
    for(let t=0;t<len_;t+=32){const c=[a[0]+X[0]*(t+16),DY+3,a[1]+X[2]*(t+16)];obox(m,c,X,UP,32,10,22,S1);obox(m,add(c,[0,8,0]),X,UP,32,6,8,[.4,.55,.7],.2);if((t/32)%2===0)obox(m,add(c,[0,-14,0]),X,UP,30,14,18,S2);}
    SLABS.push({a:[a[0],a[1]],b:[b[0],b[1]],hw:12,y0:DY-10,y1:DY-10,th:14});}}
  // 港の巨像（座像）
- for(const s of[-1,1]){const x=s*220,z=1150;B(x,RRY,z,100,40,120,S2,0,'bh');B(x,RRY+40,z+20,70,60,70,S1);B(x,RRY+40,z-15,76,110,50,S1);B(x,RRY+150,z-10,40,44,40,S1);B(x,RRY+194,z-10,48,24,44,GOLD,.15);B(x,RRY+150,z+11,10,8,2,[.25,.2,.15]);
-  for(const t of[-1,1])B(x+t*44,RRY+60,z+10,16,70,18,S2);bhSet(x,z,90,110,RRY+218);}
+ for(const s of[-1,1]){const x=s*220,z=1150;bhSet(x,z,100,120,RRY+40);colossus_(m,x,z,RRY,S1,S2,S3,GOLD);bhSet(x,z,90,110,RRY+218);}
  // 円形神殿（中をくぐれる）
- {const C=[620,-460],Rr=78,H=95;B(C[0],RRY,C[1],200,10,200,S3,0,'bh');for(let k=0;k<14;k++){const a=k/14*6.2832,x=C[0]+Math.cos(a)*Rr,z=C[1]+Math.sin(a)*Rr;B(x,RRY+10,z,10,H,10,S1,0,'bh');}
+ {const C=[620,-460],Rr=78,H=95;B(C[0],RRY,C[1],200,10,200,S3,0,'bh');for(let k=0;k<14;k++){const a=k/14*6.2832,x=C[0]+Math.cos(a)*Rr,z=C[1]+Math.sin(a)*Rr;bhSet(x,z,10,10,RRY+10+H);col_(m,x,z,RRY+10,H,5.2,S1,S3);}
   let y=RRY+10+H;for(let k=0;k<5;k++){const s=(Rr*2+24)*(1-k*.18);B(C[0],y,C[1],s,10,s,k?S1:S3,0,'bx');y+=10;}m.pyr(C[0],y,C[1],34,26,GOLD,.25);BX(C[0]-34,y,C[1]-34,C[0]+34,y+26,C[1]+34);}
  // 太陽の輪（立てた石の輪・くぐれる）
  {const C=[560,560],Rr=118,yc=RRY+Rr+30;B(C[0],RRY,C[1],80,22,40,S3,0,'bh');for(let k=0;k<26;k++){const a=k/26*6.2832,x=C[0]+Math.cos(a)*Rr,y=yc+Math.sin(a)*Rr,X=[Math.cos(a+Math.PI/2),Math.sin(a+Math.PI/2),0];
@@ -2590,19 +2583,19 @@ function ruinsMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*
   m.box(C[0],yc+Rr+18,C[1],10,10,10,GOLD,.6);}
  // 古典ピラミッド（街の西）
  for(const[x,z,b,h]of[[-1320,180,440,290],[-1060,720,280,180],[-1480,-420,220,140]]){const g=groundRaw(x,z),y=Math.min(g,RRY+20);const A=[x-b/2,y,z-b/2],B2=[x+b/2,y,z-b/2],C2=[x+b/2,y,z+b/2],D=[x-b/2,y,z+b/2],T=[x,y+h,z];
-  m.t(A,B2,T,[.9,.8,.58]);m.t(B2,C2,T,[.82,.72,.52]);m.t(C2,D,T,[.86,.76,.55]);m.t(D,A,T,[.78,.68,.5]);for(let k=0;k<12;k++){const t=k/12,s=b*(1-t)*.98;bhSet(x,z,s,s,y+h*(k+1)/12);}}
+  for(const[u,v]of[[A,B2],[B2,C2],[C2,D],[D,A]]){tOut(m,u,v,T,[x,y+h*.2,z],[.84,.73,.54]);const t=.80;tOut(m,add(lerp(u,T,t),[(u[0]-x)*.012,.5,(u[2]-z)*.012]),add(lerp(v,T,t),[(v[0]-x)*.012,.5,(v[2]-z)*.012]),[x,y+h+2.5,z],[x,y,z],[.93,.88,.76]);}{const sx=x+b/2*.99;B(sx,y,z,18,26,26,S2);B(sx+9.2,y,z,1,17,10,[.12,.1,.08]);for(const q of[-1,1])B(sx+12,y-2,z+q*22,10,30,10,S1);}for(let k=0;k<12;k++){const t=k/12,s=b*(1-t)*.98;bhSet(x,z,s,s,y+h*(k+1)/12);}}
  // 家並み（崩れかけの日干しれんがの家）
- const busy=(x,z)=>Math.abs(x)<190&&z>-480||Math.hypot(x+560,z+560)<240||Math.hypot(x-620,z+460)<150||Math.hypot(x-560,z-560)<150||Math.abs(z-120)<70&&Math.abs(Math.abs(x)-760)<120||Math.abs(z+260)<240&&Math.abs(x)<240;
+ hs_=1;const busy=(x,z)=>Math.abs(x)<190&&z>-480||Math.hypot(x+560,z+560)<240||Math.hypot(x-620,z+460)<150||Math.hypot(x-560,z-560)<150||Math.abs(z-120)<70&&Math.abs(Math.abs(x)-760)<120||Math.abs(z+260)<240&&Math.abs(x)<240;
  for(let bx=RZC.x0+40;bx<RZC.x1;bx+=70)for(let bz=RZC.z0+40;bz<RZC.z1;bz+=70){if(busy(bx,bz)||Math.random()<.18)continue;const n=1+(Math.random()*3|0);
   for(let k=0;k<n;k++){const x=bx+R(-18,18),z=bz+R(-18,18),w=R(16,30),d=R(16,30),h=R(10,34),ru=Math.random()<.25,c=Math.random()<.5?S1:[.8,.66,.5];
-   if(ru){for(const s of[-1,1])B(x+s*w/2,RRY,z,3,h*R(.4,1),d,c);B(x,RRY,z+d/2,w,h*R(.3,.8),3,c);continue;}B(x,RRY,z,w,h,d,c,0,'bh');B(x,RRY+h-1,z,w+2,3,d+2,S3);if(Math.random()<.4)B(x+w*.2,RRY+h*.35,z+d/2+.6,w*.15,h*.25,1,night&&Math.random()<.5?[1,.7,.35]:[.2,.15,.1],night?1:0);
+   if(ru){for(const s of[-1,1])B(x+s*w/2,RRY,z,3,h*R(.4,1),d,c);B(x,RRY,z+d/2,w,h*R(.3,.8),3,c);continue;}B(x,RRY-1,z,w,h+1,d,c);bhSet(x,z,w,d,RRY+h);for(const s of[-1,1]){B(x+s*(w/2-.6),RRY+h,z,1.2,2,d,c);B(x,RRY+h,z+s*(d/2-.6),w-2.4,2,1.2,c);for(let q=0;q<Math.floor(w/7);q++)m.box(x-w/2+3+q*7,RRY+h-2.2,z+s*(d/2+.7),.7,.7,2,[.36,.25,.16],mt_(14));}m.box(x-w*.2,RRY+2.9,z+d/2+.2,3,6,.5,[.20,.13,.08],mt_(6));m.box(x-w*.2,RRY+6.3,z+d/2+.4,4.4,.8,1,[.40,.28,.18],mt_(6));if(rnd()<.45){const cl=[[.70,.24,.16],[.20,.40,.52],[.80,.62,.28],[.46,.52,.30]][Math.random()*4|0],y0=RRY+8.2,zz=z+d/2,q=w*.32;m.q([x-w*.2-q,y0,zz],[x-w*.2+q,y0,zz],[x-w*.2+q,y0-1.8,zz+7],[x-w*.2-q,y0-1.8,zz+7],cl,mt_(18));for(const t of[-1,1])m.box(x-w*.2+t*q*.95,RRY+3,zz+6.8,.4,7,.4,[.36,.25,.16],mt_(14));}if(rnd()<.5)for(let q=0;q<3;q++)frus_(m,x+w/2+1.6,z-d*.2+q*2.4,RRY,RRY+2.2,.6,.95,8,TERRA,0);if(h>20){B(x+w*.12,RRY+h,z-d*.1,w*.55,9,d*.55,c);bhSet(x+w*.12,z-d*.1,w*.55,d*.55,RRY+h+9);m.box(x+w*.12,RRY+h+5,z-d*.1+d*.28,w*.14,3,.3,night?[1,.7,.35]:[.2,.15,.1],night?1:0);}if(Math.random()<.4)B(x+w*.2,RRY+h*.35,z+d/2+.6,w*.15,h*.25,1,night&&Math.random()<.5?[1,.7,.35]:[.2,.15,.1],night?1:0);
    if(Math.random()<.2)B(x,RRY+h+2,z,w*.5,8,d*.5,TERRA,0,'bh');}}
  // ヤシと緑（港と通り沿い）
- const palm=(x,y,z)=>{const h=R(14,22);const s0=m.a.length;m.box(x,y+h/2,z,1,h,1,[.45,.36,.25]);for(let k=0;k<6;k++){const a=k*1.05;m.box(x+Math.cos(a)*3,y+h,z+Math.sin(a)*3,Math.abs(Math.cos(a))*5+1,.5,Math.abs(Math.sin(a))*5+1,[.25,.5,.22]);};FOL(m,s0);};
- for(let k=0;k<70;k++){const x=R(-1800,1500),z=R(800,1250),g=groundRaw(x,z);if(g>2&&g<30&&!busy(x,z))palm(x,g,z);}for(let z=100;z<1100;z+=60)for(const s of[-1,1])palm(s*110,RRY,z+30);
+ hs_=0;const palm=(x,y,z)=>palm2(m,x,y,z,R(12,19));for(let k=0;k<420;k++){const x=R(-1900,1900),z=R(-1900,1180),g=groundRaw(x,z);if(g<7||x>RZC.x0-20&&x<RZC.x1+20&&z>RZC.z0-20)continue;const q=R(1.2,k%9?4.5:10);rockV_(m,x,g-.2*q,z,q,[.66,.45,.30]);}for(let k=0;k<260;k++){const x=R(RZC.x0,RZC.x1),z=R(RZC.z0,RZC.z1);if(busy(x,z)||bhAt(x,z)>RRY+1)continue;const w=R(1.4,4);m.box(x,RRY+w*.25,z,w*1.6,w,w,rnd()<.5?S1:S2);}
+ for(let k=0;k<170;k++){const x=R(-1800,1500),z=R(800,1250),g=groundRaw(x,z);if(g>2&&g<30&&!busy(x,z))palm(x,g,z);}for(let z=100;z<1100;z+=60)for(const s of[-1,1])palm(s*110,RRY,z+30);
  // 港の岸壁
  m.box(0,4,1225,700,8,30,S2);bhSet(0,1225,700,30,8); // 港の岸壁（船が下に入り込まないように）
- addClouds(m,night,night?18:28);return m.build();}
+ addClouds(m,night,night?18:28);const o_=m.build();o_.trees=m.trees;return o_;}
 const ENVFD={night:0,fog:[.64,.79,.97],amb:1.05,sun:1.1,L:LDIR,lk:.7,fd:.45},ENVFN={night:1,fog:[.05,.07,.15],amb:.72,sun:.55,L:MDIR,lk:1.7,fd:.55};let SKYFD=null,SKYFN=null;
 // ===== ミッション：VS ACE（敵エースとの一騎打ち）。自機は無強化・ミサイル6発のみ（補充なし）。エースはミサイルを最初の2発は必ずかわし、2発までは耐える =====
 // ===== 敵エース機：双発・双垂直尾翼の制空戦闘機。空中用グレー迷彩（スプリッター） =====
@@ -2755,7 +2748,7 @@ function cylA(m,a,b,r,col,seg,em,caps){const ax=norm(sub(b,a)),u=norm(cross(ax,M
  if(caps)for(const[e,d]of[[a,-1],[b,1]])for(let k=0;k<seg;k++)tOut(m,e,P_(e,k),P_(e,k+1),madd(e,ax,-d),caps,em||0);}
 function stratoMesh(){const m=new MB(),R=(a,b)=>a+Math.random()*(b-a),C=ST.c;BOXES=[];ST.sph=[];ST.gates=[];
  const BX=(x0,y0,z0,x1,y1,z1)=>BOXES.push([x0,y0,z0,x1,y1,z1]),B=(x,y,z,w,h,d,c,e,co)=>{m.box(x,y,z,w,h,d,c,e||0);if(co)BX(x-w/2,y-h/2,z-d/2,x+w/2,y+h/2,z+d/2);};
- const WH=[.88,.89,.9],LG=[.7,.72,.75],DG=[.32,.34,.38],GO=[.85,.62,.2],CELL=[.08,.16,.42],CELL2=[.12,.24,.55],RAD=[.94,.94,.92],RD=[1,.2,.2],GR=[.2,1,.35],LT=[1,.92,.7];
+ const WH=[.88,.89,.9],LG=[.7,.72,.75],DG=[.32,.34,.38],GO=[.85,.62,.2],CELL=[.08,.16,.42],CELL2=[.12,.24,.55],RAD=[.94,.94,.92],RD=[1,.2,.2],GR=[.2,1,.35],LT=[1,.92,.7],mtS=(c,e)=>e>=.75||e<0?e:c===CELL||c===CELL2?mt_(9):c===GO||c[0]>c[2]*2&&c[0]>.6&&c[0]<.8?mt_(10):mt_(8);m.mt=mtS;
  const TY=C[1]+120; // 主トラスの高さ
  // --- 中央ハブ（縦の円筒）と上下のモジュール ---
  cylA(m,[0,C[1]-130,0],[0,C[1]+190,0],34,k=>k%4===0?LG:WH,16,0,DG);BX(-30,C[1]-130,-30,30,C[1]+190,30);
@@ -2774,13 +2767,15 @@ function stratoMesh(){const m=new MB(),R=(a,b)=>a+Math.random()*(b-a),C=ST.c;BOX
  // 下部：推進ブロックと軌道エレベーターの係留部
  cylA(m,[0,C[1]-130,0],[0,C[1]-170,0],22,DG,12,0,[.15,.15,.17]);for(let k=0;k<6;k++){const a=k/6*6.2832;cylA(m,[Math.cos(a)*24,C[1]-150,Math.sin(a)*24],[Math.cos(a)*24,C[1]-178,Math.sin(a)*24],6,LG,8,0,[.5,.8,1]);}
  // --- 主トラス（ハブ上部を横切る）と太陽電池パドル ---
- for(const s of[-1,1]){const x0=s*36,x1=s*600;B((x0+x1)/2,TY,0,Math.abs(x1-x0),14,14,LG,0,1);for(let x=40;x<600;x+=40){B(s*x,TY,0,2,14.5,14.5,DG);obox(m,[s*(x+20),TY,0],norm([1,1,0]),[0,0,1],28,1.2,1.2,DG);}
+ for(const s of[-1,1]){const x0=s*36,x1=s*600;BX(Math.min(x0,x1),TY-7,-7,Math.max(x0,x1),TY+7,7);for(const a of[-6,6])for(const b of[-6,6])cylA(m,[x0,TY+a,b],[x1,TY+a,b],.9,LG,6);for(let q=0;q<7;q++)cylA(m,[s*(66+q*80),TY-2,0],[s*(66+q*80+44),TY-2,0],3.6,q%3===1?GO:WH,10,0,DG);cylA(m,[x0,TY+3,3],[x1,TY+3,3],.7,GO,5);for(let x=40;x<600;x+=40){for(const q of[-6,6]){B(s*x,TY+q,0,1.4,1.4,13,DG);B(s*x,TY,q,1.4,13,1.4,DG);const S_=(x/40)%2?1:-1;cylA(m,[s*x,TY-6*S_,q],[s*(x+20),TY+6*S_,q],.5,DG,4);cylA(m,[s*(x+20),TY+6*S_,q],[s*(x+40),TY-6*S_,q],.5,DG,4);cylA(m,[s*x,TY+q,-6*S_],[s*(x+20),TY+q,6*S_],.5,DG,4);cylA(m,[s*(x+20),TY+q,6*S_],[s*(x+40),TY+q,-6*S_],.5,DG,4);}}
   for(const xs of[420,540])for(const zs of[-1,1]){const cx=s*xs,z0=zs*16,z1=zs*256;B(cx,TY,(z0+z1)/2,3,3,Math.abs(z1-z0),DG); // パドルの支柱
-   for(let i=0;i<6;i++){const za=z0+(z1-z0)*i/6,zb=z0+(z1-z0)*(i+1)/6;B(cx,TY,(za+zb)/2,104,1.2,Math.abs(zb-za)-3,i%2?CELL:CELL2,.3,1);for(let g=-2;g<=2;g++)m.box(cx+g*20,TY+.7,(za+zb)/2,.6,.2,Math.abs(zb-za)-3,[.3,.4,.6]);}
+   for(let i=0;i<6;i++){const za=z0+(z1-z0)*i/6,zb=z0+(z1-z0)*(i+1)/6;B(cx,TY,(za+zb)/2,104,1.2,Math.abs(zb-za)-3,i%2?CELL:CELL2,.3,1);B(cx,TY,zb,106,2,1.2,LG);}
    B(cx,TY+.8,z1,106,1.4,2,GO);}
   B(s*610,TY,0,18,18,18,DG,0,1);B(s*620,TY+10,0,4,4,4,s<0?RD:GR,1);B(s*620,TY-10,0,4,4,4,[1,1,1],1);
   // 放熱板（白）
   for(const xr of[200,300]){for(const zs of[-1,1])B(s*xr,TY-40,zs*40,60,70,1.4,RAD,.05,1);B(s*xr,TY-6,0,4,28,4,DG);}}
+ for(let k=0;k<16;k++){const a=k/16*6.2832+.2;for(let y=C[1]-96;y<C[1]+150;y+=56){cylA(m,[Math.cos(a)*35.6,y,Math.sin(a)*35.6],[Math.cos(a)*35.6,y+24,Math.sin(a)*35.6],.35,k%4?LG:GO,4);if(k%3===0)obox(m,[Math.cos(a)*36,y+34,Math.sin(a)*36],[-Math.sin(a),0,Math.cos(a)],UP,5,6,3,k%2?WH:DG);}}
+ {const J=[[40,C[1]+20,10],[78,C[1]+58,34],[116,C[1]+30,66],[128,C[1]+16,78]];for(let k=0;k<3;k++){cylA(m,J[k],J[k+1],2.2-.3*k,WH,8);cylA(m,add(J[k],[0,-2.6,0]),add(J[k],[0,2.6,0]),3,DG,10,0,LG);}for(const q of[-1,1])cylA(m,J[3],add(J[3],[7,-3+q*3,5]),.6,GO,5);} // ロボットアーム
  // --- 実験モジュール群（ハブ中段から放射状に） ---
  for(const[a,len_]of[[.6,140],[2.2,120],[3.8,150],[5.3,110]]){const d=[Math.cos(a),0,Math.sin(a)],p0=add(C,[d[0]*34,90,d[2]*34]),p1=add(C,[d[0]*(34+len_),90,d[2]*(34+len_)]);
   cylA(m,p0,p1,13,k=>k%3?WH:LG,12,0,DG);for(let t=.2;t<1;t+=.25)cylA(m,lerp(p0,p1,t),lerp(p0,p1,t+.015),14,GO,12);
@@ -2806,12 +2801,12 @@ function stratoMesh(){const m=new MB(),R=(a,b)=>a+Math.random()*(b-a),C=ST.c;BOX
  for(let k=0;k<70;k++){const c=[R(-1800,1800),R(150,1250),R(-1800,1800)];if(Math.hypot(c[0],c[2])<700&&Math.abs(c[1]-640)<450||Math.abs(c[1]-300)<90)continue;const s=R(3,9),[X,Y]=ob();obox(m,c,X,Y,s,s*R(.2,1),s*R(.5,1.4),Math.random()<.3?CELL:Math.random()<.5?LG:DG);ST.sph.push([c,s*.6]);}
  bxBuild();
  // --- 回転居住リング（別メッシュ：毎フレーム回転） ---
- {const r=new MB(),S=48,Rr=ST.R;for(let k=0;k<S;k++){const a=k/S*6.2832,b=(k+1)/S*6.2832,P_=(t,rad,y)=>[Math.cos(t)*rad,y,Math.sin(t)*rad];
+ {const r=new MB(),S=72,Rr=ST.R;const HB=[.88,.89,.90];r.mt=(c,e)=>e>=.75?e:c===HB?mt_(23):mt_(8);for(let k=0;k<S;k++){const a=k/S*6.2832,b=(k+1)/S*6.2832,P_=(t,rad,y)=>[Math.cos(t)*rad,y,Math.sin(t)*rad];
    const o0=P_(a,Rr+14,-10),o1=P_(b,Rr+14,-10),o2=P_(b,Rr+14,10),o3=P_(a,Rr+14,10),i0=P_(a,Rr-14,-10),i1=P_(b,Rr-14,-10),i2=P_(b,Rr-14,10),i3=P_(a,Rr-14,10);
-   r.q(o0,o1,o2,o3,k%6===0?LG:WH);r.q(i3,i2,i1,i0,LG);r.q(o3,o2,i2,i3,k%2?WH:[.84,.85,.87]);r.q(i0,i1,o1,o0,DG);
-   const wa=P_((a+b)/2,Rr+14.3,0);if(k%2===0)r.box(wa[0],0,wa[2],Math.abs(Math.sin((a+b)/2))*9+1.5,3,Math.abs(Math.cos((a+b)/2))*9+1.5,LT,1);
+   r.q(o0,o1,o2,o3,k%6===0?LG:HB);r.q(i3,i2,i1,i0,HB);if(k%6===0){const q=P_((a+b)/2,Rr,0);obox(r,q,[Math.cos((a+b)/2),0,Math.sin((a+b)/2)],UP,31,23,7,DG);}else if(k%3===0){const q=P_((a+b)/2,Rr,12);obox(r,q,[Math.cos((a+b)/2),0,Math.sin((a+b)/2)],UP,14,4,8,LG);}r.q(o3,o2,i2,i3,k%2?WH:[.84,.85,.87]);r.q(i0,i1,o1,o0,DG);
+   const wa=P_((a+b)/2,Rr+14.3,0);
    if(k%12===0){const q=P_(a,Rr+15,11);r.box(q[0],11,q[2],3,3,3,k%24?[1,.3,.3]:[.3,1,.4],1);}}
-  for(let k=0;k<4;k++){const a=k*Math.PI/2,d=[Math.cos(a),0,Math.sin(a)];cylA(r,mul(d,34),mul(d,Rr-14),4,LG,8);for(let t=60;t<Rr-20;t+=40){const q=mul(d,t);r.box(q[0],0,q[2],5,5,5,DG);}}
+  for(let k=0;k<4;k++){const a=k*Math.PI/2,d=[Math.cos(a),0,Math.sin(a)];cylA(r,mul(d,34),mul(d,Rr-14),4,LG,12);for(let q=0;q<4;q++){const o=[-d[2]*6*(q&1?1:-1),q&2?5:-5,d[0]*6*(q&1?1:-1)];cylA(r,add(mul(d,34),o),add(mul(d,Rr-14),o),.6,DG,5);}for(let t=60;t<Rr-20;t+=40){const q=mul(d,t);r.box(q[0],0,q[2],5,5,5,DG);}}
   ST.RM=r.build();}
  return m.build();}
 function stratoSky(){const s=new MB(),R=60,h0=-.13,LO=168,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},LD=LDIR;
@@ -2838,7 +2833,7 @@ function skMeshB(){ if(!MESH.skC){const k=(L,xs,w,y)=>{const m=new MB();for(cons
    m.box(0,-9,L+60,3,10,70,[.3,.32,.36]);for(const sx of[-1,1])obox(m,[sx*(Math.max(...xs)+w),y-2,L+10],[1,0,0],norm([0,1,-.6]),2,16,24,[.35,.37,.41]);return m.build();};
   MESH.skC=k(-88,[-16,0,16],11,12);MESH.skB=k(-113,[-7,7],9,10);MESH.skF=k(-114,[-16,0,16],12,4);MESH.plat=(()=>{const m=new MB();for(let i=0;i<6;i++){const a=i/6*6.2832,b=(i+1)/6*6.2832;m.t([0,-1,0],[Math.cos(a)*12,-1,Math.sin(a)*12],[Math.cos(b)*12,-1,Math.sin(b)*12],[.4,.42,.46]);m.t([0,-4,0],[Math.cos(b)*12,-1,Math.sin(b)*12],[Math.cos(a)*12,-1,Math.sin(a)*12],[.25,.27,.3]);m.box(Math.cos(a)*11,-2,Math.sin(a)*11,2,2,2,i%2?[1,.3,.3]:[.4,.9,1],1);}
    for(const sx of[-1,1])for(const sz of[-1,1])m.box(sx*6,-6,sz*6,3,4,3,[.3,.32,.36]);m.box(0,-8,0,4,2,4,[.55,.85,1],1);return m.build();})();}}
-function drawStrato(){if(!ST.RM)return;const c=Math.cos(ST.ra),s=Math.sin(ST.ra);draw(ST.RM,mdl([c,0,-s],[0,1,0],[s,0,c],[ST.c[0],ST.ry,ST.c[2]]));
+function drawStrato(){if(!ST.RM)return;const c=Math.cos(ST.ra),s=Math.sin(ST.ra);w2Beg(null);w2Draw(ST.RM,mdl([c,0,-s],[0,1,0],[s,0,c],[ST.c[0],ST.ry,ST.c[2]]));w2End();
  skMeshB();}
 // ===== 僚機：VS ACE で倒した《BANSHEE》が成層圏では味方として共に戦う =====
 const ALLY={e:null,want:false,say:0};
@@ -2869,6 +2864,234 @@ function allyTick(dt){if(!ALLY.want||G.state!=='play'||G.intro||!P||!P.alive)ret
 function drawAlly(){const e=ALLY.e;if(!e)return;if(!MESH.ace)MESH.ace=aceJetM();draw(MESH.ace,mdl(e.r,e.u,e.f,e.p,1.05));}
 function allyHud(){const e=ALLY.e;if(!e||!P||!P.alive||G.state!=='play')return;const q=proj(e.p);if(q.w>0&&Math.abs(q.nx)<1&&Math.abs(q.ny)<1){hx.strokeStyle='#6fe0ff';hx.lineWidth=1.5;hx.beginPath();hx.moveTo(q.x-6,q.y-14);hx.lineTo(q.x,q.y-8);hx.lineTo(q.x+6,q.y-14);hx.stroke();T('BANSHEE',q.x,q.y-17,'#6fe0ff',9,'center');}}
 
+// ===== ステージの本描画（v36.59）：地形はなめらかな法線と質感、建造物は素材ごとの質感、太陽の影は高さの表から計算 =====
+// 頂点色の4つ目に素材番号を入れる：-(番号*1000+2+u)。0以上は従来どおり発光、-1は木の葉
+const MTL={TW:1,BL:2,HS:3,TL:4,PV:5,CN:6,ST:7,MT:8,SO:9,GO:10,GR:11,RK:12,WT:13,WD:14,CL:15,FA:16,CR:17,CP:18,AD:19,GL:22,HB:23},mt_=k=>-(k*1000+2);
+const W2N=`float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}
+float fb(vec2 p){return ns(p)*.52+ns(p*2.07+3.1)*.27+ns(p*4.3+7.7)*.14+ns(p*8.7+1.3)*.07;}
+float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(.5,a.y*.75)));}
+float rk(vec2 p){float w=ns(p*vec2(.011,.02))*.8+ns(p*vec2(.05,.05))*.16;float s=fract(p.y*.052+w);float st=smoothstep(0.,.13,s)*(1.-.75*smoothstep(.45,1.,s));float s2=fract(p.y*.19+w*2.1);float t2=smoothstep(0.,.3,s2)*smoothstep(1.,.7,s2);float c=1.-abs(2.*ns(p*vec2(.10,.016)+7.)-1.);float c2=1.-abs(2.*ns(p*vec2(.36,.06)+17.)-1.);return st*.42+t2*.10+fb(p*vec2(.13,.15))*.62-pow(c,6.)*.62-pow(c2,7.)*.32;}
+`;
+const W2U=`uniform vec3 uCam,uL,uFog,uSC,uAC;uniform float uFD,uPx,uN,uT;uniform vec4 uPL[4];uniform vec3 uPC[4];uniform vec4 uSh;uniform sampler2D uS;
+// 影と陰り：x=日なた(1)/日かげ(0)、y=建物による陰り、z=木の下
+vec3 shd(vec3 p,vec3 n){if(uSh.x<.5)return vec3(1.,1.,0.);vec2 u=(p.xz+n.xz*4.+uL.xz*3.)*uSh.y+.5;vec4 t=texture2D(uS,u);float H=t.r*uSh.z-70.;return vec3(smoothstep(-2.2,2.2,p.y-H),1./(1.+t.g*4.2),t.b);}
+vec3 lgt(vec3 p,vec3 n,float nl,float ao){vec3 li=uAC*(.62+.38*n.y)*ao+uAC*vec3(.62,.42,.26)*max(0.,.35-n.y)*.5*ao+uSC*nl+uSC*.16*ao*(1.-uN);for(int i=0;i<4;i++){vec3 q=uPL[i].xyz-p;li+=uPC[i]/(1.+dot(q,q)/(uPL[i].w*uPL[i].w));}return li;}
+vec3 fin(vec3 c,float d){c=mix(c,uFog,clamp(1.-exp(-d*d*uFD),0.,1.));float t=b2(gl_FragCoord.xy*.5)*.25+b2(gl_FragCoord.xy);return floor(c*40.+t)/40.;}
+`;
+// ---- 地形 ----
+const TRVS=`attribute vec3 aP;attribute vec3 aN;attribute vec2 aE;uniform mat4 uVP;varying vec3 vW,vN;varying float vE;void main(){vW=aP;vN=aN;vE=aE.x;gl_Position=uVP*vec4(aP,1.);}`;
+const TRFS=`precision highp float;varying vec3 vW,vN;varying float vE;uniform float uK;uniform vec4 uZ;
+`+W2N+W2U+`
+float ln(float x,float w,float px){return 1.-smoothstep(w,w+max(px,.04),abs(x));}
+void main(){vec3 V=uCam-vW;float d=length(V),px=d*uPx;V/=d;vec3 N=normalize(vN);float h=vW.y,sl=1.-N.y,fa=1.-smoothstep(.5,2.6,px),fb2=1.-smoothstep(2.,9.,px);vec2 P=vW.xz;
+ float n1=fb(P*.0085),n2=fb(P*.075+9.),n3=fb(P*.31+4.),n4=mix(.5,ns(P*1.3),fa);
+ vec2 aw=pow(abs(N.xz),vec2(3.));aw/=aw.x+aw.y+1e-4;float ck=uK>1.5&&uK<2.5?smoothstep(.12,.30,sl+(n2-.5)*.14):smoothstep(.17,.36,sl+(n2-.5)*.18);if(uK<.5)ck=max(ck,smoothstep(112.,142.,h+(n2-.5)*50.)*.8);if(uK>.5&&uK<1.5)ck=max(ck,smoothstep(230.,300.,h+(n2-.5)*70.)*.8);if(uK>2.5)ck=max(ck,smoothstep(38.,58.,h+(n2-.5)*26.));
+ vec3 G=vec3(0.);float r0=0.,gn=0.;
+ if(ck>.01){float e=.35+px*.8;vec2 pa=vec2(vW.z,h),pb=vec2(vW.x+37.,h);if(aw.x>.02){float r=rk(pa);r0+=r*aw.x;G+=aw.x*vec3(0.,rk(pa+vec2(0.,e))-r,rk(pa+vec2(e,0.))-r)/e;gn+=aw.x*fb(pa*vec2(.9,.6));}if(aw.y>.02){float r=rk(pb);r0+=r*aw.y;G+=aw.y*vec3(rk(pb+vec2(e,0.))-r,rk(pb+vec2(0.,e))-r,0.)/e;gn+=aw.y*fb(pb*vec2(.9,.6));}}
+ gn=mix(.5,gn,fa);vec3 S=shd(vW,vec3(0.));
+ float sand=0.,flat_=0.;vec3 gr,ro,emi=vec3(0.);float bn=fract((h+n1*46.+vW.x*.012)*.0225);
+ if(uK<.5||uK>2.5){ // 島：明るい草地、林の下草、砂浜、灰褐色の岩
+  gr=.90*mix(vec3(.17,.34,.10),vec3(.38,.46,.19),smoothstep(.34,.64,n1*.68+n2*.36));gr*=.66+.56*n3+.22*(n4-.5);gr=mix(gr,vec3(.07,.15,.05),smoothstep(.54,.64,fb(P*.045+60.))*smoothstep(.40,.58,n3)*.75);
+  gr=mix(gr,vec3(.50,.42,.27)*(.8+.4*n3),smoothstep(.63,.70,fb(P*.022+17.))*.6);gr+=vec3(.75,.68,.30)*step(.985,hs(floor(P*2.6)))*smoothstep(.55,.65,fb(P*.02+80.))*fa*.5;
+  ro=mix(vec3(.25,.23,.20),vec3(.62,.57,.49),smoothstep(.1,.9,r0*1.2+.12));ro=mix(ro,vec3(.26,.33,.15),smoothstep(.55,.7,fb(P*.06+h*.05))*.45);
+  if(uK>2.5){gr*=vec3(.72,.80,.78);ro*=vec3(.72,.74,.80);}sand=smoothstep(6.5,3.6,h+(n2-.5)*5.);}
+ else if(uK<1.5){ // 市街地：碁盤目の街路・歩道・区画、南は畑、東は山
+  gr=mix(vec3(.18,.28,.10),vec3(.44,.44,.22),smoothstep(.34,.64,n1*.68+n2*.36));gr*=.68+.52*n3+.2*(n4-.5);gr=mix(gr,vec3(.08,.14,.06),smoothstep(.52,.64,fb(P*.04+60.))*.7);
+  ro=mix(vec3(.27,.23,.19),vec3(.62,.54,.44),smoothstep(.1,.9,r0*1.2+.12));sand=smoothstep(5.6,3.2,h+(n2-.5)*2.4);
+  float fz=smoothstep(-1040.,-1075.,vW.z)*smoothstep(470.,410.,vW.x)*(1.-ck)*step(4.5,h);
+  if(fz>.01){vec2 q=mat2(.985,.174,-.174,.985)*P;q.x+=floor(q.y/74.)*37.;vec2 c=floor(q/vec2(118.,74.)),f=fract(q/vec2(118.,74.));float k=hs(c+3.);vec3 cr=k<.22?vec3(.60,.50,.20):k<.42?vec3(.34,.24,.15):k<.62?vec3(.22,.38,.10):k<.82?vec3(.40,.47,.17):vec3(.68,.60,.33);
+   float rw=k<.5?q.y:q.x;float st=mix(.5,.5+.5*sin(rw*2.1),1.-smoothstep(.4,1.4,px));cr*=.74+.38*st+.34*(n3-.5);cr=mix(cr,cr*.8,step(.5,fract(rw/14.))*.35);vec2 eg=min(f,1.-f)*vec2(118.,74.);float e=min(eg.x,eg.y);cr=mix(vec3(.45,.38,.26)*(.8+.4*n3),cr,smoothstep(1.4,2.2+px,e+n3));cr=mix(cr,vec3(.12,.22,.07),step(.62,hs(c+9.))*smoothstep(4.6,3.4,e)*smoothstep(.35,.5,n3));gr=mix(gr,cr,fz);}
+  if(vW.x>uZ.x-8.&&vW.x<uZ.y+8.&&vW.z>uZ.z-8.&&vW.z<uZ.w+8.){flat_=1.;vec2 g=mod(P-uZ.xz+40.,80.)-40.,a=abs(g);float rd=min(a.x,a.y);bool X=a.x<a.y;float al=X?P.y:P.x,cr2=X?a.x:a.y,ot=X?a.y:a.x,sg=X?g.x:g.y;
+   vec3 asp=vec3(.155,.158,.17)*(.82+.4*n3)+.02*(n4-.5);asp=mix(asp,vec3(.10,.10,.11),smoothstep(.60,.68,fb(P*.11+31.))*.5);asp*=1.-.16*ln(abs(sg)-3.,.7,px); // わだち
+   float mk=0.;if(ot>14.){mk=max(mk,ln(sg,.16,px)*step(.45,fract(al/9.)));mk=max(mk,ln(abs(sg)-5.2,.10,px));}else if(ot>8.&&ot<12.5&&rd<5.4)mk=step(.5,fract(sg/1.7+.25))*smoothstep(5.4,5.1,rd);else if(ot>13.&&ot<13.6&&sg<0.)mk=1.; /* 中央線・外側線・横断歩道・停止線 */
+   asp=mix(asp,vec3(.78,.77,.70)*(.75+.4*n3),mk*(.85-.45*smoothstep(1.,5.,px)));
+   vec2 pv=fract(P/vec2(2.,2.));float jt=1.-smoothstep(.02,.07+px*.4,min(min(pv.x,1.-pv.x),min(pv.y,1.-pv.y)));vec3 wk=vec3(.52,.50,.47)*(.86+.22*hs(floor(P/2.))*fa+.16*(n3-.5));wk*=1.-.25*jt*fa;wk=mix(wk,vec3(.62,.60,.56),smoothstep(6.6,6.2,rd)); /* 縁石 */
+   vec3 lot=mix(vec3(.40,.39,.36),vec3(.33,.37,.22),smoothstep(.47,.56,fb(P*.032+7.)))*(.78+.44*n3);vec2 lt=fract(P/vec2(8.,8.));lot*=1.-.12*step(.94,max(lt.x,lt.y))*fa;
+   vec3 c=rd<6.?asp:rd<9.4?wk:lot;c*=1.-.35*smoothstep(1.2,0.,abs(rd-6.05))*step(rd,6.05);gr=c;ck=0.;sand=0.;
+   if(uN>.5){vec2 lp=mod(P-uZ.xz+20.,40.)-20.;float dl=X?length(vec2(cr2-6.5,lp.y)):length(vec2(cr2-6.5,lp.x));emi+=vec3(1.,.66,.30)*gr*(1.9*exp(-dl*dl*.013)+.5*exp(-rd*.12));}}}
+ else{ // 古代遺跡：風紋の砂、赤い断崖、砂に埋もれた石畳
+  float w=P.x*.55+P.y*.22+fb(P*.018)*26.;float rp=sin(w)*.5+.5,rp2=sin(P.x*.05+P.y*.021+fb(P*.004)*16.)*.5+.5;rp=mix(.5,rp,1.-smoothstep(1.,4.5,px));
+  gr=mix(vec3(.58,.42,.25),vec3(.74,.59,.38),smoothstep(.2,.9,rp2*.6+n1*.55))*(.84+.20*rp+.18*(n3-.5));gr=mix(gr,vec3(.60,.42,.25),smoothstep(.60,.72,fb(P*.03+44.))*.5);gr+=.05*(n4-.5);
+  ro=mix(vec3(.38,.20,.12),vec3(.78,.50,.31),smoothstep(.1,.9,r0*1.25+.1));ro=mix(ro,vec3(.86,.68,.47),smoothstep(.62,.70,bn)*smoothstep(.86,.78,bn)*.6);ro=mix(ro,vec3(.33,.15,.10),smoothstep(.12,.18,bn)*smoothstep(.34,.27,bn)*.5);sand=smoothstep(6.,3.5,h)*.4;
+  if(vW.x>uZ.x&&vW.x<uZ.y&&vW.z>uZ.z&&vW.z<uZ.w){vec2 q=P/vec2(5.2,3.8);q.x+=floor(q.y)*.5;q+=(vec2(ns(P*.3),ns(P*.3+9.))-.5)*.16;vec2 f=fract(q),c=floor(q);float e=min(min(f.x,1.-f.x)*5.2,min(f.y,1.-f.y)*3.8),jt=1.-smoothstep(.10,.34+px*.7,e);vec3 st=vec3(.55,.46,.34)*(.76+.42*hs(c)*fa+.22*(1.-fa)+.3*(n3-.5));st*=1.-.55*jt*(1.-smoothstep(1.5,5.,px));
+   float bd=smoothstep(.47,.60,fb(P*.021+5.)+(n3-.5)*.16);gr=mix(st,gr,max(bd*.92,smoothstep(.75,1.,hs(c+50.))*.8));}
+  gr=mix(gr,gr*.62,S.z);}
+ vec3 Ng=normalize(N+(vec3(ns(P*.5)-.5,0.,ns(P.yx*.5+40.)-.5)*.55*fb2+vec3(ns(P*.09+3.)-.5,0.,ns(P.yx*.09+70.)-.5)*.5)*(1.-flat_)*(uK>1.5&&uK<2.5?.55:1.)),Nr=normalize(N-G*2.1*mix(.35,1.,fb2)),N2=normalize(mix(Ng,Nr,ck));
+ ro*=.80+.42*gn;ro*=mix(vec3(1.),vec3(.64,.60,.57),smoothstep(.52,.78,fb(vec2(vW.x+vW.z,h*.13)*.05+30.))*.55);
+ vec3 al=mix(gr,ro,ck);
+ vec3 sd=mix(vec3(.68,.57,.38),vec3(.79,.70,.51),n2)*(.84+.30*n3)*(1.-.08*step(.5,fract(h*1.1+n2*2.)));if(uK>2.5)sd*=.86;al=mix(al,sd,sand*(1.-ck*.75));
+ float wl=smoothstep(2.6,.2,h+(n2-.5)*1.8);al*=mix(1.,.58,wl*(1.-flat_)); /* 波打ち際のぬれた砂 */
+ if(uK<1.5){float sn=uK<.5?smoothstep(158.,196.,h+(n2-.5)*60.):smoothstep(400.,500.,h+(n2-.5)*120.);al=mix(al,vec3(.86,.90,.96)*(.92+.14*n3),sn*smoothstep(.52,.28,sl));}
+ if(uK<1.5||uK>2.5)al*=1.-.55*S.z*(1.-flat_*.4);
+ float nl=max(dot(N2,uL),0.)*S.x*(1.-.55*S.z),ao=vE*S.y*mix(1.,.62+.38*smoothstep(-.1,.45,r0),ck*fb2);
+ gl_FragColor=vec4(fin(al*lgt(vW,N2,nl,ao)+emi,d),1.);}`;
+// ---- 建造物・木・雲など ----
+const WDVS=`attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;uniform mat4 uM,uVP;uniform vec4 uTi;varying vec3 vP,vW,vN,vO;varying vec4 vC;varying float vL;void main(){vec4 w=uM*vec4(aP,1.);vP=aP;vW=w.xyz;vO=aN;vN=(uM*vec4(aN,0.)).xyz;vL=length(aN);vC=vec4(mix(aC.rgb,uTi.rgb,uTi.a),aC.a);gl_Position=uVP*w;}`;
+const WDFS=`precision highp float;varying vec3 vP,vW,vN,vO;varying vec4 vC;varying float vL;uniform float uNear,uY0,uSp,uFl;
+`+W2N+W2U+`
+vec3 sky(vec3 r){vec3 z=mix(vec3(.20,.40,.74),vec3(.02,.03,.08),uN);return mix(uFog,z,pow(clamp(r.y,0.,1.),.5));}
+void main(){vec3 V=uCam-vW;float d=length(V),px=d*uPx;V/=d;vec3 N=normalize(vN),O=normalize(vO);if(dot(N,V)<0.&&vC.a>-14000.){N=-N;O=-O;}
+ float a=vC.a;vec3 b=vC.rgb,al=b,emi=vec3(0.);float gl=0.,sp=0.,ao=1.,fz=1.,fa=1.-smoothstep(.35,1.8,px),fb2=1.-smoothstep(1.2,6.,px);
+ if(a<-.5&&a>-2.&&d<uNear&&fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)<.9)discard;
+ float M=a<-500.?floor(-a/1000.):0.,u=a<-500.?-a-M*1000.-2.:0.;
+ vec2 pr=normalize(vec2(O.z,-O.x)+1e-5);bool up=abs(O.y)>.72;vec2 q=up?vP.xz:vec2(dot(vP.xz,pr),vP.y);
+ float n1=fb(q*.05+3.),n2=fb(q*.32+7.),n3=mix(.5,ns(q*2.3),fa);
+ if(a>=0.){al=b*(.88+.24*n2);emi=b*a;al*=1.-a;}
+ else if(a>-2.){ // 木
+  float k=clamp((ns(vP.xy*1.7)+ns(vP.zy*1.7+31.)+ns(vP.xz*1.7+57.)-1.5)*.95+.5,0.,1.),k2=clamp((ns(vP.xy*.55+9.)+ns(vP.zy*.55+41.)-1.)*.9+.5,0.,1.);al=b*(.50+.62*mix(.5,k,fa)+.42*k2);N=normalize(N+(vec3(k,k2,ns(vP.zy*1.3))-.5)*.7*fb2);}
+ else if(M<3.5){ // 1:ガラスのビル 2:窓の並ぶビル 3:家の壁
+  float w=max((vL-1.)*100.,1.),fh=M<1.5?4.:M<2.5?3.5:3.1,cw=M<1.5?2.4:M<2.5?3.3:3.6,nc=max(1.,floor(w/cw+.5)),fv=(vP.y-uY0)/fh,fu=u/w*nc;vec2 c=vec2(floor(fu),floor(fv)),f=vec2(fract(fu),fract(fv));float cwm=w/nc,sd=hs(floor(b.xz*91.)+floor(w*3.)),aa=px*.7;
+  float far=smoothstep(.7,2.6,px/ (M<1.5?1.:1.2)),rn=hs(c+sd*77.),rf=hs(vec2(c.y,sd*50.));vec3 R=reflect(-V,N);float fr=.12+.88*pow(1.-max(dot(N,V),0.),4.);
+  if(M<1.5){float fx=min(f.x,1.-f.x)*cwm,fy=min(f.y,1.-f.y)*fh;float pane=smoothstep(.07,.13+aa,fx)*smoothstep(.28,.36+aa,fy);pane=mix(pane,.80,far);vec3 R2=normalize(R+(vec3(hs(c+1.),hs(c+2.),hs(c+3.))-.5)*.045*fb2);
+   vec3 rs=sky(R2);float hz=ns(vec2(atan(R2.x,R2.z)*9.,3.))*.24;rs=mix(vec3(.20,.24,.30)*(1.-uN*.8),rs,smoothstep(hz-.05,hz+.03,R2.y)); // 向かいの街並みの映り込み
+   vec3 gs=b*vec3(.30,.38,.50)*(.75+.5*rn*fb2+.12);al=mix(b*(.78+.3*n1),gs,pane);gl=pane*(.42+.5*fr);emi+=rs*gl*(uN>.5?.5:.80)*mix(.6,1.,smoothstep(0.,60.,vP.y-uY0));al*=1.-gl*.45;sp=pane*1.2;
+   if(uN>.5){float lt=step(.50,hs(vec2(floor(c.x/3.),c.y)+sd*31.))*step(.28,rn);lt=mix(lt,.36+.55*step(.62,hs(floor(c*.5)+sd*9.)),far);emi+=mix(vec3(1.,.76,.42),vec3(.72,.86,1.),step(.62,rf))*lt*pane*(.55+.5*hs(c+9.));}}
+  else{float gf=M<2.5?step(fv,1.):0.;float ww=M<2.5?.62:.40,wh=M<2.5?.56:.44;float dx=(ww*.5-abs(f.x-.5))*cwm,dy=(wh*.5-abs(f.y-(M<2.5?.54:.50)))*fh;
+   if(M<2.5&&sd>.62){dx=1.;} /* 横一列につながった窓 */ 
+   float win=smoothstep(0.,.05+aa,min(dx,dy)),frm=smoothstep(-.18-aa,-.12,min(dx,dy))*(1.-win);float mul=smoothstep(.04,.08+aa,abs(f.x-.5)*cwm);
+   vec3 wl=b*(.80+.22*n1+.22*(n2-.5)+.08*(n3-.5));wl*=1.-.30*smoothstep(.45,.75,ns(vec2(q.x*.9,vP.y*.035+sd*9.)))*(M<2.5?1.:.5);if(M<2.5)wl*=1.-.22*smoothstep(.06+aa*.3,.02,min(f.y,1.-f.y)*1.)*(1.-far);
+   if(M>2.5&&fv<.22)wl*=.62;wl*=1.-.35*smoothstep(0.,-.5,dy)*smoothstep(-.9,-.35,dy)*step(.54,1.-f.y)*step(0.,dx)*fa; // 窓の下の汚れ
+   vec3 gs=mix(vec3(.10,.14,.19),vec3(.26,.34,.42),rn*.6)*(.7+.5*f.y);gs=mix(gs,vec3(.62,.60,.54),step(.72,hs(c+5.))*step(.45,f.y)*.7); /* カーテン */gs*=1.-.45*smoothstep(.28,.0,dy)*step(.5,f.y); /* 窓の奥行きの影 */
+   al=mix(wl,b*1.22+.05,frm*(1.-far)*.8);al=mix(al,gs*mix(.55,1.,mul),win*mix(1.,.78,far));gl=win*fr*.5;emi+=sky(R)*gl*(uN>.5?.4:.9);sp=win*.7;
+   if(M<2.5&&gf>.5){float s2=floor(u/9.);vec2 g2=vec2(fract(u/9.),f.y);vec3 sc=mix(vec3(.65,.16,.12),vec3(.12,.34,.46),step(.5,hs(vec2(s2,sd*9.))));sc=mix(sc,vec3(.80,.62,.18),step(.74,hs(vec2(s2,sd*19.))));float sw=smoothstep(.04,.06,min(g2.x,1.-g2.x))*step(.06,g2.y)*step(g2.y,.66);al=mix(b*.62,vec3(.13,.17,.20),sw);al=mix(al,sc*(.8+.3*step(.5,fract(u*1.1))),step(.68,g2.y)*step(g2.y,.92));emi+=(uN>.5?vec3(1.,.82,.5)*.85*sw+sc*step(.68,g2.y)*step(g2.y,.92)*.7:sky(R)*sw*.10);} /* 1階の店と日よけ */
+   else if(uN>.5){float lt=step(M<2.5?.56:.38,rn);lt=mix(lt,.34+.45*step(.62,hs(floor(c*.5)+sd*9.)),far);emi+=mix(vec3(1.,.74,.40),vec3(.88,.90,.86),step(.8,rf))*lt*win*mix(.7,1.,mul)*(.55+.4*hs(c+9.));}}
+  ao=.55+.45*smoothstep(0.,16.,vP.y-uY0);if(M>2.5)ao=1.;}
+ else if(M<4.5){float sl=max(length(O.xz),.2),v=vP.y/sl;if(up&&abs(O.y)>.97)v=vP.z;float r=fract(v*1.5),t=fract(q.x*1.3);vec2 id=floor(vec2(q.x*1.3,v*1.5));float k=.74+.26*r+.20*(.5-abs(t-.5));al=b*mix(.86,k*(.84+.3*hs(id)),fb2)*(.86+.3*n1);al=mix(al,vec3(.24,.25,.18),smoothstep(.62,.8,fb(q*.14+9.))*.35);} // 瓦
+ else if(M<6.5){ // コンクリート・舗装
+  vec2 jq=q/(up?vec2(10.):vec2(9.,6.));vec2 jf=fract(jq);float jt=1.-smoothstep(.006,.016+px*.05,min(min(jf.x,1.-jf.x),min(jf.y,1.-jf.y)));al=b*(.76+.34*n1+.24*(n2-.5)+.10*(n3-.5)+.05*hs(floor(jq)));al*=1.-.30*jt*fb2;if(!up)al*=1.-.34*smoothstep(.48,.78,ns(vec2(q.x*.7,vP.y*.045)));else al=mix(al,al*.72,smoothstep(.56,.66,fb(q*.09+40.))*.7);}
+ else if(M<7.5||M>19.5&&M<22.5){ // 石積み／22は刻文の一枚岩
+  vec2 qw=q+(vec2(ns(q*.45),ns(q*.45+31.))-.5)*.7;float bh=4.2,bw=7.4;vec2 g=vec2(qw.x/bw,qw.y/bh);g.x+=hs(vec2(floor(g.y),5.))*.8;vec2 f=fract(g),c=floor(g);if(M>19.&&M<21.)c.x=0.;float e=min(min(f.x,1.-f.x)*bw,min(f.y,1.-f.y)*bh);float wr=ns(q*.9)*.22,jt=1.-smoothstep(.03+wr*.4,.16+wr+px*.6,e);if(M>19.)jt=M<21.&&!up?(1.-smoothstep(.05,.22+px*.6,min(f.y,1.-f.y)*bh))*.55:0.;
+  al=b*(.70+.24*hs(c)*fb2+.12*(1.-fb2)+.34*(n1-.3)+.30*(n2-.5)+.12*(n3-.5));al=mix(al,al*vec3(1.08,.93,.78),step(.7,hs(c+8.))*.6);
+  float tl=smoothstep(.0,.9,f.y*bh)*smoothstep(0.,.5,(1.-f.y)*bh);if(!up){al*=1.-.42*jt*(1.-smoothstep(.9,3.6,px));al*=mix(1.,.90+.16*tl,fb2);N=normalize(N+vec3(0.,(smoothstep(.45,.0,(1.-f.y)*bh)-smoothstep(.45,.0,f.y*bh))*.7,0.)*fb2+vec3(n2-.5,0.,n3-.5)*.5);
+   float pit=smoothstep(.70,.80,ns(q*.8+60.));al*=1.-.42*pit*fb2;al*=1.-.40*smoothstep(.50,.80,ns(vec2(q.x*.42,vP.y*.03+4.)));
+   // 刻文と浮き彫りの帯
+   float bd=M>21.?1.:M>19.?0.:step(.80,hs(vec2(c.y,floor(b.r*40.))));if(bd>.5){vec2 gq=q/vec2(1.5,1.75);vec2 gi=floor(gq),gf2=fract(gq)-.5;float k=hs(gi),s=9.;if(k<.2)s=abs(length(gf2)-.24)-.07;else if(k<.4)s=max(abs(gf2.x)-.08,abs(gf2.y)-.34);else if(k<.55)s=abs(abs(gf2.y)-.17)-.06+step(.36,abs(gf2.x))*9.;else if(k<.7)s=max(abs(gf2.x+gf2.y*.6)-.08,abs(gf2.y)-.3);else if(k<.85)s=min(length(gf2-vec2(0.,.14))-.13,max(abs(gf2.x)-.05,abs(gf2.y+.1)-.22));float gs=1.-smoothstep(0.,.07+px*.6,s);al*=1.-.46*gs*(1.-smoothstep(.6,2.2,px))*(M>21.?1.:.8);}
+   float dr=smoothstep(uY0+7.,uY0-1.,vP.y-n1*9.);al=mix(al,vec3(.70,.55,.35)*(.86+.3*n2),dr*.72*step(vP.y,uY0+14.));} // 根元に吹きだまった砂
+  else{al*=1.-.4*jt*(1.-smoothstep(1.6,6.,px));al=mix(al,mix(vec3(.72,.57,.36),vec3(.22,.33,.12),step(uY0,.5))*(.84+.32*n2),smoothstep(.42,.62,n1+(n2-.5)*.3)*.75);}
+  if(M<21.)ao=.60+.40*smoothstep(0.,26.,vP.y-uY0);}
+ else if(M<8.5||M>22.5){ // 金属の外板／23は居住リング
+  vec2 gs=vec2(14.,11.),g=q/gs;vec2 f=fract(g),c=floor(g);float sk=hs(c+31.);if(sk<.55){vec2 sp2=sk<.2?vec2(2.,1.):sk<.38?vec2(1.,3.):vec2(2.,2.);gs/=sp2;g=q/gs;f=fract(g);c=floor(g)+.37;}float e=min(min(f.x,1.-f.x)*gs.x,min(f.y,1.-f.y)*gs.y),jt=1.-smoothstep(.03,.10+px*.6,e);float h1=hs(c+floor(b.r*31.));al=b*(.88+.10*h1*fb2+.20*(n1-.5)+.08*(n2-.5));al=mix(al,b*vec3(.55,.57,.62),step(.93,h1)*.6*fb2);al*=1.-.38*jt*fb2;
+  vec2 rv=fract(q/vec2(.7,.7))-.5;al*=1.-.30*step(e,.42)*step(.18,e)*smoothstep(.16,.08,length(rv))*fa;al*=1.-.22*smoothstep(.55,.85,ns(q*vec2(.8,.07)));sp=.35;gl=.06;
+  if(M>22.5){vec2 w2=vec2(vP.y,atan(vP.z,vP.x)*230.);if(abs(O.y)<.4){float r=step(abs(abs(w2.x)-3.4),1.);float cx=fract(w2.y/4.2),lw=smoothstep(.16,.2,min(cx,1.-cx));float on=step(.30,hs(vec2(floor(w2.y/4.2),floor(w2.x*.3))));al=mix(al,vec3(.06,.08,.12),r*lw);emi+=vec3(1.,.86,.58)*r*lw*on*.95;}}}
+ else if(M<9.5){vec2 g=up?vP.xz/vec2(5.2,5.):q/vec2(4.,3.6);vec2 f=fract(g);float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float gd=1.-smoothstep(.02,.045+px*.12,e),f2=1.-smoothstep(.02,.10+px*.7,abs(fract(g.x*5.)-.5)-.0);vec3 R=reflect(-V,N);al=mix(vec3(.035,.07,.22),vec3(.07,.13,.36),hs(floor(g))*.7)*(.9+.3*n2);al=mix(al,vec3(.05,.03,.18),smoothstep(.2,.9,dot(N,V))*.4);al+=vec3(.10,.13,.20)*f2*.4*fa;al=mix(al,vec3(.55,.60,.68),gd*fb2*.85);emi+=vec3(.05,.10,.24)*(1.-gd)*.5+vec3(.18,.30,.55)*pow(1.-abs(dot(N,V)),3.)*.6;sp=2.2;} // 太陽電池
+ else if(M<10.5){vec3 cn=vec3(ns(q*1.1),ns(q*1.1+9.),ns(q*1.1+19.))-.5;float k=uSp>.5?1.3:.35;N=normalize(N+cn*k*fb2);al=b*(.66+.5*ns(q*.9+3.)*fb2+.16);sp=2.4;gl=.2;emi+=b*sky(reflect(-V,N))*.35;} // 金・金箔
+ else if(M<11.5){ // 草地
+  float g1=fb(vP.xz*.012+5.),g2=fb(vP.xz*.09+9.),g3=fb(vP.xz*.36+4.);al=.82*mix(vec3(.16,.33,.11),vec3(.40,.48,.20),smoothstep(.32,.66,g1*.6+g2*.42))*(b.g>.45?1.:.85)*(.66+.58*g3+.2*(n3-.5));al=mix(al,vec3(.07,.17,.06),smoothstep(.55,.65,fb(vP.xz*.05+60.))*.65);al=mix(al,vec3(.50,.40,.25)*(.8+.4*g3),smoothstep(.62,.70,fb(vP.xz*.03+17.))*.65);float fl=step(.980,hs(floor(vP.xz*2.4)))*smoothstep(.50,.60,fb(vP.xz*.022+80.));al=mix(al,mix(vec3(.95,.86,.35),vec3(.92,.60,.78),step(.5,hs(floor(vP.xz*.03)))),fl*fa*.8);
+  float ck=smoothstep(.55,.40,abs(O.y));al=mix(al,vec3(.40,.34,.28)*(.7+.6*n2),ck);N=normalize(N+vec3(ns(vP.xz*.5)-.5,0.,ns(vP.zx*.5+40.)-.5)*.6*fb2);}
+ else if(M<12.5){ // 岩
+  vec2 aw=pow(abs(O.xz),vec2(3.));aw/=aw.x+aw.y+1e-4;float e=.35+px*.8,r0=0.,g0=0.;vec3 G=vec3(0.);vec2 pa=vec2(vP.z,vP.y),pb=vec2(vP.x+37.,vP.y);if(aw.x>.02){float r=rk(pa);r0+=r*aw.x;G+=aw.x*vec3(0.,rk(pa+vec2(0.,e))-r,rk(pa+vec2(e,0.))-r)/e;g0+=aw.x*fb(pa*vec2(.9,.6));}if(aw.y>.02){float r=rk(pb);r0+=r*aw.y;G+=aw.y*vec3(rk(pb+vec2(e,0.))-r,rk(pb+vec2(0.,e))-r,0.)/e;g0+=aw.y*fb(pb*vec2(.9,.6));}
+  N=normalize(N-G*2.*mix(.35,1.,fb2));al=b*mix(.50,1.42,smoothstep(.05,.95,r0*1.2+.1))*(.78+.44*mix(.5,g0,fa));float bn=fract((vP.y+n1*30.)*.031);al=mix(al,al*vec3(1.30,1.20,1.02),smoothstep(.62,.70,bn)*smoothstep(.86,.78,bn)*.6);al=mix(al,vec3(.18,.25,.10)*(.7+.6*n2),smoothstep(.56,.68,fb(vec2(vP.x+vP.z,vP.y*.35)*.05+30.))*.55*smoothstep(-.6,.1,O.y));ao=.55+.45*smoothstep(-.1,.5,r0);}
+ else if(M<13.5){ // 天空湖・川の水面
+  vec2 w=vP.xz;float t=uT;vec2 g=vec2(ns(w*.11+vec2(t*.5,t*.2))-ns(w*.11+vec2(t*.5+.6,t*.2)),ns(w*.11+vec2(t*.5,t*.2))-ns(w*.11+vec2(t*.5,t*.2+.6)))*.9+vec2(ns(w*.5-t*.9)-ns(w*.5-t*.9+vec2(.5,0.)),ns(w*.5-t*.9)-ns(w*.5-t*.9+vec2(0.,.5)))*.5*fb2;N=normalize(vec3(g.x,1.6*(1.+px*1.5),g.y));float fr=.06+.94*pow(1.-max(dot(N,V),0.),5.);vec3 R=reflect(-V,N);R.y=abs(R.y);al=mix(vec3(.02,.13,.22),vec3(.05,.34,.40),b.g)*(.8+.4*fb(w*.02));emi=sky(R)*fr*.95+uSC*pow(max(dot(R,uL),0.),180.)*1.6;fz=.8;}
+ else if(M<14.5){float pl=fract(q.x*.8),gr=ns(vec2(q.x*7.,q.y*.5));al=b*(.70+.30*gr+.22*hs(vec2(floor(q.x*.8),1.)))*(1.-.5*step(pl,.07)*fa);}
+ else if(M<15.5){ // 積乱雲の壁
+  float an=atan(vP.z,vP.x);vec2 cq=vec2(an*1500.,vP.y);float f1=fb(cq*vec2(.0030,.0046)),f2=fb(cq*vec2(.0105,.0140)+f1*2.6),f3=fb(cq*vec2(.036,.044)+f2*2.);float ed=abs(dot(normalize(vN),V)),dz=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453);if(ed<.10+.55*f3*f2+.22*dz&&d<3400.)discard;
+  vec3 rn=normalize(vec3(-vP.x,.25*length(vP.xz),-vP.z));float g1=fb((cq+vec2(18.,26.))*vec2(.0105,.0140)+f1*2.6);N=normalize(mix(rn,N,.52)+vec3(f2-.5,(f1-.5)*.9,f3-.5)*.8);
+  float lit=clamp(.46+.34*dot(N,uL)+.26*N.y+(f2-g1)*1.5+(f3-.5)*.22,0.,1.);float hy=smoothstep(-40.,1500.,vP.y);vec3 lo=mix(vec3(.42,.47,.56),vec3(.60,.66,.75),hy),hi=mix(vec3(.80,.83,.88),vec3(1.,.99,.965),hy);vec3 c=mix(lo,hi,smoothstep(.10,.95,lit))*(.72+.28*b.r/.8);float bd=smoothstep(.35,.75,fb(vec2(an*5.+vP.y*.0016,vP.y*.011)));c*=.84+.20*bd;c=mix(c,mix(lo,hi,.5),smoothstep(500.,2600.,d)*.25);
+  c=mix(c,mix(vec3(.022,.028,.05),vec3(.16,.19,.28),lit)*(.75+.5*f3),uN);c+=vec3(.55,.62,.85)*uFl*(.15+.5*smoothstep(.45,.8,f1));emi=c;al=vec3(0.);}
+ else if(M<16.5){float t=uT;float s=fb(vec2(q.x*.9+vP.x*.3,vP.y*.045+t*1.3)),s2=ns(vec2(q.x*2.6,vP.y*.12+t*3.2));float k=smoothstep(.30,.72,s*.75+s2*.35);if(k<.18*fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)+.02)discard;al=mix(vec3(.36,.58,.74),vec3(.95,.98,1.),k);emi=al*.18*(1.-uN*.4);} // 滝
+ else if(M<17.5){float fr=pow(1.-abs(dot(N,V)),2.);al=b*.5;emi=b*(.30+.45*fr+.4*uN)+vec3(.5)*pow(max(dot(reflect(-V,N),uL),0.),30.)*(1.-uN)+b*.25*smoothstep(.55,.8,ns(vP.xy*.5+vP.z*.4));} // 水晶
+ else if(M<18.5){al=b*(.8+.4*n2);}
+ else{ // 日干しれんが
+  al=b*(.74+.34*n1+.26*(n2-.5)+.12*(n3-.5));if(!up){vec2 g=q/vec2(2.2,1.1);g.x+=step(1.,mod(floor(g.y),2.))*.5;vec2 f=fract(g);float jt=1.-smoothstep(.04,.14+px*.5,min(min(f.x,1.-f.x)*2.,min(f.y,1.-f.y)));float ex=smoothstep(.52,.60,fb(q*.13+50.));al=mix(al,al*vec3(.80,.68,.56)*(1.-.4*jt*fa)*(.9+.2*hs(floor(g))),ex);al*=1.-.3*smoothstep(.5,.8,ns(vec2(q.x*.8,vP.y*.06)));al=mix(al,vec3(.68,.53,.35),smoothstep(uY0+4.,uY0-.5,vP.y-n1*3.)*.6);}else al=mix(al,vec3(.70,.56,.37)*(.86+.3*n2),smoothstep(.45,.62,n1)*.7)*.86;ao=.72+.28*smoothstep(0.,14.,vP.y-uY0);}
+ vec3 S=shd(vW,N);float nl=max(dot(N,uL),0.)*S.x;if(a<-.5&&a>-2.)nl=(nl*.8+.12*S.x);
+ vec3 c=al*lgt(vW,N,nl,ao*mix(1.,S.y,uSh.w*(1.-smoothstep(uY0,uY0+22.,vP.y))))+emi;
+ if(uSp>.5)c+=al*vec3(.30,.42,.62)*max(0.,-N.y+.15)*.75; // 地球の照り返し
+ if(sp>0.)c+=uSC*S.x*pow(max(dot(reflect(-V,N),uL),0.),46.)*sp*.55;
+ if(uTiA()>0.)c=mix(c,vC.rgb,.0);
+ gl_FragColor=vec4(fin(c,d),1.);}`.replace(" if(uTiA()>0.)c=mix(c,vC.rgb,.0);\n",'');
+// ---- 成層圏の空：1画素ごとに計算する地球・大気の層・星 ----
+const SPFS=`precision highp float;varying vec3 vD;uniform vec3 uCam,uL;uniform float uT;
+`+W2N+`
+float f5(vec2 p){return fb(p)*.8+ns(p*17.3)*.1+ns(p*35.)*.06+ns(p*71.)*.04;}
+void main(){vec3 d=normalize(vD);float h0=-.13,e=d.y;vec3 c;float sd=max(dot(d,uL),0.);
+ if(e>=h0){float t=e-h0;c=mix(vec3(.62,.82,1.),vec3(.16,.34,.78),smoothstep(0.,.022,t));c=mix(c,vec3(.03,.07,.24),smoothstep(.012,.075,t));c=mix(c,vec3(.004,.007,.022),smoothstep(.06,.26,t));c+=vec3(1.,.62,.34)*exp(-t*t*9000.)*.30*smoothstep(.0,.9,dot(normalize(d.xz),normalize(uL.xz)));
+  vec2 sp=vec2(atan(d.z,d.x)*170.,d.y*190.);float vis=smoothstep(.05,.24,t)*(1.-smoothstep(.55,.95,sd));vec2 i=floor(sp);float s=hs(i);vec2 o=vec2(hs(i+3.),hs(i+7.))*.6+.2;float r=length(fract(sp)-o);if(s>.955)c+=mix(vec3(.75,.85,1.),vec3(1.,.86,.70),hs(i+11.))*smoothstep(.26,.0,r)*(.35+4.*pow((s-.955)/.045,5.))*vis;
+  float mw=exp(-pow(dot(d,normalize(vec3(.55,.42,-.72)))*3.4,2.));c+=(vec3(.10,.11,.17)*smoothstep(.35,.8,fb(sp*.03))+vec3(.06,.04,.05)*smoothstep(.5,.8,fb(sp*.05+20.)))*mw*vis;
+  vec3 m=normalize(vec3(-.62,.22,-.75));float md=dot(d,m);if(md>.99955){vec3 q=(d-m*md)*33.;float lt=smoothstep(-.35,.5,dot(q,normalize(uL-m*dot(uL,m)))+.2);c=mix(c,vec3(.80,.79,.74)*(.72+.45*ns(q.xy*4.+q.z*3.))*lt+.02,smoothstep(.99955,.99962,md));}
+  c+=vec3(1.,.97,.90)*(smoothstep(.99965,.9998,sd)+pow(sd,700.)*.8+pow(sd,60.)*.22+pow(sd,9.)*.06);}
+ else{float k=1./(h0-e+.012);vec2 w=(d.xz*k*.55+uCam.xz*.00003)*1.;float dc=1.-exp(-(h0-e)*26.);
+  float ld=f5(w*.42+vec2(13.,3.))+(fb(w*2.6)-.5)*.10,co=smoothstep(.520,.532,ld),el=smoothstep(.53,.70,ld);
+  vec3 sea=mix(vec3(.010,.050,.150),vec3(.025,.14,.27),smoothstep(.44,.525,ld));vec3 la=mix(vec3(.10,.19,.07),vec3(.40,.33,.19),smoothstep(.40,.62,fb(w*.8+40.)+el*.12));la=mix(la,vec3(.30,.22,.14),smoothstep(.55,.7,fb(w*3.1+9.))*.5);la*=.72+.6*fb(w*9.);la=mix(la,vec3(.88,.90,.94),smoothstep(.66,.74,ld+(fb(w*6.)-.5)*.1));la=mix(la,sea,smoothstep(.735,.75,1.-abs(2.*ns(w*2.2+5.)-1.))*.5*step(ld,.6));
+  c=mix(sea,la,co);vec3 hv=normalize(uL-d);c+=vec3(1.,.90,.70)*pow(max(hv.y,0.),26.)*(1.-co)*.32;
+  vec2 cw=w+vec2(uT*.0006,0.);vec2 wp=vec2(fb(cw*.9),fb(cw*.9+31.))-.5;float cl=f5(cw*1.05+wp*1.5+7.),c2=f5(cw*vec2(2.4,5.2)+wp*2.2+19.);float cv=smoothstep(.50,.66,cl*.72+c2*.34);float sh=smoothstep(.50,.66,f5((cw+uL.xz*.035)*1.05+wp*1.5+7.)*.72+c2*.34);c*=1.-.5*sh*(1.-cv);c=mix(c,vec3(.93,.95,.98)*(.70+.36*fb(cw*5.+3.)),cv*.94);
+  c=mix(vec3(.40,.64,.98),c,dc*.88);c+=vec3(.35,.55,.95)*exp(-(h0-e)*60.)*.35;}
+ float t=b2(gl_FragCoord.xy*.5)*.25+b2(gl_FragCoord.xy);gl_FragColor=vec4(floor(c*44.+t)/44.,1.);}`;
+const W2={tr:null,wd:null,sp:null},HIM={island:1,islandN:1,islandD:1,city:1,cityN:1,ruins:1,ruinsN:1,ty:1,tyN:1,sky:1,skyN:1,strato:1};var HILO=0;
+const W2L='uVP,uCam,uL,uFog,uSC,uAC,uFD,uPx,uN,uT,uPL,uPC,uSh,uS,',w2pr=(v,f,a,L)=>{const p=mkProg(v,f,a),o={p};L.split(',').forEach(q=>{if(q)o[q]=gl.getUniformLocation(p,q);});return o;};
+function w2Uni(u,H){const E_=ENV,nt=E_.night?1:0;let sc,ac;if(E_.st){sc=[1.55,1.46,1.32];ac=[.16,.19,.27];}else if(nt){sc=[.62,.74,1.06];ac=[.46,.57,.90];}else if(E_===ENVDK){sc=[1.62,.86,.46];ac=[.62,.52,.60];}else{sc=[1.26,1.12,.92];ac=[.58,.65,.78];}
+ gl.useProgram(u.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3fv(u.uCam,eye);gl.uniform3fv(u.uL,E_.L);gl.uniform3fv(u.uFog,E_.fog);gl.uniform3fv(u.uSC,mul(sc,E_.sun));gl.uniform3fv(u.uAC,mul(ac,E_.amb));gl.uniform1f(u.uFD,G.fogD);gl.uniform1f(u.uPx,2*Math.tan(FYE/2)/cv.height);gl.uniform1f(u.uN,nt);gl.uniform1f(u.uT,G.time%600);gl.uniform4fv(u.uPL,PLA);gl.uniform3fv(u.uPC,PCA);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,H?H.t:null);gl.uniform1i(u.uS,0);gl.uniform4f(u.uSh,H?1:0,1/(HALF*2),H?H.r:1,H?1:0);}
+// 影の表：各地点で、太陽の側から見て「この高さまでは影」という高さを、太陽から遠ざかる向きに一度なぞって求める
+function w2Shadow(M,L){const n=BHN,H=new Float32Array(n*n),B=new Float32Array(n*n),hm=M.hm;let mx=0;for(let j=0;j<n;j++){const v=Math.min((j+.5)*BHC/CS,N-.001),b=v|0,fv=v-b;for(let i=0;i<n;i++){const u=Math.min((i+.5)*BHC/CS,N-.001),a=u|0,fu=u-a,o=b*(N+1)+a,g=(hm[o]*(1-fu)+hm[o+1]*fu)*(1-fv)+(hm[o+N+1]*(1-fu)+hm[o+N+2]*fu)*fv,k=j*n+i,q=M.bh?M.bh[k]:0;H[k]=g>q?g:q;B[k]=q>g+1?Math.min(q-Math.max(g,0),70):0;if(H[k]>mx)mx=H[k];}}
+ const Sd=new Float32Array(n*n),X=Math.abs(L[0])>=Math.abs(L[2]),lm=X?L[0]:L[2],lo=X?L[2]:L[0],s=lm>0?1:-1,sl=lo/Math.abs(lm),dr=L[1]/Math.abs(lm)*BHC,at=X?(a,b)=>b*n+a:(a,b)=>a*n+b;
+ for(let q=0;q<n;q++){const a=s>0?n-1-q:q;for(let b=0;b<n;b++){const k=at(a,b);if(!q){Sd[k]=-1e3;continue;}const c=clamp(b+sl,0,n-1.001),c0=c|0,f=c-c0,k0=at(a+s,c0),k1=at(a+s,c0+1),v0=Math.max(Sd[k0],H[k0]),v1=Math.max(Sd[k1],H[k1]);Sd[k]=v0*(1-f)+v1*f-dr;}}
+ // 建物による陰り：高さをぼかしたもの
+ const T=new Float32Array(n*n),R=4,bl=(S,D,st,ln)=>{for(let j=0;j<n;j++){let c=0;for(let i=-R;i<n;i++){if(i+R<n)c+=S[j*ln+(i+R)*st];if(i-R-1>=0)c-=S[j*ln+(i-R-1)*st];if(i>=0)D[j*ln+i*st]=c/(2*R+1);}}};bl(B,T,1,n);bl(T,B,n,1);
+ const d=new Uint8Array(n*n*4),r=mx+80;for(let k=0;k<n*n;k++){const v=Sd[k]>H[k]+.6?Sd[k]:Math.max(-70,H[k]-9);d[k*4]=clamp((v+70)/r,0,1)*255;d[k*4+1]=clamp(B[k]/70,0,1)*255;d[k*4+3]=255;}
+ for(const[x,z,q]of M.trees||[]){const ci=(x-L[0]*4*q+HALF)/BHC-.5,cj=(z-L[2]*4*q+HALF)/BHC-.5;for(let j=Math.floor(cj-1);j<=cj+2;j++)for(let i=Math.floor(ci-1);i<=ci+2;i++){if(i<0||j<0||i>=n||j>=n)continue;const v=clamp(1.5-Math.hypot(i-ci,j-cj)/(.75*q+.35),0,1)*230,k=(j*n+i)*4+2;if(v>d[k])d[k]=v;}}
+ const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,d);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));gl.bindTexture(gl.TEXTURE_2D,null);return{t,r};}
+function w2Terr(M){const H=M.hm,n=N+1,V=[],h=(i,j)=>H[clamp(j,0,N)*n+clamp(i,0,N)];
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const y=h(i,j),a=norm([h(i-1,j)-h(i+1,j),2*CS,h(i,j-1)-h(i,j+1)]);let ao=0;for(let k=0;k<8;k++){const q=k*.7854,r=k%2?2:5;ao+=Math.max(0,h(i+Math.round(Math.cos(q)*r),j+Math.round(Math.sin(q)*r))-y)/(r*CS);}V.push(i*CS-HALF,y,j*CS-HALF,a[0],a[1],a[2],1/(1+ao*.16),0);}
+ const Q=14,I=[],ch=[];for(let cj=0;cj<N;cj+=Q)for(let ci=0;ci<N;ci+=Q){const o=I.length;let lo=1e9,hi=-1e9;for(let j=cj;j<Math.min(N,cj+Q);j++)for(let i=ci;i<Math.min(N,ci+Q);i++){const y=Math.max(h(i,j),h(i+1,j),h(i,j+1),h(i+1,j+1));lo=Math.min(lo,h(i,j));hi=Math.max(hi,y);if(y<-2)continue;const a=j*n+i;((i+j)&1)?I.push(a,a+1,a+n+1,a,a+n+1,a+n):I.push(a,a+1,a+n,a+1,a+n+1,a+n);}
+  if(I.length===o)continue;const w=Q*CS/2;ch.push({o:o*2,n:I.length-o,c:[ci*CS-HALF+w,(lo+hi)/2,cj*CS-HALF+w],r:Math.hypot(w,w,(hi-lo)/2)+12});}
+ {const o=I.length;for(let s=0;s<4;s++){let p=-1;for(let k=0;k<=N;k+=2){const[i,j]=s===0?[k,0]:s===1?[k,N]:s===2?[0,k]:[N,k],x=i*CS-HALF,z=j*CS-HALF,y=h(i,j),ox=s===2?-1:s===3?1:0,oz=s===0?-1:s===1?1:0,q=V.length/8,nx=y>0?y*.9+20:y-20;V.push(x,y,z,0,1,0,1,0,x+ox*2600,nx,z+oz*2600,0,1,0,1,0);if(p>=0&&(y>-2||V[p*8+1]>-2))I.push(p,p+1,q,p+1,q+1,q);p=q;}}if(I.length>o)ch.push({o:o*2,n:I.length-o,c:[0,0,0],r:1e5});} // 地図の端の先もゆるやかに続ける
+ const mk=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b;};const vb=mk(gl.ARRAY_BUFFER,new Float32Array(V)),ib=mk(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I));gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);return{vb,ib,ch};}
+function w2On(){return HIM[CURMAP]&&!ADV.on;}
+function w2World(){const M=MAPC[CURMAP];let H=null;if(M.tk!=null){const L=ENV.L;if(!M.sh||M.shL!==L){if(M.sh)gl.deleteTexture(M.sh.t);M.sh=w2Shadow(M,L);M.shL=L;}H=M.sh;if(!M.ter){const I0=CURMAP==='islandD'||CURMAP==='islandN'||CURMAP==='island'?MAPC.island:null;M.ter=I0&&I0.ter||w2Terr(M);if(I0)I0.ter=M.ter;}
+  if(!W2.tr)W2.tr=w2pr(TRVS,TRFS,['aP','aN','aE'],W2L+'uK,uZ');const u=W2.tr;w2Uni(u,H);gl.uniform1f(u.uK,M.tk);if(M.tk===2)gl.uniform4f(u.uZ,RZC.x0,RZC.x1,RZC.z0,RZC.z1);else gl.uniform4f(u.uZ,CZ.x0,CZ.x1,CZ.z0,CZ.z1);
+  gl.bindBuffer(gl.ARRAY_BUFFER,M.ter.vb);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,32,12);gl.vertexAttribPointer(2,2,gl.FLOAT,false,32,24);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.ter.ib);for(const c of M.ter.ch)if(c.r>9e4||fruIn(c.c[0],c.c[1],c.c[2],c.r))gl.drawElements(gl.TRIANGLES,c.n,gl.UNSIGNED_SHORT,c.o);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);}
+ const u=w2Beg(H);const ch=wChunks(world);if(ch.length&&world.d){gl.deleteBuffer(world.b);world.b=world.d=null;} /* 分割後は元の大きなデータを捨ててメモリーを空ける */if(!ch.length)w2Draw(world,I4);else for(const c of ch)if(fruIn(c.c[0],c.c[1],c.c[2],c.r))w2Draw(c,I4);w2End();}
+function w2Beg(H){if(!W2.wd)W2.wd=w2pr(WDVS,WDFS,['aP','aN','aC'],W2L+'uM,uTi,uNear,uY0,uSp,uFl');const u=W2.wd;w2Uni(u,H);const M=MAPC[CURMAP];gl.uniform1f(u.uNear,typeof rbAs==='function'&&rbAs()?(RBSCP?70:30):0);gl.uniform1f(u.uY0,M.tk===1?7.12:M.tk===2?8:0);gl.uniform1f(u.uSp,ST.on?1:0);gl.uniform1f(u.uFl,tyMap()?TY.fl:0);gl.uniform4f(u.uTi,0,0,0,0);return u;}
+function w2Draw(m,X){const u=W2.wd;gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(0,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,40,12);gl.vertexAttribPointer(2,4,gl.FLOAT,false,40,24);gl.uniformMatrix4fv(u.uM,false,X);gl.drawArrays(gl.TRIANGLES,0,m.n);}
+function w2End(){gl.bindTexture(gl.TEXTURE_2D,null);gl.useProgram(prog);}
+function drawSpace(){if(!W2.sp){W2.sp=w2pr(KVS,SPFS,['aP'],'uVP,uCam,uL,uT');if(!KB)drawSkyHD();}const u=W2.sp;gl.useProgram(u.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3fv(u.uCam,eye);gl.uniform3fv(u.uL,ENV.L);gl.uniform1f(u.uT,G.time%3000);gl.bindBuffer(gl.ARRAY_BUFFER,KB);gl.vertexAttribPointer(0,3,gl.FLOAT,false,12,0);gl.drawArrays(gl.TRIANGLES,0,36);gl.useProgram(prog);}
+const w2Free=(x,z,r)=>{const M=MAPC[CURMAP],L=M&&M.trees;if(!L)return true;for(const t of L){const a=t[0]-x,b=t[1]-z;if(a<r&&a>-r&&b<r&&b>-r)return false;}return true;}; // 近くに木がない場所か
+const HIT={lt:0,av:16,nf:0};
+function hiMon(){const n=performance.now(),d=n-(HIT.lt||n);HIT.lt=n;if(ADVHI&&G.state==='play'&&d<200){HIT.av=HIT.av*.97+d*.03;if(++HIT.nf>150&&HIT.av>41){HILO=1;ADVHI=0;resize();gl.viewport(0,0,cv.width,cv.height);}}} // 重い端末では、画面の細かさを元に戻す
+// ---- 部品：木・家・ビル・車 ----
+const vx_=(m,p,n,c,e)=>m.a.push(p[0],p[1],p[2],n[0],n[1],n[2],c[0],c[1],c[2],e);
+function trunk_(m,x,y,z,r,h,c){for(let k=0;k<3;k++){const a=k*2.094,b=a+2.094,p=(q,w,t)=>[x+Math.cos(q)*w,t,z+Math.sin(q)*w],n=[Math.cos(a+1.047),0,Math.sin(a+1.047)],A_=p(a,r,y),B_=p(b,r,y),C_=p(b,r*.6,y+h),D_=p(a,r*.6,y+h);for(const v of[A_,B_,C_,A_,C_,D_])vx_(m,v,n,c,-1);}}
+function tree2(m,x,y,z,s,g,kind){const R=(a,b)=>a+Math.random()*(b-a);if(m.trees)m.trees.push([x,z,s]);if(kind){ // 広葉樹
+  trunk_(m,x,y,z,.42*s,4*s,[.30,.21,.13]);const cy=y+6.2*s,SG=5,rr=[],a0=R(0,6);for(let i=0;i<2;i++)for(let k=0;k<SG;k++)rr.push(R(.80,1.16));const P_=(i,k)=>{k%=SG;const a=a0+(k+i*.5)/SG*6.2832,q=rr[i*SG+k]*(i?2.7:3.5)*s;return[x+Math.cos(a)*q,cy+(i?1.6:-1.1)*s,z+Math.sin(a)*q];},t=[x,cy+3.4*s*R(.9,1.15),z],b=[x,cy-2.6*s,z],cn=[x,cy-.6*s,z],nn=p=>norm(sub(p,cn)),sh=p=>{const k=.62+.5*clamp((p[1]-cy)/(3.4*s)*.5+.5,0,1);return[g[0]*k,g[1]*k,g[2]*k];},T3=(a,b_,c)=>{for(const p of[a,b_,c])vx_(m,p,nn(p),sh(p),-1);};
+  for(let k=0;k<SG;k++){T3(P_(0,k),P_(0,k+1),b);T3(P_(0,k),P_(0,k+1),P_(1,k));T3(P_(0,k+1),P_(1,k+1),P_(1,k));T3(P_(1,k),P_(1,k+1),t);}return;}
+ trunk_(m,x,y,z,.4*s,3*s,[.28,.19,.12]);const SG=5,a0=R(0,6);for(let i=0;i<3;i++){const y0=y+(1.9+i*2.5)*s,h=(4.4-i*.5)*s,r=(2.9-i*.75)*s,t=[x,y0+h,z];for(let k=0;k<SG;k++){const a=a0+i*.5+k/SG*6.2832,b=a+6.2832/SG,ra=r,rb=r,A_=[x+Math.cos(a)*ra,y0,z+Math.sin(a)*ra],B_=[x+Math.cos(b)*rb,y0,z+Math.sin(b)*rb],mn=(a+b)/2;vx_(m,A_,norm([Math.cos(a),.35,Math.sin(a)]),g.map(v=>v*.58),-1);vx_(m,B_,norm([Math.cos(b),.35,Math.sin(b)]),g.map(v=>v*.58),-1);vx_(m,t,norm([Math.cos(mn),.9,Math.sin(mn)]),g.map(v=>v*(1.02+i*.10)),-1);}}}
+function palm2(m,x,y,z,h){if(m.trees)m.trees.push([x,z,1]);const lean=Math.random()*6.28,lx=Math.cos(lean)*h*.12,lz=Math.sin(lean)*h*.12;trunk_(m,x,y,z,.55,h*.5,[.42,.33,.22]);trunk_(m,x+lx*.35,y+h*.48,z+lz*.35,.42,h*.54,[.45,.36,.24]);const t=[x+lx*.35,y+h,z+lz*.35];
+ for(let k=0;k<8;k++){const a=k*.785+lean,c=Math.cos(a),s=Math.sin(a),L=4.6+Math.random()*1.4,w=.95,p1=[t[0]+c*L*.55,t[1]+.9,t[2]+s*L*.55],p2=[t[0]+c*L,t[1]-1.7,t[2]+s*L],sd=[-s*w,-.35,c*w],g=[.17+Math.random()*.07,.38+Math.random()*.08,.13],n=norm([c*.3,1,s*.3]);for(const q of[1,-1]){const o=[sd[0]*q,sd[1],sd[2]*q],e=add(p1,o),nn=norm(add(n,[sd[0]*q*.5,0,sd[2]*q*.5]));for(const v of[t,p1,e])vx_(m,v,nn,g,-1);for(const v of[p1,p2,e])vx_(m,v,nn,g.map(v=>v*.82),-1);}}}
+// 壁：窓の割り付け用に、面の端からの距離と幅を頂点に入れる
+function wall_(m,x,z,w,d,y0,y1,c,k){const X=w/2,Z=d/2;for(const[a,b,n,L]of[[[x-X,z+Z],[x+X,z+Z],[0,0,1],w],[[x+X,z-Z],[x-X,z-Z],[0,0,-1],w],[[x+X,z+Z],[x+X,z-Z],[1,0,0],d],[[x-X,z-Z],[x-X,z+Z],[-1,0,0],d]]){const s=1+L*.01,q=[n[0]*s,0,n[2]*s],A_=[a[0],y0,a[1]],B_=[b[0],y0,b[1]],C_=[b[0],y1,b[1]],D_=[a[0],y1,a[1]],e0=mt_(k),e1=e0-L;vx_(m,A_,q,c,e0);vx_(m,B_,q,c,e1);vx_(m,C_,q,c,e1);vx_(m,A_,q,c,e0);vx_(m,C_,q,c,e1);vx_(m,D_,q,c,e0);}}
+function top_(m,x,z,w,d,y,c,k){m.q([x-w/2,y,z-d/2],[x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y,z-d/2],c,mt_(k));}
+// 切妻屋根の家
+function house2(m,x,y,z,w,h,d,yw,wc,rc,nt){const c=Math.cos(yw),s=Math.sin(yw),T=(a,b,e)=>[x+a*c+e*s,y+b,z-a*s+e*c],X=w/2,Z=d/2,rh=w*.36,ov=.7,put=(A_,B_,C_,D_,cl,mk,L)=>{const n=norm(cross(sub(B_,A_),sub(C_,A_)));const q=L?mul(n,1+L*.01):n,e0=mt_(mk),e1=L?e0-L:e0;for(const[v,e]of D_?[[A_,e0],[B_,e1],[C_,e1],[A_,e0],[C_,e1],[D_,e0]]:[[A_,e0],[B_,e1],[C_,(e0+e1)/2]])vx_(m,v,q,cl,e);};
+ const f=-1.2;put(T(-X,f,Z),T(X,f,Z),T(X,h,Z),T(-X,h,Z),wc,3,w);put(T(X,f,-Z),T(-X,f,-Z),T(-X,h,-Z),T(X,h,-Z),wc,3,w);put(T(X,f,Z),T(X,f,-Z),T(X,h,-Z),T(X,h,Z),wc,3,d);put(T(-X,f,-Z),T(-X,f,Z),T(-X,h,Z),T(-X,h,-Z),wc,3,d);
+ put(T(-X,h,Z),T(X,h,Z),T(0,h+rh,Z),null,wc,6);put(T(X,h,-Z),T(-X,h,-Z),T(0,h+rh,-Z),null,wc,6);
+ for(const q of[1,-1]){const e=X+ov,yy=h-ov*rh/X;put(T(q*e,yy,q*(Z+ov)),T(q*e,yy,-q*(Z+ov)),T(0,h+rh+.15,-q*(Z+ov)),T(0,h+rh+.15,q*(Z+ov)),rc,4);put(T(q*e,yy-.35,q*(Z+ov)),T(q*e,yy-.35,-q*(Z+ov)),T(q*e,yy,-q*(Z+ov)),T(q*e,yy,q*(Z+ov)),[.75,.73,.68],6);}
+ const p=T(X*.45,h+rh*.55,-Z*.4);m.box(p[0],p[1]+.8,p[2],.9,2.4,.9,[.45,.28,.22],mt_(6));}
+const CARC=[[.80,.80,.80],[.16,.17,.19],[.55,.57,.60],[.62,.12,.10],[.14,.24,.46],[.78,.74,.62],[.20,.34,.28]];
+function bx5_(m,c,X,sx,sy,sz,col,e=0){const Z=cross(X,UP),P_=(a,b,k)=>[c[0]+X[0]*a*sx/2+Z[0]*k*sz/2,c[1]+b*sy/2,c[2]+X[2]*a*sx/2+Z[2]*k*sz/2],A=P_(-1,1,-1),B=P_(1,1,-1),C=P_(1,1,1),D=P_(-1,1,1),a=P_(-1,-1,-1),b=P_(1,-1,-1),d=P_(1,-1,1),f=P_(-1,-1,1);qOut(m,A,B,C,D,c,col,e);qOut(m,a,b,B,A,c,col,e);qOut(m,b,d,C,B,c,col,e);qOut(m,d,f,D,C,c,col,e);qOut(m,f,a,A,D,c,col,e);}
+function car2(m,x,y,z,yw,c){const X=[Math.cos(yw),0,-Math.sin(yw)];bx5_(m,[x,y+.60,z],X,4.3,1,1.8,c);bx5_(m,[x-X[0]*.2,y+1.38,z-X[2]*.2],X,2.3,.6,1.6,[.09,.11,.14]);}
+const slopeAt_=(i,j)=>{const k=j*(N+1)+i;return Math.max(Math.abs(HM[k+1]-HM[k]),Math.abs(HM[k+N+1]-HM[k]));};
+function lampTower_(m,x,y,z,h,r,e){const wh=[.93,.92,.88],rd=[.74,.16,.12];cylA(m,[x,y-3,z],[x,y+1.5,z],r*1.7,[.55,.53,.50],12,mt_(6));for(let k=0;k<6;k++)frus_(m,x,z,y+1.5+(h-1.5)*k/6,y+1.5+(h-1.5)*(k+1)/6,r*(1.15-.07*k),r*(1.15-.07*(k+1)),12,k%2?rd:wh,mt_(6));
+ frus_(m,x,z,y+h,y+h+.8,r*1.35,r*1.35,12,[.30,.31,.33],mt_(6));top_(m,x,z,r*2.2,r*2.2,y+h+.8,[.3,.31,.33],6);for(let k=0;k<10;k++){const a=k*.628;m.box(x+Math.cos(a)*r*1.28,y+h+1.5,z+Math.sin(a)*r*1.28,.12,1.4,.12,wh);}cylA(m,[x,y+h+.8,z],[x,y+h+4,z],r*.55,[1,.94,.66],8,1);frus_(m,x,z,y+h+4,y+h+6,r*.85,.1,10,rd,mt_(6));}
+function frus_(m,x,z,y0,y1,r0,r1,seg,c,e){for(let k=0;k<seg;k++){const a=k/seg*6.28319,b=(k+1)/seg*6.28319;m.q([x+Math.cos(b)*r0,y0,z+Math.sin(b)*r0],[x+Math.cos(a)*r0,y0,z+Math.sin(a)*r0],[x+Math.cos(a)*r1,y1,z+Math.sin(a)*r1],[x+Math.cos(b)*r1,y1,z+Math.sin(b)*r1],c,e);}}
+function rockV_(m,x,y,z,r,c){const V=[],SG=6;for(let i=0;i<2;i++)for(let k=0;k<SG;k++){const a=(k+i*.5)/SG*6.283,q=r*rnd(.7,1.15)*(i?.62:1);V.push([x+Math.cos(a)*q,y+(i?r*rnd(.5,.75):-r*.3),z+Math.sin(a)*q]);}const t=[x+rnd(-.2,.2)*r,y+r*rnd(.8,1.05),z];const e=mt_(12);for(let k=0;k<SG;k++){const k1=(k+1)%SG;m.t(V[k1],V[k],V[SG+k],c,e);m.t(V[k1],V[SG+k],V[SG+k1],c,e);m.t(V[SG+k1],V[SG+k],t,c,e);}}
+function col_(m,x,z,y,H,r,c,c2,cap=1){const e=mt_(20),S=12;m.box(x,y+1,z,r*2.9,2,r*2.9,c2,e);frus_(m,x,z,y+2,y+3.6,r*1.32,r*1.14,S,c2,e);const n=5;for(let k=0;k<n;k++){const a=y+3.6+(H-9)*k/n,b=y+3.6+(H-9)*(k+1)/n;for(let i=0;i<S;i++){const A_=i/S*6.28319,B_=(i+1)/S*6.28319,ra=r*(1-.13*k/n)*(1-.03*(k&1)),rb=r*(1-.13*(k+1)/n)*(1-.03*(k&1)),q=c.map(v=>v*(i%2?1:.86));m.q([x+Math.cos(B_)*ra,a,z+Math.sin(B_)*ra],[x+Math.cos(A_)*ra,a,z+Math.sin(A_)*ra],[x+Math.cos(A_)*rb,b,z+Math.sin(A_)*rb],[x+Math.cos(B_)*rb,b,z+Math.sin(B_)*rb],q,e);}}
+ if(cap){const t=y+H-5.4;frus_(m,x,z,t,t+1,r*.98,r*.98,S,c2,e);frus_(m,x,z,t+1,t+4,r*.9,r*1.45,S,c,e);m.box(x,y+H-.7,z,r*3,1.4,r*3,c2,e);}}
+function blob_(m,c,r,col){const LA=4,LO=7,J=[],a0=rnd(0,6);for(let i=0;i<=LA;i++)for(let j=0;j<LO;j++)J.push(rnd(.76,1.16));const V=(i,j)=>{j%=LO;const t=-1.5708+3.1416*i/LA,p=6.2832*(j+(i&1)*.5)/LO+a0,q=r*J[i===0?0:i===LA?LA*LO:i*LO+j];return[c[0]+Math.cos(t)*Math.cos(p)*q,c[1]+Math.sin(t)*q*.9,c[2]+Math.cos(t)*Math.sin(p)*q];};
+ for(let i=0;i<LA;i++)for(let j=0;j<LO;j++){const A_=V(i,j),B_=V(i,j+1),C_=V(i+1,j+1),D_=V(i+1,j);for(const v of i===0?[A_,C_,D_]:i===LA-1?[A_,B_,C_]:[A_,B_,C_,A_,C_,D_])vx_(m,v,norm(sub(v,c)),col,mt_(12));}}
+// 港の座像：台座・玉座・膝の上に置いた腕・頭巾をかぶった顔
+function colossus_(m,x,z,y,S1,S2,S3,GOLD){const b=(a,h,e,w,t,d,c)=>m.box(x+a,y+h,z+e,w,t,d,c,c===GOLD?mt_(10):h<45?mt_(7):mt_(20));b(0,20,0,100,40,120,S2);b(0,38,0,106,4,126,S3);b(0,3,0,108,6,128,S3);b(0,62,-20,74,44,56,S2);b(0,104,-44,70,60,10,S3);
+ for(const s of[-1,1]){b(s*16,42.5,46,20,5,30,S1);frus_(m,x+s*16,z+34,y+44,y+80,9.5,11.5,8,S1,mt_(20));b(s*16,80,12,23,14,54,S1);b(s*37,96,-14,14,44,18,S1);b(s*30,88,10,13,9,40,S1);b(s*30,89,32,14,7,10,S2);b(s*44,62,-16,8,42,48,S3);}
+ for(let k=0;k<5;k++)b(0,82+k*9,-16,46+k*5.5,9.2,30+k*1.5,k%2?S1:S1.map(v=>v*.97));b(0,126,-16,86,10,32,S1);b(0,133,-14,22,8,20,S1);b(0,124,2,54,5,3,GOLD);b(0,118,2.6,38,3,3,GOLD);
+ b(0,152,-12,32,34,32,S1);b(0,160,5,24,3,3,S3);for(const s of[-1,1]){b(s*7,156.5,4.6,6.5,2.6,1.4,[.16,.12,.09]);b(s*22,150,-12,9,42,26,S2);b(s*25,132,-6,11,22,16,S3);for(let k=0;k<6;k++)b(s*26.7,168-k*7,-10,.8,3,24,GOLD);}b(0,151,5.6,4.6,9,4,S1);b(0,144,4.8,11,2.4,1.6,[.42,.30,.21]);b(0,131,5,8,14,7,S3);b(0,171,-12,48,6,34,GOLD);b(0,179,-14,40,12,28,S2);b(0,186,-14,30,5,22,S3);b(0,178,3,5,12,4,GOLD);}
+// 天空の島の、上面と下の岩肌（なめらかな法線）
+function isleSkin_(m,I,night,tp,RS,SG,UV,LV,ST_,soil){const q4=(a,b,c,d,na,nb,nc,nd,cl,e)=>{for(const[v,n]of[[a,na],[b,nb],[c,nc],[a,na],[c,nc],[d,nd]])vx_(m,v,n,cl,e);};
+ const nt=(k,j)=>{const p=tp(k,j),e=5,h=(x,z)=>fiTop(I,x,z,1),i=Math.hypot(p[0]-I.c[0],p[2]-I.c[2])/I.R;if(k===RS)return norm([(p[0]-I.c[0])/I.R*.8,1,(p[2]-I.c[2])/I.R*.8]);return norm([h(p[0]-e,p[2])-h(p[0]+e,p[2]),2*e,h(p[0],p[2]-e)-h(p[0],p[2]+e)]);};
+ const gr=night?[.2,.42,.24]:[.33,.62,.3],T=[],NT=[];for(let k=0;k<=RS;k++){T.push([]);NT.push([]);for(let j=0;j<=SG;j++){T[k].push(tp(k,j));NT[k].push(nt(k,j));}}
+ for(let k=0;k<RS;k++)for(let j=0;j<SG;j++)q4(T[k][j],T[k+1][j],T[k+1][j+1],T[k][j+1],NT[k][j],NT[k+1][j],NT[k+1][j+1],NT[k][j+1],gr,mt_(11));
+ const nu=(l,j)=>{const a=UV[Math.max(0,l-1)][j],b=UV[Math.min(LV,l+1)][j],c=UV[l][(j+SG-1)%SG],d=UV[l][(j+1)%SG];let n=cross(sub(d,c),sub(b,a));if(len(n)<1e-6)return[0,-1,0];n=norm(n);const o=[UV[l][j][0]-I.c[0],0,UV[l][j][2]-I.c[2]];return dot(n,o)<0?mul(n,-1):n;},NU=UV.map((r,l)=>r.map((v,j)=>nu(l,j%SG)));
+ for(let l=0;l<LV;l++)for(let j=0;j<SG;j++)q4(UV[l][j],UV[l][j+1],UV[l+1][j+1],UV[l+1][j],NU[l][j],NU[l][j+1],NU[l+1][j+1],NU[l+1][j],l===0?soil:ST_[(l>>1)%ST_.length],mt_(12));}
 const MAPDEF={island:{name:tr('島'),icon:'🏝',city:0,night:0},islandN:{name:tr('島・夜'),icon:'🌙',city:0,night:1},islandD:{name:tr('島・夕方'),icon:'🌅',city:0,night:0,dusk:1},city:{name:tr('市街地'),icon:'🏙',city:1,night:0},cityN:{name:tr('市街地・夜'),icon:'🌃',city:1,night:1},ruins:{name:tr('古代遺跡'),icon:'🏛',city:0,night:0,ruins:1},ruinsN:{name:tr('古代遺跡・夜'),icon:'🏛',city:0,night:1,ruins:1},ty:{name:tr('台風の目'),icon:'🌀',city:0,night:0,ty:1},tyN:{name:tr('台風の目・夜'),icon:'🌀',city:0,night:1,ty:1},sky:{name:tr('浮島'),icon:'☁️',city:0,night:0,fi:1},skyN:{name:tr('浮島・夜'),icon:'🌌',city:0,night:1,fi:1},strato:{name:tr('成層圏'),icon:'🛰',city:0,night:0,st:1},ocean:{name:tr('大洋'),icon:'⚓',city:0,night:0,ocean:1},rg:{name:tr('最終防衛海域'),icon:'🛡',city:0,night:0,ocean:1,rg:1}};
 const MAPC={},ISLHM=HM.slice();let CITYHM=null,CITYBH=null,CITYSL=null,SKYD=null,SKYN=null,SKYNC=null,CURMAP='';
 const DKDIR=norm([-.66,.13,-.6]),ENVDK={night:0,fog:[.93,.56,.42],amb:.8,sun:1,L:norm([-.66,.3,-.6]),lk:1.05};let SKYDK=null;
@@ -2882,11 +3105,11 @@ function getMap(id){if(MAPC[id])return MAPC[id];if(id==='islandD')return MAPC[id
  else if(D.ty){HM.set(tyHM());hm=HM.slice();BH=null;SLABS=[];mesh=tyMesh();bh=null;sl=[];}
  else if(D.city){if(!CITYHM)CITYHM=cityHM();HM.set(CITYHM);BH=new Float32Array(BHN*BHN);SLABS=[];mesh=cityMesh(D.night);bh=BH;sl=SLABS;hm=CITYHM;}
  else{HM.set(ISLHM);mesh=islandMesh(D.night);hm=ISLHM;}
- if(D.ruins)bxBuild();const bx=(D.room||D.fi||D.ruins||D.st)?BOXES:null,bg=(D.room||D.fi||D.ruins||D.st)?BXG:null,fd=D.fi?{isl:FI.isl,sph:FI.sph,wf:FI.wf}:null;HM.set(keep);BH=keepBH;return MAPC[id]={hm,mesh,bh,sl,bx,bg,fd,night:D.night,water:MAPWATER,clouds:MAPCLOUD,htex:MAPWATER?hmTex(hm):null};}
+ if(D.ruins)bxBuild();const bx=(D.room||D.fi||D.ruins||D.st)?BOXES:null,bg=(D.room||D.fi||D.ruins||D.st)?BXG:null,fd=D.fi?{isl:FI.isl,sph:FI.sph,wf:FI.wf}:null;HM.set(keep);BH=keepBH;return MAPC[id]={hm,mesh,bh,sl,bx,bg,fd,night:D.night,water:MAPWATER,clouds:MAPCLOUD,tk:D.ruins?2:D.ty?3:D.city?1:(D.st||D.fi||D.ocean||D.room)?null:0,trees:mesh.trees,htex:MAPWATER?hmTex(hm):null};}
 function hmTex(hm){const n=N+1,d=new Uint8Array(n*n*4);for(let i=0;i<n*n;i++){d[i*4]=clamp((hm[i]+60)/120,0,1)*255;d[i*4+3]=255;}const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,d);
  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));gl.bindTexture(gl.TEXTURE_2D,null);return t;} // 海面シェーダー用の地形の高さ（浅瀬・波打ち際）
 function setMap(id){if(!MAPDEF[id])id='island';const M=getMap(id);HM.set(M.hm);world=M.mesh;BH=M.bh;SLABS=M.sl||[];BOXES=M.bx||[];BXG=M.bg||null;FI.on=!!M.fd;ST.on=!!MAPDEF[id].st;SEAY=M.fd?SEAY_FI:ST.on?280:0;if(M.fd){FI.isl=M.fd.isl;FI.sph=M.fd.sph;FI.wf=M.fd.wf||[];}
- if(!SKYD)SKYD=buildSky(0);const MC=MAPDEF[id].city;if(M.night&&!MC&&!SKYN)SKYN=buildSky(1);if(M.night&&MC&&!SKYNC)SKYNC=buildSky(1,260);sky=M.night?(MC?SKYNC:SKYN):SKYD;if(MAPDEF[id].fi){if(M.night)sky=SKYFN||(SKYFN=fiSky(1));else sky=SKYFD||(SKYFD=fiSky(0));}if(ST.on)sky=SKYS||(SKYS=stratoSky());ENV=ST.on?ENVS:MAPDEF[id].fi?(M.night?ENVFN:ENVFD):M.night?ENVN:MAPDEF[id].room?ENVR:ENVD;if(MAPDEF[id].ty)ENV=M.night?ENVTN:ENVT;if(MAPDEF[id].rg)ENV=ENVRG;if(MAPDEF[id].dusk){sky=SKYDK||(SKYDK=duskSky());ENV=ENVDK;}CURMAP=id;applyEnv();}
+ if(!SKYD)SKYD=buildSky(0);const MC=MAPDEF[id].city;if(M.night&&!MC&&!SKYN)SKYN=buildSky(1);if(M.night&&MC&&!SKYNC)SKYNC=buildSky(1,260);sky=M.night?(MC?SKYNC:SKYN):SKYD;if(MAPDEF[id].fi){if(M.night)sky=SKYFN||(SKYFN=fiSky(1));else sky=SKYFD||(SKYFD=fiSky(0));}if(ST.on)sky=SKYD;ENV=ST.on?ENVS:MAPDEF[id].fi?(M.night?ENVFN:ENVFD):M.night?ENVN:MAPDEF[id].room?ENVR:ENVD;if(MAPDEF[id].ty)ENV=M.night?ENVTN:ENVT;if(MAPDEF[id].rg)ENV=ENVRG;if(MAPDEF[id].dusk){sky=SKYDK||(SKYDK=duskSky());ENV=ENVDK;}CURMAP=id;applyEnv();{const h=HIM[id]&&!HILO?1:0;if(h!==ADVHI){ADVHI=h;try{resize();}catch(e){}}}}
 setMap('island');
 // ===== 市街地マップ：西に海と沖の島（大橋で連絡）、海岸沿いの街・ビル街・高速道路、東に山、南に畑 =====
 const CZ={x0:-860,x1:380,z0:-950,z1:950},DC=[-330,-60],ISL=[-1580,880];
@@ -2898,63 +3121,59 @@ function cityHM(){const H=new Float32Array(HM.length);for(let j=0;j<=N;j++)for(l
    const inz=Math.min(smt(CZ.x0-70,CZ.x0,x),1-smt(CZ.x1,CZ.x1+90,x),smt(CZ.z0-90,CZ.z0,z),1-smt(CZ.z1,CZ.z1+90,z));h=h*(1-inz)+7*inz;} // 街の区画は平らに
   const di=Math.hypot(x-ISL[0],z-ISL[1]);if(di<320){const k=1-di/320;h=Math.max(h,-8+k*30+Math.pow(k,1.4)*60+n2*30*k);}
   H[j*(N+1)+i]=h;}return H;}
-function cityMesh(night){const m=new MB(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF],R=(a,b)=>a+Math.random()*(b-a);
- const tree=(x,y,z,s)=>{const s0=m.a.length;m.box(x,y+1.5*s,z,.9*s,3*s,.9*s,[.4,.27,.15]);const g=[.12+R(0,.08),.38+R(0,.12),.15];m.pyr(x,y+2.5*s,z,2.8*s,5*s,g);m.pyr(x,y+5*s,z,2*s,4.5*s,g.map(v=>v*1.15));FOL(m,s0);};
- const palm=(x,y,z)=>{const h=R(12,18);const s0=m.a.length;m.box(x,y+h/2,z,.8,h,.8,[.45,.36,.25]);for(let k=0;k<6;k++){const a=k*1.05;m.box(x+Math.cos(a)*2.6,y+h,z+Math.sin(a)*2.6,Math.abs(Math.cos(a))*4+1,.4,Math.abs(Math.sin(a))*4+1,[.2,.5,.2]);};FOL(m,s0);}; // ヤシの木
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const Av=vt(i,j),Bv=vt(i+1,j),Cv=vt(i+1,j+1),Dv=vt(i,j+1),tr=((i+j)&1)?[[Av,Bv,Cv],[Av,Cv,Dv]]:[[Av,Bv,Dv],[Bv,Cv,Dv]];
-  tr.forEach((T,k)=>{const n=norm(cross(sub(T[1],T[0]),sub(T[2],T[0]))),ny=Math.abs(n[1]),h=(T[0][1]+T[1][1]+T[2][1])/3,cx=(T[0][0]+T[1][0]+T[2][0])/3,cz=(T[0][2]+T[1][2]+T[2][2])/3,r=hash2(i*7+k,j*13);let c;
-   const inC=cx>CZ.x0&&cx<CZ.x1&&cz>CZ.z0&&cz<CZ.z1;
-   if(h<-1)c=[.5,.5,.4];else if(h<4)c=[.88,.82,.6];else if(inC)c=[.56+r*.04,.56+r*.04,.54];else if(h>430&&ny>.6)c=[.93,.95,1];else if(ny<.72||h>260)c=[.52+r*.06,.46+r*.05,.4];
-   else if(cz<-1050&&cx<420)c=[.52+r*.06,.58+r*.05,.3];else{const t=clamp(h/200,0,1);c=[.38-t*.1+r*.05,.55-t*.12+r*.06,.26-t*.04];}m.t(T[0],T[1],T[2],c);});
-  const h0=HM[j*(N+1)+i],x=i*CS-HALF,z=j*CS-HALF,r2=hash2(i*31,j*17),inC=x>CZ.x0-30&&x<CZ.x1+30&&z>CZ.z0-30&&z<CZ.z1+30;
-  if(!inC&&h0>10&&h0<330&&Math.abs(HM[j*(N+1)+i+1]-h0)<9&&r2<.09)tree(x+R(2,16),groundRaw(x+8,z+8)-.5,z+R(2,16),R(.9,1.6));}
- // 街路（80ごとの碁盤目）と街灯
- const RY=7.12,road=[.2,.2,.22],line=[.85,.78,.3];
- for(let x=CZ.x0;x<=CZ.x1;x+=80){m.q([x-6,RY,CZ.z0],[x+6,RY,CZ.z0],[x+6,RY,CZ.z1],[x-6,RY,CZ.z1],road);m.q([x-.3,RY+.04,CZ.z0],[x+.3,RY+.04,CZ.z0],[x+.3,RY+.04,CZ.z1],[x-.3,RY+.04,CZ.z1],line,.2);
-  if(night)for(let z=CZ.z0;z<CZ.z1;z+=40)for(const sd of[-1,1])m.box(x+sd*7,RY+5,z,.8,.6,.8,[1,.85,.55],1);}
- for(let z=CZ.z0;z<=CZ.z1;z+=80){m.q([CZ.x0,RY+.02,z-6],[CZ.x1,RY+.02,z-6],[CZ.x1,RY+.02,z+6],[CZ.x0,RY+.02,z+6],road);m.q([CZ.x0,RY+.06,z-.3],[CZ.x1,RY+.06,z-.3],[CZ.x1,RY+.06,z+.3],[CZ.x0,RY+.06,z+.3],line,.2);
-  if(night)for(let x=CZ.x0;x<CZ.x1;x+=40)for(const sd of[-1,1])m.box(x,RY+5,z+sd*7,.8,.6,.8,[1,.85,.55],1);}
- // 建物（ビル街は中心部ほど高い）。窓は階ごとの帯：夜はランダムに灯る
- const PAL=[[.56,.6,.66],[.42,.5,.6],[.7,.68,.62],[.32,.38,.46],[.62,.56,.5],[.78,.78,.76]];
- const bld=(x,z,w,d,h,tower)=>{const c=PAL[(Math.random()*PAL.length)|0];m.box(x,RY+h/2,z,w,h,d,c);const st=tower?5:4.5;
-  for(let y=6;y<h-2;y+=st){const lit=night&&Math.random()<.62;m.box(x,RY+y,z,w+.3,1.5,d+.3,lit?(Math.random()<.2?[.75,.9,1]:[1,.86,.55]):night?[.06,.08,.12]:[.2,.28,.36],lit?1:0);}
-  m.box(x,RY+h+.6,z,w+.8,1.2,d+.8,c.map(v=>v*.8));if(Math.random()<.7)m.box(x+R(-w/4,w/4),RY+h+2,z+R(-d/4,d/4),R(3,6),2.5,R(3,6),[.6,.6,.62]);
-  if(tower&&h>110){m.box(x,RY+h+8,z,.6,14,.6,[.7,.7,.7]);m.box(x,RY+h+15.5,z,1,1,1,[1,.15,.15],1);}bhSet(x,z,w+.8,d+.8,RY+h+1.2);};
+function cityMesh(night){const m=new MB(),R=(a,b)=>a+Math.random()*(b-a);m.trees=[];const RY=7.12,gG=()=>[.18+R(0,.09),.37+R(0,.10),.12],gD=()=>[.10+R(0,.05),.26+R(0,.07),.11],tree=(x,y,z,s)=>tree2(m,x,y,z,s,gG(),1),palm=(x,y,z)=>palm2(m,x,y,z,R(9,14)),con=mt_(6),met=mt_(8);
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const h0=HM[j*(N+1)+i],x=i*CS-HALF,z=j*CS-HALF,r2=hash2(i*31,j*17),inC=x>CZ.x0-34&&x<CZ.x1+34&&z>CZ.z0-34&&z<CZ.z1+34;if(inC||h0<7.5||h0>350||slopeAt_(i,j)>13)continue;
+  const f=fbm(i*.08+OX,j*.08+OZ+33),farm=z<-1040&&x<470,n=farm?(r2<.05?1:0):h0>60?(f>.50?(r2<.27?1:0):r2<.04?1:0):f>.55?(r2<.5?1:0):r2<.06?1:0;for(let k=0;k<n;k++){const a=x+R(0,CS),b=z+R(0,CS),y=groundRaw(a,b);if(y<6)continue;h0>90||f<.5&&r2<.03?tree2(m,a,y-.5,b,R(1.1,1.9),gD(),0):tree2(m,a,y-.5,b,R(.8,1.4),gG(),1);}}
+ if(night)for(let x=CZ.x0;x<=CZ.x1;x+=80)for(let z=CZ.z0;z<CZ.z1;z+=40)for(const sd of[-1,1]){m.box(x+sd*6.5,RY+6,z,.9,.35,.7,[1,.85,.55],1);}
+ for(let x=CZ.x0;x<=CZ.x1;x+=80)for(let z=CZ.z0;z<CZ.z1;z+=40)for(const sd of[-1,1]){const mz=((z-CZ.z0)%80)>1;if(mz&&rnd()<.62)tree2(m,x+sd*7.6,RY,z+R(-12,12),R(.55,.8),gG(),1);frus_(m,x+sd*7.2,z,RY,RY+6,.13,.10,3,[.34,.36,.38],0);}
+ const LZ=[CZ.z0,CZ.z1];for(let x=CZ.x0;x<=CZ.x1;x+=80)for(let z=LZ[0]+20;z<LZ[1];z+=R(30,120))if(((z-CZ.z0)%80+80)%80>14&&((z-CZ.z0)%80)<66)car2(m,x+(rnd()<.5?1.9:-1.9)*1+0,RY-.05,z,1.571,CARC[Math.random()*7|0]);for(let z=CZ.z0;z<=CZ.z1;z+=80)for(let x=CZ.x0+20;x<CZ.x1;x+=R(30,120))if(((x-CZ.x0)%80)>14&&((x-CZ.x0)%80)<66)car2(m,x,RY-.05,z+(rnd()<.5?1.9:-1.9),0,CARC[Math.random()*7|0]);
+ // 建物：窓・店・汚れは描画側の質感で、段差・屋上の機械は形で作る
+ const PAL=[[.62,.66,.70],[.50,.57,.65],[.74,.70,.62],[.44,.48,.54],[.66,.56,.46],[.80,.79,.75],[.58,.36,.28]],GLS=[[.52,.62,.72],[.38,.50,.62],[.60,.66,.66],[.32,.38,.46]];
+ const roofKit=(x,z,w,d,y,big)=>{top_(m,x,z,w,d,y,[.46,.46,.45],6);const t=.5,h=1.3,c=[.62,.61,.58];for(const s of[-1,1]){m.box(x+s*(w/2-t/2),y+h/2,z,t,h,d,c,con);m.box(x,y+h/2,z+s*(d/2-t/2),w-t*2,h,t,c,con);} // 屋上の縁
+  const n=big?4:2;for(let k=0;k<n;k++){const u=x+R(-.32,.32)*w,v=z+R(-.32,.32)*d,s=R(1.8,3.4);m.box(u,y+.9,v,s,1.8,s*.8,[.66,.67,.68],met);if(k<2)cylA(m,[u,y+1.8,v],[u,y+2.2,v],s*.3,[.25,.26,.28],6,0,[.14,.14,.15]);}
+  const e=R(.18,.3);m.box(x-w*e,y+2.2,z+d*e,w*.26,4.4,d*.22,[.60,.60,.58],con);if(!big&&rnd()<.45){const u=x+w*.27,v=z-d*.27;for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])m.box(u+a,y+1.2,v+b,.2,2.4,.2,[.3,.3,.32]);cylA(m,[u,y+2.4,v],[u,y+5,v],1.7,[.60,.52,.42],10,con,[.5,.5,.48]);}};
+ const bld=(x,z,w,d,h,tower)=>{const gls=tower&&rnd()<.62,c=(gls?GLS:PAL)[(Math.random()*(gls?4:7))|0],k=gls?1:2;bhSet(x,z,w+.8,d+.8,RY+h+1.2);if(!tower||h<70){wall_(m,x,z,w,d,RY-1,RY+h,c,k);roofKit(x,z,w,d,RY+h,0);if(tower||h>26&&rnd()<.4){const s=rnd()<.5?1:-1,cl=[[.80,.22,.16],[.16,.42,.66],[.90,.70,.18],[.18,.52,.38]][Math.random()*4|0];m.box(x+s*w*.18,RY+h+5.2,z+d*.32,w*.52,5.4,.5,cl,night?.75:0);m.box(x+s*w*.18,RY+h+5.2,z+d*.32+.3,w*.40,1.2,.1,[.95,.94,.9],night?1:0);for(const q of[-1,1])m.box(x+s*w*.18+q*w*.2,RY+h+1.4,z+d*.32,.3,2.8,.3,[.3,.3,.32]);}return;}
+  // 高層ビル：低層部・本体・上層部のくびれ、縦の方立て
+  const st=rnd(),y1=RY+Math.min(18,h*.14),pc=[c[0]*.86+.08,c[1]*.86+.07,c[2]*.86+.06];wall_(m,x,z,w,d,RY-1,y1,pc,2);top_(m,x,z,w,d,y1,[.5,.5,.48],6);m.box(x,y1,z,w+.8,.7,d+.8,pc,con);const T=st<.4?[[.94,1]]:st<.75?[[.94,.66],[.78,1]]:[[.94,.5],[.82,.78],[.66,1]];let y0=y1,W=0,D=0;
+  for(const[q,f]of T){W=w*q;D=d*q;const yt=y1+(RY+h-y1)*f;wall_(m,x,z,W,D,y0,yt,c,k);if(f<1){roofKit(x,z,W,D,yt,0);}if(k===1&&st>.2)for(const s of[-1,1])for(let i=0;i<=5;i++){const o=-W/2+W*i/5,p=-D/2+D*i/5;const cc=c.map(v=>v*1.12),za=z+s*D/2,zb=za+s*.5,xa=x+s*W/2,xb=xa+s*.5;for(const t of[-.22,.22]){m.q([x+o+t,y0,za],[x+o+t,y0,zb],[x+o+t,yt,zb],[x+o+t,yt,za],cc,met);m.q([xa,y0,z+p+t],[xb,y0,z+p+t],[xb,yt,z+p+t],[xa,yt,z+p+t],cc,met);}m.q([x+o-.22,y0,zb],[x+o+.22,y0,zb],[x+o+.22,yt,zb],[x+o-.22,yt,zb],cc,met);m.q([xb,y0,z+p-.22],[xb,y0,z+p+.22],[xb,yt,z+p+.22],[xb,yt,z+p-.22],cc,met);}else for(const s of[-1,1])for(const t of[-1,1])m.box(x+s*W/2,(y0+yt)/2,z+t*D/2,1.5,yt-y0,1.5,c.map(v=>v*1.1),con);
+   m.box(x,yt-.6,z,W+1,1.2,D+1,c.map(v=>v*.8),met);y0=yt;}
+  roofKit(x,z,W,D,RY+h,1);m.box(x,RY+h+3,z,W*.42,6,D*.42,[.52,.53,.54],met);if(h>110){const y=RY+h+6;cylA(m,[x,y,z],[x,y+9,z],.45,[.8,.8,.8],6);cylA(m,[x,y+9,z],[x,y+17,z],.2,[.8,.25,.2],5);m.box(x,y+17.4,z,.9,.9,.9,[1,.15,.15],1);for(const s of[-1,1])m.box(x+s*W/2,RY+h+1.7,z+s*D/2,.7,.7,.7,[1,.15,.15],1);}
+  else if(rnd()<.5){const y=RY+h+6.1;cylA(m,[x,y,z],[x,y+.5,z],W*.24,[.34,.36,.35],18,con,[.30,.32,.31]);for(const[a,b,e,f]of[[-1.6,0,.7,5],[1.6,0,.7,5],[0,0,3,.7]])m.box(x+a,y+.56,z+b,e,.1,f,[.92,.92,.88],0);}}; // 屋上ヘリポート
+ const WL=[[.90,.87,.80],[.84,.78,.68],[.78,.82,.85],[.91,.90,.88],[.80,.70,.58]],RC=[[.60,.26,.17],[.50,.22,.16],[.26,.32,.42],[.36,.32,.29]];
  for(let bx=CZ.x0+40;bx<CZ.x1;bx+=80)for(let bz=CZ.z0+40;bz<CZ.z1;bz+=80){const dd=Math.hypot(bx-DC[0],bz-DC[1]),rr=Math.random();
-  if(rr<.06){m.q([bx-34,RY+.05,bz-34],[bx+34,RY+.05,bz-34],[bx+34,RY+.05,bz+34],[bx-34,RY+.05,bz+34],[.3,.55,.25]);for(let k=0;k<7;k++)tree(bx+R(-28,28),RY,bz+R(-28,28),R(.8,1.3));continue;} // 公園
+  if(rr<.06){m.q([bx-30,RY+.05,bz-30],[bx+30,RY+.05,bz-30],[bx+30,RY+.05,bz+30],[bx-30,RY+.05,bz+30],[.3,.55,.25],mt_(11));for(const[a,b,w,d]of[[0,0,60,3],[0,0,3,60]])top_(m,bx+a,bz+b,w,d,RY+.1,[.70,.64,.52],6);cylA(m,[bx,RY,bz],[bx,RY+.9,bz],6,[.66,.64,.60],16,con,[.25,.45,.55]);cylA(m,[bx,RY+.9,bz],[bx,RY+2.6,bz],1.1,[.7,.68,.64],8,con,[.7,.68,.64]);for(let k=0;k<14;k++){const x=R(-28,28),z=R(-28,28);if(Math.abs(x)<4||Math.abs(z)<4||Math.hypot(x,z)<10)continue;tree(bx+x,RY,bz+z,R(.7,1.2));}continue;} // 公園
   if(dd<320){const H=Math.max(60,240*(1-dd/360))+R(-20,40);bld(bx-6,bz-6,R(36,50),R(36,50),H,1);if(dd>110)bld(bx+22,bz+22,20,20,H*R(.3,.55),1);}
   else if(dd<620||rr<.25){const n=2+(Math.random()*3|0);for(let k=0;k<n;k++){const ox=(k%2?1:-1)*16,oz=(k<2?-1:1)*16;bld(bx+ox,bz+oz,R(20,30),R(20,30),R(12,dd<450?60:34),0);}}
-  else{for(let k=0;k<4;k++){const ox=(k%2?1:-1)*17,oz=(k<2?-1:1)*17,w=R(9,14),d2=R(9,14),h=R(5,8);m.box(bx+ox,RY+h/2,bz+oz,w,h,d2,[.9,.88,.82]);m.box(bx+ox,RY+h+1.4,bz+oz,w+1,2.8,d2+1,Math.random()<.5?[.75,.25,.18]:[.3,.35,.5]);
-    m.box(bx+ox+w*.2,RY+h*.45,bz+oz+d2/2+.05,1.4,1.4,.1,[1,.9,.5],night?1:.6);bhSet(bx+ox,bz+oz,w,d2,RY+h+3);}if(Math.random()<.6)palm(bx+R(-30,30),RY,bz+R(-30,30));}}
+  else{for(let k=0;k<4;k++){const ox=(k%2?1:-1)*17,oz=(k<2?-1:1)*17,w=R(9,14),d2=R(9,14),h=R(5,8);if(w>d2)house2(m,bx+ox,RY,bz+oz,d2,h*.8,w,1.5708,WL[Math.random()*5|0],RC[Math.random()*4|0],night);else house2(m,bx+ox,RY,bz+oz,w,h*.8,d2,0,WL[Math.random()*5|0],RC[Math.random()*4|0],night);
+    bhSet(bx+ox,bz+oz,w,d2,RY+h+3);if(rnd()<.5)car2(m,bx+ox+(k%2?-1:1)*(w/2+3),RY-.05,bz+oz+R(-3,3),1.571,CARC[Math.random()*7|0]);if(rnd()<.7)tree(bx+ox+R(-3,3),RY,bz+oz+(k<2?1:-1)*(d2/2+4.5),R(.5,.85));
+    const lx=bx+ox*1.76;m.box(lx,RY+.6,bz+oz,.4,1.2,24,[.62,.60,.55],con);}if(Math.random()<.6)palm(bx+R(-5,5),RY,bz+R(-30,30));}}
  // 高速道路（高架）
  const HW=[[250,-2000],[230,-1200],[120,-560],[10,0],[-50,480],[70,1100],[330,1650],[470,2000]],hwy=(x,z)=>Math.max(groundRaw(x,z),0)+20;
  for(let k=0;k<HW.length-1;k++){const a=HW[k],b=HW[k+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/36);for(let s2=0;s2<n;s2++){const t0=s2/n,t1=(s2+1)/n,p0=[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],p1=[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1];
   const y0=hwy(p0[0],p0[1]),y1=hwy(p1[0],p1[1]),c=[(p0[0]+p1[0])/2,(y0+y1)/2,(p0[1]+p1[1])/2],dv=norm([p1[0]-p0[0],y1-y0,p1[1]-p0[1]]),sideV=norm(cross(dv,UP)),up2=norm(cross(sideV,dv)),sl=len(sub([p1[0],y1,p1[1]],[p0[0],y0,p0[1]]));
-  obox(m,c,dv,up2,sl+.5,2.2,24,[.42,.42,.44]);obox(m,add(c,mul(up2,1.15)),dv,up2,sl+.5,.1,20,[.18,.18,.2]);for(const o of[-11.5,11.5])obox(m,add(add(c,mul(sideV,o)),mul(up2,1.9)),dv,up2,sl+.5,1.6,.6,[.6,.6,.6]);
-  obox(m,add(c,mul(up2,1.22)),dv,up2,sl*.5,.05,.4,[.95,.95,.9],.3);if(s2%2===0){const g=Math.max(groundRaw(p0[0],p0[1]),-12);m.box(p0[0],(g+y0)/2,p0[1],3.5,y0-g,3.5,[.5,.5,.52]);}
+  obox(m,c,dv,up2,sl+.5,2.2,24,[.56,.55,.53],con);obox(m,add(c,mul(up2,1.15)),dv,up2,sl+.5,.1,20,[.20,.20,.215],con);for(const o of[-11.5,11.5])obox(m,add(add(c,mul(sideV,o)),mul(up2,1.9)),dv,up2,sl+.5,1.6,.6,[.68,.67,.64],con);
+  obox(m,add(c,mul(up2,1.22)),dv,up2,sl*.5,.05,.4,[.95,.95,.9],.3);if(s2%2===0){const g=Math.max(groundRaw(p0[0],p0[1]),-12);{const wd=Math.max(4,y0-g-2);m.box(p0[0],g+wd/2-1,p0[1],4.4,wd+2,3,[.58,.57,.54],con);obox(m,[p0[0],y0-2.1,p0[1]],sideV,UP,19,2.2,3.4,[.56,.55,.52],con);}for(const o of[-9.9,9.9]){const q=add(add(c,mul(sideV,o)),mul(up2,1.24));obox(m,q,dv,up2,sl+.5,.05,.25,[.86,.86,.82]);}for(const o of[-12,12]){const q=add([p0[0],y0,p0[1]],mul(sideV,o));m.box(q[0],q[1]+4,q[2],.25,8,.25,[.45,.47,.5]);obox(m,[q[0]-sideV[0]*Math.sign(o)*1.6,q[1]+8,q[2]-sideV[2]*Math.sign(o)*1.6],sideV,UP,3.4,.25,.5,night?[1,.86,.58]:[.55,.57,.6],night?1:0);}if(rnd()<.75){const o=(rnd()<.5?1:-1)*R(2.5,8),q=add(add(c,mul(sideV,o)),mul(up2,1.25));car2(m,q[0],q[1],q[2],-Math.atan2(dv[2],dv[0]),CARC[Math.random()*7|0]);}}
   if(night){obox(m,add(add(c,mul(sideV,R(-8,-3))),mul(up2,1.6)),dv,up2,1.6,.5,.8,[1,.95,.8],1);obox(m,add(add(c,mul(sideV,R(3,8))),mul(up2,1.6)),dv,up2,1.6,.5,.8,[1,.2,.15],1);} // 車のライト
   SLABS.push({a:[p0[0],p0[1]],b:[p1[0],p1[1]],y0,y1,hw:12,th:2.5});}}
  // 沖の無人島へ渡る大橋（吊り橋）
  {const B0=[coastX(700)-6,700],dir0=norm([ISL[0]-B0[0],0,ISL[1]-B0[1]]),B1=[ISL[0]-dir0[0]*265,ISL[1]-dir0[2]*265],X=norm([B1[0]-B0[0],0,B1[1]-B0[1]]),Z=[-X[2],0,X[0]],L=Math.hypot(B1[0]-B0[0],B1[1]-B0[1]),DY=62,org=[B0[0],0,B0[1]],red=[.85,.3,.18];
-  const P_=(t,o,y)=>add(add(org,mul(X,L*t)),add(mul(Z,o),[0,y,0]));obox(m,P_(.5,0,DY),X,UP,L+20,3,26,[.4,.4,.42]);obox(m,P_(.5,0,DY+1.55),X,UP,L+20,.1,22,[.18,.18,.2]);for(const o of[-12.5,12.5])obox(m,P_(.5,o,DY+2.6),X,UP,L+20,1.6,.6,red);
+  const P_=(t,o,y)=>add(add(org,mul(X,L*t)),add(mul(Z,o),[0,y,0]));obox(m,P_(.5,0,DY),X,UP,L+20,3,26,[.50,.24,.17],con);obox(m,P_(.5,0,DY+1.55),X,UP,L+20,.1,22,[.20,.20,.215],con);for(const o of[-12.5,12.5])obox(m,P_(.5,o,DY+2.6),X,UP,L+20,1.6,.6,red,con);
   const cy=t=>t<.25?66+(165-66)*Math.pow(t/.25,2):t>.75?66+(165-66)*Math.pow((1-t)/.25,2):75+(165-75)*Math.pow((t-.5)/.25,2);
-  for(const tt of[.25,.75]){for(const o of[-12,12]){const q=P_(tt,o,0);m.box(q[0],70,q[2],6,180,6,red);bhSet(q[0],q[2],7,7,172);}obox(m,P_(tt,0,120),X,UP,5,5,30,red);obox(m,P_(tt,0,162),X,UP,5,5,30,red);m.box(P_(tt,0,0)[0],171,P_(tt,0,0)[2],1.5,1.5,1.5,[1,.15,.15],1);}
-  for(const o of[-12,12]){for(let k=0;k<40;k++){const t0=k/40,t1=(k+1)/40,a=P_(t0,o,cy(t0)),b=P_(t1,o,cy(t1)),mid=lerp(a,b,.5),dv=norm(sub(b,a));obox(m,mid,dv,norm(cross(cross(dv,UP),dv)),len(sub(b,a))+.6,1.2,1.2,red);
+  for(const tt of[.25,.75]){for(const o of[-12,12]){const q=P_(tt,o,0);m.box(q[0],70,q[2],6,180,6,red,con);m.box(q[0],2,q[2],14,16,16,[.60,.58,.54],con);for(const y of[40,95,140])m.box(q[0],y,q[2],7,1.6,7,red.map(v=>v*.8),met);bhSet(q[0],q[2],7,7,172);}obox(m,P_(tt,0,120),X,UP,5,5,30,red,con);obox(m,P_(tt,0,162),X,UP,5,5,30,red,con);m.box(P_(tt,0,0)[0],171,P_(tt,0,0)[2],1.5,1.5,1.5,[1,.15,.15],1);}
+  for(const o of[-12,12]){for(let k=0;k<40;k++){const t0=k/40,t1=(k+1)/40,a=P_(t0,o,cy(t0)),b=P_(t1,o,cy(t1)),mid=lerp(a,b,.5),dv=norm(sub(b,a));obox(m,mid,dv,norm(cross(cross(dv,UP),dv)),len(sub(b,a))+.6,1.2,1.2,red,con);
     if(k%2===0&&cy(t0)>DY+6){const sp=P_(t0,o,(cy(t0)+DY)/2);m.box(sp[0],sp[1],sp[2],.3,cy(t0)-DY,.3,[.75,.35,.25]);}if(night&&k%2)m.box(mid[0],mid[1]+.9,mid[2],.9,.9,.9,[1,.95,.85],1);}}
   if(night)for(let k=0;k<=24;k++){const q=P_(k/24,0,DY+3);m.box(q[0],q[1],q[2],1,.6,1,[1,.85,.5],1);}
   SLABS.push({a:B0,b:B1,y0:DY,y1:DY,hw:13,th:3});
   // 島の灯台
-  const lh=[ISL[0]-150,0,ISL[1]-60];lh[1]=groundRaw(lh[0],lh[2]);m.box(lh[0],lh[1]+14,lh[2],5,28,5,[.95,.95,.95]);m.box(lh[0],lh[1]+10,lh[2],5.2,3,5.2,[.85,.2,.15]);m.box(lh[0],lh[1]+30,lh[2],4,4,4,[1,.95,.6],1);bhSet(lh[0],lh[2],6,6,lh[1]+32);
-  for(let k=0;k<30;k++){const a=R(0,6.28),r=R(0,200),x=ISL[0]+Math.cos(a)*r,z=ISL[1]+Math.sin(a)*r,g=groundRaw(x,z);if(g>6)(Math.random()<.4?palm:tree)(x,g-.4,z,R(.9,1.4));}}
+  const lh=[ISL[0]-150,0,ISL[1]-60];lh[1]=groundRaw(lh[0],lh[2]);lampTower_(m,lh[0],lh[1],lh[2],26,2.6);bhSet(lh[0],lh[2],6,6,lh[1]+32);
+  for(let k=0;k<110;k++){const a=R(0,6.28),r=R(0,200),x=ISL[0]+Math.cos(a)*r,z=ISL[1]+Math.sin(a)*r,g=groundRaw(x,z);if(g>6)Math.random()<.4?palm(x,g-.4,z):tree(x,g-.4,z,R(.9,1.4));}}
  // 海岸の桟橋と観覧車
- {const z0=-520,x0=coastX(z0);m.box(x0-70,5,z0,150,1.2,16,[.55,.42,.3]);for(let x=x0-140;x<x0;x+=15)m.box(x,1,z0,1.2,8,14,[.4,.3,.22]);
+ {const z0=-520,x0=coastX(z0);m.box(x0-70,5,z0,150,1.2,16,[.58,.44,.30],mt_(14));for(let x=x0-140;x<x0;x+=15)m.box(x,1,z0,1.2,8,14,[.42,.32,.22],mt_(14));
   const wc=[x0-120,30,z0];for(let k=0;k<24;k++){const a=k/24*Math.PI*2,q=[wc[0],wc[1]+Math.sin(a)*22,wc[2]+Math.cos(a)*22];m.box(q[0],q[1],q[2],2,2.4,2.4,night?[[1,.3,.4],[.3,.9,1],[1,.9,.3]][k%3]:[.9,.9,.92],night?1:0);m.box(q[0]+.6,(q[1]+wc[1])/2,(q[2]+wc[2])/2,.3,Math.abs(q[1]-wc[1])+.5,Math.abs(q[2]-wc[2])+.5,[.85,.85,.88]);}
   m.box(wc[0],15,wc[2]-6,1.2,30,1.2,[.8,.8,.82]);m.box(wc[0],15,wc[2]+6,1.2,30,1.2,[.8,.8,.82]);}
  // 南の畑
- for(let k=0;k<70;k++){const x=R(coastX(-1500)+80,380),z=R(-1900,-1080),w=R(50,110),d=R(40,90),g=groundRaw(x,z);if(g<3)continue;const cs=[[.55,.6,.25],[.7,.62,.3],[.4,.55,.22],[.62,.5,.32]][k%4];
-  m.q([x-w/2,groundRaw(x-w/2,z-d/2)+.4,z-d/2],[x+w/2,groundRaw(x+w/2,z-d/2)+.4,z-d/2],[x+w/2,groundRaw(x+w/2,z+d/2)+.4,z+d/2],[x-w/2,groundRaw(x-w/2,z+d/2)+.4,z+d/2],cs);
-  if(k%9===0){m.box(x,g+5,z,12,10,9,[.6,.2,.15]);m.box(x+10,g+8,z,4,16,4,[.8,.8,.8]);}}
- addWater(m,night);addClouds(m,night,40);return m.build();}
+ for(let k=0;k<70;k++){const x=R(coastX(-1500)+80,380),z=R(-1900,-1080),w=R(50,110),d=R(40,90),g=groundRaw(x,z);if(g<3)continue;if(k%6===0){house2(m,x,g,z,10,6.5,16,R(0,3),[.52,.18,.13],[.34,.33,.33],night);for(const q of[0,4.6]){cylA(m,[x+13,g-1,z+q],[x+13,g+12,z+q],2.1,[.78,.79,.80],10,met);frus_(m,x+13,z+q,g+12,g+14,2.2,.2,10,[.70,.71,.73],met);}house2(m,x-15,g,z+6,7,3.6,9,R(0,3),[.88,.85,.78],[.52,.24,.17],night);}}
+ addWater(m,night);addClouds(m,night,40);const o=m.build();o.trees=m.trees;return o;}
 // 爆発などの光源（夜は周りを明るく照らす）
 let LIGHTS=[];const PLA=new Float32Array(16),PCA=new Float32Array(12);
 function addLight(p,pow,col,life){LIGHTS.push({p:p.slice(),pow,col:col||[1,.62,.28],t:0,life:life||.6+pow*.25});if(LIGHTS.length>40)LIGHTS.shift();}
@@ -3682,9 +3901,9 @@ function spawnFighter(){const a=rnd(0,Math.PI*2),R=rnd(900,1400);let p=[P.p[0]+M
  sdBoost(e);if(ST.on){e.hp=e.max=Math.round(e.hp*1.6);e.spd*=1.12;e.turn*=1.1;}
  ebasis(e);E.push(e);return e;}
 function spawnTurret(){if(ST.on){for(let k=0;k<300;k++){const a=rnd(0,6.28),r=rnd(450,HALF*.85),x=Math.cos(a)*r,z=Math.sin(a)*r,y=rnd(200,760);if(dist([x,y,z],P.p)>500&&!slabHit([x,y+10,z],30)&&E.every(e=>e.type!=='turret'||dist(e.p,[x,y,z])>260)){E.push({type:'turret',p:[x,y,z],aim:[0,.3,1],hp:CFG.tHp,max:CFG.tHp,cd:rnd(6,10),gcd:2,rad:8,flash:0,sc:150,plat:1});return;}}return;} // 成層圏：浮遊砲台プラットフォーム
- if(FI.on){const L=FI.isl.filter(I=>I.R>=140&&!I.lake);for(let k=0;k<200;k++){const I=L[Math.random()*L.length|0],a=rnd(0,6.28),r=Math.sqrt(Math.random())*I.R*.75,x=I.c[0]+Math.cos(a)*r,z=I.c[2]+Math.sin(a)*r,y=fiTop(I,x,z);
+ if(FI.on){const L=FI.isl.filter(I=>I.R>=140&&!I.lake);for(let k=0;k<200;k++){const I=L[Math.random()*L.length|0],a=rnd(0,6.28),r=Math.sqrt(Math.random())*I.R*.75,x=I.c[0]+Math.cos(a)*r,z=I.c[2]+Math.sin(a)*r,y=fiTop(I,x,z);if(k<150&&!w2Free(x,z,13))continue;
   if(dist([x,0,z],[P.p[0],0,P.p[2]])>500&&!boxHit([x,y+20,z],14)&&E.every(e=>e.type!=='turret'||dist(e.p,[x,y,z])>220)){E.push({type:'turret',p:[x,y-1,z],aim:[0,.3,1],hp:CFG.tHp,max:CFG.tHp,cd:rnd(6,10),gcd:2,rad:8,flash:0,sc:150});return;}}return;} // 浮島の上に置く
- const wr=BH&&Math.random()<.55;for(let k=0;k<600;k++){const i=(rnd(8,N-8))|0,j=(rnd(8,N-8))|0,x=i*CS-HALF,z=j*CS-HALF,h=ground(x,z),hl=BH?bhAt(x,z):0;if(wr&&k<500&&hl<=0)continue;
+ const wr=BH&&Math.random()<.55;for(let k=0;k<600;k++){const i=(rnd(8,N-8))|0,j=(rnd(8,N-8))|0,x=i*CS-HALF,z=j*CS-HALF,h=ground(x,z),hl=BH?bhAt(x,z):0;if(wr&&k<500&&hl<=0||k<500&&hl<=0&&!w2Free(x,z,13))continue;
  if(h>(BH?6:12)&&h<(BH?330:160)&&(!BH||hl<=0||Math.abs(bhAt(x+8,z)-hl)<.5&&Math.abs(bhAt(x-8,z)-hl)<.5&&Math.abs(bhAt(x,z+8)-hl)<.5&&Math.abs(bhAt(x,z-8)-hl)<.5)&&dist([x,0,z],[P.p[0],0,P.p[2]])>500&&[3,15,30,50,80,120].every(dy=>!slabHit([x,h+dy,z],12))&&E.every(e=>e.type!=='turret'||dist(e.p,[x,h,z])>250)){ // 家具・高架の中や下には置かない
   E.push({type:'turret',p:[x,ground(x,z)-1,z],aim:[0,.3,1],hp:CFG.tHp,max:CFG.tHp,cd:rnd(6,10),gcd:2,rad:8,flash:0,sc:150});return;}}}
 // ===== 大型海上空母：海上をとてもゆっくり進み、一定間隔で艦載機を発進させる（1隻あたり最大8機）（ボスの約3倍の大きさ・4倍の体力） =====
@@ -4249,8 +4468,8 @@ function upEnemies(dt){for(const e of E){e.flash=Math.max(0,e.flash-dt*6);if(e.n
   trailEmit(e,[tipPos(e,5,-2.4),tipPos(e,-5,-2.4)],e.ti);}
  else if(e.type==='turret'){const hp=add(e.p,[0,10,0]),dv=sub(P.p,hp),d=len(dv);
   if(P.alive&&d<1050){let w=norm(dv);if(w[1]<.05)w=norm([w[0],.05,w[2]]);e.aim=rotTo(e.aim,w,1.4*dt);
-   if(e.cd<=0&&d>140){e.cd=Math.max(CFG.tMslMin,rnd(...CFG.tMslCd)-G.wave*.25);eMissile(madd(hp,e.aim,6),e.aim);}
-   if(d<CFG.tGunRange){e.gcd-=dt;if(e.gcd<=0){e.gcd=rnd(...CFG.tGunCd);eBullet(madd(hp,e.aim,7),330,CFG.tSpread);spatial(hp,(v,lp,pan)=>SFX.gun(v*.5,lp,pan),1500);}}}}
+   if(e.cd<=0&&d>140){e.cd=Math.max(CFG.tMslMin,rnd(...CFG.tMslCd)-G.wave*.25);e.ms=-(e.ms||1);const r_=norm(cross(e.aim,Math.abs(e.aim[1])>.98?[1,0,0]:UP));eMissile(add(madd(hp,e.aim,5),mul(r_,e.ms*4.85)),e.aim);}
+   if(d<CFG.tGunRange){e.gcd-=dt;if(e.gcd<=0){e.gcd=rnd(...CFG.tGunCd);{e.gs=-(e.gs||1);const r_=norm(cross(e.aim,Math.abs(e.aim[1])>.98?[1,0,0]:UP));eBullet(add(madd(hp,e.aim,7.6),mul(r_,e.gs*2.75)),330,CFG.tSpread);}spatial(hp,(v,lp,pan)=>SFX.gun(v*.5,lp,pan),1500);}}}}
  else if(e.type==='boss'){e.a+=dt*.075;const R=HALF*.45,np=[Math.cos(e.a)*R,420+Math.sin(e.a*3)*45,Math.sin(e.a)*R],nf=norm(sub(np,e.p));
   const lat=dot(sub(nf,e.f),e.r0||[1,0,0])/dt;e.f=nf;e.bank+=(clamp(lat*3,-.5,.5)-e.bank)*dt*2;e.p=np;ebasis(e);
   const d=dist(P.p,e.p);if(P.alive&&d<950){e.gcd-=dt;if(e.gcd<=0){e.gcd=CFG.bGunCd;e.gi++;const s=e.gi&1?1:-1,o=e.gi%4<2?[8*s,4,6]:[16*s,-4,2];
@@ -4376,7 +4595,7 @@ function camera(dt){if(ZK.on){zkCam();return;}if(G.state==='brief'){advBriefCam(
  const cr=cross(sub(ctr,eye),cup);if(len(cr)>1e-6)camR=norm(cr);}
 function drawEnt(e,T){ // 敵1体の描画（図鑑の展示でも使う）
   if(e.type==='fighter'){if(e.gold){draw(mmFlyMesh(MMGOLD),mdl(e.r,e.u,e.f,e.p,PJS),T);try{jetAB(e.p,e.r,e.u,e.f,1,PJS);}catch(_){}}else if(e.ace){if(!MESH.ace)MESH.ace=aceJetM();draw(MESH.ace,mdl(e.r,e.u,e.f,e.p,1.05),T);}else draw(MESH['ef'+(e.mv||(e.mv='ABC'[Math.random()*3|0]))],mdl(e.r,e.u,e.f,e.p),T);}
-  else if(e.type==='turret'){draw(MESH.tb,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);if(e.plat&&MESH.plat)draw(MESH.plat,mdl([1,0,0],[0,1,0],[0,0,1],e.p),T);const b=basisF(e.aim);draw(MESH.th,mdl(b.r,b.u,e.aim,add(e.p,[0,10,0])),T);}
+  else if(e.type==='turret'){turDraw(e,T);}
   else if(e.type==='carrier'){draw(MESH.cv,mdl(e.r,e.u,e.f,e.p),T);if(ST.on&&MESH.skC)draw(MESH.skC,mdl(e.r,e.u,e.f,e.p),T);}
   else if(e.type==='battleship'){draw(MESH.bs,mdl(e.r,e.u,e.f,e.p),T);if(ST.on&&MESH.skB)draw(MESH.skB,mdl(e.r,e.u,e.f,e.p),T);BST.forEach((o,i)=>{const wp=add(add(add(e.p,mul(e.r,o[0])),mul(e.u,o[1])),mul(e.f,o[2])),b=basisF(e.ta[i]);draw(MESH.bst,mdl(b.r,b.u,e.ta[i],wp),T);});}
   else if(e.type==='dummy')draw(MESH.dummy,mdl([1,0,0],[0,1,0],[0,0,1],add(e.p,[0,Math.sin(G.time*2+e.p[0])*.6,0]),1.4),T);
@@ -4386,8 +4605,8 @@ function render(){CULL=0;try{render0();}finally{CULL=0;}}
 function render0(){if(DK.on){envUniforms(1);renderDock();return;}envUniforms(0);gl.uniform1f(U.uNear,typeof rbAs==='function'&&rbAs()?(RBSCP?70:30):0);gl.viewport(0,0,cv.width,cv.height);const FC=ENV.fog;gl.clearColor(FC[0],FC[1],FC[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const as=cv.width/cv.height;FYE=as<1?2*Math.atan(Math.tan(fov/2)/Math.max(as,.62)):fov; // portrait: widen vertical FOV so the horizontal view stays usable
  VP=mmul(persp(FYE,as,.9,4800),lookAt(eye,ctr,cup));gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3fv(U.uCam,eye);fruSet(VP);CULL=1;
- gl.depthMask(false);gl.uniform1f(U.uFD,ENV.skyF?-Math.log(1-ENV.skyF)/3600:0);if(!ST.on&&(MAPDEF[CURMAP]||ADV.on))drawSkyHD();else draw(sky,mdl([1,0,0],[0,1,0],[0,0,1],eye));gl.depthMask(true);gl.uniform1f(U.uFD,G.fogD);
- if(ADV.on)drawAdvTerr();drawWorld(world);if(CURMAP==='ocean'||CURMAP==='rg'||(MAPC[CURMAP]&&MAPC[CURMAP].water))drawSea();if(FORT.st)drawFort();if(CURMAP==='room'&&ROOM.FM)drawFan();if(tyMap())drawEyewall();if(ST.on){drawStrato();drawAlly();}
+ gl.depthMask(false);gl.uniform1f(U.uFD,ENV.skyF?-Math.log(1-ENV.skyF)/3600:0);if(!ST.on&&(MAPDEF[CURMAP]||ADV.on))drawSkyHD();else if(ST.on)drawSpace();else draw(sky,mdl([1,0,0],[0,1,0],[0,0,1],eye));gl.depthMask(true);gl.uniform1f(U.uFD,G.fogD);hiMon();
+ if(ADV.on)drawAdvTerr();if(w2On())w2World();else drawWorld(world);if(CURMAP==='ocean'||CURMAP==='rg'||(MAPC[CURMAP]&&MAPC[CURMAP].water))drawSea();if(FORT.st)drawFort();if(CURMAP==='room'&&ROOM.FM)drawFan();if(tyMap())drawEyewall();if(ST.on){drawStrato();drawAlly();}
  if(G.intro)introDraw();
  if(P&&P.fall&&!P.landed&&G.state==='dead')draw(pjFine(),mdl(P.r,P.u,P.f,P.p,PJS),new Float32Array([.15,.1,.08,.35]));
  if(G.state==='dead')drawPWreck();drawAWK();
@@ -6409,7 +6628,7 @@ function endClose(cont){if(G.styEnd){G.styEnd=0;$('end').classList.remove('show'
 const ADV={on:false,built:false,R:[],S:[],L:0,ceil:160,t:0,limit:60,hiT:0,samT:0,nb:4,bl:[],tgt:null,br:null,briefT:0,done:0,lockMsg:0};
 const AROUTE=[[-200,-1900],[-185,-1600],[-150,-1380],[150,-1180],[360,-900],[120,-600],[-280,-360],[-500,0],[-360,360],[0,560],[400,700],[700,1000],[620,1340],[300,1560]],ABC=[300,1560];
 let HM0=null,world0=null,AHM=null,advWorld=null;
-var ADVHI=0; // 1の間は、このステージだけ画面を細かく描く
+var ADVHI; // 1の間は、このステージだけ画面を細かく描く
 // ===== 敵基地強襲のステージ：地形の本描画（なめらかな法線・焼き込んだ影と陰り・岩の地層と草地の質感） =====
 const ADVSUN=norm([-.50,.80,-.33]),ENVA={night:0,fog:[.74,.80,.88],amb:1.02,sun:1.12,L:ADVSUN,lk:.7};
 const ATVS=`attribute vec3 aP;attribute vec3 aN;attribute vec2 aE;uniform mat4 uVP;varying vec3 vW,vN;varying vec2 vE;void main(){vW=aP;vN=aN;vE=aE;gl_Position=uVP*vec4(aP,1.);}`;
@@ -6453,7 +6672,7 @@ function advTerrBuild(){const H=AHM,n=N+1,V=[],h=(i,j)=>H[clamp(j,0,N)*n+clamp(i
   for(let i=0;i<=N;i+=2){const x=i*CS-HALF,z=i*CS-HALF;A.push([[x,h(i,N),HALF],[x,430,HALF+260],[x*3,430,E2]]);B.push([[-HALF,h(0,i),z],[-HALF-260,i<20?h(0,i):430,z],[-E2,i<20?h(0,i):430,z<-1700?z:z*3]]);}st(A);st(B);{const a=ad(-HALF,h(0,N),HALF),b=ad(-HALF-260,430,HALF),c=ad(-HALF,430,HALF+260);I.push(a,b,c);}ADT.ch.push({o:o*2,n:I.length-o,c:[0,0,0],r:1e5});}
  const mk=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b;};ADT.vb=mk(gl.ARRAY_BUFFER,new Float32Array(V));ADT.ib=mk(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I));gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
  const g=(p,L)=>{const o={p};L.split(',').forEach(q=>o[q]=gl.getUniformLocation(p,q));return o;};ADT.p=g(mkProg(ATVS,ATFS,['aP','aN','aE']),'uVP,uCam,uL,uFog,uFD,uPx,uPL,uPC,uB,uG,uS');MAPC.adv={water:1,htex:hmTex(AHM)};}
-function drawAdvTerr(){if(!ADT.vb)return;{const n=performance.now(),d=n-(ADT.lt||n);ADT.lt=n;if(ADVHI&&G.state==='play'&&d<200){ADT.av=(ADT.av||16)*.97+d*.03;if((ADT.nf=(ADT.nf||0)+1)>150&&ADT.av>41){ADV.lo=1;ADVHI=0;resize();gl.viewport(0,0,cv.width,cv.height);}}} /* 重い端末では、画面の細かさを他のモードと同じに戻す */const u=ADT.p;gl.useProgram(u.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3fv(u.uCam,eye);gl.uniform3fv(u.uL,ADVSUN);gl.uniform3fv(u.uFog,ENV.fog);gl.uniform1f(u.uFD,G.fogD);gl.uniform1f(u.uPx,2*Math.tan(FYE/2)/cv.height);gl.uniform4fv(u.uPL,PLA);gl.uniform3fv(u.uPC,PCA);gl.uniform3f(u.uB,ABC[0],ABC[1],0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,ADT.ts);gl.uniform1i(u.uS,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ADT.tg);gl.uniform1i(u.uG,0);
+function drawAdvTerr(){if(!ADT.vb)return;const u=ADT.p;gl.useProgram(u.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3fv(u.uCam,eye);gl.uniform3fv(u.uL,ADVSUN);gl.uniform3fv(u.uFog,ENV.fog);gl.uniform1f(u.uFD,G.fogD);gl.uniform1f(u.uPx,2*Math.tan(FYE/2)/cv.height);gl.uniform4fv(u.uPL,PLA);gl.uniform3fv(u.uPC,PCA);gl.uniform3f(u.uB,ABC[0],ABC[1],0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,ADT.ts);gl.uniform1i(u.uS,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ADT.tg);gl.uniform1i(u.uG,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,ADT.vb);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,32,12);gl.vertexAttribPointer(2,2,gl.FLOAT,false,32,24);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ADT.ib);
  for(const c of ADT.ch)if(c.r>9e4||fruIn(c.c[0],c.c[1],c.c[2],c.r))gl.drawElements(gl.TRIANGLES,c.n,gl.UNSIGNED_SHORT,c.o);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);gl.bindTexture(gl.TEXTURE_2D,null);gl.useProgram(prog);}
 // ===== 敵基地強襲のモデル：ミサイル陣地・反応炉・基地・大橋（実寸、1=1m） =====
@@ -6591,6 +6810,40 @@ function advScatter(m){let q=77;const R=()=>(q=(q*16807)%2147483647)/2147483647;
 // ---- 図鑑：本物のステージの中で見せる ----
 function zkAdvIn(e){ADV.tgt=null;ADV.samAlert=0;advEnter();const q=ADV.sams[2]||ADV.sams[0],y=ABY;ZK.site=e.k==='sam'?q:null;ZK.plat=0;ZK.base={sea:{p:[0,0,-1900],f:[0,0,1]},land:e.k==='sam'?q.p.slice():[ABC[0],y,ABC[1]],air:[0,700,0],D:[1,0,0],N:[0,0,1],L:HALF*.6};}
 function zkAdvOut(){if(!ADV.on)return;ADV.on=false;ADVHI=0;ZK.site=null;resize();}
+// ===== 対空砲台（通常戦）：陣地・旋回部・俯仰部（6砲身の機関砲×2と4連装ミサイル×2）・索敵レーダー =====
+function turBaseM(){const m=new ADM(),{con,cod,stl,dk,ol,od,sd,ye,bk,rd}=AC_;m.gy=0;
+ m.fr(0,0,-.8,1.1,9.8,9.6,8,k=>k%2?[.60,.58,.53]:con,cod,0,.3927); // 斜面でも浮かない深い基礎
+ for(let k=0;k<24;k++){const a=k/24*6.2832,b=(k+1)/24*6.2832,p=(r,q)=>[Math.cos(q)*r,1.17,Math.sin(q)*r];m.q(p(6,a),p(6,b),p(6.7,b),p(6.7,a),k%2?ye:bk);}
+ for(let k=0;k<8;k++){if(k===2)continue;const a=k*.7854+.3927;m.at(Math.cos(a)*8.2,1.1,Math.sin(a)*8.2,-a+Math.PI/2,q=>{for(let r=0;r<3;r++)for(let i=0;i<4-(r&1);i++)q.box(-2.25+i*1.5+(r&1)*.75,.36+r*.68,(q.rnd()-.5)*.16,1.44,.64,1.05-r*.08,[.57+((i+r)%3)*.035,.49+((i+r)%3)*.03,.34]);});} // 土のう
+ m.fr(0,0,1.1,4.6,4.5,3.7,12,k=>k%3?ol:od,od);m.fr(0,0,4.6,5.5,4.3,4.3,18,dk,[.24,.25,.26]);for(let k=0;k<12;k++){const a=k/12*6.283;m.box(Math.cos(a)*4.55,1.35,Math.sin(a)*4.55,.45,.5,.45,dk);}
+ for(let k=0;k<4;k++){const a=k*1.5708+.7854;m.at(Math.cos(a)*4,1.1,Math.sin(a)*4,-a+Math.PI/2,q=>{q.box(0,1.4,.3,.7,2.8,1.3,od);});}
+ m.box(1.6,2.6,4.15,1.5,2.5,.25,dk);m.box(1.6,2.7,4.3,1.2,2.1,.1,od);m.box(1.6,4.15,4.35,.35,.25,.2,[1,.25,.15],1);
+ for(const[x,z,r,c]of[[-6.2,-5.4,.4,ol],[-4.7,-6.6,.9,od],[-5.6,-6,.6,ol]])m.at(x,1.1,z,r,q=>{const u=c===ol&&r>.5?1.1:0;q.box(0,.5+u,0,1.7,1,1.1,c);q.box(0,.5+u,0,1.76,.16,1.16,sd);});for(let i=0;i<3;i++)m.cy([5.6+i*.95-(i>1?1.4:0),1.1,-5.8-(i>1?.9:0)],[5.6+i*.95-(i>1?1.4:0),2.5,-5.8-(i>1?.9:0)],.44,i?rd:[.25,.35,.42],8,dk);
+ m.cy([4.4,1.25,-2],[6.4,1.25,-4.6],.12,bk,4);m.box(6.6,1.9,-3.6,1.5,1.6,1.1,stl);for(let i=0;i<3;i++)m.box(7.37,1.5+i*.35,-3.6,.05,.14,.9,dk);
+ for(const[x,z]of[[7.4,3.6],[-7.4,3.6]]){m.cy([x,1.1,z],[x,5.4,z],.1,stl,5);m.box(x,5.5,z,.55,.35,.55,[1,.3,.2],1);}return m.build();}
+function turFootM(){const m=new ADM(),{con}=AC_;m.fr(0,0,-15,-.8,10.4,9.8,8,k=>k%2?con:[.52,.50,.45],null,0,.3927);return m.build();}
+function turBodyM(){const m=new ADM(),{stl,dk,ol,od,ye,gl,bk}=AC_;m.fr(0,0,0,.7,3.9,3.7,18,od,ol);m.box(0,1.5,-1.5,4.6,1.9,3.6,ol);m.box(0,2.6,-1.9,3.6,.5,2.6,od);m.box(0,1.3,-3.6,3.4,1.5,.9,od);for(let i=0;i<4;i++)m.box(0,.8+i*.32,-4.08,2.8,.13,.1,dk);
+ m.mir(s=>{m.box(2.1*s,2.9,.1,.6,4.6,2.7,ol);m.t([2.42*s,.7,2.7],[2.42*s,.7,-2.2],[2.42*s,4.4,.1],od);m.cy([1.75*s,4.4,.1],[2.6*s,4.4,.1],.85,dk,12,stl);m.cy([1.3*s,1,1.9],[1.15*s,3.5,1.3],.2,stl,6);m.box(2.45*s,1.6,-1.4,.1,.35,1.6,ye);});
+ m.box(-1.2,3.15,-2.2,1,.7,1,dk);m.box(-1.2,3.25,-1.66,.7,.4,.08,gl);m.cy([1.2,2.8,-2.6],[1.2,8,-2.6],.05,dk,4);m.cy([0,2.8,-2.5],[0,5.6,-2.5],.32,stl,8,dk);return m.build();}
+function turGunM(){const m=new ADM(),{stl,dk,ol,od,ye,rd,wh,bk,gl}=AC_;m.box(0,0,-.2,3.4,2.2,3.2,ol);m.box(0,1.25,-.3,2.6,.4,2.6,od);m.box(0,.1,1.5,2.3,1.3,.5,od);m.box(-.55,.15,1.8,.8,.7,.14,gl);m.cy([.55,.2,1.7],[.55,.2,2.3],.36,dk,10,[.55,.12,.10]);m.box(0,-1.2,.2,2.6,.4,2,dk);
+ m.mir(s=>{ // 6砲身の機関砲
+  const x=2.75*s,y=-.35;m.box(x,y,.2,1.15,1.35,3.2,od);m.box(x,y+.8,-.3,.9,.35,1.8,dk);m.cy([x,y,1.7],[x,y,2.9],.58,stl,12,dk);for(let k=0;k<6;k++){const a=k*1.0472,u=x+Math.cos(a)*.31,v=y+Math.sin(a)*.31;m.cy([u,v,2.6],[u,v,7.6],.115,[.20,.21,.23],6,bk);}for(const z of[3.9,5.6,7.1])m.cy([x,y,z],[x,y,z+.22],.50,stl,12,dk);m.cy([1.4*s,-.4,-.4],[2.4*s,-.2,-.2],.26,dk,6);
+  // 4連装の対空ミサイル
+  const X=4.85*s,Y=.75;m.box(3.75*s,.35,-.2,1.4,.7,1.5,dk);m.box(X,Y,-.3,2.5,.28,6.6,od);m.box(X,Y,-.3,.24,2.6,6.6,od);for(const a of[-1,1])for(const b of[-1,1]){const u=X+a*.66,v=Y+b*.7;m.cy([u,v,-3.7],[u,v,3.7],.56,k=>k%2?ol:[.35,.38,.26],10);for(const z of[-3.4,-.6,2.2,3.5])m.cy([u,v,z-.14],[u,v,z+.14],.63,z>3?ye:od,10,od);m.cy([u,v,3.55],[u,v,3.62],.54,bk,10,bk);m.cy([u,v,3.3],[u,v,4],.34,wh,8);for(let k=0;k<8;k++){const p=k/8*6.283,q=(k+1)/8*6.283;m.t([u+Math.cos(p)*.34,v+Math.sin(p)*.34,4],[u+Math.cos(q)*.34,v+Math.sin(q)*.34,4],[u,v,4.9],rd);}m.cy([u,v,-3.95],[u,v,-3.65],.42,dk,8,bk);}});return m.build();}
+function turRadM(){const m=new ADM(),{stl,dk,od}=AC_,Y=norm([0,1,-.2]),X=[1,0,0],Z=cross(X,Y);m.cy([0,-.2,0],[0,.5,0],.26,dk,8);const c=[0,1.4,0];obox(m,c,X,Y,4.4,1.7,.25,[.68,.71,.70]);for(let i=0;i<7;i++)for(let j=0;j<2;j++)obox(m,add(c,add([(-3+i)*.6,0,0],add(mul(Y,(j-.5)*.76),mul(Z,.16)))),X,Y,.48,.6,.1,[.22,.27,.29]);obox(m,add(c,mul(Z,-.3)),X,Y,3.8,.22,.4,stl);m.box(0,2.5,-.2,.25,.25,.25,[1,.25,.15],1);return m.build();}
+// 海の上に置くときの洋上やぐら／成層圏の浮遊台
+function turSeaM(){const m=new ADM(),{con,cod,stl,dk,ye,rd}=AC_;m.box(0,-2.4,0,27,1.6,27,con);m.box(0,-3.7,0,24,1.2,24,cod);for(const s of[-1,1]){m.box(s*13.6,-2.2,0,.5,1.2,27.6,ye);m.box(0,-2.2,s*13.6,27.6,1.2,.5,ye);for(const t of[-1,1]){m.cy([s*10,-46,t*10],[s*10,-3,t*10],1.5,k=>k%2?[.62,.30,.18]:[.56,.27,.17],10);m.cy([s*10,-19,t*10],[s*10,-16.5,t*10],1.8,[.24,.27,.20],10);}
+  for(const y of[-16]){m.cy([-10,y,s*10],[10,y+12,s*10],.4,stl,5);m.cy([10,y,s*10],[-10,y+12,s*10],.4,stl,5);m.cy([s*10,y,-10],[s*10,y+12,10],.4,stl,5);m.cy([s*10,y,10],[s*10,y+12,-10],.4,stl,5);}}
+ for(let k=0;k<4;k++){const c=Math.cos(k*1.5708),q=Math.sin(k*1.5708),P_=(a,y,b=13)=>[a*c+b*q,y,-a*q+b*c];for(let i=-3;i<=3;i++)m.cy(P_(i*4.3,-1.6),P_(i*4.3,.3),.08,ye,4);m.cy(P_(-13,.3),P_(13,.3),.08,ye,4);m.cy(P_(-13,-.6),P_(13,-.6),.06,ye,4);}
+ m.at(-10.4,-1.6,-9.6,0,q=>{q.box(0,1.5,0,4,3,5,[.72,.71,.66]);q.box(0,3.1,0,4.4,.3,5.4,dk);q.box(2.03,1.7,.6,.08,.9,2,[.16,.22,.27]);});m.cy([10.8,-1.6,-10.8],[10.8,7,-10.8],.2,rd,5);m.box(10.8,7.2,-10.8,.6,.6,.6,[1,.3,.2],1);return m.build();}
+function turPlatM(){const m=new ADM(),{stl,dk,od,ye}=AC_;m.fr(0,0,-3.4,-1.2,13,14,8,k=>k%2?[.55,.57,.60]:[.48,.50,.54],[.42,.44,.47],0,.3927);m.fr(0,0,-7,-3.4,6,12.6,8,k=>k%2?dk:[.24,.25,.28],null,0,.3927);m.fr(0,0,-8.6,-7,4.6,5.2,12,stl);m.fr(0,0,-8.7,-8.5,.1,4.2,12,[.45,.85,1],null,1);
+ for(let k=0;k<4;k++){const a=k*1.5708;m.at(Math.cos(a)*14.4,-3,Math.sin(a)*14.4,-a+Math.PI/2,q=>{q.box(0,.4,-1.4,2,1.4,3.4,od);q.fr(0,1.4,-1.8,1.6,2.1,2.5,12,j=>j%2?stl:[.46,.49,.52]);q.fr(0,1.4,1.5,1.62,.1,2,12,dk);q.fr(0,1.4,-1.9,-1.7,.1,1.7,12,[.5,.85,1],null,1);});}
+ for(let k=0;k<16;k++){const a=k/16*6.283+.39;m.box(Math.cos(a)*12.6,-1.1,Math.sin(a)*12.6,.8,.12,.8,k%2?ye:dk);}return m.build();}
+const drawStd_=(m,X,T)=>draw(m,X,T);
+function turDraw(e,T){if(!MESH.turB){MESH.turB=turBaseM();MESH.turY=turBodyM();MESH.turG=turGunM();MESH.turR=turRadM();}if(!MESH.turF)MESH.turF=turFootM();const p=e.p;if(CULL&&!fruIn(p[0],p[1],p[2],34))return;const hi=w2On();if(hi)w2Beg(null);const draw=hi?(m,X,T)=>{gl.uniform4fv(W2.wd.uTi,T||T0);w2Draw(m,X);}:drawStd_,I_=I=>mdl([1,0,0],UP,[0,0,1],I);
+ if(e.plat){if(!MESH.turP)MESH.turP=turPlatM();draw(MESH.turP,I_(p),T);}else if(!FI.on&&!BH&&groundRaw(p[0],p[2])<-1){if(!MESH.turS)MESH.turS=turSeaM();draw(MESH.turS,I_(p),T);}
+ draw(MESH.turB,I_(p),T);if(!e.plat&&!(BH&&bhAt(p[0],p[2])>groundRaw(p[0],p[2])+2))draw(MESH.turF,I_(p),T);let y=[e.aim[0],0,e.aim[2]];y=len(y)>.02?norm(y):(e.yv||[0,0,1]);e.yv=y;const by=basisF(y),c=add(p,[0,5.5,0]);draw(MESH.turY,mdl(by.r,UP,y,c),T);const el=clamp(e.aim[1],-.35,.999),f=norm(add(mul(y,Math.sqrt(1-el*el)),[0,el,0])),r=by.r;draw(MESH.turG,mdl(r,cross(r,f),f,add(c,[0,4.4,0])),T);
+ const a=G.time*2.1+p[0],w=[Math.sin(a),0,Math.cos(a)],bw=basisF(w);draw(MESH.turR,mdl(bw.r,UP,w,add(c,add(mul(y,-2.5),[0,5.7,0]))),T);if(hi)w2End();}
 function advRoute(){const Q=AROUTE,o=[];for(let i=0;i<Q.length-1;i++){const p0=Q[Math.max(0,i-1)],p1=Q[i],p2=Q[i+1],p3=Q[Math.min(Q.length-1,i+2)];
   for(let k=0;k<12;k++){const t=k/12,t2=t*t,t3=t2*t;o.push([0,1].map(c=>.5*(2*p1[c]+(-p0[c]+p2[c])*t+(2*p0[c]-5*p1[c]+4*p2[c]-p3[c])*t2+(-p0[c]+3*p1[c]-3*p2[c]+p3[c])*t3)));}}
  o.push(Q[Q.length-1].slice());const S=[0];for(let i=1;i<o.length;i++)S.push(S[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));ADV.R=o;ADV.S=S;ADV.L=S[S.length-1];}
@@ -6630,7 +6883,7 @@ function advEgMesh(){const m=new MB(),gr=[.3,1,.45];let tot=0;const seg=[];for(l
   let y=0;for(const o of[-40,0,40])y=Math.max(y,groundRaw(x+T[0]*o,z+T[2]*o));y=Math.max(y,0)+30;const tip=[x,y,z];
   for(const sd of[-1,1]){const st=add(madd(tip,T,-7),mul(Nn,sd*6)),mid=lerp(st,tip,.5),dir=norm(sub(tip,st));obox(m,mid,dir,UP,len(sub(tip,st))+1.4,1.8,1.8,gr,1);}}
  const ex=AEG[AEG.length-1],gy=Math.max(groundRaw(ex[0],ex[1]),0);m.box(ex[0],gy+300,ex[1],8,600,8,[.4,1,.55],1);for(const h of[80,160,240])m.box(ex[0],gy+h,ex[1],40,2,40,[.3,1,.45],1);return m.build();}
-function advEnter(){advBuild();if(ADV.on)return;HM.set(AHM);world=advWorld;BH=null;SLABS=[];BOXES=[];BXG=null;FI.on=false;ST.on=false;SEAY=0;sky=SKYD;ENV=ENVA;applyEnv();CURMAP='adv';ADV.on=true;ADVHI=ADV.lo?0:1;resize();}
+function advEnter(){advBuild();if(ADV.on)return;HM.set(AHM);world=advWorld;BH=null;SLABS=[];BOXES=[];BXG=null;FI.on=false;ST.on=false;SEAY=0;sky=SKYD;ENV=ENVA;applyEnv();CURMAP='adv';ADV.on=true;ADVHI=HILO?0:1;resize();}
 function advExit(){if(!ADV.on)return;ADV.on=false;ADVHI=0;resize();ADV.bl=[];setMap(G.map||'island');}
 function advLimit(){return Math.round(ADV.L/84+6);}
 function advBrief(re){advEnter();G.mode='adv';G.state='brief';E=[];MSL=[];ADV.bl=[];advSpawnBase();ADV.briefT=0;$('bfLim').textContent=fmtT(advLimit());$('ov').classList.remove('show');$('brief').classList.add('show');
@@ -7990,7 +8243,7 @@ function zkList(){const L=[],A=(o)=>L.push(o);
  for(const v of'ABC')A({id:'ef'+v,cat:'ef',n:JX('敵戦闘機','Enemy Fighter ')+'《'+EFN[v]+'》',d:EFD[v],ctx:'air',k:'ef',mv:v,R:22,act:['roll','gun','msl','ab'],un:()=>ZKS.has('ef'+v)});
  A({id:'ace',cat:'ef',n:JX('エース《BANSHEE》','Ace 《BANSHEE》'),d:JX('正体不明のエース。急減速で一瞬にして背後を取る。VS ACE で一騎打ちに挑め。','A mystery ace who can brake hard and slip behind you in an instant. Face her in VS ACE.'),ctx:'air',k:'ace',R:30,act:['brake','roll','gun','msl'],un:()=>ZKS.has('ace')});
  A({id:'gold',cat:'ef',n:JX('黄金機《AURUM》','Golden 《AURUM》'),d:JX('メインメニューの空にだけ、ごくまれに現れる幻の黄金機。金の光の粒を残して飛び去る。','A phantom golden jet that only rarely crosses the main-menu sky, leaving golden sparkles behind.'),ctx:'air',k:'pl',sk:MMGOLD,R:30,act:['roll','gun','msl','ab'],un:()=>ZKS.has('gold')});
- A({id:'tur',cat:'gr',n:JX('対空砲台','AA Battery'),d:JX('地上に据えられた対空陣地。上空を通る機体にミサイルを撃ち上げる。','A ground air-defense site that fires missiles at anything overhead.'),ctx:'land',k:'tur',R:40,act:['msl'],un:()=>ZKS.has('tur')});
+ A({id:'tur',cat:'gr',n:JX('対空砲台','AA Battery'),d:JX('旋回砲塔に6砲身の機関砲2門と4連装ミサイル2基を載せた対空陣地。レーダーで上空を見張り、近づく機体を撃つ。','An air-defense emplacement with twin six-barrel cannons and two quad missile launchers on a turning turret.'),ctx:'land',k:'tur',R:36,act:['gun','msl'],un:()=>ZKS.has('tur')});
  A({id:'sam',cat:'gr',n:JX('地対空ミサイル陣地《CLIFFGUARD》','SAM Site 《CLIFFGUARD》'),d:JX('峡谷の岩棚に据えられた6連装の発射装置。高度480を超えた機体をレーダーで捉え、一斉に撃ってくる。','A six-tube launcher dug into the canyon ledges. Its radar locks anything above ALT 480 and lets fly.'),hint:JX('「敵基地強襲」をクリアすると登録される。','Clear Base Strike to register it.'),ctx:'land',loc:ZKS.has('sam')?'adv':'',k:'sam',R:58,act:['salvo'],un:()=>ZKS.has('sam')});
  A({id:'abase',cat:'gr',n:JX('峡谷の敵基地','Canyon Base'),d:JX('盆地の底に隠された前線基地。中央の反応炉が、滑走路と格納庫、レーダー網のすべてに電力を送っている。','A forward base hidden on the basin floor. The central reactor powers its runway, shelters and radar net.'),hint:JX('「敵基地強襲」をクリアすると登録される。','Clear Base Strike to register it.'),ctx:'land',lb:'base',loc:ZKS.has('abase')?'adv':'',k:'abase',R:ZKS.has('abase')?300:110,act:['scr','bomb'],un:()=>ZKS.has('abase')});
  const BSN={A:'NIGHTFALL',B:'LEVIATHAN',C:'TWIN CROWN'},BSD={A:JX('ステルス全翼の空中戦艦。ノコギリ状の後縁とマゼンタの光。','A stealth flying-wing battleship with a sawtooth trailing edge.'),B:JX('矢じり型の空中戦艦。背骨の上に艦橋の塔、翼にエンジンを抱える。','An arrowhead battleship with a tall bridge tower and wing engines.'),C:JX('2本の船体を中央翼でつないだ双胴の空中要塞。リング状のエンジンが目印。','A twin-hulled sky fortress with ring-shaped engines.')};
@@ -8008,10 +8261,10 @@ const ZK={on:false,cat:'pl',id:'pl_base',cur:null,t:0,yaw:.6,pit:.18,zoom:1,idle
 const ZKSIL=new Float32Array([.01,.01,.03,.94]);
 function zkFindBase(){const ok=(x,z)=>x*x+z*z<(HALF*.8)**2;let sea=null,land=null;
  try{const S=seaSpot([0,0,0]);if(S)sea={p:[S.p[0],SEAY,S.p[2]],f:S.f};}catch(e){}
- if(FI.on){const I=FI.isl.filter(I=>!I.lake).sort((a,b)=>b.R-a.R)[0]||FI.isl[0];land=[I.c[0],fiTop(I,I.c[0],I.c[2]),I.c[2]];}
+ if(FI.on){const I=FI.isl.filter(I=>!I.lake).sort((a,b)=>b.R-a.R)[0]||FI.isl[0];let x=I.c[0],z=I.c[2]+60;for(let r=60;r<I.R*.7&&!w2Free(x,z,26);r+=7){x=I.c[0]+Math.cos(r)*r;z=I.c[2]+Math.sin(r)*r;}land=[x,fiTop(I,x,z),z];}
  else if(ST.on){land=[0,SEAY+120,-700];ZK.plat=1;}
- else{let bs=1e9;for(let r=0;r<HALF*.8;r+=40)for(let k=0;k<16;k++){const a=k*Math.PI/8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!ok(x,z))continue;const y=ground(x,z);if(y<SEAY+10)continue;let sl=0;for(const[dx,dz]of[[20,0],[-20,0],[0,20],[0,-20],[14,14],[-14,-14]])sl=Math.max(sl,Math.abs(ground(x+dx,z+dz)-y));if(sl<bs){bs=sl;land=[x,y,z];}}}
- if(!ST.on)ZK.plat=0;if(!sea)sea={p:[0,SEAY,0],f:[0,0,1]};if(!land)land=[0,ground(0,0),0];
+ else{let bs=1e9;for(let r=0;r<HALF*.8;r+=40)for(let k=0;k<16;k++){const a=k*Math.PI/8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!ok(x,z))continue;const y=ground(x,z);if(y<SEAY+10)continue;let sl=0;for(const[dx,dz]of[[20,0],[-20,0],[0,20],[0,-20],[14,14],[-14,-14]])sl=Math.max(sl,Math.abs(ground(x+dx,z+dz)-y));if(sl<bs&&w2Free(x,z,30)){bs=sl;land=[x,y,z];}}}
+ if(!ST.on)ZK.plat=0;if(!sea)sea={p:[0,SEAY,0],f:[0,0,1]};if(!land)land=[0,ground(0,0)+(groundRaw(0,0)<-1?16:0),0];
  const D=norm([Math.cos(.45),0,Math.sin(.45)]),N=[-D[2],0,D[0]],L=HALF*(CURMAP==='ocean'?.75:.6);let h=0;
  for(let t=-1.15;t<=1.15;t+=.05)for(const w of[-1.3,0,1.3]){const q=add(mul(D,t*L),mul(N,w*420));h=Math.max(h,ground(q[0],q[2]));}
  const alt=FI.on?1300:ST.on?SEAY+380:Math.max(SEAY,h)+140;return{sea,land,air:[0,alt,0],D,N,L};}
@@ -8092,6 +8345,7 @@ function zkAct(k){if(ZK.lock||!ZK.cur)return;const c=ZK.cur,o=ZK.o;if(!o)return;
  if(k==='roll'||k==='brake'){try{SFX.roll();}catch(e){}}
  // 加速の音はエンジン音の層（audioTick）で鳴らす
  if(k==='msl'&&c.ctx==='air'){const sc=c.k==='pl'?PJS:1;for(const sd of[-1,1])G.sq.push({t:G.time+(sd>0?.25:0),fn:()=>{if(!ZK.on||!ZK.o)return;const q=ZK.o;ZK.fx.push({ty:'m',pm:c.k==='pl',p:add(add(q.p,mul(q.r,sd*3*sc)),mul(q.u,-1.2*sc)),v:mul(q.f,70),a:260,life:2.4});try{SFX.mlaunch(.8);}catch(e){}}});return;}
+ if(c.k==='tur'&&k==='msl'){for(let i=0;i<4;i++)G.sq.push({t:G.time+.6+i*.22,fn:()=>{if(!ZK.on||!ZK.o||ZK.cur.k!=='tur')return;const f=ZK.tf_||[0,.5,.8],r=norm(cross(f,UP)),p=add(add(ZK.o.p,[0,10,0]),add(mul(r,(i&1?1:-1)*4.85),mul(f,5)));for(let j=0;j<5;j++)part(madd(p,f,-10),add(mul(f,-rnd(8,24)),mul(rdir(),4)),rnd(.7,1.3),rnd(1,2),[.86,.85,.82],0,-1,3,.8,0,.55);addLight(p,.3);ZK.fx.push({ty:'m',p,v:mul(f,55),a:210,life:2.4});try{SFX.mlaunch(.8);}catch(e){}}});return;}
  if(k==='gun'){ZK.act.gun=0;}
  if(c.k==='sam'){for(let i=0;i<6;i++)G.sq.push({t:G.time+.7+i*.2,fn:()=>{if(!ZK.on||!ZK.o||ZK.cur.k!=='sam')return;const s=ZK.sm;if(!s)return;const b=basisF(s.f),p=add(add(add(ZK.o.p,[0,7.8,0]),mul(b.r,(i%3-1)*2.35)),add(mul(b.u,i>2?0:2.2),mul(s.f,8)));for(let j=0;j<7;j++)part(madd(p,s.f,-15),add(mul(s.f,-rnd(10,30)),mul(rdir(),5)),rnd(.8,1.6),rnd(1.5,3),[.86,.85,.82],0,-1,3,.8,0,.6);addLight(p,.3);ZK.fx.push({ty:'m',p,v:mul(s.f,60),a:230,life:2.6});try{SFX.mlaunch(.8);}catch(e){}}});return;}
  if(k==='bomb'){for(let i=0;i<2;i++)G.sq.push({t:G.time+.5+i*.55,fn:()=>{if(!ZK.on||!ZK.o)return;const p=add(ZK.o.p,[i?7:-6,24,i?-4:5]);ZK.act&&(ZK.act.hit=1);explode(p,3);for(let j=0;j<26;j++)part(add(p,[rnd(-10,10),rnd(-14,6),rnd(-10,10)]),[rnd(-9,9),rnd(12,34),rnd(-9,9)],rnd(2,3.6),rnd(5,10),[.16,.15,.14],0,-2,6,.6,0,.7);G.shake=Math.max(G.shake||0,.5);try{SFX.boom(1.6,1,6000,0,.3);}catch(e){}}});return;}
@@ -8107,8 +8361,8 @@ function zkAct(k){if(ZK.lock||!ZK.cur)return;const c=ZK.cur,o=ZK.o;if(!o)return;
 function zkTick(dt){if(!ZK.on)return;const o=zkPose(dt);ZK.o=o;if(!o)return;const c=ZK.cur,a=ZK.act;if(zkRbOn(c))zkRbTick(dt);{const tg=a&&a.k==='ab'&&ZK.t-a.t0<2.4?1.19:.35;ZK.tsw=(ZK.tsw||.35)+(tg-(ZK.tsw||.35))*Math.min(1,dt*2.4);} // F-1X の可変翼：加速で後退
  if(!ZK.drag){ZK.idle+=dt;if(ZK.idle>2)ZK.yaw+=dt*.18;}
  if(false){const s=c.k==='bs'?1:c.k==='pl'?PJS:1,tail=madd(o.p,o.f,c.k==='bs'?-24:-7*s);part(tail,mul(o.f,-20),.5,c.k==='bs'?3:.8,c.k==='bs'?[.75,.4,1]:[1,.6,.3],1,0,1.5,.5);}
- if(a&&a.k==='gun'&&!a.rb){const at=ZK.t-a.t0;if(at<1.2){if((a.gun+=dt)>.07){a.gun=0;let ml=[0,0,6];if(c.k==='pl'){const sv=SKOV;SKOV=c.sk||{k:'none'};try{const gm=gunMesh(),z=gm&&MZL[gm];ZK.gs=-(ZK.gs||1);ml=z?[z[0]*PJS*(z[3]?ZK.gs:1),z[1]*PJS,z[2]*PJS]:[ZK.gs*1.6,-.4,5];}catch(e){ml=[0,-.4,5];}finally{SKOV=sv;}}else if(c.k==='ace')ml=[0,-.2,8.6];const mo=add(o.p,add(add(mul(o.r,ml[0]),mul(o.u,ml[1])),mul(o.f,ml[2]))),sp=o.spd||62;
-   BL.push({p:mo,o:mo.slice(),v:madd(mul(norm(add(o.f,mul(rdir(),.006))),540),o.f,sp),life:1.4,en:c.k!=='pl',zk:1});if(c.k==='pl'){MF.push({lo:ml,t0:G.time,life:.055,ang:rnd(0,6.283),sz:rnd(.85,1.15)});if(MF.length>12)MF.shift();}if(Math.random()<.5)part(madd(mo,o.f,1.5),add(mul(o.f,sp*.35),mul(rdir(),2)),rnd(.35,.55),rnd(.35,.55),[.78,.78,.8],0,0,2.2,2,0,.22);try{c.k==='pl'?SFX.gun(.7):SFX.gun(.6,9000);}catch(e){}}}else ZK.act=null;}
+ if(a&&a.k==='gun'&&!a.rb){const at=ZK.t-a.t0;if(at<1.2){if((a.gun+=dt)>.07){a.gun=0;let ml=[0,0,6];if(c.k==='pl'){const sv=SKOV;SKOV=c.sk||{k:'none'};try{const gm=gunMesh(),z=gm&&MZL[gm];ZK.gs=-(ZK.gs||1);ml=z?[z[0]*PJS*(z[3]?ZK.gs:1),z[1]*PJS,z[2]*PJS]:[ZK.gs*1.6,-.4,5];}catch(e){ml=[0,-.4,5];}finally{SKOV=sv;}}else if(c.k==='ace')ml=[0,-.2,8.6];if(c.k==='tur'){const f=ZK.tf_||[0,.5,.8];ZK.gs=-(ZK.gs||1);const q=add(add(o.p,[0,9.6,0]),add(mul(norm(cross(f,UP)),ZK.gs*2.75),mul(f,8)));BL.push({p:q,o:q.slice(),v:mul(norm(add(f,mul(rdir(),.012))),430),life:1.4,en:true,zk:1});addLight(q,.12);try{SFX.gun(.6,9000);}catch(e){}}else{const mo=add(o.p,add(add(mul(o.r,ml[0]),mul(o.u,ml[1])),mul(o.f,ml[2]))),sp=o.spd||62;
+   BL.push({p:mo,o:mo.slice(),v:madd(mul(norm(add(o.f,mul(rdir(),.006))),540),o.f,sp),life:1.4,en:c.k!=='pl',zk:1});if(c.k==='pl'){MF.push({lo:ml,t0:G.time,life:.055,ang:rnd(0,6.283),sz:rnd(.85,1.15)});if(MF.length>12)MF.shift();}if(Math.random()<.5)part(madd(mo,o.f,1.5),add(mul(o.f,sp*.35),mul(rdir(),2)),rnd(.35,.55),rnd(.35,.55),[.78,.78,.8],0,0,2.2,2,0,.22);try{c.k==='pl'?SFX.gun(.7):SFX.gun(.6,9000);}catch(e){}}}}else ZK.act=null;}
  if(a&&a.k==='ab'){const at=ZK.t-a.t0;if(at>3)ZK.act=null;}
  if(a&&(a.k==='flak'||a.k==='aa')){const at=ZK.t-a.t0,K=a.K,dur=a.k==='flak'?2.4:1.8;a.cd-=dt;
   if(at<dur&&a.cd<=0){const loc=(z,x,y)=>add(add(add(o.p,mul(o.r,x)),mul(o.u,y)),mul(o.f,z));
@@ -8124,7 +8378,7 @@ function zkTick(dt){if(!ZK.on)return;const o=zkPose(dt);ZK.o=o;if(!o)return;cons
   else if(m.ty==='s'){m.v[1]-=30*dt;if(m.p[1]<=SEAY&&m.v[1]<0){m.life=0;try{nvSplash(m.p,1.6);}catch(e){}}}
   m.p=madd(m.p,m.v,dt);}ZK.fx=ZK.fx.filter(m=>m.life>0);
  // カメラ（見回し・ズーム）。横画面は右側、縦画面は上側に寄せて表示
- ZK.cR=c.R;const R=c.R*ZK.zoom,tg=o.p,e=add(tg,[Math.sin(ZK.yaw)*Math.cos(ZK.pit)*R,Math.sin(ZK.pit)*R,Math.cos(ZK.yaw)*Math.cos(ZK.pit)*R]),fw=norm(sub(tg,e)),rt=norm(cross(fw,UP)),uv=cross(rt,fw),land=innerWidth>=innerHeight;
+ ZK.cR=c.R;const R=c.R*ZK.zoom,tg=c.k==='tur'?add(o.p,[0,7.5,0]):o.p,e=add(tg,[Math.sin(ZK.yaw)*Math.cos(ZK.pit)*R,Math.sin(ZK.pit)*R,Math.cos(ZK.yaw)*Math.cos(ZK.pit)*R]),fw=norm(sub(tg,e)),rt=norm(cross(fw,UP)),uv=cross(rt,fw),land=innerWidth>=innerHeight;
  ZK.cam=[e,land?(innerHeight<=520?madd(madd(tg,rt,-R*.08),uv,-R*.14):madd(tg,rt,-R*.3)):madd(tg,uv,-R*.28),uv];if(c.ctx!=='air'){const gy=Math.max(SEAY+2,ground(e[0],e[2])+3);if(ZK.cam[0][1]<gy)ZK.cam[0][1]=gy;}}
 function zkCam(){if(!ZK.cam)return;eye=ZK.cam[0].slice();ctr=ZK.cam[1].slice();cup=ZK.cam[2]?ZK.cam[2].slice():[0,1,0];fov=.9;} // 真上・真下付近でも上方向が反転しないよう、カメラの上はオービットの上方向を使う
 function zkSE(){const c=ZK.cur;if(!c||c.k!=='pl')return'';const sv=SKOV;SKOV=c.sk||{k:'none'};try{return skinSE();}finally{SKOV=sv;}}
@@ -8133,7 +8387,7 @@ function zkDraw(){if(!ZK.on||!ZK.o)return;const c=ZK.cur,o=ZK.o,T=ZK.lock?ZKSIL:
  if(zkRbOn(c)&&!ZK.lock)zkRbDraw(c,o,T);else if(c.k==='pl'){M(zkSkin(c),PJS);const sv=SKOV;SKOV=c.sk||{k:'none'};try{if(c.sk&&c.sk.mesh==='tomcat')tomcatWings(o.p,o.r,o.u,o.f,PJS,ZK.tsw||.35);else drawProp(o.p,o.r,o.u,o.f,PJS);}catch(e){}SKOV=sv;}
  else if(c.k==='ef')M(MESH['ef'+c.mv]);else if(c.k==='ace'){if(!MESH.ace)MESH.ace=aceJetM();M(MESH.ace,1.05);}
  else if(c.k==='bs')M(MESH['bs'+c.mv]);
- else if(c.k==='tur'){const aim=ZK.act&&ZK.act.k==='msl'?norm([.2,1,.3]):norm([Math.sin(ZK.t*.4),.35,Math.cos(ZK.t*.4)]);drawEnt({type:'turret',p:o.p,aim,plat:ZK.plat},T);}
+ else if(c.k==='tur'){const w_=ZK.act&&ZK.act.k==='msl'?norm([Math.sin(ZK.t*.25),1.1,Math.cos(ZK.t*.25)]):norm([Math.sin(ZK.t*.25),.35,Math.cos(ZK.t*.25)]),aim=ZK.tf_=norm(lerp(ZK.tf_||w_,w_,.12));if(ZK.act&&ZK.act.k==='msl'&&ZK.t-ZK.act.t0>3)ZK.act=null;drawEnt({type:'turret',p:o.p,aim,plat:ZK.plat},T);}
  else if(c.k==='sam'){const fi=ZK.act&&ZK.act.k==='salvo'&&ZK.t-ZK.act.t0<2.4,s=ZK.sm||(ZK.sm={y:.5,e:.5}),y0=ZK.site?ZK.site.yaw:.5,ty=fi?y0+.35:y0+Math.sin(ZK.t*.35)*.7,te=fi?.85:.42;s.y+=(ty-s.y)*.06;s.e+=(te-s.e)*.06;s.f=[Math.sin(s.y)*Math.cos(s.e),Math.sin(s.e),Math.cos(s.y)*Math.cos(s.e)];samDraw({p:o.p,yaw:ZK.site?ZK.site.yaw:.3},s.y,s.e,fi?s.y:ZK.t*2.2,1,(q,X)=>draw(q,X,T));}
  else if(c.k==='abase'){if(!MESH.tgt)MESH.tgt=reactorM();if(!MESH.tgtR)MESH.tgtR=reactorRuinM();const hit=ZK.act&&ZK.act.k==='bomb'&&ZK.act.hit&&ZK.t-ZK.act.t0<9;draw(hit?MESH.tgtR:MESH.tgt,mdl(o.r,o.u,o.f,o.p),T);if(hit&&Math.random()<.35)part(add(o.p,[rnd(-9,9),6,rnd(-9,9)]),[rnd(-2,4),rnd(12,22),rnd(-2,2)],rnd(2,3.4),rnd(4,8),[.13,.12,.12],0,-1,5,.4,0,.6);
   if(ZK.act&&ZK.act.k==='scr'){const at=ZK.t-ZK.act.t0;for(let i=0;i<4;i++){const u=at-i*.8;if(u<0||u>6.5)continue;const x=-210+18*u*u*1.6,y=x>120?Math.pow((x-120)/70,1.5)*13:0,pi=y>0?.28:0,p=add(add(add(o.p,mul(o.r,x)),mul(o.u,2.6+y)),mul(o.f,-140+(i%2?7:-7))),f=norm(add(mul(o.r,Math.cos(pi)),mul(o.u,Math.sin(pi)))),b=basisF(f);draw(MESH.efA,mdl(b.r,b.u,f,p,1.3),T);if(!T)for(const s of[-.6,.6])drawAB(add(madd(p,f,-5.7),mul(b.r,s)),b.r,b.u,f,1,.4);}if(at>9.5)ZK.act=null;}}
