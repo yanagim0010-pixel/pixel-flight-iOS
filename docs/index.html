@@ -1786,7 +1786,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.76</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.77</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -2533,7 +2533,7 @@ function fortNac(m,x,y,z0,z1,r){const{hl,hd,gr,gd,gl,bk,rd,mt,mb}=FC,n=28,c=[x,y
  sg(r*.80,z0-5,r*.62,z0-20,bk,0,1);for(let k=0;k<n;k++){tOut(m,[x,y,z0-14],P_(k,r*.70,z0-14),P_(k+1,r*.70,z0-14),[x,y,z0+40],[.42,.70,1],.92);tOut(m,[x,y,z0-15],P_(k,r*.36,z0-15),P_(k+1,r*.36,z0-15),[x,y,z0+40],[.88,.96,1],1);}
  for(let k=0;k<10;k++){const a=k*.6283;obox(m,[x+Math.cos(a)*r*.46,y+Math.sin(a)*r*.46,z0-16.4],[Math.cos(a),Math.sin(a),0],Z,r*.46,1.6,1.4,bk);}}
 // 要塞の小物：連装機銃（台座は据え付け、砲身は狙う方向へ）、垂直発射機、コアと装甲の花弁
-function fortBuild(){if(FORT.M)return;const L=[],m=fortMesh(L);FORT.M=m.buildS(31,.80);FORT.WL=L;FORT.nc=m.nc;FORT.halves=[halfMesh(FORT.M,1),halfMesh(FORT.M,-1)];
+function fortBuild(){if(FORT.M)return;const L=[],m=fortMesh(L);FORT.M=m.buildS(31,.80);FORT.WL=L;FORT.nc=m.nc;FORT.halves=FORT._h0=[halfMesh(FORT.M,1),halfMesh(FORT.M,-1)];
  const{hl,hd,gr,gd,gl,bk,rd,dd,mt,mb}=FC,nm=()=>{const m=new MB();m.mt=(c,e)=>e||(c===hl||c===hd||c===rd?mt_(31):c===mt||c===mb?mt_(33):mt_(27));return m;};
  FORT.EM=[];FENG.forEach((lp,i)=>{const M=nm(),big=i>=2,z0=big?-440:-500,z1=big?-160:-260,r=big?55:45;fortNac(M,0,0,z0-lp[2],z1-lp[2],r);const o=M.a;for(let k=0;k<o.length;k+=10){const h=Math.hypot(o[k],o[k+1])||1,f=1+.7/h;o[k]*=f;o[k+1]*=f;o[k+2]+=o[k+5]*.6;}FORT.EM.push(M.build());});
  {const M=nm();tier_(M,0,0,-4,3,17,17,14,14,gd,dd);cyl_(M,[0,2,0],[0,7,0],5.4,4.6,gr,14,gr);for(const s of[-1,1])M.box(s*6.6,2.4,0,2.6,3.4,7,gr);FORT.AB=M.buildS(27,.7);
@@ -2591,7 +2591,7 @@ function fpartDie(e){const F=FORT;F.dead.add(e.lp);F.kc[e.kind]=(F.kc[e.kind]||0
  else if(e.kind==='main'){explode(e.p,3);G.shake=Math.max(G.shake,.8);const n=E.filter(o=>o.type==='fpart'&&o.kind==='main'&&!o.dead).length;msg('MAIN GUN DOWN',tr('主砲撃破 — 残り ')+n+tr(' 基'),2.5);radio('maindown'+n,"Main gun destroyed!",'主砲を破壊した！',{pri:1,cd:0});}
  else if(e.kind==='core'){F.st='dying';F.on=false;F.t=0;E.forEach(o=>{if(o.type==='fpart'&&!o.dead){o.dead=true;explode(o.p,1.2);}});
   for(let i=0;i<16;i++)G.sq.push({t:G.time+i*.16,fn:()=>explode(fW([rnd(-130,130),rnd(-40,80),rnd(-650,700)]),rnd(2.5,4))});
-  F.halves=FORT.halves.map((mh,i)=>({m:mh,p:FORT.p.slice(),v:add(mul(FORT.f,i?-10:10),[0,-4,0]),pt:0,pr:(i?-1:1)*.07,r:FORT.r,u:FORT.u,f:FORT.f}));
+  F.halves=FORT._h0.map((mh,i)=>({m:mh,p:FORT.p.slice(),v:add(mul(FORT.f,i?-10:10),[0,-4,0]),pt:0,pr:(i?-1:1)*.07,r:FORT.r,u:FORT.u,f:FORT.f}));
   MSL=MSL.filter(m=>!m.en);E=E.filter(o=>o.type!=='fighter'||(explode(o.p,1.3),false));P.inv=99;
   radio('fortdown',"The core is gone! The fortress is going down! Outstanding, Pixel One!",'コア撃破！要塞が墜ちるぞ！見事だ、ピクセル1！',{pri:1,cd:0});plLine('bossdn');
   kcTrigger('fortDown',fW([0,100,0]),{intro:1,txt:['FORTRESS DOWN','THE SKY IS YOURS','#ffd23f'],stopT:.01,dur:5.5,slow:1,push:.15,R:1400});
@@ -8689,7 +8689,7 @@ const SCDB={db:null,MAX:10};
 function sdbOpen(){return new Promise((res,rej)=>{if(SCDB.db)return res(SCDB.db);if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('pixsky',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('scenes'))r.result.createObjectStore('scenes',{keyPath:'id'});};r.onsuccess=()=>{SCDB.db=r.result;res(SCDB.db);};r.onerror=()=>rej(r.error);});}
 function sdbReq(mode,fn){return sdbOpen().then(db=>new Promise((res,rej)=>{const tx=db.transaction('scenes',mode),q=fn(tx.objectStore('scenes'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error);}));}
 const sdbAll=()=>sdbReq('readonly',st=>st.getAll()),sdbPut=o=>sdbReq('readwrite',st=>st.put(o)),sdbDel=id=>sdbReq('readwrite',st=>st.delete(id));
-function meshKeys(){const m=new Map();for(const k in MESH)if(MESH[k]&&typeof MESH[k]==='object')m.set(MESH[k],'M:'+k);for(const k of['M','XM','CM','HM','SM','AB','AG','VL'])if(FORT[k])m.set(FORT[k],'F:'+k);(FORT.halves||[]).forEach((h,i)=>{if(h&&h.b)m.set(h,'FH:'+i);});(FORT.EM||[]).forEach((h,i)=>m.set(h,'FE:'+i));return m;}
+function meshKeys(){const m=new Map();for(const k in MESH)if(MESH[k]&&typeof MESH[k]==='object')m.set(MESH[k],'M:'+k);for(const k of['M','XM','CM','HM','SM','AB','AG','VL'])if(FORT[k])m.set(FORT[k],'F:'+k);(FORT._h0||[]).forEach((h,i)=>{if(h&&h.b)m.set(h,'FH:'+i);});(FORT.EM||[]).forEach((h,i)=>m.set(h,'FE:'+i));return m;}
 function meshByKey(k){const[a,b]=k.split(':');if(a==='M')return MESH[b]||null;if(a==='F')return FORT[b]||null;if(a==='FH')return FORT.M?(FORT._h0||(FORT._h0=FORT.halves))[+b]:null;if(a==='FE')return FORT.EM?FORT.EM[+b]:null;return null;}
 function scPack(c){const mk=meshKeys(),ids=new Map(),memo=new Map();let nid=1;const idOf=o=>{if(!ids.has(o))ids.set(o,nid++);return ids.get(o);};
  const W=v=>{if(v===null||typeof v!=='object')return typeof v==='function'?undefined:v;if(memo.has(v))return memo.get(v);
