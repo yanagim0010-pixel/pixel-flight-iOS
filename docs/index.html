@@ -1786,7 +1786,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.71</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.72</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4731,7 +4731,7 @@ function camera(dt){if(ZK.on){zkCam();return;}if(G.state==='brief'){advBriefCam(
  else if(G.kc&&P&&P.alive){const k=G.kc;if(k.ph==='cam'){const u=k.t/G.kc.dur,e=1-(1-u)*(1-u);eye=lerp(k.eye0,k.ctr,(k.push||.1)*e);ctr=k.ctr;cup=[0,1,0];fov=k.fov*(1-.06*e);
    if(k.t<.35)eye=madd(eye,rdir(),(.35-k.t)*(k.type==='boss'?6:3));}
   else fov*=.9;}
- if(G.kc&&G.kc.type==='samIntro'&&ADV.samQ&&P){const q=ADV.samQ,bk=norm([q.p[0]-P.p[0],0,q.p[2]-P.p[2]]),sd=[bk[2],0,-bk[0]];eye=add(add(add(q.p,mul(bk,46)),mul(sd,22)),[0,22,0]);ctr=add(lerp(q.p,P.p,.12),[0,8,0]);cup=[0,1,0];fov=.95;} // 発射装置がこちらを捉える場面
+ if(G.kc&&G.kc.type==='samIntro'&&ADV.samQ&&P){const k=G.kc,q=ADV.samQ;if(!k.sc)k.sc=samCam(q);const u=k.ph==='cam'?Math.min(1,k.t/k.dur):0,m=add(q.p,[0,8,0]);eye=madd(m,k.sc,1-.16*u);ctr=add(q.p,[0,cv.height>cv.width?4:1,0]);cup=[0,1,0];fov=cv.height>cv.width?1.02:.85;} // 発射装置がこちらを捉える場面
  if(!TC.lk){LOOK.yaw=0;LOOK.pit=0;}else lookClamp(); // 指を離すと即座に正面に戻る
  if((LOOK.yaw||LOOK.pit)&&P&&P.alive&&!G.kc&&G.state==='play'&&Math.abs(LOOK.yaw)+Math.abs(LOOK.pit)>.002){const rot=(v,ax,a)=>{const c=Math.cos(a),sn=Math.sin(a);return add(add(mul(v,c),mul(cross(ax,v),sn)),mul(ax,dot(ax,v)*(1-c)));};
   if(G.vs<.5){const fe=madd(madd(P.p,P.u,1.25),P.f,1);let d=rot(P.f,P.u,LOOK.yaw);d=rot(d,norm(cross(d,P.u)),LOOK.pit);eye=fe;ctr=add(fe,d);cup=P.u.slice();} // FPS：コックピットから首を振って見回す
@@ -7003,6 +7003,12 @@ function obox(m,c,X,Y,sx,sy,sz,col,em){const Z=cross(X,Y),hx_=mul(X,sx/2),hy=mul
 function advSams(){ADV.sams=[];let sd=1;for(let s2=360;s2<ADV.L*.86;s2+=320){const A=advAt(s2),Nn=[-A.T[2]*sd,0,A.T[0]*sd];let q=null;
   for(let d=40;d<380&&!q;d+=10){const x=A.x+Nn[0]*d,z=A.z+Nn[2]*d;if(groundRaw(x,z)>ADV.ceil+30)q=[A.x+Nn[0]*(d+11),0,A.z+Nn[2]*(d+11)];}
   if(q){q[1]=clamp(groundRaw(q[0],q[2]),ADV.ceil+36,ADV.ceil+78);for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const D=Math.hypot(i*CS-HALF-q[0],j*CS-HALF-q[2]);if(D<64){const k=j*(N+1)+i,u=clamp((D-37)/27,0,1);if(AHM[k]>q[1])AHM[k]=q[1]-.4+(AHM[k]-q[1]+.4)*u*u*(3-2*u);else if(D<20)AHM[k]=q[1]-.4;}}ADV.sams.push({p:q,yaw:Math.atan2(-Nn[0],-Nn[2]),spin:rnd(0,6)});}sd=-sd;}}
+// 発射装置を写すカメラの位置：岩壁に埋もれず、装置の全体が見える場所を探す（自機も一緒に入る向きを優先）
+function samCam(q){const m=add(q.p,[0,8,0]),tp=[m,add(m,[13,-4,0]),add(m,[-13,-4,0]),add(m,[0,-4,13]),add(m,[0,-4,-13]),add(m,[0,7,0])],f=[Math.sin(q.yaw),0,Math.cos(q.yaw)];let best=null,bs=-1e9;
+ const see=(e,t)=>{const L=dist(e,t);for(let s=0;s<L-4;s+=3){const x=lerp(e,t,s/L);if(groundRaw(x[0],x[2])+(s<34?6:1.5)>x[1])return false;}return true;};
+ for(const D of[62,52,74])for(let a=0;a<24;a++)for(const el of[.16,.3,.46,.64,.85]){const v=[Math.sin(a*.2618)*Math.cos(el)*D,Math.sin(el)*D,Math.cos(a*.2618)*Math.cos(el)*D],e=add(m,v);if(!tp.every(t=>see(e,t)))continue;
+  let nr=0;const rr=norm(cross(v,UP));for(const w of[-1,1])for(const[h,b]of[[10,0],[16,0],[13,.2],[17,.4]]){const x=madd(madd(e,rr,w*h),v,-b);if(groundRaw(x[0],x[2])>x[1]-2)nr++;}const sc=-nr*.35+dot(norm(mul(v,-1)),norm(sub(P.p,e)))*.9+dot(norm(v),f)*.35-Math.abs(el-.38)*.9-Math.abs(D-62)*.004;if(sc>bs){bs=sc;best=v;}}
+ return best||add(mul(f,58),[0,24,0]);}
 const samNear=(p,n)=>(ADV.sams||[]).map(q=>[dist(q.p,p),q]).filter(a=>a[0]<1500).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);
 function samFire(q,n,o){for(let i=0;i<n;i++)G.sq.push({t:G.time+i*.09,fn:()=>{if(!P.alive||!ADV.on)return;const v=norm(sub(P.p,q.p)),mz=add(add(q.p,[0,8+(i%2)*2.2,0]),mul(v,11));eMissile(mz,norm(add(v,[0,.4,0])),o);part(mz,[0,8,0],1.2,3,[.8,.8,.8],0,0,2,.4,0,1);}});}
 function advMesh(){const m=new ADM(),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF];
