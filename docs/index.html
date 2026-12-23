@@ -1800,7 +1800,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.83</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.84</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5312,7 +5312,7 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
  if(G.state!=='brief'&&!ADV.on&&!ENV.night&&!ENV.room&&!(ENV.ty&&TY.st+TY.w>.3))sunFlare();
  if(CMIST>0){hx.fillStyle=ENV.night?'rgba(40,46,62,'+(CMIST*.75)+')':'rgba(236,240,246,'+(CMIST*.8)+')';hx.fillRect(0,0,VW,VH);}
  if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on){if(PH.mode==='fps'&&P&&P.alive!==false){const L0=LOOK.yaw,L1=LOOK.pit;LOOK.yaw=PH.ly||0;LOOK.pit=-(PH.lp||0)*.5;try{if(rbSkin())rbCockpit(1);else drawCockpit(1);}finally{LOOK.yaw=L0;LOOK.pit=L1;}try{if(rbSkin())phRbHud();else phFpsHud();}catch(e){}}return;}if(OB.on&&OB.cine&&G.state==='play'&&P){obHud();return;}
-  if(G.state==='title'||G.state==='brief'||!P)return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(ADV.cine){advCineHud();return;}if(NAV.on&&NAV.cine){navCineHud();return;}const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#7dffa8':'#bff6ff',cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
+  if(G.state==='title'||G.state==='brief'||!P)return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(ADV.cine){advCineHud();return;}if(NAV.on&&NAV.tr&&NAV.tr.rep&&NAV.tr.t>=1&&NAV.tr.t<1.3+NVRP.X){nvTrDraw();return;}if(NAV.on&&NAV.cine){navCineHud();return;}const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#7dffa8':'#bff6ff',cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);
  if(P.alive&&G.state==='play'&&s<.5&&!rbSnpOn()){if(rbSkin())rbCockpit(1-s*2);else drawCockpit(1-s*2);}
  if(P.alive&&G.state==='play'&&rbSnpOn())rbScope(cx,cy); // スナイパーのスコープ（外側は通常の視界）
@@ -5867,7 +5867,7 @@ function navCineHud(){const bar=VH*.11;{const C=NAV.cine;if(C&&C.nb&&NBF.wh&&C.t
  const cap=C.nb&&C.t<C.est?JX('TRIDENT ISLES ― 我が艦隊 上空','TRIDENT ISLES — OVER OUR FLEET'):C.type==='win'?tr('VICTORY ― 敵艦隊 全滅'):C.type==='launch'?(C.est&&C.t<C.est?tr('FLEET BATTLE ― 全艦・全機 出撃'):'CATAPULT LAUNCH ― '+(C.est&&!C.nb?tr('全機 発艦'):tr('攻撃隊 発艦'))):C.caught?'ARRESTED LANDING ― TRAP':tr('FINAL APPROACH ― 着艦進入');T(cap,16,VH-bar/2+4,'#ffd23f',12,'left');T((TOUCH?tr('タップ'):tr('キー'))+tr('でスキップ ▶▶'),VW-16,VH-bar/2+4,'#aab',10,'right');
  if(G.msgT>0&&(G.msg||G.sub))T((G.msg?G.msg+'  ':'')+(G.sub||''),VW/2,bar+26,'#fff',13,'center');
  if(C.type==='win'&&C.t>6.8){hx.globalAlpha=clamp((C.t-6.8)/.8,0,1);T('VICTORY',VW/2,VH*.4,'#ffd23f',30,'center');T(tr('敵艦隊 全滅 ― 撃沈 ')+NAV.sunkE+' / '+NVSLOT.e.length,VW/2,VH*.4+30,'#fff',12,'center');hx.globalAlpha=1;}
- if(NAV.tr){const t=NAV.tr.t,a=t<1?t:t<2.3?1:Math.max(0,1-(t-2.3)/1.1);hx.fillStyle='rgba(0,0,0,'+a+')';hx.fillRect(0,0,VW,VH);if(t>.6&&t<2.9){hx.globalAlpha=Math.min(1,a*1.4);T(NAV.tr.ti,VW/2,VH*.45,'#ffd23f',20,'center');T(NAV.tr.sb,VW/2,VH*.45+24,'#dff',11,'center');hx.globalAlpha=1;}}}
+ nvTrDraw();}
 
 // ===== 大規模海戦：開戦前のブリーフィングムービー（v36.48〜） =====
 // 平らな3Dメッシュ → 地形が立ち上がる → 海図が染み込む → 両軍の進軍 → 我が艦隊の現在地 → 作戦 → 雲へ急降下して実際の艦隊の映像へつなぐ
@@ -6266,10 +6266,35 @@ function navDefTick(dt){const D=NAV.def;if(!D)return;D.t+=dt;const at=E.filter(e
   const left=at.length;msg(tr('防衛成功'),left?tr('敵攻撃隊 撤退 ― 艦隊を守り抜いた'):tr('敵攻撃隊 全滅！'),4);SFX.wave&&SFX.wave();
   radio('defok',"Attack repelled! The fleet holds! Pixel One, return and rearm for the next strike!",'敵攻撃隊を撃退！ 艦隊は健在だ！ ピクセル1、帰投して次の攻撃に備えろ！',{pri:1,cd:0});
   G.sq.push({t:G.time+4.5,fn:()=>{if(!NAV.on||NAV.ph!=='d')return;for(const e of E)if(e.nv&&e.def)e.dead=true;NAV.defDone=1;navNext();}});}}
+// ===== 大規模海戦：出撃前の機体修理（暗転中に、金づちの音と耐久バーで見せる） =====
+const NVRP={X:3.3,hit:[0,.27,.54,1.12,1.39,1.98,2.2,2.42],wr:[.80,1.66],done:2.86}; // 秒：暗転しきってからの、槌音・電動工具・完了の合図
+SFX.hammer=(i=0)=>{if(!on())return;const b=bus(1.15,(i%2?.28:-.22),.5,20000),f=[940,1130,1010,1180,960,1090,1210,1290][i%8]; // 鋼板を叩く「カン」
+ nz(.018,1,'bandpass',5200,3600,.9,b,0,.0005);nz(.05,.35,'bandpass',f*2.4,f*2.1,3,b,0,.001);osc('sine',210,120,.07,.45,b,0,.001);
+ for(const[k,v,d]of[[1,.34,.34],[2.32,.26,.26],[3.87,.17,.19],[5.63,.10,.13],[7.9,.05,.08]])osc('sine',f*k,f*k*.996,d,v,b,0,.0008);};
+SFX.wrench=()=>{if(!on())return;const b=bus(.55,.15,.4,9000);for(let i=0;i<8;i++){nz(.022,.8,'bandpass',2300+i*60,1700,2.2,b,i*.034,.001);osc('square',150+i*7,120,.02,.16,b,i*.034,.001);}osc('sawtooth',95,190,.3,.10,b,0,.02);}; // 電動レンチの「ガガガッ」
+SFX.repaired=()=>{if(!on())return;const b=bus(.8,0,.6,16000);[523.3,659.3,784,1046.5,1318.5].forEach((f,i)=>{osc('triangle',f,f,.34+i*.05,.24,b,i*.075,.004);osc('sine',f*2,f*2,.26,.09,b,i*.075,.004);});osc('sine',2093,2093,.9,.07,b,.40,.02);nz(.7,.10,'bandpass',900,5200,1.2,b,0,.25);}; // 回復の「ティロリロリン」
+function nvRepair(h){if(!P||!P.alive||P.hp>=99.5)return 0;return{h0:P.hp,h1:Math.min(100,P.hp+h),i:0,w:0,d:0,sp:[],fl:0};} // すでに満タンなら修理の場面は出さない
+const nvTrT=r=>{const X=r.rep?NVRP.X:0;return r.t<1?r.t:r.t<1+X?1:r.t-X;}; // 修理のぶん、暗転を長くとる
+function nvRepTick(r,dt){const R=r.rep;if(!R)return;const t=r.t-.95;R.fl=Math.max(0,R.fl-dt*3.2);
+ while(R.i<NVRP.hit.length&&t>=NVRP.hit[R.i]){SFX.hammer(R.i);R.fl=1;for(let k=0;k<9;k++)R.sp.push({x:0,y:0,vx:rnd(-90,90),vy:rnd(-150,-30),l:rnd(.25,.5),t:0});R.i++;}
+ while(R.w<NVRP.wr.length&&t>=NVRP.wr[R.w]){SFX.wrench();R.w++;}
+ if(!R.d&&t>=NVRP.done){R.d=.0001;SFX.repaired();}else if(R.d)R.d+=dt;for(const s of R.sp){s.t+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=420*dt;}R.sp=R.sp.filter(s=>s.t<s.l);}
+function nvTrDraw(){const r=NAV.tr;if(!r)return;const t=nvTrT(r),a=t<1?t:t<2.3?1:Math.max(0,1-(t-2.3)/1.1),ty=VH*(r.rep?.38:.45);hx.fillStyle='rgba(0,0,0,'+a+')';hx.fillRect(0,0,VW,VH);if(!(t>.6&&t<2.9))return;const al=Math.min(1,a*1.4);
+ hx.globalAlpha=al;T(r.ti,VW/2,ty,'#ffd23f',20,'center');T(r.sb,VW/2,ty+24,'#dff',11,'center');const R=r.rep;
+ if(R){const u=R.d?1:R.i/NVRP.hit.length,v=R.h0+(R.h1-R.h0)*u;R.v=R.v===undefined?R.h0:R.v+(v-R.v)*.22;const w=Math.min(VW*.7,300),h=16,x=VW/2-w/2,y=ty+74+(R.fl>.7?1.5:0),ok=R.d>0,g=ok?Math.max(0,1-R.d*1.6):0;
+  T(ok?JX('✔ 修理完了　耐久 +','✔ REPAIRED  +')+Math.round(R.h1-R.h0)+'%':JX('機体を修理中','REPAIRING HULL')+'.'.repeat(1+(r.t*3|0)%3),VW/2,y-13,ok?'#6dffb0':'#ffc655',13,'center');
+  hx.fillStyle='#0c1a24';hx.fillRect(x-2,y-2,w+4,h+4);hx.strokeStyle=ok?'#6dffb0':'#4a7f98';hx.lineWidth=1.5;hx.strokeRect(x-2.5,y-2.5,w+5,h+5);
+  hx.fillStyle='#8a4a2c';hx.fillRect(x,y,w*R.h0/100,h);const x0=x+w*R.h0/100,x1=x+w*Math.max(R.h0,Math.min(100,R.v))/100;hx.fillStyle=ok?'#54f0a0':'#38c88a';hx.fillRect(x0,y,x1-x0,h);if(ok){hx.fillStyle='#54f0a0';hx.fillRect(x,y,w*R.h1/100,h);}
+  hx.fillStyle='rgba(0,0,0,.35)';for(let i=1;i<10;i++)hx.fillRect(x+w*i/10-.5,y,1,h);
+  if(g>0){hx.fillStyle='rgba(220,255,236,'+.75*g+')';hx.fillRect(x,y,w*R.h1/100,h);}
+  T(Math.round(R.h0)+'%  ▶  '+Math.round(ok?R.h1:R.v)+'%',VW/2,y+h+18,'#fff',14,'center');
+  if(R.fl>0){hx.globalAlpha=al*R.fl;const q=hx.createRadialGradient(x1,y+h/2,0,x1,y+h/2,34);q.addColorStop(0,'rgba(255,236,180,.95)');q.addColorStop(1,'rgba(255,150,40,0)');hx.fillStyle=q;hx.fillRect(x1-34,y+h/2-34,68,68);}
+  for(const s of R.sp){hx.globalAlpha=al*(1-s.t/s.l);hx.strokeStyle='#ffd27a';hx.lineWidth=1.6;hx.beginPath();hx.moveTo(x1+s.x,y+h/2+s.y);hx.lineTo(x1+s.x-s.vx*.028,y+h/2+s.y-s.vy*.028);hx.stroke();}}
+ hx.globalAlpha=1;}
 function navNext(){const n=NAV.raid;if(NAV.tr)return;
- if(n===1&&!NAV.defDone&&NAV.ph!=='d'){NAV.tr={t:0,mid:0,ti:tr('防衛戦'),sb:JX('機体を修理（+70%） ― 敵攻撃隊から艦隊を守れ','Hull repaired (+70%). Defend the fleet'),fn:navDefSetup};return;}
+ if(n===1&&!NAV.defDone&&NAV.ph!=='d'){const rep=nvRepair(70);NAV.tr={t:0,mid:0,rep,ti:tr('防衛戦'),sb:rep?JX('機体を修理（+70%） ― 敵攻撃隊から艦隊を守れ','Hull repaired (+70%). Defend the fleet'):JX('弾薬を補給 ― 敵攻撃隊から艦隊を守れ','Rearmed. Defend the fleet'),fn:navDefSetup};return;}
  if(n===1)NAV.tr={t:0,mid:0,ti:tr('第二次 遊撃'),sb:JX('弾薬のみ補給 — 再び敵艦隊を索敵せよ','Rearmed only, no repairs. Find the enemy fleet'),fn:()=>{NAV.eBack=E.filter(e=>e.nv&&e.type==='fighter'&&!e.dead).length;navRaidSetup(2);msg(tr('遊撃 2/2'),tr('敵艦隊は移動した。再び索敵せよ'),4);radio('r2',"Rearmed and refueled. The enemy fleet has moved. Find them again, Pixel One.",'補給完了。敵艦隊は移動した。もう一度見つけ出せ、ピクセル1。',{pri:1,cd:0});}};
- else NAV.tr={t:0,mid:0,ti:tr('艦隊決戦'),sb:JX('弾薬のみ補給 — 敵艦隊を殲滅せよ','Rearmed only, no repairs. Sink the enemy fleet'),fn:navFBSetup};}
+ else{const rep=nvRepair(50);NAV.tr={t:0,mid:0,rep,ti:tr('艦隊決戦'),sb:rep?JX('機体を修理（+50%） ― 敵艦隊を殲滅せよ','Hull repaired (+50%). Sink the enemy fleet'):JX('弾薬を補給 ― 敵艦隊を殲滅せよ','Rearmed. Sink the enemy fleet'),fn:navFBSetup};}}
 function navFBSetup(){NAV.ph='fb';NAV.cine=null;E=E.filter(e=>!e.nv);MSL=MSL.filter(m=>!m.en);BL=[];NAV.NB=[];NAV.SH=[];NAV.FK=[];NAV.BM=[];NAV.TP=[];NAV.eRes=Math.max(0,24-NAV.eKill);
  NAV.F.a={c:[-950,0,0],h:[0,0,-1],spd:8,mode:'circ',R:950,sc:.6};NAV.F.e={c:[950,0,0],h:[0,0,1],spd:8,mode:'circ',R:950,sc:.6};nvTeleport('a');nvTeleport('e');nvReform('a');nvReform('e');
  for(const s of NAV.S)if(s.team==='e'&&!s.dead)E.push(s);
@@ -6300,7 +6325,7 @@ function navFinish(win,why){const first=win&&STORE.get('pixsky_nav1')!=='1',tm=M
  if(G.score>+(STORE.get('pixsky_hi')||0))STORE.set('pixsky_hi',G.score);bank();E=[];MSL=[];NAV.on=0;G.state='title';showOver();
  ach('navplay');if(win){ach('naval');if(sp>=5)ach('naval5');}resultShow({lb:[['naval_score',G.score]],medal:win?{t:sp>=5?'plat':'gold',n:tr('海戦勲章'),en:'NAVAL CROSS'}:se>=7?{t:'bronze',n:tr('敢闘章'),en:'FIGHTING SPIRIT'}:null,mode:tr('大規模海戦'),ok:win,title:win?'MISSION COMPLETE':'MISSION FAILED',sub:win?tr('敵艦隊を撃滅！'):(why||tr('旗艦喪失')),st:[['SCORE',G.score,1],['TIME',mT(tm)],[tr('撃沈'),se+'/'+NVSLOT.e.length],[tr('うち自機'),sp],[tr('撃墜'),ek]],rw:[[win?tr('作戦報酬'):tr('戦果報酬'),rw,win?(first?tr('初回クリア'):tr('戦果ボーナス込み')):tr('撃沈・撃墜数に応じて')]],notes:first?[tr('★ 次回から機体選択後にスキン変更が可能になった')]:[]});crText();}
 function navTick(dt){if(!NAV.on||!NAV.S)return;navCineTick(dt);for(const s of NAV.S)nvWakeTick(s,dt);
- if(NAV.tr){const r=NAV.tr;r.t+=dt;if(P.alive)P.inv=Math.max(P.inv,.4);if(!r.mid&&r.t>=1){r.mid=1;r.fn();}if(r.t>=3.4)NAV.tr=null;}
+ if(NAV.tr){const r=NAV.tr;r.t+=dt;if(P.alive)P.inv=Math.max(P.inv,.4);nvRepTick(r,dt);const te=nvTrT(r);if(!r.mid&&r.t>=1+(r.rep?NVRP.X:0)){r.mid=1;r.fn();}if(te>=3.4)NAV.tr=null;}
  for(const k of['a','e'])nvFleetMove(NAV.F[k],dt);
  NAV.AA=P.alive?[P]:[];for(const a of NAV.AF)if(!a.dead)NAV.AA.push(a);NAV.EA=E.filter(e=>e.nv&&e.type==='fighter'&&!e.dead);
  {const ne=NAV.EA.length;if(NAV.eaPrev>0&&ne===0&&!NAV.tr&&!NAV.cine&&P.alive&&NAV.ph!=='win'&&NAV.ph!=='lose'&&G.time-(NAV.asT||-99)>12){NAV.asT=G.time;msg(JX('制空権確保','AIR SUPERIORITY'),JX('敵機を全機撃墜','All enemy aircraft down'),3);SFX.airSup();}NAV.eaPrev=ne;} // 敵機全滅で「制空権確保」（文字のみ）
@@ -6365,7 +6390,7 @@ function navHud(){if(!NAV.on||!NAV.S||!P)return;const W=VW,cx=W/2,portrait=VH>VW
  T(tr('味方機 ')+NAV.AF.length+(P.alive?'+1':'')+tr('  敵機 ')+NAV.EA.length+(ph==='fb'?' (+'+Math.max(0,NAV.eRes)+tr('待機)'):''),x0,y0+36,'#bcd',9,'left');
  const ty=y0+48;let tt=tr('魚雷 ');for(let i=0;i<3;i++)tt+=i<NAV.tor?'●':'○';if(NAV.ph==='fb'&&NAV.tor<3)tt+=tr(' 装填')+Math.ceil(NAV.torR)+'s';T(tt+(TOUCH?'':'  [G]'),x0,ty,NAV.tor?'#7fe':'#678',10,'left');
  // フェード
- if(NAV.tr){const t=NAV.tr.t,a=t<1?t:t<2.3?1:Math.max(0,1-(t-2.3)/1.1);hx.fillStyle='rgba(0,0,0,'+a+')';hx.fillRect(0,0,VW,VH);if(t>.6&&t<2.9){hx.globalAlpha=Math.min(1,a*1.4);T(NAV.tr.ti,cx,VH*.45,'#ffd23f',20,'center');T(NAV.tr.sb,cx,VH*.45+24,'#dff',11,'center');hx.globalAlpha=1;}}}
+ nvTrDraw();}
 function navRadar(rp){if(!NAV.on||!NAV.S)return;for(const s of NAV.S)if(s.team==='a'&&!s.dead)rp(s.p,(x,y)=>{hx.fillStyle=s.k==='cv'?'#6fe0ff':'#3a8cff';const z=s.k==='cv'||s.k==='bb'?7:4;hx.fillRect(x-z/2,y-z/2,z,z);});
  for(const a of NAV.AF)if(!a.hide)rp(a.p,(x,y)=>{hx.fillStyle='#8fdcff';hx.fillRect(x-1,y-1,2,2);});
  if(NAV.ph[2]==='s'&&NAV.rc)rp(NAV.rc,(x,y)=>{hx.strokeStyle='#ffd23f';hx.setLineDash([2,2]);hx.beginPath();hx.arc(x,y,Math.max(4,950*48/1600),0,7);hx.stroke();hx.setLineDash([]);});}
