@@ -1803,7 +1803,7 @@ body:has(#rgBx) #ecv{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.87</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v36.88</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -11232,7 +11232,7 @@ function wingP(m,pts,y,th,col,ecol,dih){const P_=pts.map(([x,z])=>[x,y+Math.abs(
 // 風防の枠：断面に沿った細い弧
 function cnpF_(m,S,z,c){let i=0;while(i<S.length-2&&z>S[i+1][0])i++;const t=(z-S[i][0])/(S[i+1][0]-S[i][0]),q=[1,2,3].map(k=>S[i][k]+(S[i+1][k]-S[i][k])*t),P_=a=>[Math.cos(a)*(q[0]+.012),q[2]+Math.sin(a)*(q[1]+.012),z];for(let k=0;k<8;k++){const a=P_(k/8*Math.PI),b=P_((k+1)/8*Math.PI),d=sub(b,a);obox(m,lerp(a,b,.5),norm(d),[0,0,1],len(d)*1.05,.045,.03,c);}}
 /* ===== 精密な降着装置（車輪・脚柱・トルクリンク・脚カバー） ===== */
-const GRC={ty:[.040,.040,.044],tw:[.062,.062,.066],hb:[.66,.67,.69],hd:[.30,.31,.33],wh:[.78,.79,.80],ch:[.86,.87,.90],gy:[.40,.42,.45],rd:[.78,.10,.08],yl:[.95,.74,.10],bk:[.05,.05,.055]},GRE=.002;
+var GRC={ty:[.040,.040,.044],tw:[.062,.062,.066],hb:[.66,.67,.69],hd:[.30,.31,.33],wh:[.78,.79,.80],ch:[.86,.87,.90],gy:[.40,.42,.45],rd:[.78,.10,.08],yl:[.95,.74,.10],bk:[.05,.05,.055]},GRE=.002;
 /* x軸まわりの回転体。prof=[[横位置,半径,色]…] */
 function lathX(m,c,prof,n,e,up){for(let i=0;i<prof.length-1;i++){const[x0,r0,q]=prof[i],[x1,r1]=prof[i+1],cc=[c[0]+(x0+x1)/2,c[1],c[2]],bx=Math.abs(x1-x0)<1e-4;for(let k=0;k<n;k++){const a=k/n*6.28318,b=(k+1)/n*6.28318,P=(x,r,t)=>[c[0]+x,c[1]+Math.sin(t)*r,c[2]+Math.cos(t)*r],col=typeof q==='function'?q(k):q,A=P(x0,r0,a),B=P(x0,r0,b),C=P(x1,r1,b),D=P(x1,r1,a);
   let N=cross(sub(B,A),sub(D,A));if(len(N)<1e-9)N=cross(sub(C,A),sub(D,A));const o=up?up:0,ref=o?[o,0,0]:sub(lerp(A,C,.5),cc);if(dot(N,ref)<0){m.t(A,C,B,col,e);if(r1>1e-4||r0>1e-4)m.t(A,D,C,col,e);}else{m.t(A,B,C,col,e);m.t(A,C,D,col,e);}}}}
@@ -11279,7 +11279,7 @@ function gearT(m,y,z,yb,o={}){const G=GRC,r=o.r||.155,w=.115,ya=yb+r,e=[0,ya,z-.
  for(const s of[1,-1]){const a=[s*(w*.5+.028),k[1],k[2]-.02],b=[s*(w*.5+.028),ya,e[2]];cylA(m,a,b,.022,G.gy,8,GRE);cylA(m,[b[0]-s*.01,ya,e[2]],[b[0]+s*.03,ya,e[2]],.036,G.gy,10,GRE,G.gy);}
  wheelG(m,0,ya,e[2],r,w,1,{n:20});if(!o.nb){let p=null;for(let i=0;i<=8;i++){const t=i/8,q=[0,y+.05+(k[1]+.05-y)*t,z+.10-.10*t],R=.075+.018*(i%2);if(p)cylA(m,p,q,R,[.10,.09,.08],12,GRE);p=q;}}} // じゃばらの覆い
 /* 機体ごとの車輪の底（機体の座標） */
-const GRY={stealth:-2.25,spirit:-2.05,zero:-2.17,t4:-1.95,raptor:-2.35,tomcat:-2.45,mirage:-2.15,flanker:-2.55,mustang:-2.07,a10:-2.12},GRTILT={zero:.235,ki27:.235,mustang:.225,biplane:.262};
+var GRY={stealth:-2.25,spirit:-2.05,zero:-2.17,t4:-1.95,raptor:-2.35,tomcat:-2.45,mirage:-2.15,flanker:-2.55,mustang:-2.07,a10:-2.12},GRTILT={zero:.235,ki27:.235,mustang:.225,biplane:.262};
 /* 駐機の姿勢：車輪の底が床につく高さと、尾輪式の機体の傾き */
 function parkPose(mesh,kind){const a=GRTILT[kind]||0,c=Math.cos(a),s=Math.sin(a),k='pk'+a;if(!mesh.d)return{a,h:2.45};if(mesh[k]==null){let v=1e9;const d=mesh.d;for(let i=0;i<d.length;i+=10){const q=d[i+1]*c+d[i+2]*s;if(q<v)v=q;}mesh[k]=-v;}return{a,h:mesh[k]};}
 function skinMeshM(kind,ng){if(RDEF[kind])return rbBakedM(kind);const key='skm_'+kind+(ng?'_ng':'');if(MESH[key])return MESH[key];const m=new MB(),gear=(x,y,z,h,o)=>{if(ng)return;const yb=GRY[kind]||y-h-.25;gearJ(m,x,y,z,yb,Math.abs(x)<.5?'n':'m',o||{});};
@@ -12092,7 +12092,7 @@ function dqEnv(id){const e=DQE[id],P_=new Float32Array(16),C=new Float32Array(12
 function dqScene(id){const o=DQ.S[id];if(o)return o;const sv=SKOV,q={hangar:dqHangar,deck:dqDeck,dusk:dqDusk,cyber:dqCyber}[id]();const a=new Float32Array(q.s.length*10);q.s.forEach((v,i)=>{a.set([v[0],v[1],v[2],v[3],0,0,v[4],v[5],v[6],v[7]],i*10);});if(q.s.length){q.sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q.sb);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);}q.sn=q.s.length;
  for(const k in DQ.S){const w=DQ.S[k];for(const z of['m','c','h'])if(w[z])gl.deleteBuffer(w[z].b);if(w.sb)gl.deleteBuffer(w.sb);delete DQ.S[k];}
  for(const z of['m','c','h'])if(q[z]){q[z].d=null;}q.sd=q.sd||norm([.45,.62,.35]);DQ.key='';return DQ.S[id]=q;}
-let DQCAP=null;
+var DQCAP=null;
 function dqShadow(sc,id){const PKk=DJCUR(),key=id+camoKey()+'_'+(UL.frame||0)+(UL.boost||0)+(UL.msl||0);if(DQ.key===key&&DQ.sh)return;DQ.key=key;DQCAP=[];try{dkCraft(1);}finally{}const L=DQCAP;DQCAP=null;
  DQ.sh=dqRT(DQ.big||2048,DQ.big||2048,DQ.sh);DQ.ao=dqRT(512,512,DQ.ao,1);DQ.LM=dqOrtho(sc.L,sc.R,-320,320);const AM=new Float32Array([1/110,0,0,0,0,0,1/200,0,0,1/110,0,0,0,0,0,1]),u=DQ.c.d;gl.useProgram(u.p);gl.disable(gl.BLEND);
  for(const[rt,M,k]of[[DQ.sh,DQ.LM,0],[DQ.ao,AM,1]]){gl.bindFramebuffer(gl.FRAMEBUFFER,rt.f);gl.viewport(0,0,rt.w,rt.h);gl.clearColor(1,1,1,1);gl.clear(16640);gl.uniformMatrix4fv(u.uLM,false,M);gl.uniform1f(u.uK,k);gl.uniformMatrix4fv(u.uM,false,I4);dqBind(sc.c);gl.drawArrays(gl.TRIANGLES,0,sc.c.n);for(const[m,X]of L){gl.uniformMatrix4fv(u.uM,false,X);dqBind(m);gl.drawArrays(gl.TRIANGLES,0,m.n);}}gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
@@ -12743,14 +12743,14 @@ function mdRecH(id){const B=k=>BEST[k],f=v=>v==null?'—':fmt(v),t=v=>v==null?'�
  else if(id==='allach')R_.push([JX('達成した実績','Achievements'),ACH.filter(a=>!a.pay&&ACHD[a.id]).length+' / '+ACH.filter(a=>!a.pay).length]);
  return R_.length?'<div class="rec"><span>'+JX('記録','RECORDS')+'</span>'+R_.map(r=>'<div><i>'+r[0]+'</i><b>'+r[1]+'</b></div>').join('')+'</div>':'';}
 /* ===== 勲章・トロフィーの立体表示（絵と型は medals3d.js） ===== */
-const M3U={};let M3OK=0,M3LD=null;
+var M3U={},M3OK=0,M3LD=null;
 function m3Boot(){try{const D=window.M3D;if(!D||M3OK)return;for(const k in D.th){const v=D.th[k],b=atob(v[2].slice(v[2].indexOf(',')+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);M3U[k]=[v[0],v[1],URL.createObjectURL(new Blob([a],{type:'image/webp'}))];v[2]='';}
  M3OK=1;for(const[i,f]of[['mdr',mdRoom],['acv',acRender]]){const e=$(i);if(e&&e.classList.contains('show'))f();}}catch(e){console.warn(e);}}
 /* 絵：読み込み前や使えない端末では、これまでの絵を使う */
-function m3Img(id,t,c){const u=M3U[id+':'+t];return u?'<svg viewBox="0 0 '+u[0]+' '+u[1]+'" class="'+(c||'mdA')+'" data-m3="'+u[2]+'"><image href="'+u[2]+'" x="0" y="0" width="'+u[0]+'" height="'+u[1]+'"/></svg>':'';}
+function m3Img(id,t,c){const u=M3U&&M3U[id+':'+t];return u?'<svg viewBox="0 0 '+u[0]+' '+u[1]+'" class="'+(c||'mdA')+'" data-m3="'+u[2]+'"><image href="'+u[2]+'" x="0" y="0" width="'+u[0]+'" height="'+u[1]+'"/></svg>':'';}
 (function(){const go=()=>{if(window.M3D||$('m3src'))return;const e=document.createElement('script');e.id='m3src';e.async=true;e.src='medals3d.js?v=36.85';e.onerror=()=>{e.remove();};document.head.appendChild(e);};setTimeout(go,1800);window.m3Go=go;})();
 /* 立体で見せる：el の中に置き、指で回す。返り値の stop() で終わる */
-let M3V=null;
+var M3V=null;
 function m3Live(el,id,t,o={}){if(M3V)M3V.stop();if(!M3OK||typeof M3==='undefined')return null;
  const V=M3V={on:1,y:0,p:0,vy:0,vp:0,z:1,tz:1,idle:0,t0:0,rdy:0,mv:0,sil:o.sil?1:0},P=new Map();let q=null,pd=0,last=0,tap=0,raf=0;const ev=[];
  const L=(n,f,e=el,op)=>{e.addEventListener(n,f,op);ev.push([e,n,f,op]);};
