@@ -2124,7 +2124,7 @@ body.mbk>*:not(#gl):not(#hud):not(#sbSk):not(#brTap):not(#brAuto):not(#brMn):not
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.06</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.07</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -7227,14 +7227,14 @@ let ABQ=[],ABQF=0;function abFlush(){if(!ABQ.length)return;gl.enable(gl.BLEND);g
 function drawAB(p,r,u,f,k,rad,flick,fidO){if(k<=.02)return;const fid=fidO||flameId(),mk='abf'+fid;if(!MESH[mk])MESH[mk]=abFlameM(FLM[fid]);const fl=1+(Math.random()-.5)*(flick||.18),L=(1.4+8*k)*fl,R=rad*(.75+.45*Math.min(k,1.2))*(1+(Math.random()-.5)*.08);
  const br=clamp(.3+.7*k,0,1);if(CULL&&!ABQF){ABQ.push([MESH[mk],mdl(mul(r,R),mul(u,R),mul(f,L),p),br]);return;} // 明るさも炎の強さに合わせて徐々に（黒へのティントで加算量を下げる）
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);abDraw(MESH[mk],mdl(mul(r,R),mul(u,R),mul(f,L),p),br);gl.depthMask(true);gl.disable(gl.BLEND);}
-function jetAB(p,r,u,f,k,sc){const sb=skinBody();if(sb&&sb.mesh==='spirit'){spFlaps(p,r,u,f,k,sc);return;}if(sb&&sb.mesh){const nz=NOZ[sb.mesh];if(!nz)return;if(nz.x){for(const sd of[-1,1])drawAB(add(add(madd(p,r,nz.x*sd*sc),mul(f,nz.z*sc)),mul(u,(nz.y||0)*sc)),r,u,f,k*.85,nz.r*sc);}else drawAB(madd(p,f,nz.z*sc),r,u,f,k,nz.r*sc);return;}const bl=VB(),id=flameId()||['','','hot','vio'][bl]||'',at=(x,z)=>add(madd(p,r,x*sc),mul(f,z*sc)),lf=mul(f,[1,1.18,1.32,1.40][bl]);
+function jetAB(p,r,u,f,k,sc){const sb=skinBody();if(sb&&sb.mesh==='spirit'){spFlaps(p,r,u,f,k,sc);return;}if(sb&&sb.mesh){const nz=NOZ[sb.mesh];if(!nz)return;if(nz.x){for(const sd of[-1,1])drawAB(add(add(madd(p,r,nz.x*sd*sc),mul(f,nz.z*sc)),mul(u,(nz.y||0)*sc)),r,u,f,k*.85,nz.r*sc);}else drawAB(madd(p,f,nz.z*sc),r,u,f,k,nz.r*sc);return;}if(!SKOV&&aceSkin()){for(const sd of[-1,1])drawAB(add(madd(p,r,.68*sd*sc),mul(f,-8.1*sc)),r,u,f,k,.42*sc);return;}const bl=VB(),id=flameId()||['','','hot','vio'][bl]||'',at=(x,z)=>add(madd(p,r,x*sc),mul(f,z*sc)),lf=mul(f,[1,1.18,1.32,1.40][bl]);
  if(bl===3){for(const sd of[-1,1]){drawAB(at(.70*sd,-7.24),r,u,lf,k*.95,.45*sc,.14,id);drawAB(at(.70*sd,-7.22),r,u,mul(f,.42),k,.60*sc,.3,id);}return;}
  const z=[-6.34,-6.90,-7.30][bl];drawAB(at(0,z),r,u,lf,k,[.50,.51,.62][bl]*sc,.18-.03*bl,id);if(bl===2)drawAB(at(0,z+.02),r,u,mul(f,.45),k,.80*sc,.3,id);}
 // ===== 機体の色（v37.01）：初期の見た目＝標準塗装。強化で手に入る色は、性能とは別に選べるスキン =====
-var VFO=null;const COLN=[()=>JX('デフォルト','DEFAULT'),()=>'STRIKE BLUE',()=>'CRIMSON FANG',()=>'OBSIDIAN'];
+var VFO=null,VBO=null;const COLN=[()=>JX('デフォルト','DEFAULT'),()=>'STRIKE BLUE',()=>'CRIMSON FANG',()=>'OBSIDIAN'];
 const colGet=()=>{let c=STORE.get('pixsky_col');if(c==null){c=String(UL.frame|0);STORE.set('pixsky_col',c);}return clamp(+c||0,0,DBG?3:UO.frame|0);};
 const colSet=n=>{STORE.set('pixsky_col',String(n));if(STORE.get('pixsky_camo')==='ace')STORE.set('pixsky_camo','0');SKD.eq.body=null;skSave();};
-const VF=()=>VFO!=null?VFO:skinBody()?UL.frame||0:SKOV||(G.mode==='duel'&&G.state!=='title')?0:colGet(),VB=()=>VFO===0?0:skinBody()?UL.boost||0:VF()===0?0:UL.boost||0;
+const VF=()=>VFO!=null?VFO:skinBody()?UL.frame||0:SKOV||(G.mode==='duel'&&G.state!=='title')?0:colGet(),VB=()=>VBO!=null?VBO:skinBody()?UL.boost||0:SKOV||(G.mode==='duel'&&G.state!=='title')?0:UL.boost||0;
 const colAuto=()=>{if(!skinBody()&&!aceSkin())colSet(UL.frame|0);}; // 基本性能を変えたら、その色に着替える（ガチャの機体やBANSHEEを着ている時はそのまま）
 const colOn=n=>!skinBody()&&!aceSkin()&&colGet()===n,COLS=[0,1,2,3].map(n=>({id:'col'+n,k:'body',r:3,col:n}));
 // ===== 飛行中のエンジン・風切り（繰り返しの音源）と、武器などの効果音（docs/audio/lp_*.mp3・se_*.mp3） =====
@@ -9630,7 +9630,7 @@ const rpRecOn=()=>!PH.on&&!G.pause&&!!P&&(G.state==='play'||G.state==='dead');
 const rpV=o=>{const c=Object.assign({},o);c._o=o;for(const k of['p','f','u','r','v'])if(Array.isArray(o[k]))c[k]=o[k].slice();if(Array.isArray(o.ta))c.ta=o.ta.map(v=>Array.isArray(v)?v.slice():v);return c;};
 const rpNV=()=>NAV.on?{AF:(NAV.AF||[]).map(rpV),SH:(NAV.SH||[]).map(rpV),BM:(NAV.BM||[]).map(rpV),TP:(NAV.TP||[]).map(rpV),FK:(NAV.FK||[]).map(rpV),NB:(NAV.NB||[]).map(rpV),FL:(NAV.FL||[]).map(rpV)}:null;
 function rpKill(pos,e){if(RP.pend||PH.on||!pos||G.mode==='rg')return; /* ローグはキルカメラなし */RP.pend={t:G.time,pos:pos.slice(),eo:e||null};}
-function rpFin(){const p=RP.pend;RP.pend=null;if(!p)return;const fr=RP.buf.filter(f=>f.t>=p.t-3.5&&f.t<=p.t+2.5);if(fr.length>12){const t0=fr[0].t,t1=fr[fr.length-1].t;RP.clip={fr,tk:p.t,pos:p.pos,eo:p.eo,t0,t1,map:CURMAP,sev:RP.sev.filter(e=>e.t>=t0&&e.t<=t1),sk:(()=>{const b=skinBody();return b?b.id:aceSkin()?'ace':'none';})(),nv:NAV.on?{side:NAV.side}:null};}}
+function rpFin(){const p=RP.pend;RP.pend=null;if(!p)return;const fr=RP.buf.filter(f=>f.t>=p.t-3.5&&f.t<=p.t+2.5);if(fr.length>12){const t0=fr[0].t,t1=fr[fr.length-1].t;RP.clip={fr,tk:p.t,pos:p.pos,eo:p.eo,t0,t1,map:CURMAP,sev:RP.sev.filter(e=>e.t>=t0&&e.t<=t1),sk:(()=>{const b=skinBody();return b?b.id:aceSkin()?'ace':'none';})(),cl:VF(),bl:VB(),nv:NAV.on?{side:NAV.side}:null};}}
 // 効果音の記録（spatial の呼び出しと、自機の直接の効果音）。再生時は今のカメラ位置で鳴らし直す
 function rpSndRec(pos,play,maxD,ref){if(RP.inSp||!rpRecOn())return null;const ev={t:G.time,pos:pos.slice(),play,maxD:maxD||4000,ref:ref||80,calls:[],v0:1,lp0:20000};RP.sev.push(ev);return ev;}
 function rpSndPlay(ev){const d=dist(ev.pos,eye);if(d>ev.maxD)return;const v=1/(1+Math.pow(d/ev.ref,1.3));if(v<.012)return;const lp=clamp(20000*Math.exp(-d/240),280,20000),far=clamp(d/700,0,1),pan=d>.5?dot(norm(sub(ev.pos,eye)),camR)*.85:0;RP.inSp=1;
@@ -9780,7 +9780,7 @@ function phFrame(rdt){const c=RP.clip;
  let snd=null;if(PH.rp&&c){const t0=RP.t;if(RP.play&&!PH.scrub){RP.t+=rdt*RP.sp;if(RP.t>c.t1)RP.t=c.t0;else if(c.sev)snd=c.sev.filter(e=>e.t>t0&&e.t<=RP.t);}phBar();}
  phMove(rdt);
  const orig=PH.rp&&PH.mode==='orig';let A=null;
- const svSK=SKOV,svSide=NAV.side;if(PH.rp&&c){if(c.nv||c.map==='ocean'){try{nvInit();}catch(e){}if(c.nv)NAV.side=c.nv.side;}if(c.sk)SKOV=c.sk==='ace'||c.sk==='none'?(c.sk==='none'?{k:'none'}:null):(SKINS.find(x=>x.id===c.sk)||{k:'none'}); // 記録したときの機体・艦隊で再生
+ const svSK=SKOV,svSide=NAV.side;if(PH.rp&&c){if(c.nv||c.map==='ocean'){try{nvInit();}catch(e){}if(c.nv)NAV.side=c.nv.side;}if(c.sk)SKOV=c.sk==='ace'||c.sk==='none'?(c.sk==='none'?{k:'none'}:null):(SKINS.find(x=>x.id===c.sk)||{k:'none'});if(c.cl!=null){VFO=c.cl;VBO=c.bl;} // 記録したときの機体・色・艦隊で再生
   A=rpSwap(RP.t,orig);rpVoices();}else{RPS={vs:G.vs};G.vs=1;}
  try{
   let tlFade=0;if(PH.rp&&A&&RP.play&&RP.tlOn)tlFade=tlApply(RP.t);
@@ -9801,7 +9801,7 @@ function phFrame(rdt){const c=RP.clip;
   if(PH.wantThumb){PH.wantThumb=false;PH.thumb=scThumb();scSave();}
   if(PH.snap){PH.snap=false;phCapture();}
   if(VR.on)vrFrame();
- }finally{if(PH.rp&&c)rpRestore();else if(RPS){G.vs=RPS.vs;RPS=null;}SKOV=svSK;NAV.side=svSide;}}
+ }finally{if(PH.rp&&c)rpRestore();else if(RPS){G.vs=RPS.vs;RPS=null;}VFO=VBO=null;SKOV=svSK;NAV.side=svSide;}}
 
 // ----- 撮影 -----
 function phCapture(){try{const W=hc.width,H=hc.height,cc=document.createElement('canvas');cc.width=W;cc.height=H;const x=cc.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(cv,0,0,W,H);x.drawImage(hc,0,0);
