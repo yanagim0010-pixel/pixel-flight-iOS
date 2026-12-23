@@ -5,7 +5,9 @@
 
 ```
 pixelsky-ios/
-├─ docs/index.html          ゲーム本体（オフラインで動く1ファイル）
+├─ docs/index.html          ゲーム本体（オフラインで動く。絵と勲章は下の2つも使う）
+├─ docs/medals3d.js         勲章・トロフィーの立体データ
+├─ docs/rs/                 リザルト画面の素材（紙・革・木・字体）
 ├─ docs/privacy.html        プライバシーポリシー（日・英。審査で URL を使う）
 ├─ docs/support.html        サポートページ（日・英。審査で URL を使う）
 ├─ native/                 自作プラグイン（振動・セーブ二重保存・Game Center・課金）
