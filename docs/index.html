@@ -2194,7 +2194,7 @@ body.glp>*:not(#gl):not(#hud):not(#glX):not(#glBk):not(#stt):not(#end):not(#rgWi
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.35</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.36</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5124,7 +5124,7 @@ const CHAT=[["Pixel One, skies look clear. Visibility is excellent today.","ピ�
  ["Tip: credits you earn can upgrade your jet in the hangar.","ヒント：稼いだクレジットはハンガーで機体の強化に使える。"],
  ["Tip: wave clear restores your hull and missiles.","ヒント：ウェーブをクリアすると機体と弾薬が回復する。"],
  ["Tip: carriers launch up to eight fighters. Sink them early.","ヒント：空母は艦載機を最大8機まで出す。早めに沈めろ。"],
- ["Tip: pinch to zoom the camera in and out.","ヒント：ピンチで視点を寄せたり引いたりできる。"],
+ ["Tip: pinch to zoom the camera. Zoom all the way in for the cockpit view.","ヒント：ピンチで視点を寄せたり引いたりできる。寄せきると一人称になる。"],
  ["The mechanics bet on your score today. Don't let me lose my lunch money.","整備班がお前のスコアに賭けてる。俺の昼飯代を減らすなよ。"],
  ["Tower to Pixel One. Your landing gear is up, right? Just checking.","脚はちゃんと格納してるよな？念のためだ。"],
  ["Pixel One, I just noticed there's a rainbow over the eastern island.","東の島の上に虹が出てるぞ。"],
@@ -5718,7 +5718,7 @@ function tcButtons(all){const[VW,VH]=tcArea();const o=[
  {id:'roll',x:VW-106,y:VH-150,r:19,l:tr('フレア'),c:'#ffb347'},
  {id:'turn',x:VW-48,y:VH-148,r:19,l:tr('反転'),c:'#f7f'},
  {id:'pause',x:VW-132,y:20,r:14,l:tr('ポーズ'),c:'#fff',top:1},
-
+ {id:'view',x:VW-168,y:20,r:14,l:G.view>.5?'TPS':'FPS',c:'#ffd23f',top:1},
  {id:'slow',x:VW-204,y:20,r:14,l:tr('スロー'),c:'#9cf',top:1}];
  if(NAV.on&&!all)o.push({id:'tor',x:VW-140,y:VH-96,r:19,l:tr('魚雷')+NAV.tor,c:'#7fe'});
  if(UL.warp||all)o.push({id:'warp',x:VW-140,y:VH-96,r:19,l:all?tr('ワープ/魚雷'):tr('ワープ'),c:'#5ef0ff',lk:!UL.warp});
@@ -9357,8 +9357,13 @@ const TPH=[
  {g:tr('背後の敵'),focus:'msl',slow:.3,tx:()=>TOUCH?tr('ロックオン完了！ 光っているミサイルボタンを押せ！'):tr('ロックオン完了！ E（右クリック）でミサイル発射！'),
   init(){TUT.ms0=P.ms;},tick(){const e=TUT.tg[0];if(!e||e.dead)return 1;return P.ms<TUT.ms0||MSL.some(m=>!m.en)?1:0;}},
  {g:tr('背後の敵'),slow:0,tx:()=>tr('ミサイルが敵を追いかける… 撃墜せよ！'),init(){TUT.acc=0;},tick(rt){const e=TUT.tg[0];if(!e||e.dead)return 1;TUT.acc+=rt;if(TUT.acc>7){TUT.acc=0;P.ms=Math.max(P.ms,2);}return .3;}},
- {g:tr('視点'),slow:0,tx:()=>TOUCH?JX('2本指でズームできる。指を広げると寄る・狭めると引く。試してみよう','Use two fingers to zoom: spread to move in, pinch to pull back. Try it.'):JX('マウスホイールでズームできる。試してみよう','Use the mouse wheel to zoom. Try it.'),
-  en:"Last thing. Pinch to move the camera in and out.",ja:'最後だ。ピンチで、視点を寄ったり引いたりできる。',
+ {g:tr('視点'),focus:'view',slow:.35,tx:()=>(TOUCH?tr('最後に視点の切り替え。上の「')+(TUT.v0>.5?'TPS':'FPS')+tr('」ボタンを押すと、'):tr('最後に視点の切り替え。V キーを押すと、'))+(TUT.v0>.5?tr('コックピット視点（FPS・一人称）になります'):tr('機体の後ろからの視点（TPS・三人称）になります')),
+  en:"Last thing. You can switch between cockpit view and chase view any time.",ja:'最後だ。視点はいつでもコックピットと後方視点を切り替えられる。',
+  init(){TUT.v0=G.view;},tick(){return G.view!==TUT.v0?1:0;}},
+ {g:tr('視点'),focus:'view',slow:.35,tx:()=>G.view>.5?tr('TPS（三人称）になった！'):(TOUCH?tr('これがFPS（一人称）。もう一度ボタンを押してTPS（三人称）に戻そう'):tr('これがFPS（一人称）。もう一度 V でTPS（三人称）に戻そう')),
+  init(){TUT.acc=0;},tick(rt){if(G.view>.5)TUT.acc+=rt;return TUT.acc/.4;}},
+ {g:tr('視点'),slow:0,tx:()=>TOUCH?tr('TPSでは2本指でズームできる。指を広げると寄る・狭めると引く。試してみよう'):tr('TPSではマウスホイールでズームできる。試してみよう'),
+  en:"In chase view, pinch to zoom. All the way in switches to the cockpit.",ja:'後方視点では、ピンチで寄ったり引いたりできる。寄せきると一人称になる。',
   init(){TUT.acc=0;TUT.cd0=G.cd;TUT.tt=0;},tick(rt){TUT.tt+=rt;TUT.acc+=Math.abs(G.cd-TUT.cd0);TUT.cd0=G.cd;return Math.max(TUT.acc/40,TUT.tt/14);}}];
 const TGROUPS=[...new Set(TPH.map(p=>p.g))];
 function tutTargets(n,d,sp){TUT.tg=[];for(let k=0;k<n;k++){const e=spawnFighter();e.passive=1;e.spd=34;e.turn=.25;e.hp=e.max=Math.min(e.max,8);
@@ -9579,7 +9584,7 @@ $('fx1').onclick=()=>fxSet(!G.kcOff,G.apOff,G.inOff);$('fx2').onclick=()=>fxSet(
 $('fxAll').onclick=()=>fxSet(false,false,false);$('fxNone').onclick=()=>fxSet(true,true,true);$('vwb').onclick=()=>{toggleView();G.vs=G.view;tone(600,.04,'square',.04);};
 G.inv=STORE.get('pixsky_inv')==='1';G.kcOff=STORE.get('pixsky_kcoff')==='1';G.apOff=STORE.get('pixsky_apoff')==='1';G.inOff=STORE.get('pixsky_inoff')==='1';setsRefresh();$('vwb').style.display='none'; // メインメニューの視点・上下反転（設定は保存）
 function toggleSlow(){G.slow=!G.slow;SFX.slow(G.slow);msg('',G.slow?'SLOW MOTION ×'+CFG.slowScale:'NORMAL SPEED',1);}
-function toggleView(){}
+function toggleView(){G.view=G.view>.5?0:1;if(typeof setsRefresh==='function')setsRefresh();}
 function doTonbo(){if(!UL.tonbo||G.kc||!P||!P.alive||P.man||(P.tbCd||0)>0||G.state!=='play'||P.auto)return;
  let best=null,bd=1e9;for(const e of E){if(e.dead||e.type!=='fighter')continue;const v=sub(e.p,P.p),d=len(v);if(d<700&&dot(v,P.f)<d*.2&&d<bd){bd=d;best=e;}}
  if(!best)for(const e of E){if(e.dead||e.type!=='fighter')continue;const d=dist(e.p,P.p);if(d<450&&d<bd){bd=d;best=e;}}
@@ -9696,9 +9701,9 @@ addEventListener('mousemove',e=>{if(TOUCH)return;MO.x=clamp(e.clientX/innerWidth
 document.addEventListener('mouseleave',()=>{MO.in=false;});addEventListener('auxclick',e=>e.preventDefault());
 addEventListener('mouseup',e=>{if(e.button===0)K.M0=0;});addEventListener('contextmenu',e=>e.preventDefault());
 /* いちばん近づけてから、さらに寄せると一人称（コックピット）へ */
-function camIn(f){return;if(G.state!=='play'||G.pause||G.kc||!P.alive||G.view<.5||(typeof rbAs==='function'&&rbAs()))return;G.view=0;G.cd=12;G.wz=0;G.wzT=performance.now();setsRefresh();tone(880,.04,'square',.03);setTimeout(()=>tone(1320,.05,'square',.03),50);try{vib(12);}catch(e){}if(f)f();}
+function camIn(f){if(G.state!=='play'||G.pause||G.kc||!P.alive||G.view<.5||(typeof rbAs==='function'&&rbAs()))return;G.view=0;G.cd=12;G.wz=0;G.wzT=performance.now();setsRefresh();tone(880,.04,'square',.03);setTimeout(()=>tone(1320,.05,'square',.03),50);try{vib(12);}catch(e){}if(f)f();}
 const CD_MAX=100; // カメラを引ける最大距離（以前は60）
-addEventListener('wheel',e=>{if(typeof rbSnpOn==='function'&&rbSnpOn()){HG.zm=clamp(HG.zm*(e.deltaY<0?1.2:1/1.2),2,8);return;}if(G.view<.5)return;if(e.deltaY<0&&G.cd<=12){if(performance.now()-(G.wzT||0)<350)return;G.wz=(G.wz||0)-e.deltaY;if(G.wz>150)camIn();return;}G.wz=0;G.cd=clamp(G.cd+Math.sign(e.deltaY)*4,12,CD_MAX);if(G.cd<=12)G.wzT=performance.now();},{passive:true});
+addEventListener('wheel',e=>{if(typeof rbSnpOn==='function'&&rbSnpOn()){HG.zm=clamp(HG.zm*(e.deltaY<0?1.2:1/1.2),2,8);return;}if(G.view<.5){if(e.deltaY>0&&performance.now()-(G.wzT||0)>350){G.view=1;G.cd=12;G.wz=0;G.wzT=performance.now();setsRefresh();}return;}if(e.deltaY<0&&G.cd<=12){if(performance.now()-(G.wzT||0)<350)return;G.wz=(G.wz||0)-e.deltaY;if(G.wz>150)camIn();return;}G.wz=0;G.cd=clamp(G.cd+Math.sign(e.deltaY)*4,12,CD_MAX);if(G.cd<=12)G.wzT=performance.now();},{passive:true});
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());
 
 // ---- touch input (multi-touch: floating stick on the left + buttons on the right) ----
@@ -9724,7 +9729,7 @@ tp.addEventListener('pointerdown',e=>{e.preventDefault();if(G.intro||ADV.cine&&G
  TC.ox=clamp(x,SR+6,VW*.55-SR);TC.oy=clamp(y,VH*.28,tcArea()[1]-SR-6);tcStick(x,y);}},{passive:false});
 tp.addEventListener('pointermove',e=>{e.preventDefault();const[x,y]=tpos(e),f=TC.free.get(e.pointerId);if(f){f.x=x;f.y=y;}
  const pc=TC.pinch;if(pc&&(e.pointerId===pc.a||e.pointerId===pc.b)){const A=TC.free.get(pc.a),B=TC.free.get(pc.b);if(A&&B){const d=Math.hypot(A.x-B.x,A.y-B.y);
-   const raw=pc.cd0*pc.d0/d;if(G.view<.5);else{G.cd=clamp(raw,12,CD_MAX);if(raw<9.6)camIn(()=>{pc.d0=d;pc.cd0=12;});}}return;}
+   const raw=pc.cd0*pc.d0/d;if(G.view<.5){if(d<pc.d0*.87){G.view=1;setsRefresh();pc.d0=d;pc.cd0=G.cd=13;}}else{G.cd=clamp(raw,12,CD_MAX);if(raw<9.6)camIn(()=>{pc.d0=d;pc.cd0=12;});}}return;}
  if(TC.zm&&e.pointerId===TC.zm.id){rbZoomAt(y);return;}
  if(TC.fd&&e.pointerId===TC.fd.id){if(rbAs()&&HG.free)rbLook((x-TC.fd.x)*.45,(y-TC.fd.y)*.45);TC.fd.x=x;TC.fd.y=y;} // 視点フリー：機銃を押したままドラッグで照準を微調整
  if(HG.bp&&e.pointerId===HG.bp.id){if(HG.bp.y0-y>26&&!HG.bLatch){HG.bLatch=1;tone(620,.05,'square',.04);if(VIBOK)try{vib(18);}catch(_){}}return;}
