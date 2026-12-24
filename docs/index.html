@@ -904,7 +904,7 @@ body.navOn #hg,body.navOn #gch,body.navOn #zk,body.navOn .pk.pg{bottom:calc(68px
 
 @media (max-height:520px){#vrM video{max-height:40vh}#vrM h3{font-size:15px;margin-bottom:6px}#vrM .btns button{min-height:42px}}
 /* iPad など大きい画面：メニュー類をまとめて拡大（中身の配置はスマホと同じ） */
-@media (min-width:700px) and (min-height:700px){#mmTop,#mmDock,#scp,#mmSet,#fxp,#coach,#gch,#gx,#tp,#end,#ov,#hg,#gcOv,#brief,#mpk,#msk,#nvk,#dkConf,#pzv,#rsv,#obIn,#phUI,#zk{zoom:1.3}}
+@media (min-width:700px) and (min-height:700px){#mmTop,#mmDock,#scp,#mmSet,#fxp,#coach,#gch,#gx,#tp,#end,#ov,#hg,#gcOv,#brief,#mpk,#msk,#nvk,#glh,#glr,#dkConf,#pzv,#rsv,#obIn,#phUI,#zk{zoom:1.3}}
 
 /* ===== メインメニュー v22.6：下部ナビ（選択中は橙のタブがせり上がる）・右のサイドボタン・大ボタンは出撃とミッションだけ ===== */
 body.navOn #mmDock{display:flex!important;position:fixed;z-index:35;left:0;right:0;bottom:0;transform:none;height:auto;padding:0 4px calc(6px + env(safe-area-inset-bottom));gap:0;align-items:flex-end;background:linear-gradient(180deg,#1a1f2e,#0b0e16);border-radius:16px 16px 0 0;box-shadow:0 -1px 0 #34405c,0 -8px 22px rgba(0,0,0,.55);pointer-events:auto}
@@ -2137,6 +2137,20 @@ body.aeOn #mmDock{display:none!important}body.aeOn #ave.pk.pg{bottom:0!important
 #lo.bfOn .lob{bottom:calc(140px + env(safe-area-inset-bottom))!important}#rgo.st2 .rgp:not(.bk){bottom:calc(140px + env(safe-area-inset-bottom))!important}
 @media (orientation:landscape) and (max-height:560px){#lo.bfOn .lof,#rgo.st2 .lof{flex-wrap:nowrap}#lo.bfOn .bfRow,#rgo.st2 .bfRow{flex:0 0 330px;order:0}#lo.bfOn .lob{bottom:calc(76px + env(safe-area-inset-bottom))!important}#rgo.st2 .rgp:not(.bk){bottom:calc(84px + env(safe-area-inset-bottom))!important}}
 .lpl.buy{line-height:1.05!important}.lpl.buy small{display:block!important;font-size:9.5px!important;font-weight:800;letter-spacing:-.02em!important;margin-top:1px}
+body.glp>*:not(#gl):not(#hud):not(#glX):not(#glBk):not(#stt):not(#end):not(#rgWin):not(#rgBk):not(#stGl):not(.mmBn){visibility:hidden!important;pointer-events:none!important}
+#glX{position:fixed;z-index:10050;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));min-height:40px;padding:0 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:6px;background:rgba(6,12,24,.72);color:#fff;font:800 13px/1 var(--fn);letter-spacing:.05em;cursor:pointer}body.glp #stt .sk{display:none}
+#glBk{position:fixed;inset:0;z-index:9700;background:#000;opacity:0;transition:opacity .24s;pointer-events:none}#glBk.on{opacity:1}
+#glh,#glr{flex-direction:column;background:radial-gradient(ellipse at 50% -10%,#2a1c12,#0b0705 65%)!important}#glh .pgH,#glr .pgH{flex:none}
+#glh .glB{position:absolute;left:0;right:0;top:calc(66px + env(safe-area-inset-top));bottom:0;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:18px 16px;box-sizing:border-box;max-width:640px;margin:0 auto}
+.glC{position:relative;flex:1 1 0;min-height:170px;max-height:300px;border:0;border-radius:10px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:#10182c;box-shadow:inset 0 0 0 2px #c99a45,inset 0 0 0 5px rgba(20,10,2,.75),inset 0 0 0 6px rgba(240,205,130,.4),0 8px 18px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.glC i{position:absolute;inset:6px;border-radius:5px;background-size:cover;background-position:center}.glC i::after{content:'';position:absolute;inset:0;border-radius:5px;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(6,4,2,.88))}#glcZ i{background-image:url(rs/gl_zukan.webp)}#glcG i{background-image:url(rs/gl_movie.webp)}
+.glC b,.glC small,.glC em{position:relative;z-index:1}.glC b{font:900 24px/1.2 var(--mi);letter-spacing:.08em;color:#ffe9b8;text-shadow:0 2px 4px #000}.glC small{font:600 13px/1.45 var(--fn);color:#f2ead8;margin-top:4px;text-shadow:0 1px 3px #000;padding-right:64px}.glC em{position:absolute;right:18px;bottom:16px;font:800 15px/1 var(--fn);color:#ffd98a;font-style:normal}.glC:active{filter:brightness(1.15);transform:translateY(1px)}
+.glN{margin-left:auto;font:800 15px/1 var(--fn);color:#ffd98a}
+.glTb{position:absolute;left:0;right:0;top:calc(62px + env(safe-area-inset-top));display:flex;gap:6px;padding:10px 12px;box-sizing:border-box;max-width:900px;margin:0 auto;overflow-x:auto;z-index:2}.glTb button{flex:1 1 0;min-width:0;min-height:48px;border:0;border-radius:7px;background:rgba(255,235,200,.08);box-shadow:inset 0 0 0 1px rgba(214,178,96,.4);color:#e9dcc0;cursor:pointer;padding:4px 2px}.glTb b{display:block;font:800 12px/1.25 var(--fn);letter-spacing:-.02em;white-space:nowrap}.glTb small{font:700 11px/1.3 var(--fn);opacity:.8}.glTb button.on{background:linear-gradient(180deg,#ffe9a8,#d9a441);color:#3b2500;box-shadow:inset 0 1px 0 #fffbe2,0 2px 5px rgba(0,0,0,.5)}
+.glL{position:absolute;left:0;right:0;top:calc(134px + env(safe-area-inset-top));bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));align-content:start;gap:14px 12px;padding:4px 14px 24px;box-sizing:border-box;max-width:900px;margin:0 auto}
+.glE{border:0;background:none;padding:0;color:#f4ead6;text-align:left;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}.glE .th{display:block;position:relative;aspect-ratio:16/9;border-radius:6px;background:#0a0f1a center/cover;box-shadow:inset 0 0 0 1.5px rgba(214,178,96,.65),0 4px 9px rgba(0,0,0,.5)}.glE .th i{position:absolute;right:7px;bottom:7px;width:26px;height:26px;border-radius:50%;background:rgba(6,10,20,.72);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}.glE .th i::after{content:'';position:absolute;left:10px;top:7px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.glE b{display:block;font:800 13.5px/1.35 var(--fn);margin-top:7px}.glE small{display:block;font:600 11.5px/1.4 var(--fn);color:#c9b995;margin-top:1px}.glE:active .th{filter:brightness(1.2)}.glE.lk{cursor:default}.glE.lk .th{background:repeating-linear-gradient(45deg,#17110b 0 8px,#120d08 8px 16px);box-shadow:inset 0 0 0 1.5px rgba(150,130,90,.3)}.glE.lk b{color:#a3957a}.glE.lk small{color:#9a8c72}.glE .th u{position:absolute;left:50%;top:50%;width:22px;height:17px;margin:-3px 0 0 -11px;border-radius:3px;background:#a58c56}.glE .th u::before{content:'';position:absolute;left:4px;top:-11px;width:9px;height:11px;border:2.5px solid #a58c56;border-bottom:0;border-radius:8px 8px 0 0}.glE.ng{animation:glNg .3s}@keyframes glNg{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (orientation:landscape) and (max-height:560px){#glh .glB{flex-direction:row;max-width:860px;top:calc(56px + env(safe-area-inset-top))}.glC{min-height:0;max-height:none}.glTb{top:calc(54px + env(safe-area-inset-top));padding:6px 12px}.glTb button{min-height:38px}.glTb b{display:inline}.glTb small{margin-left:6px}.glL{top:calc(106px + env(safe-area-inset-top));grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 </style></head><body>
 <div id="bt0"><b>PIXEL <i>SKY</i></b><u></u></div><script>setTimeout(function(){var b=document.getElementById('bt0');if(b)b.remove();},20000);</script>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
@@ -2180,7 +2194,7 @@ body.aeOn #mmDock{display:none!important}body.aeOn #ave.pk.pg{bottom:0!important
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.27</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.28</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4519,6 +4533,7 @@ const AUD_FILES={
  se_thf1:'audio/se_thf1.mp3',
  se_thf2:'audio/se_thf2.mp3',
  se_zap0:'audio/se_zap0.mp3',
+ se_lzr0:'audio/se_lzr0.mp3',
  se_zap1:'audio/se_zap1.mp3',
  cx_gear:'audio/cx_gear.mp3',
  cx_sea:'audio/cx_sea.mp3',
@@ -4761,7 +4776,7 @@ const UV={cruise:()=>72*[1,1.1,1.2,1.3][UL.frame]*(G.mode==='rg'&&RG.on?(1+.05*r
  warpD:()=>UL.warp>=2?340:280,warpCd:()=>UL.warp>=2?5:9,odDur:()=>UL.od>=2?12:8,odGain:()=>UL.od>=2?1.4:1};
 const hiKey=()=>G.mode==='sd'?'pixsky_hi_sd':'pixsky_hi';
 const mslName=()=>[tr('ミサイル'),tr('ツイン'),tr('トライ'),tr('レーザー'),tr('スウォーム')][UL.msl]||tr('ミサイル');
-function bank(){duelRestore();if(G.banked||!G.score)return 0;G.banked=1;const g=Math.floor((G.score/10+G.wave*30)*crMul());CR+=g;G.earned=g;saveUp();return g;}
+function bank(){duelRestore();if(GLON)return 0;if(G.banked||!G.score)return 0;G.banked=1;const g=Math.floor((G.score/10+G.wave*30)*crMul());CR+=g;G.earned=g;saveUp();return g;}
 const G={state:'title',view:1,vs:1,cd:24,time:0,wave:0,score:0,hi:+(STORE.get('pixsky_hi')||0),msg:'',sub:'',msgT:0,next:-1,
  shake:0,hurt:0,pause:false,inv:false,px:3,pops:[],alertT:0,seekT:0,orb:0,fovB:0,deadT:0,tipT:0,slow:false,ts:1,sq:[],kc:null,kcQ:[],fogD:FOGD,beams:[],banked:0,earned:0,warpFx:0,mode:'normal',kills:0,fn:[]};
 let P,E=[],BL=[],MSL=[],PT=[],eye=[0,300,0],ctr=[0,0,0],cup=[0,1,0],fov=1.1,FYE=1.1,VP=I4,camF=[0,0,1],camU=[0,1,0],VW=640,VH=360;
@@ -5279,7 +5294,7 @@ function kcTrigger(type,pos,o){const k=Object.assign({type,tp:pos.slice(),wave:G
  if(nm&&!k.intro&&G.kcOff)return; // 撃破演出OFF：撃墜時のキルカメラを省略
  if(nm&&G.apOff&&(type==='cvIntro'||type==='bsIntro'||type==='dualIntro'))return; // 登場シーンOFF：空母・戦艦の WARNING 登場ムービーを省略（無線と警告表示は残る）
  if(KBY&&!k.fu&&!k.intro)k.fu=KBY;if(G.kc){if(G.kcQ.length<2)G.kcQ.push(k);return;}kcBegin(k);}
-function kcBegin(k){k.ph='stop';k.t=0;k.stopT=k.stopT||CFG.kcStop;k.dur=k.dur||CFG.kcDur;k.slow=k.slow||CFG.kcSlow;G.kc=k;tcReset();
+function kcBegin(k){try{glK(k.type);}catch(e){}k.ph='stop';k.t=0;k.stopT=k.stopT||CFG.kcStop;k.dur=k.dur||CFG.kcDur;k.slow=k.slow||CFG.kcSlow;G.kc=k;tcReset();
  if(AC&&!muted){const t=AC.currentTime;MS.gain.cancelScheduledValues(t);MS.gain.setTargetAtTime(VOL*.18,t,.01);}
  if(TOUCH&&navigator.vibrate)try{vib(k.type==='boss'?[60,40,200]:[40,30,110]);}catch(e){}}
 function kcCam(k){const T=k.tp,Pp=P.p,d=dist(T,Pp),dd=Math.min(d,800);let L=sub(T,Pp);L=norm([L[0],L[1]*.3,L[2]]);
@@ -6000,7 +6015,7 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
  if(G.state!=='brief'&&!ADV.on&&!ENV.night&&!ENV.room&&!(ENV.ty&&TY.st+TY.w>.3))sunFlare();
  if(CMIST>0){hx.fillStyle=ENV.night?'rgba(40,46,62,'+(CMIST*.75)+')':'rgba(236,240,246,'+(CMIST*.8)+')';hx.fillRect(0,0,VW,VH);}
  if(FXH.length&&P&&G.state!=='title')fxhDraw();if(PH.on){if(PH.mode==='fps'&&P&&P.alive!==false){const L0=LOOK.yaw,L1=LOOK.pit;LOOK.yaw=PH.ly||0;LOOK.pit=-(PH.lp||0)*.5;try{if(rbSkin())rbCockpit(1);else drawCockpit(1);}finally{LOOK.yaw=L0;LOOK.pit=L1;}try{if(rbSkin())phRbHud();else phFpsHud();}catch(e){}}return;}if(OB.on&&OB.cine&&G.state==='play'&&P){obHud();return;}
-  if(G.state==='title'||G.state==='brief'||!P)return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(ADV.cine){advCineHud();return;}if(NAV.on&&NAV.tr&&NAV.tr.rep&&NAV.tr.t>=1&&NAV.tr.t<1.3+NVRP.X){nvTrDraw();return;}if(NAV.on&&NAV.cine){navCineHud();return;}hbTick();const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#8dffb4':HUC,cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
+  if(G.state==='title'||G.state==='brief'||!P)return;if(GLON&&glHud())return;if(G.intro){introHud();return;}if(G.kc){drawKC();return;}if(ADV.cine){advCineHud();return;}if(NAV.on&&NAV.tr&&NAV.tr.rep&&NAV.tr.t>=1&&NAV.tr.t<1.3+NVRP.X){nvTrDraw();return;}if(NAV.on&&NAV.cine){navCineHud();return;}hbTick();const s=G.vs*G.vs*(3-2*G.vs),fps=s<.5&&P.alive,C=fps?'#8dffb4':HUC,cx=VW/2,cy=VH/2,portrait=VH>VW;hx.lineWidth=1.5;
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);
  if(P.alive&&G.state==='play'&&s<.5&&!rbSnpOn()){if(rbSkin())rbCockpit(1-s*2);else drawCockpit(1-s*2);}
  if(P.alive&&G.state==='play'&&rbSnpOn())rbScope(cx,cy); // スナイパーのスコープ（外側は通常の視界）
@@ -6487,7 +6502,7 @@ function nvHookDraw(){const C=NAV.cine;if(!C||C.type!=='land'||C.I)return;const 
  const D=cvd(cv);if(C.hook){const lp=sub(P.p,cv.p),lz=dot(lp,cv.f);he=nvLoc(cv,[lnX(D,lz-6),13.3,lz-6]);}else he=add(madd(tail,P.f,-2.2),mul(P.u,-1.6));
  const chain=(a,b,sz,c)=>{const n=Math.max(2,Math.ceil(dist(a,b)/.7));for(let i=0;i<=n;i++)bcube(lerp(a,b,i/n),sz,c,0);};chain(tail,he,.13,[.2,.2,.22]);bcube(he,.28,[.9,.75,.2],.3);
  const wx=lnX(D,D.wire),A=nvLoc(cv,[wx-13,13.3,D.wire]),B=nvLoc(cv,[wx+13,13.3,D.wire]);if(C.hook){chain(A,he,.11,[.1,.1,.1]);chain(he,B,.11,[.1,.1,.1]);}else chain(A,B,.11,[.1,.1,.1]);}
-function navCineEnd(){const C=NAV.cine;if(!C)return;let X0=null;if(C.type==='launch'&&C.I){const o=INTRO;INTRO=C.I;try{introCam();X0=[eye.slice(),ctr.slice(),cup.slice(),fov];}catch(e){}INTRO=o;}cxNavClose();NAV.cine=null;for(const a of NAV.AF){a.cine=0;a.hide=0;}
+function navCineEnd(){const C=NAV.cine;if(!C)return;if(GLON){glEnd();return;}let X0=null;if(C.type==='launch'&&C.I){const o=INTRO;INTRO=C.I;try{introCam();X0=[eye.slice(),ctr.slice(),cup.slice(),fov];}catch(e){}INTRO=o;}cxNavClose();NAV.cine=null;for(const a of NAV.AF){a.cine=0;a.hide=0;}
  if(C.type==='launch'){P.inv=1.5;P.spd=Math.max(P.spd,UV.cruise()*1.1);if(P.f[1]>.15){P.f=norm([P.f[0],.15,P.f[2]]);P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}camF=P.f.slice();camU=P.u.slice();HB.bar=1;if(X0)xbStart(X0,P.p);
   for(const a of NAV.AF){const w=NAV.wing.find(q=>q.id===a.wid);if(!w)continue;const lau=C.seq.find(q=>q.o===a);if(!lau||C.t<lau.t0+1.9){a.p=add(add(add(P.p,mul(P.r,w.o[0])),mul(P.u,w.o[1])),mul(P.f,w.o[2]));a.f=P.f.slice();a.bank=0;ebasis(a);}a.spd=P.spd;a.form={lead:P,o:w.o};}}}
 function navCineSkip(){const C=NAV.cine;if(!C)return;if(C.type==='win'){if(!C.done){C.done=1;navFinish(true);}return;}if(C.I){INTRO=C.I;if(C.type==='launch'){C.I.t=LT.end;introPose(LT.end);cxNavP();cxNavWing(C);C.t=C.dur;navCineEnd();}else if(!C.next){C.next=1;cxSndEnd();navNext();}return;}}
@@ -6664,7 +6679,7 @@ function nbKeys(){const s=NBF.s,o=NAV.F.a.c,ox=o[0]/100*s,oz=o[2]/100*s;NBF.ox=o
 function nbCamAt(t){const K_=NBF.K;let i=0;while(i<K_.length-2&&K_[i+1][0]<=t)i++;const a=K_[i],b=K_[i+1],u=clamp((t-a[0])/(b[0]-a[0]),0,1),p=K_[Math.max(0,i-1)],n=K_[Math.min(K_.length-1,i+2)],dt=b[0]-a[0],v=a.map((_,q)=>{if(!q)return 0;const m0=i?(b[q]-p[q])/(b[0]-p[0])*dt:0,m1=i<K_.length-2?(n[q]-a[q])/(n[0]-a[0])*dt:0,lim=Math.abs(b[q]-a[q])*2.2,c0=clamp(m0,-lim,lim),c1=clamp(m1,-lim,lim),u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[q]+(u3-2*u2+u)*c0+(-2*u3+3*u2)*b[q]+(u3-u2)*c1;});
  return{x:v[1],z:v[2],d:Math.max(8,v[3]),p:v[4]*Math.PI/180,y:v[5]*Math.PI/180};}
 function nbCamSet(t,sc=1){const c=nbCamAt(t),s=NBF.s;if(NBCUT&&NBF.AR&&t>NBZM&&t<NBCT+1.7){const u=t<NBCT?Math.pow(nbSm(NBZM,NBCT+.2,t),1.5):nbSm(NBCT+1.6,NBCT-.2,t),a=NBF.AR[0],e=NBF.EP[1][0],q=e.at(e.L-a.L+clamp((Math.min(t,NBCT)-a.t0)*a.sp,0,a.L)-22);c.x+=(q.x*s-c.x)*u;c.z+=(q.z*s-c.z)*u;c.d+=(15-c.d)*u;c.p+=(.75-c.p)*u;}if(sc===1)NBF.fd=c.d;const cp=Math.cos(c.p),T_=[c.x*s*sc,0,c.z*s*sc];return{e:[T_[0]+Math.sin(c.y)*cp*c.d*s*sc,Math.sin(c.p)*c.d*sc,T_[2]+Math.cos(c.y)*cp*c.d*s*sc],c:T_};}
-function nbStart(go){const jp=NAV.side==='jp';Object.assign(NBF,{on:1,t:-2.6,go,s:jp?-1:1,own:jp?'jp':'us',foe:jp?'us':'jp',ready:0,pr:0,ev:0,line:-1,fx:[],cut:0,tc:0,wf:-9,wp:-9,hc:0,an:0,step:0,mt:0,g:null});NBF.K=nbKeys();NBF.L=NBL();NBF.HL=['両軍、一歩も譲らず。我が艦隊は、この海を守り抜いてきた。','Neither side has given ground. Our fleet has held this sea.'];NBF.gen=nbBuild();
+function nbStart(go){galMark('bf_naval');const jp=NAV.side==='jp';Object.assign(NBF,{on:1,t:-2.6,go,s:jp?-1:1,own:jp?'jp':'us',foe:jp?'us':'jp',ready:0,pr:0,ev:0,line:-1,fx:[],cut:0,tc:0,wf:-9,wp:-9,hc:0,an:0,step:0,mt:0,g:null});NBF.K=nbKeys();NBF.L=NBL();NBF.HL=['両軍、一歩も譲らず。我が艦隊は、この海を守り抜いてきた。','Neither side has given ground. Our fleet has held this sea.'];NBF.gen=nbBuild();
  let b=$('nbSk');if(!b){b=document.createElement('button');b.id='nbSk';b.textContent='SKIP ▶▶';document.body.appendChild(b);b.onclick=e=>{e.stopPropagation();nbEnd(1);};}b.style.display='block';brTapUI(1);brAutoBtn(1,1);brMenuBtn(1,1);document.body.classList.add('nbf');tp.style.display='none';radioStop();}
 function nbSetup(){const s=NBF.s,co=(x,d)=>{let z=0;for(let k=52;k<190;k++){if(nbLand(x*s,d*k*s)[0]>.05){z=k;break;}}return d*((z||120)-3);},A=(p,W,o)=>nbArrow(p.map(q=>[q[0]*s,q[1]*s]),W,o),F=NBC[NBF.foe],O=NBC[NBF.own],ox=NBF.ox,oz=NBF.oz;
  NBF.AR=[A([[4,co(4,-1)],[6,-80],[1,-66],[0,-44],[0,-13]],13,{t0:12.6,sp:9.2,c:F,k:'e',jn:1}),A([[-36,co(-36,-1)],[-34,-80],[-18,-73],[-4,-63],[0,-52]],7.8,{t0:12.2,sp:9.6,c:F,k:'t'}),A([[42,co(42,-1)],[36,-80],[19,-74],[5,-63],[0,-52]],7.8,{t0:12.2,sp:9.6,c:F,k:'t'}),
@@ -6930,7 +6945,7 @@ function nvTrDraw(){const r=NAV.tr;if(!r)return;const t=nvTrT(r),a=t<1?t:t<2.3?1
   if(R.fl>0){hx.globalAlpha=al*R.fl;const q=hx.createRadialGradient(x1,y+h/2,0,x1,y+h/2,34);q.addColorStop(0,'rgba(255,236,180,.95)');q.addColorStop(1,'rgba(255,150,40,0)');hx.fillStyle=q;hx.fillRect(x1-34,y+h/2-34,68,68);}
   for(const s of R.sp){hx.globalAlpha=al*(1-s.t/s.l);hx.strokeStyle='#ffd27a';hx.lineWidth=1.6;hx.beginPath();hx.moveTo(x1+s.x,y+h/2+s.y);hx.lineTo(x1+s.x-s.vx*.028,y+h/2+s.y-s.vy*.028);hx.stroke();}}
  hx.globalAlpha=1;}
-function navNext(){const n=NAV.raid;if(NAV.tr)return;
+function navNext(){if(GLON){glEnd();return;}const n=NAV.raid;if(NAV.tr)return;
  if(n===1&&!NAV.defDone&&NAV.ph!=='d'){const rep=nvRepair(70);NAV.tr={t:0,mid:0,rep,ti:tr('防衛戦'),sb:rep?JX('機体を修理（+70%） ― 敵攻撃隊から艦隊を守れ','Hull repaired (+70%). Defend the fleet'):JX('弾薬を補給 ― 敵攻撃隊から艦隊を守れ','Rearmed. Defend the fleet'),fn:navDefSetup};return;}
  if(n===1)NAV.tr={t:0,mid:0,ti:tr('第二次 遊撃'),sb:JX('弾薬のみ補給 — 再び敵艦隊を索敵せよ','Rearmed only, no repairs. Find the enemy fleet'),fn:()=>{NAV.eBack=E.filter(e=>e.nv&&e.type==='fighter'&&!e.dead).length;navRaidSetup(2);msg(tr('遊撃 2/2'),tr('敵艦隊は移動した。再び索敵せよ'),4);radio('r2',"Rearmed and refueled. The enemy fleet has moved. Find them again, Pixel One.",'補給完了。敵艦隊は移動した。もう一度見つけ出せ、ピクセル1。',{pri:1,cd:0});}};
  else{const rep=nvRepair(50);NAV.tr={t:0,mid:0,rep,ti:tr('艦隊決戦'),sb:rep?JX('機体を修理（+50%） ― 敵艦隊を殲滅せよ','Hull repaired (+50%). Sink the enemy fleet'):JX('弾薬を補給 ― 敵艦隊を殲滅せよ','Rearmed. Sink the enemy fleet'),fn:navFBSetup};}}
@@ -6948,7 +6963,7 @@ function navWin(){NAV.ph='win';if(P.alive)P.inv=99;msg('VICTORY',tr('敵艦隊 �
  radio('win',"Enemy fleet destroyed! Every last ship! Pixel One, you've won the battle of the century!",'敵艦隊、全滅！ 一隻残らずだ！ ピクセル1、世紀の大勝利だ！',{pri:1,cd:0});G.sq.push({t:G.time+4,fn:()=>plLine('nvwin')});
  const w=WRK[WRK.length-1];if(w&&P.alive)kcTrigger('navWin',add(w.p,[0,10,0]),{intro:1,txt:['VICTORY',tr('敵艦隊 全滅'),'#ffd23f'],stopT:.01,dur:4.2,slow:1,push:.3});
  G.sq.push({t:G.time+4.6,fn:()=>{if(NAV.on&&G.mode==='naval'&&G.state==='play'){if(P.alive&&nvCV()&&!nvCV().dead)navWinCine();else navFinish(true);}}});}
-function navWinCine(){G.kc=null;G.kcQ=[];NAV.cine={type:'win',t:0,cv:nvCV(),dur:11.5};P.inv=1e9;BL=BL.filter(b=>!b.en);msg('',tr('味方艦隊の上空を凱旋飛行'),3);}
+function navWinCine(){galMark('nvWin');G.kc=null;G.kcQ=[];NAV.cine={type:'win',t:0,cv:nvCV(),dur:11.5};P.inv=1e9;BL=BL.filter(b=>!b.en);msg('',tr('味方艦隊の上空を凱旋飛行'),3);}
 function nvWinPose(dt){const C=NAV.cine,cv=C.cv,t=C.t,y=48+(t>6?24*Math.pow(t-6,1.6):0),pt=t>6?Math.min(.42,(t-6)*.24):0;nvPose(P,cv,-2+3*Math.sin(t*.4),y,-470+92*t,pt);P.spd=cv.spd+92;
  if(t>6.3&&t<8){const k=clamp((t-6.3)/1.5,0,1),a=6.283*(k*k*(3-2*k));P.u=add(mul(P.u,Math.cos(a)),mul(P.r,Math.sin(a)));P.r=norm(cross(P.f,P.u));if(!C.roll){C.roll=1;tone(520,.15,'triangle',.05);}}
  part(madd(P.p,P.f,-4),[0,0,0],rnd(2.6,3.6),rnd(1,1.4),[.97,.98,1],0,0,2.6,.3,0,.6);
@@ -7188,7 +7203,7 @@ function introStart(o){o=o||{};if(G.inOff){if(o.ret){rtbFinish();return;}if(o.la
  for(let k=0;k<24&&!cp;k++){const a=(k%2?1:-1)*Math.ceil(k/2)*.26,f=[f0[0]*Math.cos(a)-f0[2]*Math.sin(a),0,f0[0]*Math.sin(a)+f0[2]*Math.cos(a)],c=[P.p[0]-f[0]*420,0,P.p[2]-f[2]*420];if(seaOK(c,f)){cp=c;cf=f;}}
  for(let k=0;k<500&&!cp;k++){const a=rnd(0,6.28),R=rnd(200,1700),c=[P.p[0]+Math.cos(a)*R,0,P.p[2]+Math.sin(a)*R],f=norm([-c[0]+rnd(-400,400),0,-c[2]+rnd(-400,400)]);if(seaOK(c,f)){cp=c;cf=f;}}
  if(!cp){let bd=1e9;for(let gx=-HALF*.8;gx<=HALF*.8;gx+=120)for(let gz=-HALF*.8;gz<=HALF*.8;gz+=120)for(let k=0;k<8;k++){const a=k*Math.PI/4,f=[Math.sin(a),0,Math.cos(a)],c=[gx,0,gz],d=Math.hypot(gx-P.p[0],gz-P.p[2]);if(d<bd&&seaOK(c,f)){bd=d;cp=c;cf=f;}}} // 近くに無ければマップ全体から一番近い海を探す
- if(!cp)return;cp[1]=SEAY;const b=basisF(cf);INTRO={t:0,cp,cf,cr:b.r,cu:b.u,said:{},land:!!o.land,ret:!!o.ret,lt:o.lt||0};G.intro=INTRO;P.inv=99;MSL=[];
+ if(!cp)return;cp[1]=SEAY;const b=basisF(cf);INTRO={t:0,cp,cf,cr:b.r,cu:b.u,said:{},land:!!o.land,ret:!!o.ret,lt:o.lt||0};G.intro=INTRO;P.inv=99;MSL=[];galMark(o.ret?'ldRet':o.land?'':G.mode==='adv'?'lnAdv':ENV.night?'lnNight':'lnDay');
  if(!MESH.elev){const m=new MB();m.box(0,0,0,18,1,22,[.3,.31,.35]);m.box(0,.55,0,18.4,.1,.6,[1,.8,.15],.5);m.box(0,.55,-10.8,18.4,.1,.6,[1,.8,.15],.5);m.box(0,.55,10.8,18.4,.1,.6,[1,.8,.15],.5);MESH.elev=m.build();
   const h=new MB();h.box(0,0,0,19,.1,23,[.02,.02,.03]);MESH.hole=h.build();}
  introPose(0);}
@@ -7342,12 +7357,12 @@ function achClaim(ids){let t=0;for(const id of ids){const a=ACH.find(x=>x.id===i
 try{ACHD=JSON.parse(STORE.get('pixsky_ach')||'{}')||{};BEST=JSON.parse(STORE.get('pixsky_best')||'{}')||{};}catch(e){}
 let GCA=false;if(PN)NBR.call('gcAuth').then(r=>{GCA=!!(r&&r.authed);if(GCA){for(const id in ACHD)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});for(const k in BEST)NBR.call('gcSubmit',{board:'pixsky.lb.'+k,value:BEST[k]});}});
 setTimeout(()=>{try{if(+(STORE.get('pixsky_maxw')||0)>=11||ACHD.wave15)ach('wave10');}catch(e){}},2500); // 全WAVE制覇：WAVE10を越えていれば付与（クリア画面を通らない場合の取りこぼし）
-function ach(id){if(id==='full'||id==='crpack')return;if(ACHD[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;ACHD[id]=Date.now();STORE.set('pixsky_ach',JSON.stringify(ACHD));try{if(ACH.every(a=>a.pay||ACHD[a.id]))mdGive('allach','gold');}catch(e){}if(PN)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});
+function ach(id){if(GLON)return;if(id==='full'||id==='crpack')return;if(ACHD[id])return;const a=ACH.find(x=>x.id===id);if(!a)return;ACHD[id]=Date.now();STORE.set('pixsky_ach',JSON.stringify(ACHD));try{if(ACH.every(a=>a.pay||ACHD[a.id]))mdGive('allach','gold');}catch(e){}if(PN)NBR.call('gcAchieve',{id:'pixsky.ach.'+id});
  const t=$('achT');t.innerHTML='<div class="aMd">'+medalSVG('gold')+'</div><div class="aTx"><em>'+JX('実績解除','ACHIEVEMENT UNLOCKED')+'</em><b>'+a.n+'</b><small>'+a.d+'</small><i>🎁 '+JX('実績画面で +'+achCR(a).toLocaleString()+' CR 受け取れます','Claim +'+achCR(a).toLocaleString()+' CR in Achievements')+'</i></div>';t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),4200);SFX.ach();if(on()){setTimeout(()=>tone(1319,.09,'square',.035),180);setTimeout(()=>tone(1760,.18,'square',.035),300);}}
 let KTOT=+(STORE.get('pixsky_kills')||0);
 function achKill(e){if(e.type==='weak'||e.type==='fpart'||e.nv)return;KTOT++;if(KTOT%5===0||KTOT<=1)STORE.set('pixsky_kills',KTOT);ach('kill1');if(KTOT>=100)ach('kill100');if(KTOT>=1000)ach('kill1000');
  if(e.type==='carrier')ach('carrier');if(e.type==='battleship')ach('battleship');if(G.mode==='sd'&&G.map){const o=styBestO('pixsky_skb');if(G.kills>(o[G.map]|0)){o[G.map]=G.kills;if(G.kills%3===0||G.kills<5)STORE.set('pixsky_skb',JSON.stringify(o));}}if(G.mode==='sd'){if(G.kills>=30)ach('sd30');if(G.kills>=60)ach('sd60');if(G.kills>=100)ach('sd100');}}
-function lbPost(list){let nb=[];for(const[k,v]of list||[]){const L=LB.find(x=>x.id===k);if(!L||!(v>0))continue;const old=BEST[k];if(old==null||(L.low?v<old:v>old)){BEST[k]=v;nb.push(k);}if(PN)NBR.call('gcSubmit',{board:'pixsky.lb.'+k,value:Math.round(v)});}if(nb.length)STORE.set('pixsky_best',JSON.stringify(BEST));return nb;}
+function lbPost(list){if(GLON)return[];let nb=[];for(const[k,v]of list||[]){const L=LB.find(x=>x.id===k);if(!L||!(v>0))continue;const old=BEST[k];if(old==null||(L.low?v<old:v>old)){BEST[k]=v;nb.push(k);}if(PN)NBR.call('gcSubmit',{board:'pixsky.lb.'+k,value:Math.round(v)});}if(nb.length)STORE.set('pixsky_best',JSON.stringify(BEST));return nb;}
 const lbFmt=(L,v)=>v==null?'—':L.u==='t'?Math.floor(v/60)+':'+String(Math.round(v)%60).padStart(2,'0'):L.u==='s'?v+JX('秒',' s'):L.u==='WAVE'?'WAVE '+v:L.u==='kill'?v+JX('機',' kills'):fmt(v);
 let RKT=1;
 function rkRender(){try{$('rkp').querySelector('.rkt').style.display='none';$('rkp').querySelector('.pkh').textContent=RKT===2?JX('🎖 実績','🎖 ACHIEVEMENTS'):'🏆 RANKING';}catch(e){}$('rkT1').textContent=JX('ランキング','Leaderboards');$('rkT2').textContent=JX('実績','Achievements')+' '+Object.keys(ACHD).filter(k=>ACH.some(a=>a.id===k)).length+'/'+ACH.length;$('rkT1').classList.toggle('on',RKT===1);$('rkT2').classList.toggle('on',RKT===2);
@@ -7503,7 +7518,7 @@ function introTick(dt){const I=INTRO,t0=I.t;I.t+=dt;const t=I.t,once=(k,fn)=>{if
 // 木の甲板の空母：艦首から流す蒸気の筋（風向き）、滑走の振動
 function cxTickJ(I,t,dt,once){for(let q=dt*(t<LT.cat+2?26:8);q>0;q--)if(Math.random()<q)stm(I,rnd(-.3,.3),13.2,103,[rnd(-.6,.6),rnd(.5,1.4),rnd(-30,-20)],rnd(1.4,2.6),rnd(.45,.8),.9);
  if(I.ph==='ign')G.shake=Math.max(G.shake,.05+.10*cxS(LT.ab,LT.cat,t));if(I.ph==='cat')G.shake=Math.max(G.shake,.16+.22*(t-LT.cat)/LT.str);if(t>LT.cat)once('go',()=>{try{vib(30);}catch(e){}});}
-function introEnd(){cxSndEnd();const I=INTRO;if(!I)return;if(I.ret||I.land)introRes(0);if(I.ret){G.intro=null;INTRO=null;rtbFinish();return;}if(I.land){G.intro=null;INTRO=null;advFinish(true,I.lt);return;}if(I.t<LT.end)PT=[];I.t=LT.end;introPose(LT.end);introCam();const X0=[eye.slice(),ctr.slice(),cup.slice(),fov],p0=I.p.slice();HB.bar=1;if(I.skp)HB.blk=1;G.intro=null;INTRO=null;
+function introEnd(){if(GLON){cxSndEnd();glEnd();return;}cxSndEnd();const I=INTRO;if(!I)return;if(I.ret||I.land)introRes(0);if(I.ret){G.intro=null;INTRO=null;rtbFinish();return;}if(I.land){G.intro=null;INTRO=null;advFinish(true,I.lt);return;}if(I.t<LT.end)PT=[];I.t=LT.end;introPose(LT.end);introCam();const X0=[eye.slice(),ctr.slice(),cup.slice(),fov],p0=I.p.slice();HB.bar=1;if(I.skp)HB.blk=1;G.intro=null;INTRO=null;
  P.p=I.p.slice();P.f=I.f.slice();P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));P.spd=Math.max(UV.cruise(),100);P.inv=2;camF=P.f.slice();camU=P.u.slice();G.shake=0;xbStart(X0,p0);
  if(G.mode==='adv'){ADV.t=0;{let bs=0,bd=1e9;for(let s2=0;s2<ADV.L*.3;s2+=4){const A=advAt(s2),d=Math.hypot(A.x-P.p[0],A.z-P.p[2]);if(d<bd){bd=d;bs=s2;}}const A=advAt(bs);P.p=[A.x,Math.max(P.p[1],Math.max(groundRaw(A.x,A.z),0)+55),A.z];P.f=A.T.slice();P.u=[0,1,0];P.r=norm(cross(P.f,P.u));camF=P.f.slice();camU=P.u.slice();} // ルートの中心・進行方向に合わせる
  msg('MISSION 01','CANYON RUN — ALT '+ADV.ceil*3+tr(' 以下を維持して谷へ'),3);}else if(G.mode==='free')msg('FREE FLIGHT',ST.on?tr('BANSHEEと成層圏を飛ぼう'):tr('敵なし — 自由に空を楽しもう'),2.5);else if(G.mode!=='fort'&&G.mode!=='duel')msg(G.mode==='sd'?'SUDDEN DEATH':'WAVE '+G.wave,G.mode==='sd'?tr('敵が途切れず出続ける'):'ENEMY '+E.filter(e=>!e.dead&&e.type!=='weak').length+' UNITS',2.2);}
@@ -7645,7 +7660,7 @@ function cxCamJ(I,t,L,J,po){const w=po?1.22:1;
  if(t<LT.cat+2.95){eye=L(17.6,14.75,31);ctr=add(I.p,[0,-.2,0]);fov=.62*w;return .03;}
  eye=L(4.6,13.9,126);ctr=add(I.p,[0,.3,0]);const d=dist(eye,I.p);fov=clamp(16/d,.30,1.15);if(d<13)ctr=lerp(ctr,madd(I.p,I.f,20),.5);return .03;}
 // ===== 大規模海戦の発艦・着艦を、上のムービーで見せる =====
-function cxNavStart(type,cv,o={}){const jp=nvNat(cv)==='jp',ja=LANG!=='en',est=o.est||0,I=INTRO={t:0,nv:cv,cp:cv.p,cr:cv.r,cu:cv.u,cf:cv.f,said:{},land:type==='land',jp,nt:est>0?1:0,tl:[jp?JX('旗艦空母','IMPERIAL FLAGSHIP'):JX('空母《ホライゾン》','CARRIER HORIZON'),type==='land'?'':JX(jp?'帝国艦隊 ':'連邦艦隊 ',jp?'IMPERIAL FLEET — ':'FEDERATION FLEET — ')+(o.cap||JX('攻撃隊 発艦','STRIKE GROUP LAUNCH'))]};cxT(I);const t0=type==='land'?0:est>0?LT.taxi:0;I.t=t0;
+function cxNavStart(type,cv,o={}){galMark('nv'+(type==='land'?'Ld':'Ln')+(nvNat(cv)==='jp'?'Jp':'Us'));const jp=nvNat(cv)==='jp',ja=LANG!=='en',est=o.est||0,I=INTRO={t:0,nv:cv,cp:cv.p,cr:cv.r,cu:cv.u,cf:cv.f,said:{},land:type==='land',jp,nt:est>0?1:0,tl:[jp?JX('旗艦空母','IMPERIAL FLAGSHIP'):JX('空母《ホライゾン》','CARRIER HORIZON'),type==='land'?'':JX(jp?'帝国艦隊 ':'連邦艦隊 ',jp?'IMPERIAL FLEET — ':'FEDERATION FLEET — ')+(o.cap||JX('攻撃隊 発艦','STRIKE GROUP LAUNCH'))]};cxT(I);const t0=type==='land'?0:est>0?LT.taxi:0;I.t=t0;
  const C=NAV.cine={type,t:0,cv,I,nb:o.nb,est,t0,seq:[],ws:o.ws||[],dur:est+(type==='land'?LN.end:LT.end)-t0,v0:87,caught:0};P.inv=1e9;P.spd=0;introPose(t0);cxNavP();return C;}
 function cxNavP(){const I=INTRO,b=basisF(I.f);P.p=I.p.slice();P.f=I.f.slice();P.r=b.r;P.u=b.u;P.spd=(I.nv.spd||0)+I.v;P.bank=0;}
 function cxNavWing(C){const I=C.I,cv=C.cv,t=I.t,g=t-(LT.cat+LT.str+.35);C.ws.forEach((a,i)=>{if(!a)return;const w=NAV.wing.find(q=>q.id===a.wid),o=w?w.o:[i?-16:16,0,-14];
@@ -7815,7 +7830,7 @@ function styWin(){const s=S_();s.won=1;s.fin=1;s.alt=0;styS();DUEL.story=0;G.pau
  const r=$('endRoll');r.innerHTML='<h1>THE LAST FLIGHT</h1><p style="color:#ff9a7a">'+JX('亡霊《バンシー》撃墜','BANSHEE — SHOT DOWN')+'</p><p class="big">'+JX('夕暮れの海に、<br>古い翼が沈んでいく。','An old pair of wings<br>sinks into the evening sea.')+'</p>'
   +'<h2>— PIXEL SKY —</h2><p>'+JX('亡霊を追った空','The sky where we chased a ghost')+'</p><h2>PILOT</h2><p>'+stName()+'</p><h2>SKY CONTROL</h2><p>'+JX('旗艦《ホライゾン》管制室','HORIZON flight control')+'</p><h2>THE GHOST</h2><p>BANSHEE</p><h2>GAME DESIGN / DIRECTION</h2><p>'+JX('あなた','You')+'</p><h2>PROGRAMMING / PIXEL ART / SOUND</h2><p>Claude</p><h2>SPECIAL THANKS</h2><p>'+JX('すべての空を愛するパイロットたちへ','To every pilot who loves the sky')+'</p><h1 style="margin-top:30vh;font-size:26px">THANK YOU FOR PLAYING</h1>';
  $('endC').style.display='none';$('endT').textContent=JX('▶ つづく','▶ CONTINUE');r.style.animation='none';void r.offsetWidth;r.style.animation='';$('end').classList.add('show');try{initAudio();SFX.ending();}catch(e){}}
-function styAfterRoll(){$('endC').style.display='';$('endT').textContent=tr('タイトルへ');stTalk(SCR.epi,()=>{G.pause=false;radioPause(false);G.ending=0;duelFinish();},{black:1});}
+function styAfterRoll(){if(GLON){glEnd();return;}$('endC').style.display='';$('endT').textContent=tr('タイトルへ');stTalk(SCR.epi,()=>{G.pause=false;radioPause(false);G.ending=0;duelFinish();},{black:1});}
 
 // ---- 初回 WAVE10 クリア：エンディングはバンシー戦へ移したので、ここは祝砲とボーナスだけ ----
 function styAllClear(){STORE.set('pixsky_clear','1');CR+=5000;saveUp();crText();msg('ALL 10 WAVES CLEARED',JX('クリアボーナス +5000 CR','CLEAR BONUS +5000 CR'),4.5);try{SFX.wave();}catch(e){}
@@ -8368,7 +8383,7 @@ function sbDoc(rdt){const c=$('mdCv'),ok=MD.on&&c&&G.state==='brief'&&$('mdoc').
  if(w&&h&&r.bottom>0){if(c.width!==w||c.height!==h){c.width=w;c.height=h;}if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,w,h);gl.clearColor(.012,.034,.055,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);sbDraw(t,w/h,h);c.getContext('2d').drawImage(cv,0,0);
   const T=[[0,'目標','TARGET'],[9.6,'出撃地点','LAUNCH'],[13.6,'経路','ROUTE'],[25,'高度480を超えるな','STAY BELOW 480'],[36,'誘導爆弾で攻撃','STRIKE'],[41.4,'離脱','EGRESS'],[46.4,'全体図','OVERVIEW']],q=T.reduce((q,l)=>l[0]<=t?l:q,T[0]),x=JX(q[1],q[2]);if($('mdPh').textContent!==x)$('mdPh').textContent=x;}
  radioTick();audioTick();return true;}
-function sbStart(back){sbFree();SBF.doc=0;SBF.back=back?1:0;if(back)$('mdoc').style.visibility='hidden';Object.assign(SBF,{on:1,want:0,t:-2.1,ready:0,ev:0,line:-1,g:null,qt:0,av:0,k:back?MD.kind:G.mode,L:(back?MD.kind:G.mode)==='fort'?FBL():SBL(),sh:0,ic:0,il:-1,iq:0});let b=$('sbSk');if(!b){b=document.createElement('button');b.id='sbSk';b.textContent='SKIP ▶▶';document.body.appendChild(b);b.onclick=e=>{e.stopPropagation();sbEnd(1);};}b.style.display='block';brTapUI(1);brAutoBtn(1,0);brMenuBtn(1,0);document.body.classList.add('nbf');tp.style.display='none';radioStop();}
+function sbStart(back){galMark('bf_'+(back?MD.kind:G.mode));sbFree();SBF.doc=0;SBF.back=back?1:0;if(back)$('mdoc').style.visibility='hidden';Object.assign(SBF,{on:1,want:0,t:-2.1,ready:0,ev:0,line:-1,g:null,qt:0,av:0,k:back?MD.kind:G.mode,L:(back?MD.kind:G.mode)==='fort'?FBL():SBL(),sh:0,ic:0,il:-1,iq:0});let b=$('sbSk');if(!b){b=document.createElement('button');b.id='sbSk';b.textContent='SKIP ▶▶';document.body.appendChild(b);b.onclick=e=>{e.stopPropagation();sbEnd(1);};}b.style.display='block';brTapUI(1);brAutoBtn(1,0);brMenuBtn(1,0);document.body.classList.add('nbf');tp.style.display='none';radioStop();}
 // ===== ブリーフィング中のメニュー：右上のボタン・画面を離れたとき・Esc で開き、開いている間は映像も音も止める =====
 const BRM={on:0,n:0};
 function brMenuBtn(on,gold){let b=$('brMn');if(!b){b=document.createElement('button');b.id='brMn';b.innerHTML='<i></i>'+JX('メニュー','MENU');document.body.appendChild(b);b.onclick=e=>{e.preventDefault();e.stopPropagation();brMenu(1);};}b.style.display=on?'block':'none';b.classList.toggle('gold',!!gold);if(!on&&BRM.on)brMenu(0);}
@@ -8634,7 +8649,7 @@ function mbHud(t){const W=hc.width,H=hc.height,S=(W<H?W:H)/HUDB();hx.setTransfor
  {const T=k===0?JX('立体図','SCAN'):k===1?JX('全景','OVERVIEW'):ja?D.L[k].h[0]:D.L[k].h[1];sbTx(T,VW-(ja?104:92),bar-12.5,10,CY,{al:'right',sp:ja?2:1.5,d:0});for(let i=0;i<MBR.S.length;i++){hx.fillStyle=i<=k?'rgba(127,230,255,.95)':'rgba(127,230,255,.22)';hx.fillRect(14+i*17,VH-bar+10,14,2);}}
  const l=SBF.L[SBF.line];if(l){const a=brF()*nbSm(l[0],l[0]+.25,t)*nbSm(l[0]+l[3],l[0]+l[3]-.25,t);if(a>0){const sz=po?16:17,L=sbWrap(ja?l[1]:l[2],sz,VW*(po?.92:.86)),lh=sz*1.5;const g=hx.createLinearGradient(0,VH-bar-34-L.length*lh,0,VH-bar);g.addColorStop(0,'rgba(2,8,13,0)');g.addColorStop(1,'rgba(2,8,13,'+.72*a+')');hx.fillStyle=g;hx.fillRect(0,VH-bar-34-L.length*lh,VW,34+L.length*lh);L.forEach((q,i)=>sbTx(q,VW/2,VH-bar-18-(L.length-1-i)*lh,sz,'#f3fbff',{a}));}}}
 function mbEnd(){MBR.sp=0;MBR.sid=(MBR.sid||0)+1;MBR.E=[];TY.pend=[];TY.bolts=[];TY.fl=0;if(tyMap()&&G.state==='title')try{TY.st=TY.w=0;}catch(e){}G.fogD=FOGD*(ENV.fd||1);
- if(SBF.back){SBF.back=0;SBF.wh=0;document.body.classList.remove('mbk');hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,hc.width,hc.height);return;}
+ if(SBF.back){SBF.back=0;SBF.wh=0;setTimeout(glMbEnd,0);document.body.classList.remove('mbk');hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,hc.width,hc.height);return;}
  if(G.mode==='free')radio('mbgo',"No hostiles in the area. Enjoy the flight.",'周辺に敵影なし。空を楽しんでこい。',{pri:1,cd:0});else radio('mbgo',G.mode==='sd'?"Hostiles are endless. Stay alive.":"Weapons free. Good hunting.",G.mode==='sd'?'敵は途切れない。生き残れ。':'兵装使用許可。行ってこい。',{pri:1,cd:0});}
 // 出撃画面のボタン
 function mbBtn(){const R_=$('srtR');if(!R_)return;let b=$('srBrf');if(!b||b.parentElement!==R_){b=document.createElement('button');b.id='srBrf';R_.appendChild(b);}const g=mgOf(G.map),ok=mbSeen(g);b.className=ok?'':'lk';b.innerHTML=ok?'<i></i><span>'+JX('紹介映像','BRIEFING')+'<small>'+g.n+'</small></span>':'<span>'+JX('紹介映像','BRIEFING')+'<small>'+JX('初めての出撃で流れます','Plays on first sortie')+'</small></span>';b.onclick=e=>{e.stopPropagation();if(mbSeen(mgOf(G.map)))mbReplay();else SFX.uiNg();};}
@@ -8675,7 +8690,7 @@ const AGSC={
   ['','','','T',3.6,.1]]};
 function agBuildLines(k){const L=[],S=[];let t=.4;for(const[w,ja,en,sh,mn,gp]of AGSC[k]()){t+=gp||0;const tx=(LANG==='en'?en:ja).replace(/\{CN\}/g,stName()),d=Math.max(mn||0,LANG==='en'?en.split(' ').length/2.8+1.2:tx.length/9.2+1.3);if(sh)S.push([sh,Math.max(0,t-(gp?Math.min(gp,k==='ghost'&&sh==='A'?0:.6):.25))]);if(w)L.push([t,tx,tx,+d.toFixed(2),w]);t+=d+.25;}S.forEach((s,i)=>s[2]=i<S.length-1?S[i+1][1]:t);AGF.L=L;AGF.SH=S;AGF.end=t;}
 const agSh=k=>AGF.SH.find(s=>s[0]===k)||[k,1e9,1e9];
-function agStart(k){AGF.k=k;AGF.re=k==='ghost'&&S_().won;agBuildLines(k);Object.assign(AGF,{ck:0,PT:[],TR:{},cur:-1,ws:0,flash:0,tm:G.time,sz:0});
+function agStart(k){galMark('bf_'+k);AGF.k=k;AGF.re=k==='ghost'&&S_().won;agBuildLines(k);Object.assign(AGF,{ck:0,PT:[],TR:{},cur:-1,ws:0,flash:0,tm:G.time,sz:0});
  sbStart(0);Object.assign(SBF,{k,L:AGF.L,q:1.35});const f=(s,d,n)=>[agSh(s)[1]+d,n];
  AGF.ev=(k==='rg'?rgqEv(f):k==='ghost'?[f('A',.2,'jet'),f('B',.1,'jet'),f('C',.5,'alarm'),f('C',1.2,'launch'),f('D',0,'dive'),f('D',2.1,'boom'),f('E',.3,'boom'),f('E',6.3,'boom_'),f('M',.1,'rise'),...[0,1,2,3,4].map(i=>f('M',.9+i*.72,'mark')),f('M2',.6,'scan'),...Array.from({length:12},(_,i)=>f('M2',1.6+i*.17,'tick')),f('N',.1,'rise'),f('N',1.4,'scan'),f('N',4.0,'mark'),f('N2',.7,'claw'),f('N2',1.0,'claw'),f('N2',1.3,'claw'),f('N2',2.8,'mark'),f('N3',.8,'tick'),f('N3',1.7,'tick'),f('N3',3.4,'no'),f('N4',.4,'mark'),f('R1',.0,'dive'),f('R2',.0,'hush'),f('R3',.3,'jet'),f('R4',.1,'jet'),f('R5',.1,'jet'),f('R6',.2,'jet'),f('R6',3.4,'dive'),f('R7',.2,'dive'),f('R7',2.6,'pass'),f('R7',3.2,'claw'),f('R7',3.42,'claw'),f('R7',3.64,'claw'),f('R7',3.7,'boom_')]
   :[f('N',.2,'rise'),f('N',1.4,'scan'),f('N',4.0,'mark'),f('V2',.8,'tick'),f('V2',1.8,'tick'),f('N3',.8,'tick'),f('N3',1.7,'tick'),f('F',.9,'launch'),f('F',1.3,'alarm'),f('F',2.6,'boom'),f('K',1.0,'jet'),f('K',1.4,'scan'),f('K',3.4,'no'),f('K2',1.0,'jet'),f('K2',3.4,'gun'),f('K2',4.0,'gun'),f('N4',.4,'mark'),f('N4',2.0,'no'),f('N5',.2,'jet'),f('T',.2,'claw'),f('T',.42,'claw'),f('T',.64,'claw'),f('T',.7,'boom_')]).sort((a,b)=>a[0]-b[0]);}
@@ -9191,7 +9206,7 @@ function advFleet(){if(!MESH.ndd){MESH.ndd=destroyerM();MESH.ddt=ddTurretM();}
  for(const[x,z]of[[-210,150],[230,60],[-150,-230],[200,-260],[-20,420]]){const p=add(ADCV,[x,bob*(x>0?1:-1),z]);draw(MESH.ndd,mdl(X,UP,Z,p));DDT.forEach((o,i)=>{const s=i?-1:1;draw(MESH.ddt,mdl([s,0,0],UP,[0,0,s],add(p,o)));});cxWake({cp:p,cf:Z,sx:.26,sz:.40});}}
 // ---- 到達ムービー：追手に撃たれている背中へ、自機と同じ機体の編隊が正面から来て撃ち落とす ----
 const ACD=12.4;
-function advArrive(lt){ADV.done=1;G.kc=null;G.kcQ=[];G.sq=[];MSL=[];BL=[];const D=norm([ADCV[0]-60-P.p[0],0,ADCV[2]-230-P.p[2]]),C=ADV.cine={t:0,lt,O:P.p.slice(),D,R:norm(cross(D,UP)),y1:clamp(P.p[1],150,330),v:112,kl:E.filter(e=>!e.dead).length,al:[],en:[],ms:[],said:{}};P.inv=1e9;P.man=null;P.boosting=false;
+function advArrive(lt){galMark('advEnd');ADV.done=1;G.kc=null;G.kcQ=[];G.sq=[];MSL=[];BL=[];const D=norm([ADCV[0]-60-P.p[0],0,ADCV[2]-230-P.p[2]]),C=ADV.cine={t:0,lt,O:P.p.slice(),D,R:norm(cross(D,UP)),y1:clamp(P.p[1],150,330),v:112,kl:E.filter(e=>!e.dead).length,al:[],en:[],ms:[],said:{}};P.inv=1e9;P.man=null;P.boosting=false;
  E=[];const B=[[-15,7,-105],[21,12,-140],[-44,17,-178],[46,5,-196]];B.forEach((b,i)=>{const e={type:'fighter',cin:1,p:[0,0,0],f:D.slice(),bank:0,hp:9,max:9,spd:112,rad:5,flash:0,sc:0,ti:0,b,mv:'ABC'[i%3],ph:i*1.7,die:[3.05,3.35,3.95,4.3][i]};C.en.push(e);E.push(e);});
  for(let i=0;i<4;i++)C.al.push({x:[-24,27,-64,70][i],y:[9,16,23,6][i],z:[0,45,95,125][i],p:[0,0,0],f:mul(D,-1),r:C.R,u:UP,on:1});
  msg('',JX('離脱ポイント到達','EXIT POINT REACHED'),2);SFX.wave();advCineTick(0);}
@@ -9421,7 +9436,7 @@ function vsReport(o,rw,tot,before,md,hiNew,nbL,tok){const dt=new Date(),ds=dt.ge
  const t0=performance.now()+900,D=1100,sc=$('rsC').querySelector('[data-n]'),tv=$('rsT').querySelector('span'),wv=$('rsW');let lt=0,stp=0;
  const step=now=>{if(tok!==RSTOK)return;const k=clamp((now-t0)/D,0,1),e=1-Math.pow(1-k,3);if(sc)sc.textContent=fmt(+sc.dataset.n*e);tv.textContent=fmt(tot*e);wv.textContent=fmt(before+tot*e);if(k>0&&k<1&&now-lt>70&&tot>0){lt=now;SFX.rsTick(e);}
   if(k<1)requestAnimationFrame(step);else if(!stp){stp=1;if(tot>0){$('rsT').classList.add('done');SFX.rsDone();}}};requestAnimationFrame(step);}
-function resultShow(o){if(o.tut||G.runMode==='tut'){tutLicense(o);return;}const nbL=lbPost(o.lb);const tok=++RSTOK,sb=G.earned||0,rw=(o.rw||[]).filter(r=>r[1]>0);if(o.scoreRow!==false)rw.push([tr('スコアボーナス'),sb,'SCORE÷10＋WAVE×30'+(crMul()!==1?' ×'+(+crMul().toFixed(2)):'')]);
+function resultShow(o){if(GLON){glEnd();return;}if(o.tut||G.runMode==='tut'){tutLicense(o);return;}const nbL=lbPost(o.lb);const tok=++RSTOK,sb=G.earned||0,rw=(o.rw||[]).filter(r=>r[1]>0);if(o.scoreRow!==false)rw.push([tr('スコアボーナス'),sb,'SCORE÷10＋WAVE×30'+(crMul()!==1?' ×'+(+crMul().toFixed(2)):'')]);
  let MST=null;const tot=rw.reduce((a,r)=>a+r[1],0),after=CR,before=Math.max(0,after-tot),hiNew=G.score>0&&G.score>(G.hi0||0),md=o.medal||(o.ok?{t:'gold',n:tr('任務達成章'),en:'MISSION MEDAL'}:{t:'steel',n:tr('作戦記録'),en:'SERVICE RECORD'});if(o.medal)try{mdGive(mdSetNow(),md.t);}catch(e){}
  G.rsMode=G.mode;const PPR=['adv','fort','duel','naval','rg'].includes(G.mode);$('rsv').classList.toggle('pp',PPR);$('rsv').classList.remove('fl');$('rsv').classList.toggle('vs',G.mode==='duel'&&!!o.ok);
  if(PPR&&G.mode==='duel'&&o.ok){vsReport(o,rw,tot,before,md,hiNew,nbL,tok);return;}
@@ -10043,9 +10058,9 @@ function obStart(){OB.inDone=false;OB.on=true;OB.st='pro';OB.cine=true;OB.cam='o
 // 演出中は空域の中心を大きく周回する（空域外に出ないように）
 const obR=()=>Math.min(1500,HALF*.35);
 function obPlace(){const R=obR(),a=Math.random()*6.283;P.p=[Math.cos(a)*R,0,Math.sin(a)*R];P.p[1]=Math.max(520,ground(P.p[0],P.p[2])+320);P.f=[-Math.sin(a),0,Math.cos(a)];P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.man=null;P.oob=false;P.auto=false;camF=P.f.slice();camU=P.u.slice();}
-function obToTut(){OB.q=[];OB.qi=0;OB.busy=false;OB.st='tut';OB.cine=false;OB.cam=null;obSkipBtn();msg('TUTORIAL',tr('基本操作を覚えよう'),2.5);SFX.wave();tutNext();}
+function obToTut(){if(GLON){glEnd();return;}OB.q=[];OB.qi=0;OB.busy=false;OB.st='tut';OB.cine=false;OB.cam=null;obSkipBtn();msg('TUTORIAL',tr('基本操作を覚えよう'),2.5);SFX.wave();tutNext();}
 function obEpi(){OB.st='epi';obPlace();OB.cine=true;OB.cam='orbit';OB.ca=Math.atan2(P.f[2],P.f[0])+1.2;TUT.cam=null;TUT.di=null;TUT.hold=0;TUT.slow=0;for(const e of E)if((e.passive||e.type==='dummy')&&!e.dead)e.dead=true;E=E.filter(e=>!e.dead);MSL=[];obSkipBtn();obSeq(OBEPI);}
-function obFinish(){if(!OB.on)return;STORE.set('pixsky_ob','1');OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.st='done';obSkipBtn();OB.skipEnd=true;tutEnd(true);OB.skipEnd=false;}
+function obFinish(){if(!OB.on)return;if(GLON){glEnd();return;}STORE.set('pixsky_ob','1');OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.st='done';obSkipBtn();OB.skipEnd=true;tutEnd(true);OB.skipEnd=false;}
 function obReset(){OB.on=false;OB.cine=false;OB.cam=null;OB.ace=null;OB.freeze=false;OB.st='';$('obIn').classList.remove('show');obSkipBtn();}
 function obSkip(){return;if(!OB.on)return;if(OB.st==='pro'){if(OB.freeze)return;radioStop();if(OB.q===OBPRO){OB.qi=OB.q.findIndex(s=>s.input);OB.busy=false;OB.wt=0;return;}obToTut();}else if(OB.st==='epi'){radioStop();OB.ace=null;obFinish();}}
 function obSkipBtn(){const b=$('obSkip');if(!b)return;b.style.display='none';return;b.style.display=OB.on&&OB.cine&&!OB.freeze?'':'none';b.textContent=JX('スキップ ▶▶','SKIP ▶▶');}
@@ -10056,7 +10071,7 @@ function obTick(dt,rdt){if(!OB.on||G.state!=='play'||!P||!P.alive)return;obAceTi
  const s=OB.q[OB.qi];if(!s)return;
  if(OB.busy){if(s.say){if(radioIdle()){OB.busy=false;OB.qi++;OB.wt=s.gap==null?.35:s.gap;}}else if(s.input){if(OB.inDone){obSeq(OBPRO2);OB.wt=.25;}}else if(s.until&&s.until()){OB.busy=false;OB.qi++;}return;}
  if(s.say){const pt=s.say[0];radio('ob'+OB.st+OB.qi,s.say[1],s.say[2],{who:pt==='pl'?'PIXEL ONE':pt==='ace'?'BANSHEE':'',pt,pri:1,cd:0,force:1});OB.busy=true;}
- else if(s.wait){OB.wt=s.wait;OB.qi++;}else if(s.input){obInput();OB.busy=true;}else if(s.fn){OB.qi++;s.fn();}else if(s.until)OB.busy=true;}
+ else if(s.wait){OB.wt=s.wait;OB.qi++;}else if(s.input){if(GLON)OB.inDone=true;else obInput();OB.busy=true;}else if(s.fn){OB.qi++;s.fn();}else if(s.until)OB.busy=true;}
 // ----- コードネーム入力 -----
 const OBCN_EN=['FALCON','RAVEN','GHOST','BLAZE','VIPER','REAPER','NOVA','HAWK','SABER','COMET','KESTREL','ORCA','ONYX','TALON','JESTER','WOLF'],OBCN_JA=['ハヤテ','カゲロウ','シデン','ムラクモ','イナズマ','ツバメ','カラス','ホムラ'];
 function obSan(v){v=String(v||'').replace(/[<>&"'`\\\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,12);return v;}
@@ -10225,7 +10240,7 @@ const MM={on:false,t:0,coachChk:false};
 const mmRank=()=>{const w=maxWave();return w>=20?'LEGEND':w>=10?'ACE':w>=5?'WINGMAN':'ROOKIE';};
 function mmIs(){return !$('gch').classList.contains('show')&&!$('rsv').classList.contains('show')&&$('ov').classList.contains('show')&&G.state==='title'&&$('pz').style.display==='none'&&$('rsm').style.display==='none'&&!PH.on&&!(typeof DK!=='undefined'&&DK.on);}
 function mmRefresh(){$('mmCrV').textContent=CR.toLocaleString()+' CR';$('mmRk').textContent='★ '+mmRank()+'  BEST WAVE '+maxWave();$('mmNm').textContent='PIXEL ONE'+(OB.cn?' «'+OB.cn+'»':'');
- $('mmL1').textContent=JX('訓練','TRAINING');$('msk').querySelectorAll('.pkc>b').forEach(b=>{const n=b.firstChild;if(n&&n.nodeType===3&&!b.querySelector('.ic')){const m=n.nodeValue.match(/^(\S+)\s+(.*)$/);if(m){const i=document.createElement('span');i.className='ic';i.textContent=m[1];n.nodeValue=m[2];b.insertBefore(i,n);}}});$('mskS').textContent=JX('特別な作戦に出撃 — カードをタップ','Special operations — tap a card');document.querySelectorAll('#msk .snT').forEach(e=>e.textContent=JX('新しい作戦を準備中','New operation in preparation'));$('mmL2').textContent=JX('操作方法','CONTROLS');$('mmL3').textContent=JX('ランキング','RANKING');$('mmL9').textContent=JX('実績','AWARDS');$('mmL4').textContent=JX('メニュー','MENU');$('mmL6').textContent=JX('図鑑','DATABASE');$('mmL5').textContent=JX('シーン','SCENES');$('scH').textContent=JX('🎬 保存したシーン','🎬 SAVED SCENES');$('scS').textContent=JX('撃墜リプレイとタイムラインを最大10件まで保存できます。不要なシーンは🗑で消せます','Up to 10 kill replays with timelines');$('scX').textContent=JX('閉じる','CLOSE');
+ $('mmL1').textContent=JX('訓練','TRAINING');$('msk').querySelectorAll('.pkc>b').forEach(b=>{const n=b.firstChild;if(n&&n.nodeType===3&&!b.querySelector('.ic')){const m=n.nodeValue.match(/^(\S+)\s+(.*)$/);if(m){const i=document.createElement('span');i.className='ic';i.textContent=m[1];n.nodeValue=m[2];b.insertBefore(i,n);}}});$('mskS').textContent=JX('特別な作戦に出撃 — カードをタップ','Special operations — tap a card');document.querySelectorAll('#msk .snT').forEach(e=>e.textContent=JX('新しい作戦を準備中','New operation in preparation'));$('mmL2').textContent=JX('操作方法','CONTROLS');$('mmL3').textContent=JX('ランキング','RANKING');$('mmL9').textContent=JX('実績','AWARDS');$('mmL4').textContent=JX('メニュー','MENU');$('mmL6').textContent=JX('ギャラリー','GALLERY');$('mmL5').textContent=JX('シーン','SCENES');$('scH').textContent=JX('🎬 保存したシーン','🎬 SAVED SCENES');$('scS').textContent=JX('撃墜リプレイとタイムラインを最大10件まで保存できます。不要なシーンは🗑で消せます','Up to 10 kill replays with timelines');$('scX').textContent=JX('閉じる','CLOSE');
  $('mmSetH').textContent=JX('⚙ メニュー','⚙ MENU');$('mmSetX').textContent=JX('閉じる','CLOSE');$('mmShk').textContent=JX('📳 画面揺れ：','📳 SCREEN SHAKE: ')+SHKL();}
 function mmTick(){if(G.state==='dead'&&$('ov').classList.contains('show')&&!$('rsv').classList.contains('show')&&!PH.on&&!(typeof DK!=='undefined'&&DK.on))G.state='title';document.body.classList.toggle('pzOn',G.state==='play'&&!!G.pause&&!PH.on);document.body.classList.toggle('rsOn',$('rsv').classList.contains('show'));const on=mmIs();if(on!==MM.on){MM.on=on;document.body.classList.toggle('mmode',on);if(on){mmRefresh();MM.coachChk=true;MM.t=performance.now();}else{$('coach').classList.remove('show');MM.coachChk=false;}}
  if(on&&MM.coachChk&&performance.now()-MM.t>700&&mmCoachCheck()!==false)MM.coachChk=false;
@@ -10238,7 +10253,7 @@ function mmInit(){avRefresh();
   mk('gcbM','gacha',JX('スキンガチャ','SKIN GACHA'),'SKY GALLERY','PICK UP').onclick=()=>gchOpen();$('advWrap').append($('gcbM'),$('skbM'));
   const hi=$('hgb').querySelector('.hgi');if(hi)hi.innerHTML=pxImg('frame',44);},0);
  $('mmTut').onclick=()=>$('tub').click();$('mmHlp').onclick=()=>$('hlpb').click();$('mmRk2').onclick=()=>$('rkb').click();$('mmAch').onclick=()=>acOpen();
- $('mmSetB').onclick=()=>{mmRefresh();try{mmSetRender();}catch(e){}$('mmSet').classList.add('show');tone(520,.04,'square',.04);};$('mmSetX').onclick=()=>$('mmSet').classList.remove('show');$('mmSnd').textContent=JX('🔊 サウンド一覧・試聴','🔊 SOUND LIST & PREVIEW');$('mmSnd').onclick=()=>{$('mmSet').classList.remove('show');sndOpen();};$('mmZk').onclick=()=>zkOpen();$('mmSet').onclick=e=>{if(e.target.id==='mmSet')$('mmSet').classList.remove('show');};
+ $('mmSetB').onclick=()=>{mmRefresh();try{mmSetRender();}catch(e){}$('mmSet').classList.add('show');tone(520,.04,'square',.04);};$('mmSetX').onclick=()=>$('mmSet').classList.remove('show');$('mmSnd').textContent=JX('🔊 サウンド一覧・試聴','🔊 SOUND LIST & PREVIEW');$('mmSnd').onclick=()=>{$('mmSet').classList.remove('show');sndOpen();};$('mmZk').onclick=()=>glHub();$('mmSet').onclick=e=>{if(e.target.id==='mmSet')$('mmSet').classList.remove('show');};
  $('mmShk').onclick=()=>{shkCycle();mmRefresh();};$('mmScB').onclick=()=>{mmRefresh();$('scp').classList.add('show');scList();tone(520,.04,'square',.04);};$('scX').onclick=()=>$('scp').classList.remove('show');$('scp').onclick=e=>{if(e.target.id==='scp')$('scp').classList.remove('show');};$('mmCr').onclick=()=>$('hgb').click();
  $('coach').onclick=()=>chNext();setInterval(mmTick,120);}
 // ----- スポットライト付きの案内 -----
@@ -10262,7 +10277,7 @@ function mmCoachCheck(){if(!mmIs()||$('mdoc')&&$('mdoc').classList.contains('sho
   steps.push({el:'mmUp',hd:JX('強化','UPGRADE'),tx:JX('稼いだクレジットで機体を強化できる。強化できる項目があると、ここに「！」が付く。','Spend your credits to upgrade your aircraft. A "!" appears here when an upgrade is affordable.')});
   steps.push({el:'mmSk',hd:JX('スキン','SKINS'),tx:JX('手に入れた機体やエフェクトに着せ替えられる。','Change your aircraft and effects to the skins you own.')});
   steps.push({el:'mmGc',hd:JX('ガチャ','GACHA'),tx:JX('クレジットでスキンを引ける。レアな機体も眠っているぞ。','Spend credits to pull new skins. Rare aircraft are waiting.')});
-  steps.push({el:'mmZk',hd:JX('図鑑','DATABASE'),tx:JX('出会った敵機や艦船を記録している。3Dでじっくり眺められる。','Every enemy and ship you encounter is recorded here, viewable in 3D.')});
+  steps.push({el:'mmZk',hd:JX('ギャラリー','GALLERY'),tx:JX('出会った敵機や艦船の図鑑と、これまでの映像を見返せる場所だ。','The database of everything you have met, and every movie you have seen.')});
   steps.push({el:'mmSide',hd:JX('シーン・実績・ランキング','SCENES · AWARDS · RANKING'),tx:JX('保存した名場面の再生、実績の報酬受け取り、ランキングはこの右側のボタンから。','Replay saved scenes, claim achievement rewards, or check the rankings from these buttons.')});
   steps.push({el:'mmSetB',hd:JX('メニュー','MENU'),tx:JX('訓練（チュートリアル）・操作方法・設定はここから。','Training, controls and settings are here.')});}
  let seen=null;try{seen=JSON.parse(STORE.get('pixsky_seen')||'null');}catch(e){}const now=mmUnlocks();
@@ -10559,9 +10574,9 @@ function phInit(){const ui=$('phUI'),pl=$('phPad');
 // ===================== 図鑑（DATABASE） =====================
 // 倒した敵・持っている機体スキンを、飛んでいる／地上／海上の姿でじっくり見られる。アクションボタンで代表的な動きを再生
 const ZKP=(()=>{let a=[];try{a=JSON.parse(STORE.get('pixsky_played')||'[]');}catch(e){}const S=new Set(a);S.add('island');const b=(+(STORE.get('pixsky_w10')||0))&31;['island','city','ruins','ty','sky'].forEach((m,i)=>{if(b>>i&1)S.add(m);});if(STORE.get('pixsky_nav1')==='1')S.add('ocean');return S;})();
-function zkPlayed(id){if(!id||ZKP.has(id))return;ZKP.add(id);STORE.set('pixsky_played',JSON.stringify([...ZKP]));}
+function zkPlayed(id){if(GLON)return;if(!id||ZKP.has(id))return;ZKP.add(id);STORE.set('pixsky_played',JSON.stringify([...ZKP]));}
 const ZKS=(()=>{try{return new Set(JSON.parse(STORE.get('pixsky_zk')||'[]'));}catch(e){return new Set();}})();
-function zkMark(id){if(!id||ZKS.has(id))return;ZKS.add(id);STORE.set('pixsky_zk',JSON.stringify([...ZKS]));if(G.state==='play')G.pops&&P&&G.pops.push({p:add(P.p,madd([0,14,0],P.f,30)),t:1.6,s:JX('📖 図鑑に登録','📖 NEW ENTRY')});}
+function zkMark(id){if(GLON)return;if(!id||ZKS.has(id))return;ZKS.add(id);STORE.set('pixsky_zk',JSON.stringify([...ZKS]));if(G.state==='play')G.pops&&P&&G.pops.push({p:add(P.p,madd([0,14,0],P.f,30)),t:1.6,s:JX('📖 図鑑に登録','📖 NEW ENTRY')});}
 function zkKill(e){if(!e)return;const t=e.type;if(t==='fighter'&&!e.nv)zkMark(e.ace?'ace':'ef'+(e.mv||'A'));else if(t==='boss')zkMark('bs'+(e.mv||'A'));else if(t==='turret')zkMark('tur');else if(t==='carrier')zkMark(ST.on?'scv':'cv');else if(t==='battleship')zkMark(ST.on?'sbb':'bb');
  else if(t==='nship'&&e.team==='e')zkMark(e.k==='cv'?(nvNat(e)==='jp'?'akg':'ncv'):e.k==='bb'?'bb':'n'+e.k);}
 (()=>{const mw=maxWave(),g=a=>a.forEach(zkMark0),zkMark0=id=>ZKS.add(id);if(mw>=1)g(['efA','efB','efC']);if(mw>=3)g(['bsA','bsB','bsC']);if(mw>=5)g(['cv']);if(mw>=10)g(['bb']);if(STORE.get('pixsky_duel1')==='1')g(['ace']);if(STORE.get('pixsky_adv1')==='1')g(['tur','sam','abase']);
@@ -10614,7 +10629,7 @@ try{$('mmDock').addEventListener('click',()=>{const m=$('mdr');if(m&&m.classList
 let ZKBT=0,ZKAN=0;function zkWake(){const L=['zkSml','zkCam','zkPl'].map($);L.forEach(b=>b.classList.add('on'));clearTimeout(ZKBT);ZKBT=setTimeout(()=>L.forEach(b=>b.classList.remove('on')),3500);}
 function zkBig(on){on=on?1:0;if((ZK.view||0)===on)return;ZK.view=on;ZK.pts.clear();ZK.drag=0;if(on){ZK.px=ZK.py=0;ZKAN=0;}else ZK.zoom=Math.max(ZK.zoom,zkMinZ());ZK.idle=0;$('zk').classList.toggle('big',!!on);document.body.classList.toggle('dkBig',!!on);$('zkLp').classList.remove('show');if(on){$('zkPl').style.display=[...$('zkAc').querySelectorAll('button')].some(b=>!b.disabled)?'':'none';$('zkVH').textContent=TOUCH?JX('なぞって回す ・ 2本指で拡大と移動 ・ 2回タップで戻す','Drag to turn · two fingers to zoom & move · double-tap to reset'):JX('ドラッグで回す ・ ホイールで拡大 ・ 右ドラッグで移動','Drag to turn · wheel to zoom · right-drag to move');$('zkVH').classList.remove('go');void $('zkVH').offsetWidth;$('zkVH').classList.add('go');}zkWake();tone(on?760:520,.04,'square',.035);}
 function zkPan(dx,dy){const u=2*Math.tan(.45)*ZK.zoom/(innerHeight||1);ZK.px=clamp((ZK.px||0)-dx*u,-.6,.6);ZK.py=clamp((ZK.py||0)+dy*u,-.45,.45);}
-function zkClose(){zkBig(0);ZK.on=false;$('zkLp').classList.remove('show');ZK.fx=[];ZK.act=null;PT=[];$('zk').classList.remove('show');document.body.classList.remove('zkOn');zkAdvOut();if(ZK.prev&&ZK.prev!==CURMAP)setMap(ZK.prev);$('ov').classList.add('show');tone(600,.04,'square',.04);}
+function zkClose(){zkBig(0);ZK.on=false;$('zkLp').classList.remove('show');ZK.fx=[];ZK.act=null;PT=[];$('zk').classList.remove('show');document.body.classList.remove('zkOn');zkAdvOut();if(ZK.prev&&ZK.prev!==CURMAP)setMap(ZK.prev);$('ov').classList.add('show');tone(600,.04,'square',.04);if(GL.back)glHub();}
 function zkRender(){const L=zkList(),c=ZK.cat,box=$('zkL'),n=L.filter(e=>e.un()).length;
  $('zkH').innerHTML='📖 '+JX('図鑑','DATABASE')+' <small>'+n+' / '+L.length+'</small>';
  $('zkT').innerHTML=ZKC().map(([k,ic,lb])=>{const a=L.filter(e=>e.cat===k),u=a.filter(e=>e.un()).length;return'<button data-c="'+k+'" class="'+(k===c?'on':'')+'"><span>'+ic+'</span>'+lb+'<i>'+u+'/'+a.length+'</i></button>';}).join('');
@@ -10926,7 +10941,7 @@ $('phUI').classList.add(/[?&]camui=I/.test(location.search)||STORE.get('pixsky_c
 function navHome(silent){let did=0;
  try{if($('gch').classList.contains('show')){gchClose();did=1;}}catch(e){}
  try{if(typeof DK!=='undefined'&&DK.on){LOB=null;$('hgx').click();did=1;}}catch(e){}
- try{if(ZK.on){zkClose();did=1;}}catch(e){}
+ try{GL.back=0;if(ZK.on){zkClose();did=1;}}catch(e){}
  document.querySelectorAll('.pk.show').forEach(p=>{p.classList.remove('show');did=1;});
  if(did&&!silent)tone(500,.05,'square',.04);return did;}
 function navIs(){if(PH.on||G.state==='play'||$('rsv').classList.contains('show')||$('gx').classList.contains('show')||$('cb').classList.contains('show'))return false;
@@ -11177,7 +11192,7 @@ const NAVI={};try{for(const k of['home','skin','gacha','rank','set','scene','tut
  if(CBD.ok){$('mmCb').style.display='';}
  // 大ボタンの背景イラスト（描き直し）
  try{$('srb').style.setProperty('--art2','linear-gradient(90deg,rgba(5,10,28,.7),rgba(5,10,28,.1) 42%,rgba(5,10,28,0)),url('+mmArtGo()+')');$('msb').style.setProperty('--art2','linear-gradient(90deg,rgba(5,10,28,.8),rgba(5,10,28,.2) 45%,rgba(5,10,28,0)),url('+mmArtMs()+')');}catch(e){}}
-function navTab(){if(!document.body.classList.contains('navOn'))return '';if($('mmSet').classList.contains('show'))return 'set';if($('acv')&&$('acv').classList.contains('show'))return 'ach';if($('rkp').classList.contains('show'))return RKT===2?'ach':'rank';if(typeof ZK!=='undefined'&&ZK.on)return 'zk';if($('gch').classList.contains('show'))return 'gacha';
+function navTab(){if(!document.body.classList.contains('navOn'))return '';if($('mmSet').classList.contains('show'))return 'set';if($('acv')&&$('acv').classList.contains('show'))return 'ach';if($('rkp').classList.contains('show'))return RKT===2?'ach':'rank';if(typeof ZK!=='undefined'&&ZK.on||document.querySelector('#glh.show,#glr.show'))return 'zk';if($('gch').classList.contains('show'))return 'gacha';
  if(typeof DK!=='undefined'&&DK.on)return DK.mode==='skin'?'skin':'up';if(MM.on&&!document.querySelector('.pk.show'))return 'home';return '';}
 setInterval(()=>{try{$('mmAch').classList.toggle('can',achUnc().length>0);}catch(e){}},700);
 setInterval(()=>{try{$('mmUp').classList.toggle('can',UPG.some(u=>{const o=UO[u.id]|0;return o<u.cost.length&&u.cost[o]<=CR;}));}catch(e){}},700);
@@ -11529,7 +11544,7 @@ function rgResume(){const S=RGS.sus;if(!S)return;delete RGS.sus;rgSave();for(con
  rgRestoreEnemies(S);
  msg('SKY ROGUE',JX('中断したところから再開','Resumed'),2.5);}
 /* 30分生存：特大ヒットストップ → 敵機全滅 → 凱旋しながら空母へ */
-function rgWin(){RG.win={t:0,ph:0,boom:0,fw:0};document.querySelectorAll('.mmBn').forEach(x=>x.remove());G.msgT=0;P.inv=1e9;BL=[];MSL=MSL.filter(m=>!m.en);for(const k in K)K[k]=0;try{tcReset();}catch(e){}
+function rgWin(){galMark('rgWin');RG.win={t:0,ph:0,boom:0,fw:0};document.querySelectorAll('.mmBn').forEach(x=>x.remove());G.msgT=0;P.inv=1e9;BL=[];MSL=MSL.filter(m=>!m.en);for(const k in K)K[k]=0;try{tcReset();}catch(e){}
  RG.win.list=E.filter(e=>!e.dead&&e.type!=='wreck').sort((a,b)=>dist(a.p,P.p)-dist(b.p,P.p));
  let el=$('rgWin');if(el)el.remove();el=document.createElement('div');el.id='rgWin';el.innerHTML='<div class="fl"></div><div class="tx"><small>30:00 SURVIVED</small><b>MISSION<br>COMPLETE</b></div>';document.body.appendChild(el);
  G.shake=Math.max(G.shake,2.5);try{SFX.boom(3,1,20000,0,0);SFX.clear();}catch(e){}try{navigator.vibrate&&navigator.vibrate([60,40,120]);}catch(e){}}
@@ -11652,7 +11667,7 @@ function rgSelUI(){let el=$('rgSel');if(!el){el=document.createElement('div');el
  el.innerHTML='<div class="box"><h4>'+JX('強化を選択','CHOOSE AN UPGRADE')+'<small>'+JX('のこり ','left ')+RG.pend+'</small></h4><div class="cs">'+cards+'</div>'+(RG.pk.some(c=>c[0]==='h')?'<label class="mxa"><input type="checkbox" id="rgMxA"> '+JX('このランの間はこれを選ぶ（自動で受け取る）','Auto-pick this for the rest of this run')+'</label>':'')+(RG.pk.some(c=>c[0]==='h')?'':(RG.rr>0?'<button class="rr" id="rgRR">🎲 '+JX('引き直し','REROLL')+'（'+RG.rr+'）</button>':''))+'<div class="inv"><div>'+inv(RG.w,RGW,6)+'</div><div>'+inv(RG.p,RGP,4)+'</div></div></div>';
  el.classList.add('show');el.querySelectorAll('.cs button').forEach(b=>b.onclick=()=>rgPick(+b.dataset.i));const rr=$('rgRR');if(rr)rr.onclick=()=>{RG.rr--;tone(500,.05,'square',.04);rgOffer();};}
 // ---- 終了 ----
-function rgFinish(ok){if(!RG.on)return;delete RGS.sus; /* 撃墜・クリア・帰還で終わったら自動保存は消す */const f=RG.frame,m=Math.floor(RG.t/60);ach('rg1');if(RG.t>=600)ach('rg10');if(RG.t>=1200)ach('rg20');if(ok)ach('rg30');if(RG.kills>=1000)ach('rgk');
+function rgFinish(ok){if(!RG.on)return;if(GLON){glEnd();return;}delete RGS.sus; /* 撃墜・クリア・帰還で終わったら自動保存は消す */const f=RG.frame,m=Math.floor(RG.t/60);ach('rg1');if(RG.t>=600)ach('rg10');if(RG.t>=1200)ach('rg20');if(ok)ach('rg30');if(RG.kills>=1000)ach('rgk');
  if(ok){RGS.clr=(RGS.clr||0)+1;RGS.cf=RGS.cf||[];if(!RGS.cf.includes(f))RGS.cf.push(f);}
  const b=RGS.best||{};if(RG.t>(b.t||0)||RG.kills>(b.k||0))RGS.best={t:Math.max(RG.t,b.t||0),k:Math.max(RG.kills,b.k||0)};rgSave();
  const rw=Math.round((RG.kills*25+m*2500+RG.boss*5000+(ok?60000:0))*1.1*(1+.1*rgU('grd')));CR+=rw;saveUp();const kills=RG.kills,boss=RG.boss,lv=RG.lv,t=RG.t;rgEnd();
@@ -11865,8 +11880,8 @@ function loop0(t){const rdt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
   if(ks!==null)G.ts=ks;else G.ts+=((G.mode==='tut'&&TUT.on&&TUT.slow&&G.state==='play'?TUT.slow:G.slow&&G.state==='play'?CFG.slowScale:1)-G.ts)*Math.min(1,rdt*5);
   if(G.mode==='rg'&&RG.win)G.ts=rgWinTick(rdt);
   if(OB.on&&OB.freeze)G.ts=.04;else if(OB.ace&&Math.abs(OB.ace.t-OB.ace.T)<.6)G.ts=Math.min(G.ts,.24);
-  if(rdt*G.ts>1e-5)update(rdt*G.ts);obTick(rdt*G.ts,rdt);}
- const showT=TOUCH&&G.state==='play'&&!G.pause&&!G.kc&&!(OB.on&&(OB.cine||OB.freeze));if(tp.style.display!==(showT?'block':'none'))tp.style.display=showT?'block':'none';
+  if(rdt*G.ts>1e-5)update(rdt*G.ts);obTick(rdt*G.ts,rdt);}if(GLON)glTick(rdt);
+ const showT=!GLON&&TOUCH&&G.state==='play'&&!G.pause&&!G.kc&&!(OB.on&&(OB.cine||OB.freeze));if(tp.style.display!==(showT?'block':'none'))tp.style.display=showT?'block':'none';
  if(DK.on){DK.t+=rdt;dkMove(rdt);DK.fx=Math.max(0,DK.fx-rdt);if(!DK.drag){DK.idle+=rdt;if(DK.zg){DK.zoom+=(DK.zg-DK.zoom)*Math.min(1,rdt*7);if(Math.abs(DK.zg-DK.zoom)<.004){DK.zoom=DK.zg;DK.zg=0;}}if(DK.view?DK.idle>5&&DK.zoom>.55&&!DK.px&&!DK.py:DK.idle>2.5&&!DK.fg)DK.yaw+=rdt*.22;}}
  if(ZK.on)zkTick(rdt);camera(G.pause?0:rdt*G.ts);if(!G.pause)rpRec();radioTick();try{rbScopePass();}catch(e){RBSCP=0;gl.disable(gl.SCISSOR_TEST);}render();if(SHQ)shDo();if(MD.on)try{mdCopy();}catch(e){}hud();radioHud();tutOverlay();audioTick();requestAnimationFrame(loop);}
 function crText(){if(CR>=100000)ach('rich');if(typeof lockRefresh==='function')lockRefresh();$('crd').textContent=tr('所持クレジット ')+CR+' CR';const n=UPG.filter(u=>(UO[u.id]|0)<u.cost.length&&CR>=u.cost[UO[u.id]|0]).length;$('hgCr').textContent=tr('所持 ')+CR.toLocaleString()+' CR';const b=$('hgBadge');b.textContent=n?tr('強化可 ×')+n:'';b.classList.toggle('on',n>0);$('hgb').classList.toggle('glow',n>0);}
@@ -14389,7 +14404,7 @@ function mdUnseen(){return Object.keys(MDL).filter(k=>MDL[k]&&!MDSEEN[k]);}
 function mdSeeAll(){for(const k in MDL)if(MDL[k])MDSEEN[k]=1;try{STORE.set('pixsky_mdseen',JSON.stringify(MDSEEN));}catch(e){}}
 function mdSave(){try{STORE.set('pixsky_mdl',JSON.stringify(MDL));}catch(e){}}
 /* 上位を取ったら、その系列の下位もまとめて獲得 */
-function mdGive(id,t){const S=MDSETS().find(x=>x.id===id);if(!S||!S.tiers.includes(t))return 0;let n=0;const ti=MDT.indexOf(t);for(const x of S.tiers)if(MDT.indexOf(x)<=ti&&!MDL[id+':'+x]){MDL[id+':'+x]=Date.now();n++;}if(n){mdSave();try{achMd();}catch(e){}}return n;}
+function mdGive(id,t){if(GLON)return 0;const S=MDSETS().find(x=>x.id===id);if(!S||!S.tiers.includes(t))return 0;let n=0;const ti=MDT.indexOf(t);for(const x of S.tiers)if(MDT.indexOf(x)<=ti&&!MDL[id+':'+x]){MDL[id+':'+x]=Date.now();n++;}if(n){mdSave();try{achMd();}catch(e){}}return n;}
 const mdBase=m=>String(m||'').replace(/N$/,'');
 function mdSetNow(){const m=G.mode;if(m==='normal')return'n_'+mdBase(CURMAP);if(m==='sd')return's_'+mdBase(CURMAP);return m;}
 function mdArt(id,t){const S=MDSETS().find(x=>x.id===id);return S?S.art(t):'';}
@@ -14608,14 +14623,14 @@ const ja_=()=>LANG!=='en',UPJ={frame:'基本性能',boost:'ブースト',fcs:'�
 const rgqEv=f=>[f('Q1',.1,'rise'),f('Q1',2.6,'scan'),f('Q1',3.8,'mark'),f('Q2',.4,'scan'),...Array.from({length:8},(_,i)=>f('Q2',2.4+i*.26,i%2?'no':'tick')),...[0,1,2,3,4,5].map(k=>f('Q3',.5+k*.42,'boom_')),f('Q3',4.05,'mark'),f('Q3',5.4,'tick'),f('Q3',5.6,'claw'),...[.3,1,1.8,2.6,3.4,4.2].map(d=>f('Q4',d,'tick')),f('Q4',1.9,'gun'),f('Q4',2.7,'gun'),...[4.9,5.15,5.4,5.65].map(d=>f('Q4',d,'tick')),...Array.from({length:5},(_,i)=>f('Q5',.95+i*.34,'tick')),f('Q5',3.1,'scan'),f('Q5',3.9,'boom_'),f('Q5',3.95,'mark'),f('Q6',.2,'alarm'),f('Q6',1.4,'dive'),f('Q6',3.4,'alarm'),f('Q6',5.6,'alarm'),f('Q7',.8,'boom_'),f('Q7',1.15,'boom_'),f('Q7',1.7,'boom'),f('Q7',3.2,'rise'),f('Q7',4.0,'mark'),f('Q8',.1,'alarm'),f('Q8',.6,'dive'),f('Q8',2.0,'boom_'),f('Q8',3.4,'gun'),f('Q8',4.4,'boom_'),f('Q8',5.6,'alarm'),f('Q9',.1,'jet'),f('Q9',.9,'mark'),f('T',.3,'boom_'),f('T',.35,'mark')];
 // ===== ミッション選択画面から、各作戦のブリーフィングを見返す =====
 const BRF={on:0,k:'',nv:0,sk:null};
-function brfPlay(k){if(SBF.on||NBF.on||BRF.on)return;tone(700,.05,'square',.04);initAudio();try{if(AC&&AC.state!=='running')acKick();}catch(e){}Object.assign(BRF,{on:1,k,nv:0,sk:null,md:G.mode,st:G.state,cl:['ov','msk','nvk','mdoc','lo','rgo'].filter(i=>$(i)).map(i=>[i,$(i).className])});document.body.classList.add('mbk');radioUnlock();
+function brfPlay(k){if(SBF.on||NBF.on||BRF.on)return;tone(700,.05,'square',.04);initAudio();try{if(AC&&AC.state!=='running')acKick();}catch(e){}Object.assign(BRF,{on:1,k,nv:0,sk:null,md:G.mode,st:G.state,av:ADV.on,cl:['ov','msk','nvk','mdoc','lo','rgo','glr'].filter(i=>$(i)).map(i=>[i,$(i).className])});document.body.classList.add('mbk');radioUnlock();
  try{mdEl();if(k==='adv'){if(!ADV.on){advBrief(1);$('brief').classList.remove('show');}MD.kind='adv';sbStart(1);}
   else if(k==='fort'){MD.kind='fort';sbStart(1);}
   else if(k==='naval'){BRF.nv=1;BRF.pick=NAV.pick;BRF.srt=STORE.get('pixsky_sorties');if(!NAV.pick||!nvOwn((NVP.find(p=>p.k===NAV.pick)||{}).id))NAV.pick=(NVP.find(p=>nvOwn(p.id))||NVP[0]).k;G.mode='naval';NBF.want=1;start();if(!NBF.on)throw new Error('nb');NBF.go=()=>setTimeout(brfDone,0);}
   else{BRF.sk=[SKOV];SKOV=k==='ace'?{k:'none'}:SKOV;agStart(k);SBF.back=1;}}catch(e){console.error(e);SBF.on=0;NBF.on=0;brfDone();}}
 function brfDone(){if(!BRF.on)return;const k=BRF.k;BRF.on=0;if(BRF.sk)SKOV=BRF.sk[0];SBF.back=0;SBF.wh=0;NBF.wh=0;hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,hc.width,hc.height);
  if(k==='naval'){BRF.nv=0;try{jetStop(.2);}catch(e){}radioStop();G.pause=false;G.intro=null;INTRO=null;try{cxSndEnd();introRes(0);}catch(e){}G.kc=null;G.kcQ=[];G.sq=[];MSL=[];BL=[];E=[];if(P)P.inv=1e9;NAV.cine=null;NAV.tr=null;G.state='title';showOver();NAV.pick=BRF.pick||'';if(BRF.srt==null)STORE.set('pixsky_sorties','0');else STORE.set('pixsky_sorties',BRF.srt);if($('rsv').classList.contains('show'))try{rsClose();}catch(e){}if(CURMAP!==(G.map||'island'))setMap(G.map||'island');try{resize();}catch(e){}}
- G.mode=BRF.md;G.state=BRF.st;$('mdoc').style.visibility='';for(const[i,c]of BRF.cl){const e=$(i);if(e.className!==c){if(i==='msk'&&/\bshow\b/.test(c)&&!e.classList.contains('show')){e._noAn=1;e._was=0;}e.className=c;}}document.body.classList.remove('mbk');last=performance.now();}
+ if(ADV.on&&!BRF.av)advExit();G.mode=BRF.md;G.state=BRF.st;$('mdoc').style.visibility='';for(const[i,c]of BRF.cl){const e=$(i);if(e.className!==c){if(i==='msk'&&/\bshow\b/.test(c)&&!e.classList.contains('show')){e._noAn=1;e._was=0;}e.className=c;}}document.body.classList.remove('mbk');last=performance.now();}
 // 出撃準備画面の「ブリーフィング」「スキップする」
 const BFK={adv:'adv',fort:'fort',naval:'naval',duel:'ace',rg:'rg'};
 function bfRow(d,mode){const f=d.querySelector('.lof'),k=BFK[mode];let r=f.querySelector('.bfRow');if(d.id==='lo')d.classList.toggle('bfOn',!!k);if(!k)return;
@@ -14640,12 +14655,120 @@ function fortMap(y,pt){const F=FORT;if(!(G.mode==='fort'&&F.on&&F.st==='fly'&&F.
  {const q=F.last,r=q?4.2+Math.sin(now*8)*.9:3,x_=X(0),y_=Y(212);hx.beginPath();hx.moveTo(x_,y_-r);hx.lineTo(x_+r,y_);hx.lineTo(x_,y_+r);hx.lineTo(x_-r,y_);hx.closePath();hx.fillStyle=q?'#ff5a30':'#b58cff';hx.fill();hx.strokeStyle='#fff';hx.lineWidth=.7;hx.stroke();}
  hx.globalAlpha=A;return y+H+3;}
 // ===== 雷：近い雷・遠い雷・スカイローグの電撃 =====
-Object.assign(SEN,{swm:3,orb:2,obs:4,obl:2});GAP.xobs=.03;GAP.xobl=.05;
+Object.assign(SEN,{swm:3,orb:2,obs:4,obl:2,lzr:1});GAP.xobs=.03;GAP.xobl=.05;
 {const W=(k,id,vol,wet,rt)=>{const o=SFX[k];SFX[k]=(v=1,lp=20000,pan=0)=>{if(on()&&!thShot(id,1,v*vol,lp,pan,wet,rnd(1-rt,1+rt)))o(v,lp,pan);};};
- W('funnel','swm',.62,.12,.04);W('exLaunch','orb',.6,.15,.03);W('exShot','obs',.36,.22,.07);W('fnLock','obl',.36,.2,.08);}
+ W('funnel','swm',.62,.12,.04);W('exLaunch','orb',.6,.15,.03);W('exShot','obs',.36,.22,.07);W('fnLock','obl',.36,.2,.08);W('laser','lzr',1,0,.025);}
 SEN.thn=3;SEN.thf=3;SEN.zap=2;
 SFX.thunder=(d=600,pan=0)=>{if(!on())return;const nr=d<620,v=nr?clamp(1.25-d/1100,.6,1.15):clamp(1.05-d/2600,.22,.85);if(!thShot(nr?'thn':'thf',1,v,nr?20000:clamp(5200-d*2,900,5200),pan,.12,rnd(.93,1.07))){nz(2.4,.5*v,'lowpass',900,120,.7,MS,0,.02);nz(.35,.3*v,'bandpass',1800,500,.6,MS);}};
 function thShot(...a){const r=BK.ready;BK.ready=1;try{return seShot(...a);}finally{BK.ready=r;}}
 SFX.zap=()=>{if(!on())return;if(!seShot('zap',1,.42,16000,rnd(-.15,.15),.1,rnd(.92,1.1)))nz(.18,.12,'highpass',2400,900,.8,MS);};
+
+// ===== ギャラリー：ストーリー・ブリーフィング・発艦／着艦・名場面を見返す（v37.28） =====
+/* 見たもの：pixsky_gal。再生中（GLON）は記録・クレジット・実績・勲章を一切書き換えない */
+var GLON=0;const GLS=(()=>{try{return new Set((STORE.get('pixsky_gal')||'').split(',').filter(Boolean));}catch(e){return new Set();}})();
+function galMark(id){if(GLON||!id||GLS.has(id))return;GLS.add(id);STORE.set('pixsky_gal',[...GLS].join(','));}
+{const s0=STORE.set,d0=STORE.del;STORE.set=(k,v)=>{if(!GLON)s0(k,v);};STORE.del=k=>{if(!GLON)d0(k);};}
+const GL={it:null,sv:null,tab:'st',iv:0,back:0};
+const glK=t=>{const k=G.kc;galMark(t==='aceIntro'||t==='aceDown'?t+(DUEL.story?'S':''):t);};
+const glOwn=sd=>{try{return NVP.some(p=>(p.k==='mustang')===(sd==='us')&&nvOwn(p.id));}catch(e){return false;}};
+// ---- 場面の用意 ----
+function glGo(mode,map,o={}){if(map&&G.map!==map)G.map=map;G.mode=mode;SBF.want=0;NBF.want=0;AGF.want='';MBR.want=0;G.inOff=o.intro?0:1;G.apOff=G.kcOff=0;LO.mode=null;start();G.inOff=0;if(P){P.inv=1e9;P.hp=100;}G.vs=1;G.view=1;radioStop();}
+function glAir(y=420){G.sq=[];G.kc=null;G.kcQ=[];G.msgT=0;const a=2.2,R=420;P.p=[Math.cos(a)*R,Math.max(y,ground(Math.cos(a)*R,Math.sin(a)*R)+200),Math.sin(a)*R];P.f=norm([-Math.sin(a),0,Math.cos(a)]);P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.spd=UV.cruise();camF=P.f.slice();camU=P.u.slice();}
+const glSoon=(d=.4)=>{G.sq.forEach((q,i)=>q.t=G.time+d+i*.01);};
+const glKill=(t,sp)=>()=>{glGo('free','island');glAir();sp();G.sq=[];const e=E.find(e=>e.type===t);if(!e)throw new Error('gl '+t);e.passive=1;const up=t==='boss'?30:150;P.p=add(madd(e.p,e.f,t==='boss'?-190:-420),[t==='boss'?60:90,up,0]);if(t!=='boss')P.p[1]=Math.max(P.p[1],ground(P.p[0],P.p[2])+120);P.f=norm(sub(add(e.p,[0,t==='boss'?0:60,0]),P.p));P.r=norm(cross(P.f,UP));P.u=cross(P.r,P.f);camF=P.f.slice();camU=P.u.slice();GL.at=[[1.4,()=>{e._gl=1;hurtE(e,1e7,e.p);}]];GL.kc=1;};
+const glNav=(sd,fn)=>()=>{NAV.pick=(NVP.find(p=>(p.k==='mustang')===(sd==='us')&&nvOwn(p.id))||NVP.find(p=>(p.k==='mustang')===(sd==='us'))).k;NAV.skinSel=null;glGo('naval',null,{intro:1});if(fn){cxNavClose();NAV.cine=null;for(const a of NAV.AF){a.cine=0;a.hide=0;}G.sq=[];fn();}};
+const glFort=fn=>()=>{glGo('fort','island');GL.kc=1;if(fn){G.kc=null;G.kcQ=[];G.sq=[];fn();}};
+const glAdv=fn=>()=>{glGo('adv',null,{intro:0});G.kc=null;G.kcQ=[];G.sq=[];ADV.t=0;fn();};
+const glEng=()=>{for(const e of E.filter(e=>e.type==='fpart'&&e.kind==='eng'))hurtE(e,e.hp+1,null);};
+const glT=(L,o)=>()=>{if(!document.body.classList.contains('nbfS'))stTalk(L,()=>glEnd(),Object.assign({black:1},o||{}));};
+const glMap=(i)=>()=>MGRP[i]&&MGRP[i].n;
+// ---- 一覧：[id, 題, 解放の条件, 解放のヒント, 再生, 絵] ----
+function glList(){if(GL.L)return GL.L;const s=()=>S_(),A=k=>!!ACHD[k],L=[],mn=i=>MGRP[i].n,ad=(g,id,n,un,hint,run,o)=>L.push(Object.assign({g,id,n,un,hint,run},o||{}));
+ const ART=['island','city','ruins','ty','sky'],SO=()=>JX('ストーリーを進めると解放','Unlocks as the story moves on');
+ ad('st','pro',JX('通信テスト','COMM CHECK'),()=>STORE.get('pixsky_ob')==='1',SO(),()=>{G.map='island';OB.on=false;obStart();radioUnlock();});
+ ad('st','pro2',JX('所属不明機','UNKNOWN AIRCRAFT'),()=>STORE.get('pixsky_ob')==='1',SO(),()=>{G.map='island';obStart();TUT.on=false;obEpi();});
+ ad('st','intro',JX('作戦室 ― 亡霊の噂','THE GHOST RUMOR'),()=>!!s().intro,SO(),glT(SCR.intro),{im:'ldRet'});
+ for(let i=0;i<5;i++){ad('st','w5'+i,JX(['手がかりなし','重なる目撃地点','旧大戦の翼','嵐の中の問い','待ち合わせの電文'][i],['NO TRACE','THE PATTERN','WINGS OF AN OLD WAR','A QUESTION IN THE STORM','THE MESSAGE'][i]),()=>s().c>i||s().pend>=i,SO(),glT(SCR.w5[i]),{sub:()=>mn(i),im:'mb_'+ART[i]});
+  ad('st','br'+(i+1),JX(['ついて来い','親切すぎる罠','計器より自分の目','タロン','決戦前夜'][i],['FOLLOW ME','TOO KIND A TRAP','TRUST YOUR EYES','TALON','THE NIGHT BEFORE'][i]),()=>s().c>=i+1,SO(),glT(SCR.br[i+1]),{sub:()=>i<4?JX(mn(i+1)+'へ','TO '+mn(i+1)):JX('島・夕方へ','TO THE ISLAND'),art:i<4?ART[i+1]:'duel'});}
+ ad('st','ghost',JX('決戦へ ― 亡霊の記録','THE GHOST FILE'),()=>GLS.has('bf_ghost')||!!s().won,SO(),()=>brfPlay('ghost'),{own:1});
+ ad('st','aceIntroS',JX('対峙','FACE TO FACE'),()=>GLS.has('aceIntroS')||!!s().won,SO(),()=>{G.styRe=1;glGo('duel','island');GL.kc=1;GL.hold=7;});
+ ad('st','aceDownS',JX('最後の飛行','THE LAST FLIGHT'),()=>!!s().won,SO(),()=>{G.styRe=1;glGo('duel','island');GL.kc=1;GL.sk=1;glAce();});
+ ad('st','roll',JX('エンディング','ENDING'),()=>!!s().won,SO(),()=>styWin(),{im:'pro'});
+ ad('st','epi',JX('三日後','THREE DAYS LATER'),()=>!!s().won,SO(),glT(SCR.epi),{im:'mb_island'});
+ ad('st','skin1',JX('残された翼','THE WINGS LEFT BEHIND'),()=>(s().skt|0)>=2,SO(),glT(SCR.skin1),{im:'bf_ace'});
+ ad('st','skin2',JX('借りるぜ、タロン','BORROWING THESE'),()=>(s().skt|0)>=3,SO(),glT(SCR.skin2),{im:'aceIntro'});
+ // ブリーフィング
+ MGRP.forEach((g,i)=>{if(!MBD[g.art])return;ad('bf','mb_'+g.art,g.n,()=>mbSeen(g),JX('この空域に初めて出撃すると解放','Unlocks on your first sortie there'),()=>{GL.mb={m:G.map,c:CURMAP};if(CURMAP!==g.day){G.map=g.day;setMap(g.day);}mbStart(g,1);},{own:1,sub:()=>JX('マップ紹介','STAGE BRIEFING'),hid:g.hid});});
+ const bm=JX('ミッションに出撃すると解放','Unlocks when you fly the mission'),b_=(k,n,un)=>ad('bf','bf_'+k,n,()=>GLS.has('bf_'+k)||un(),bm,()=>brfPlay(k),{own:1,sub:()=>JX('ミッション','MISSION')});
+ b_('ace','VS ACE',()=>STORE.get('pixsky_duel1')==='1');b_('adv',JX('敵基地強襲','BASE STRIKE'),()=>A('adv'));b_('fort',JX('要塞攻略','AIR FORTRESS'),()=>A('fort'));b_('naval',JX('大規模海戦','NAVAL BATTLE'),()=>A('navplay')||A('naval'));b_('rg','SKY ROGUE',()=>A('rg1'));
+ // 発艦・着艦
+ const F_=JX('出撃すると解放','Unlocks when you launch');
+ ad('fl','lnDay',JX('発艦《ホライゾン》','LAUNCH — HORIZON'),()=>GLS.has('lnDay')||+(STORE.get('pixsky_sorties')||0)>0,F_,()=>{GL.fr=0;glGo('free','island',{intro:1});},{sub:()=>JX('昼','DAY')});
+ ad('fl','lnNight',JX('夜間発艦','NIGHT LAUNCH'),()=>GLS.has('lnNight')||[...ZKP].some(m=>/N$/.test(m)),JX('夜の空域に出撃すると解放','Unlocks on a night sortie'),()=>{GL.fr=0;glGo('free','islandN',{intro:1});},{sub:()=>JX('夜','NIGHT')});
+ ad('fl','ldRet',JX('帰還 ― 着艦','ARRESTED LANDING'),()=>GLS.has('ldRet')||A('rtb'),JX('空母へ帰還すると解放','Unlocks when you return to the carrier'),()=>{glGo('free','island');glAir();introStart({land:1,ret:1});});
+ for(const sd of['us','jp']){const nm=sd==='us'?JX('連邦艦隊','FEDERATION'):JX('帝国艦隊','IMPERIAL'),h=JX('大規模海戦で、この陣営の機体に乗ると解放','Fly for this side in the naval battle'),K=sd==='us'?'Us':'Jp';
+  ad('fl','nvLn'+K,JX(nm+' 発艦',nm+' LAUNCH'),()=>GLS.has('nvLn'+K)||(A('navplay')||A('naval'))&&glOwn(sd),h,glNav(sd),{sub:()=>JX('大規模海戦','NAVAL BATTLE')});
+  ad('fl','nvLd'+K,JX(nm+' 着艦',nm+' LANDING'),()=>GLS.has('nvLd'+K)||A('naval')&&glOwn(sd),JX('大規模海戦で、この陣営の空母に着艦すると解放','Land on this side\'s carrier in the naval battle'),glNav(sd,()=>navLandStart()),{sub:()=>JX('大規模海戦','NAVAL BATTLE')});}
+ // 名場面
+ const W=n=>JX('WAVE '+n+' まで進むと解放','Reach WAVE '+n),ks=(id,n,un,h,run,sub)=>ad('ev',id,n,()=>GLS.has(id)||un(),h,run,{sub});
+ ks('boss',JX('空中戦艦 撃破','FORTRESS DOWNED'),()=>maxWave()>3,JX('空中戦艦を撃破すると解放','Destroy an airborne battleship'),glKill('boss',()=>spawnBoss()));
+ ks('cvIntro',JX('敵空母 出現','ENEMY SUPERCARRIER'),()=>A('carrier')||maxWave()>5,W(5),()=>{glGo('free','island');glAir();spawnCarrier();glSoon();GL.kc=1;});
+ ks('carrier',JX('敵空母 撃沈','CARRIER SUNK'),()=>A('carrier'),JX('敵空母を撃沈すると解放','Sink an enemy carrier'),glKill('carrier',()=>spawnCarrier()));
+ ks('bsIntro',JX('敵戦艦 出現','ENEMY BATTLESHIP'),()=>A('battleship')||maxWave()>10,W(10),()=>{glGo('free','island');glAir();spawnBattleship();glSoon();GL.kc=1;});
+ ks('battleship',JX('敵戦艦 撃沈','BATTLESHIP SUNK'),()=>A('battleship'),JX('敵戦艦を撃沈すると解放','Sink an enemy battleship'),glKill('battleship',()=>spawnBattleship()));
+ ks('dualIntro',JX('空母＋戦艦 同時出現','CARRIER + BATTLESHIP'),()=>maxWave()>20,W(20),()=>{glGo('free','island');glAir();spawnFleet();glSoon();GL.kc=1;});
+ ks('scramble',JX('迎撃機 緊急発進','ENEMY SCRAMBLE'),()=>A('adv'),JX('敵基地強襲で見ると解放','Seen in Base Strike'),glAdv(()=>{const a=advAt(ADV.L*.86);P.p=[a.x,groundRaw(a.x,a.z)+90,a.z];P.f=a.T.slice();advScramble();GL.kc=1;}),()=>JX('敵基地強襲','BASE STRIKE'));
+ ks('advEnd',JX('背中を守る翼 ― 帰還','WINGS AT YOUR BACK'),()=>A('adv'),JX('敵基地強襲をクリアすると解放','Clear Base Strike'),glAdv(()=>{P.p=[ADCV[0]-1500,220,ADCV[2]-900];P.f=norm([1,0,.5]);const b=basisF(P.f);P.r=b.r;P.u=b.u;ADV.ph='egress';advArrive(30);}),()=>JX('敵基地強襲','BASE STRIKE'));
+ const fo=()=>JX('要塞攻略','AIR FORTRESS'),fh=JX('要塞攻略で見ると解放','Seen in Air Fortress');
+ ks('fortIntro',JX('空中要塞 襲来','AIR FORTRESS INBOUND'),()=>A('fort')||GLS.has('bf_fort'),fh,glFort(),fo);
+ ks('coreOpen',JX('コア露出','CORE EXPOSED'),()=>A('fort'),fh,glFort(()=>glEng()),fo);
+ ks('fortDown',JX('要塞 墜つ','THE FORTRESS FALLS'),()=>A('fort'),JX('要塞攻略をクリアすると解放','Clear Air Fortress'),glFort(()=>{FORT.eng=0;for(const e of E)if(e.type==='fpart'&&e.kind==='eng')e.dead=true;fortLastStand();G.sq=[];const c=fW([0,230,212]);P.p=add(madd(c,FORT.r,520),[0,120,0]);P.f=norm(sub(c,P.p));P.r=norm(cross(P.f,UP));P.u=cross(P.r,P.f);GL.kc=0;GL.sk=0;GL.at=[[.6,()=>{const e=E.find(e=>e.type==='fpart'&&e.kind==='core');hurtE(e,1e6,e.p);}]];}),fo);
+ ks('aceIntro',JX('エース《BANSHEE》','ACE — BANSHEE'),()=>STORE.get('pixsky_duel1')==='1',JX('VS ACE に出撃すると解放','Fly VS ACE'),()=>{G.styRe=0;glGo('duel','island');GL.kc=1;GL.hold=6;},()=>'VS ACE');
+ ks('aceDown',JX('エース撃墜','ACE DOWN'),()=>STORE.get('pixsky_duel1')==='1',JX('VS ACE で勝利すると解放','Win VS ACE'),()=>{G.styRe=0;glGo('duel','island');GL.kc=1;GL.sk=1;glAce();},()=>'VS ACE');
+ ks('navSpot',JX('敵艦隊 発見','TALLY HO'),()=>A('naval'),JX('大規模海戦で敵艦隊を見つけると解放','Find the enemy fleet'),glNavAny(()=>{const v=NAV.S.filter(q=>q.team==='e'&&(q.k==='cv'||q.k==='bb')).slice(0,2);P.p=add(v[0].p,[700,260,-500]);P.f=norm(sub(v[0].p,P.p));P.r=norm(cross(P.f,UP));P.u=cross(P.r,P.f);kcTrigger('navSpot',add(v[0].p,[0,10,0]),{intro:1,dual:v.length>1?v:undefined,dlab:v.length>1?v.map(q=>tr('敵')+NVK[q.k].n):undefined,txt:['TALLY HO',tr('敵艦隊発見'),'#ff6a4a'],stopT:.01,dur:3.8,slow:1,push:.2});GL.kc=1;}),()=>JX('大規模海戦','NAVAL BATTLE'));
+ ks('nvWin',JX('艦隊の凱旋','VICTORY FLYPAST'),()=>A('naval'),JX('大規模海戦に勝利すると解放','Win the naval battle'),glNavAny(()=>{NAV.ph='win';radio('win',"Enemy fleet destroyed! Every last ship! Pixel One, you've won the battle of the century!",'敵艦隊、全滅！ 一隻残らずだ！ ピクセル1、世紀の大勝利だ！',{pri:1,cd:0});navWinCine();}),()=>JX('大規模海戦','NAVAL BATTLE'));
+ ks('allyJoin',JX('《BANSHEE》合流','BANSHEE JOINS'),()=>ZKP.has('strato'),JX('隠されたステージで見ると解放','Seen in a hidden stage'),()=>{glGo('free','strato');GL.kc=1;GL.hold=8;});
+ ks('rgWin',JX('30分の果て ― 凱旋','THIRTY MINUTES LATER'),()=>A('rg30'),JX('SKY ROGUE をクリアすると解放','Clear SKY ROGUE'),()=>{glGo('rg');RG.t=RG_RUN;for(let i=0;i<14;i++)rgSpawnF();E.forEach((e,i)=>{const a=i*2.4;e.p=add(madd(P.p,P.f,180+i*22),[Math.cos(a)*150,Math.sin(a)*60,Math.sin(a)*120]);});rgWin();},()=>'SKY ROGUE');
+ return GL.L=L;}
+const glNavAny=fn=>()=>glNav(glOwn('us')?'us':glOwn('jp')?'jp':'us',fn)();
+function glAce(){const e=DUEL.e;G.kc=null;G.kcQ=[];G.sq=[];e.p=add(madd(P.p,P.f,170),[0,14,0]);e.f=P.f.slice();e.U=[0,1,0];ebasis(e);e.hx=null;GL.at=[[1.3,()=>{e.hp=0;e.dead=true;aceDie(e);}]];}
+// ---- 再生と後始末 ----
+function glMbEnd(){const m=GL.mb;GL.mb=null;if(!m)return;G.map=m.m;if(CURMAP!==m.c)setMap(m.c);}
+function glPlay(it){if(GLON||SBF.on||NBF.on||BRF.on)return;tone(700,.05,'square',.04);initAudio();try{if(AC&&AC.state!=='running')acKick();}catch(e){}radioUnlock();
+ if(it.own){GL.own=1;it.run();return;}
+ GL.it=it;GL.kc=0;GL.at=null;GL.t=0;GL.seen=0;GL.sk=0;GL.hold=0;GL.idle=0;
+ GL.sv={CR,ACHD:Object.assign({},ACHD),BEST:Object.assign({},BEST),MDL:Object.assign({},MDL),UO:Object.assign({},UO),UL:Object.assign({},UL),zs:[...ZKS],zp:[...ZKP],sty:JSON.stringify(S_()),md:G.mode,st:G.state,map:G.map,cur:CURMAP,hi:G.hi,inO:G.inOff,apO:G.apOff,kcO:G.kcOff,view:G.view,pick:NAV.pick,ssel:NAV.skinSel,re:G.styRe,cn:OB.cn,rgs:JSON.stringify(RGS||null),EX:EXON,slow:G.slow,cl:['ov','glr','glh'].map(i=>[i,$(i).className])};
+ GLON=1;document.body.classList.add('glp');$('glr').classList.remove('show');$('ov').classList.remove('show');$('glX').style.display='';
+ try{it.run();}catch(e){console.error(e);glEnd();return;}last=performance.now();}
+function glTick(rdt){if(!GLON||GL.fin)return;GL.t+=rdt;if(P&&P.alive&&P.inv<9)P.inv=1e9;
+ if(GL.at&&GL.at.length&&GL.t>GL.at[0][0]){const f=GL.at.shift()[1];try{f();}catch(e){console.error(e);glEnd();return;}}
+ if(GL.kc){if(G.kc)GL.seen=1;if(GL.seen&&!G.kc&&!(GL.at&&GL.at.length)){GL.idle+=rdt;if(GL.idle>(GL.sk?1.4:.45)&&GL.t>GL.hold)glEnd();}else GL.idle=0;}
+ if(GL.t>95)glEnd();}
+function glEnd(){if(!GLON||GL.fin)return;GL.fin=1;const b=document.createElement('div');b.id='glBk';document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));setTimeout(()=>{try{glClean();}catch(e){console.error(e);GLON=0;}GL.fin=0;b.classList.remove('on');setTimeout(()=>b.remove(),320);},260);}
+function glClean(){const v=GL.sv;try{jetStop(.2);}catch(e){}radioStop();radioPause(false);const el=$('stt');if(el){el.className='';el.onclick=null;}$('end').classList.remove('show');$('endC').style.display='';G.styEnd=0;G.ending=0;for(const i of['rgWin','rgBk'])if($(i))$(i).remove();
+ G.pause=false;G.intro=null;INTRO=null;try{cxSndEnd();introRes(0);}catch(e){}G.kc=null;G.kcQ=[];G.sq=[];MSL.forEach(stopV);MSL=[];BL=[];E=[];PT=[];G.beams=[];if(P){P.inv=1e9;P.rgRet=false;P.rgPark=0;}FORT.on=false;FORT.st='';NAV.cine=null;NAV.tr=null;NAV.on=0;if(OB.on)obReset();try{TUT.on=false;TUT.cam=null;TUT.di=null;TUT.slow=0;TUT.hold=0;}catch(e){}
+ if(RG.on)rgEnd();duelRestore();DUEL.e=null;DUEL.story=0;ALLY.want=false;ALLY.e=null;WRK=[];if(ADV.on)advExit();G.slow=v.slow;G.state='title';stopAllAudio();$('rsm').style.display='none';$('res').style.display='none';$('pz').style.display='none';G.ts=1;
+ CR=v.CR;ACHD=v.ACHD;BEST=v.BEST;for(const k in MDL)delete MDL[k];Object.assign(MDL,v.MDL);Object.assign(UO,v.UO);Object.assign(UL,v.UL);ZKS.clear();v.zs.forEach(x=>ZKS.add(x));ZKP.clear();v.zp.forEach(x=>ZKP.add(x));{const o=JSON.parse(v.sty),s=S_();for(const k in s)delete s[k];Object.assign(s,o);}try{const o=JSON.parse(v.rgs);if(o&&RGS)Object.assign(RGS,o);}catch(e){}
+ EXON=v.EX;G.mode=v.md;G.map=v.map;G.hi=v.hi;G.inOff=v.inO;G.apOff=v.apO;G.kcOff=v.kcO;G.view=v.view;G.vs=v.view;NAV.pick=v.pick;NAV.skinSel=v.ssel;G.styRe=v.re;G.score=0;G.banked=1;OB.skipEnd=false;SKOV=null;tcReset();
+ try{resize();}catch(e){}if(CURMAP!==v.cur)setMap(v.cur);if(MS&&AC&&!muted){const t=AC.currentTime;MS.gain.cancelScheduledValues(t);MS.gain.setTargetAtTime(VOL,t,.05);}
+ for(const[i,c]of v.cl)$(i).className=c;$('glX').style.display='none';document.body.classList.remove('glp','stOn');if($('rsv').classList.contains('show'))$('rsv').classList.remove('show');document.body.classList.remove('rsOn');GLON=0;try{HB.bar=0;crText();lockBadges();}catch(e){}hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,hc.width,hc.height);last=performance.now();}
+// ---- 画面 ----
+const GLG=()=>[['st',JX('ストーリー','STORY')],['bf',JX('ブリーフィング','BRIEFINGS')],['fl',JX('発艦・着艦','FLIGHT DECK')],['ev',JX('名場面','BIG MOMENTS')]];
+function glCount(g){const L=glList().filter(x=>(!g||x.g===g)&&!(x.hid&&!x.un()));return[L.filter(x=>x.un()).length,L.length];}
+function glBuild(){if($('glh'))return;const h=document.createElement('div');h.id='glh';h.className='pk pg';h.innerHTML='<div class="pgH"><button class="bk" id="glhX"></button><div class="tt" id="glhT"></div></div><div class="glB"><button class="glC" id="glcZ"><i></i><b></b><small></small><em></em></button><button class="glC" id="glcG"><i></i><b></b><small></small><em></em></button></div>';document.body.appendChild(h);
+ const r=document.createElement('div');r.id='glr';r.className='pk pg';r.innerHTML='<div class="pgH"><button class="bk" id="glrX"></button><div class="tt" id="glrT"></div><div class="glN" id="glrN"></div></div><div class="glTb" id="glTb" role="tablist"></div><div class="glL" id="glL"></div>';document.body.appendChild(r);
+ const x=document.createElement('button');x.id='glX';x.style.display='none';x.onclick=e=>{e.stopPropagation();glEnd();};document.body.appendChild(x);
+ $('glhX').onclick=()=>{h.classList.remove('show');$('ov').classList.add('show');tone(520,.04,'square',.04);};$('glrX').onclick=()=>{r.classList.remove('show');glHub();};
+ $('glcZ').onclick=()=>{h.classList.remove('show');GL.back=1;zkOpen();};$('glcG').onclick=()=>{h.classList.remove('show');glRoom();};}
+function glHub(){glBuild();GL.back=0;$('ov').classList.add('show');const h=$('glh');$('glhX').textContent=JX('◀ 戻る','◀ BACK');$('glhT').innerHTML=JX('ギャラリー','GALLERY')+'<small>GALLERY</small>';
+ const zl=zkList(),zn=zl.filter(e=>{try{return e.un();}catch(_){return 0;}}).length,c=glCount(),S=(id,n,s,a,b)=>{const q=$(id);q.querySelector('b').textContent=n;q.querySelector('small').textContent=s;q.querySelector('em').textContent=a+' / '+b;};
+ S('glcZ',JX('図鑑','DATABASE'),JX('出会った敵機・艦船・勲章を3Dで眺める','View every aircraft, ship and medal in 3D'),zn,zl.length);S('glcG',JX('ギャラリー','MOVIES'),JX('ストーリーや発艦、名場面を見返す','Replay the story, launches and big moments'),c[0],c[1]);h.classList.add('show');tone(700,.05,'square',.04);}
+function glRoom(){glBuild();$('ov').classList.add('show');$('glr').classList.add('show');$('glrX').textContent=JX('◀ 戻る','◀ BACK');$('glrT').innerHTML=JX('ギャラリー','MOVIES')+'<small>MOVIES</small>';$('glX').textContent=JX('✕ 閉じる','✕ CLOSE');glRender(1);tone(700,.05,'square',.04);}
+function glRender(top){const T=$('glTb'),B=$('glL'),c=glCount();$('glrN').textContent=c[0]+' / '+c[1];T.innerHTML=GLG().map(([k,n])=>{const q=glCount(k);return '<button role="tab" data-k="'+k+'" class="'+(k===GL.tab?'on':'')+'" aria-selected="'+(k===GL.tab)+'"><b>'+n+'</b><small>'+q[0]+'/'+q[1]+'</small></button>';}).join('');T.querySelectorAll('button').forEach(b=>b.onclick=()=>{GL.tab=b.dataset.k;tone(620,.04,'square',.04);glRender(1);});
+ const L=glList().filter(x=>x.g===GL.tab&&!(x.hid&&!x.un()));B.innerHTML=L.map((x,i)=>{const u=x.un(),sb=u&&x.sub?x.sub():'';return '<button class="glE'+(u?'':' lk')+'" data-i="'+x.id+'"><span class="th" style="'+(u?"background-image:"+(x.art?artUrl(x.art).replace(/"/g,"'"):"url('rs/gl_"+(x.im||x.id)+".webp')"):'')+'">'+(u?'<i></i>':'<u></u>')+'</span><b>'+(u?x.n:'？？？')+'</b><small>'+(u?sb||'&nbsp;':x.hint)+'</small></button>';}).join('');
+ B.querySelectorAll('.glE').forEach(b=>b.onclick=()=>{const x=glList().find(q=>q.id===b.dataset.i);if(!x.un()){SFX.uiNg();b.classList.remove('ng');void b.offsetWidth;b.classList.add('ng');return;}glPlay(x);});if(top)B.scrollTop=0;}
+
+// 再生中は、戦闘の計器や操作ボタンの代わりに黒帯だけを出す
+function glHud(){if(!GLON||G.kc||G.intro||NAV.on&&NAV.cine||ADV.on&&ADV.cine||OB.on&&OB.cine||G.state!=='play')return false;const b=VH*.11;hx.fillStyle='#000';hx.fillRect(0,0,VW,b);hx.fillRect(0,VH-b,VW,b);return true;}
 
 </script></body></html>
