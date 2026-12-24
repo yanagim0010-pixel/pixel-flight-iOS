@@ -2173,7 +2173,7 @@ body.aeOn #mmDock{display:none!important}body.aeOn #ave.pk.pg{bottom:0!important
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.18</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.19</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4484,6 +4484,7 @@ const AUD_FILES={
  se_pel0:'audio/se_pel0.mp3',
  se_pel1:'audio/se_pel1.mp3',
  se_pel2:'audio/se_pel2.mp3',
+ se_pel3:'audio/se_pel3.mp3',
  se_hit0:'audio/se_hit0.mp3',
  se_hit1:'audio/se_hit1.mp3',
  se_hit2:'audio/se_hit2.mp3',
@@ -5801,11 +5802,11 @@ function huWave(y,pt){const c=G.wc;if(!c||G.mode!=='normal'||G.next<0||G.next>WC
  // 光が一度だけ走る
  {const q=(t-1.0)/.55;if(q>0&&q<1){const sx=cx-W/2-40+q*(W+80),g2=hx.createLinearGradient(sx-26,0,sx+26,0);g2.addColorStop(0,'rgba(255,255,255,0)');g2.addColorStop(.5,'rgba(255,255,255,.5)');g2.addColorStop(1,'rgba(255,255,255,0)');hx.fillStyle=g2;hx.beginPath();hx.moveTo(sx-16,ty+6);hx.lineTo(sx+6,ty-sz);hx.lineTo(sx+30,ty-sz);hx.lineTo(sx+8,ty+6);hx.closePath();hx.fill();}}
  // 上の見出し（前半）と、次のウェーブまでの残り（後半）
- {const nx=clamp((t-2.7)/.3,0,1),top=y-(pt?33:31);const q=clamp((t-.5)/.3,0,1);if(q>0)T(JX('敵を全て撃破','ALL ENEMIES DOWN'),cx,top,'#e8f4ff',11,'center',700);
+ {const nx=clamp((t-2.7)/.3,0,1),top=y-(pt?33:31);const q=clamp((t-.5)/.3,0,1);if(q>0)T('ALL ENEMIES DOWN',cx,top,'#e8f4ff',11,'center',700);
   // 結果
-  const R=[[JX('撃墜','KILLS'),c.n+JX('機',''),'#fff'],[JX('機体','HULL'),c.hp>0?'+'+c.hp+'%':JX('万全','FULL'),HUG],[JX('ミサイル','MISSILES'),JX('満タン','FULL'),'#8fe3ff']];if(c.nd)R.unshift([JX('被弾ゼロ','NO DAMAGE'),'★',HUA]);
+  const R=[['KILLS',c.n+'','#fff'],['HULL',c.hp>0?'+'+c.hp+'%':'FULL',HUG],['MISSILES','FULL','#8fe3ff']];if(c.nd)R.unshift(['NO DAMAGE','★',HUA]);
   const w0=R.map(r=>huW(r[0],8.6)+4+huW(r[1],12.5,800)),gp=pt?9:14,SW=w0.reduce((a,b)=>a+b,0)+gp*(R.length-1);let X=cx-SW/2-(pt&&R.length>3?9:0);const yy=y+(pt?29:27);R.forEach((r,i)=>{const e=huE((t-1.25-i*.2)/.28)*(1-nx);if(e>0){hx.globalAlpha=A*e;T(r[0],X,yy+(1-e)*8,'#b9d6e4',8.6);T(r[1],X+w0[i],yy+(1-e)*8,r[2],12.5,'right',800);}X+=w0[i]+gp;});
-  if(nx>0){hx.globalAlpha=A*nx;const s=JX('次は ウェーブ ','NEXT  WAVE ')+(c.w+1),bw=150;T(s,cx,yy-1,'#fff',13,'center',800);hx.fillStyle='rgba(190,225,245,.2)';hx.fillRect(cx-bw/2,yy+8,bw,2.4);hx.fillStyle=HUA;const f=clamp((t-2.7)/(WCA-3.0),0,1);hx.fillRect(cx-bw/2,yy+8,bw*f,2.4);}}
+  if(nx>0){hx.globalAlpha=A*nx;const s='NEXT WAVE '+(c.w+1),bw=150;T(s,cx,yy-1,'#fff',13,'center',800);hx.fillStyle='rgba(190,225,245,.2)';hx.fillRect(cx-bw/2,yy+8,bw,2.4);hx.fillStyle=HUA;const f=clamp((t-2.7)/(WCA-3.0),0,1);hx.fillRect(cx-bw/2,yy+8,bw*f,2.4);}}
  hx.restore();hx.globalAlpha=A;hx.lineWidth=1.5;return 1;}
 function huMsg(y,pt){if(!(G.msgT>0))return;if(HB.t<.5){G.msgT=Math.max(G.msgT,.6);}const a=clamp(G.msgT/.45,0,1)*bo(.35,.35),k=huE((HB.t-.35)/.5),cx=VW/2,A=hx.globalAlpha;hx.globalAlpha=A*a;if(G.msg){const sz=pt?26:30,w=huW(G.msg,sz,800);T(G.msg,cx,y,'#fff',sz,'center',800);const L=(w/2+26)*Math.min(1,k);hx.strokeStyle=HUA;hx.lineWidth=1;hx.beginPath();hx.moveTo(cx-L,y+7);hx.lineTo(cx+L,y+7);hx.stroke();hx.fillStyle=HUA;hx.fillRect(cx-L,y+5.4,9,3.2);hx.fillRect(cx+L-9,y+5.4,9,3.2);}if(G.sub){const sz=Math.min(12.5,12.5*(VW-24)/huW(G.sub,12.5));T(G.sub,cx,y+(G.msg?22:14),HUA,sz,'center');}hx.globalAlpha=A;}
 // ---- 発進ムービーから操縦へ：最後の構図から、いつもの視点へなめらかに移る ----
@@ -7408,13 +7409,16 @@ function seTick(st,o){const{fly,fly0,thr,ab,ti,ck,se,mR,mA,dead,mech}=o,q=seTone
  st(L.prop.g.gain,pr&&fly?(.46+.24*T+.07*ab)*(1-.2*ck):0,.25);st(L.prop.s.playbackRate,(.66+.36*T+.10*ab)*PF,.25);
  if(fly0&&ab&&!L.was){const n=AC.currentTime;if(n-(L.lt||-9)>1.4&&!pr){L.lt=n;seShot('light',1,.20*(q.core<.3?.3:1),20000,0,.12,1);}}L.was=fly0?ab:0;
  if(!L.ml)L.ml=1;}
-const SEN={snipe:1,pel:3,rail:1,ml:2,hit:3,hurt:2,roll:1,light:1,flare:1,splash:1};
+const SEN={snipe:1,pel:4,rail:1,ml:2,hit:3,hurt:2,roll:1,light:1,flare:1,splash:1};
 function seShot(k,n,v,lp,pan,wet,rate){const id='x'+k;if(!BK[id]){const n=SEN[k];for(let i=0;i<n;i++)if(!AUD.buf['se_'+k+i])return false;BK[id]=[];for(let i=0;i<n;i++)BK[id].push(seTrim(AUD.buf['se_'+k+i]));}return pb(id,v,lp,pan,wet,rate);}
-GAP.xhit=.06;GAP.xpel=.05;
+GAP.xhit=.06;GAP.xpel=.05;var PELT=0;
 {const W=(k,id,vol,f)=>{const o=SFX[k];SFX[k]=(...a)=>{const p=f(...a);if(!seShot(id,1,p[0]*vol,p[1]==null?20000:p[1],p[2]||0,p[3],p[4]))o(...a);};};
  W('snipe','snipe',1.3,(pan=0)=>[1,20000,pan,.35,rnd(.97,1.03)]);W('mlaunch','ml',.85,(v=1,lp=20000,pan=0)=>[v,lp,pan,.25,rnd(.93,1.06)]);
  W('hit','hit',.5,(v=1,lp=20000,pan=0)=>[v,lp,pan,.04,rnd(.97,1.03)]);
- {const o=SFX.hurt;SFX.hurt=(d=20)=>{const sm=d<=HSM;if(!(sm?seShot('pel',1,.40,20000,rnd(-.25,.25),.08,1):seShot('hurt',1,.72,20000,0,.12,1)))o();};}
+ {const o=SFX.hurt;SFX.hurt=(d=20)=>{const sm=d<=HSM;
+  if(!sm){if(!seShot('hurt',1,.72,20000,0,.12,1))o();return;}
+  const n=performance.now(),k=n-PELT<260?.74:1;PELT=n;const go=()=>{if(!seShot('pel',1,.52*k*rnd(.94,1.06),20000,rnd(-.18,.18),.06,rnd(.97,1.03)))o();};
+  if(RPOV)go();else setTimeout(go,rnd(0,26));};}
  W('roll','roll',.62,()=>[1,20000,0,.12,1]);W('splash','splash',.70,(v=1)=>[v,20000,0,.2,rnd(.92,1.06)]);W('flare','flare',.62,()=>[1,20000,0,.2,1]);
  const o=railFx;railFx=function(){if(!seShot('rail',1,1.0,20000,0,.3,rnd(.95,1.05)))o();};}
 
