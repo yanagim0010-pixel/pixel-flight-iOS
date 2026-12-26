@@ -73,6 +73,7 @@ https://appstoreconnect.apple.com/
 | `pixsky.lb.duel_time` | VS ACE 最速撃墜 | VS ACE — Fastest Kill | 経過時間（秒） | 低い順 |
 | `pixsky.lb.fort_time` | 要塞攻略 最速撃破 | Fortress — Fastest Clear | 経過時間（秒） | 低い順 |
 | `pixsky.lb.naval_score` | 大規模海戦 スコア | Naval Battle — Score | 整数 | 高い順 |
+| `pixsky.lb.brush_time` | ボスラッシュ 最速クリア | Boss Rush — Fastest Clear | 経過時間（秒） | 低い順 |
 
 **実績**（合計 1000 / 1000 ポイント。画像は `assets/achievements/` の同名ファイル）
 
