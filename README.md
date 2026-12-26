@@ -106,7 +106,7 @@ TestFlight で確認したビルドを選んで「審査へ提出」。
 |---|---|
 | サポートURL | https://yanagim0010-pixel.github.io/pixel-flight-iOS/support.html |
 | プライバシーポリシーURL | https://yanagim0010-pixel.github.io/pixel-flight-iOS/privacy.html |
-| App のプライバシー | 「データの収集なし」（Game Center と課金は Apple が処理。動画掲示板を有効にする場合だけ「ユーザーコンテンツ：写真またはビデオ、ゲームプレイ」を申告） |
+| App のプライバシー | 「データの収集なし」（Game Center と課金は Apple が処理。動画掲示板を有効にする場合だけ「ユーザーコンテンツ：写真またはビデオ、その他のユーザーコンテンツ」「識別子：ユーザー ID」を申告。いずれも紐付けなし・トラッキングなし。アプリ側の申告ファイルは `native/ios/PrivacyInfo.xcprivacy`） |
 | 年齢制限：暴力 | 「カートゥーンまたはファンタジーの暴力」＝頻繁（戦闘機・艦船を撃墜するドット絵の戦闘。流血・人体の描写なし） |
 | 年齢制限：ランダム型アイテム | 「はい」（スキンガチャ。クレジットは課金で購入できる。提供割合と天井50回はゲーム内で表示） |
 | 暗号化 | 使用なし（ios-setup.sh で ITSAppUsesNonExemptEncryption = NO を設定済み） |
