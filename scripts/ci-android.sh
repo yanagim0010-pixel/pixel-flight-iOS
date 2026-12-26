@@ -11,3 +11,4 @@ sleep 45; adb exec-out screencap -p > shots/a2.png
 adb shell input keyevent 4; sleep 5; adb exec-out screencap -p > shots/a3_back.png
 adb shell pidof "$ID" > shots/pid.txt || echo dead > shots/pid.txt
 adb logcat -d | grep -iE "chromium|capacitor|AndroidRuntime|FATAL|Billing" | tail -200 > shots/logcat.txt
+bash scripts/ci-print.sh

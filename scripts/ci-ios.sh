@@ -7,5 +7,6 @@ xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV"
 xcrun simctl install "$DEV" build/Build/Products/Debug-iphonesimulator/App.app
 xcrun simctl launch "$DEV" "$ID"
 sleep 5; xcrun simctl io "$DEV" screenshot shots/i1_boot.png
-sleep 40; xcrun simctl io "$DEV" screenshot shots/i2.png
+sleep 60; xcrun simctl io "$DEV" screenshot shots/i2.png
 xcrun simctl spawn "$DEV" launchctl list | grep "$ID" > shots/alive.txt || echo dead > shots/alive.txt
+bash scripts/ci-print.sh
