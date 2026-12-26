@@ -114,7 +114,7 @@ TestFlight で確認したビルドを選んで「審査へ提出」。
 - **機体名**：スキンの表示名は架空の名前（《WARPIG》《ALLEYCAT》《SPECTER》など）と、歴史上の機体（零式艦戦・九七式戦）なので、商標の心配は小さいです。見た目は実在機がモチーフです。
 
 ## 7. Google Play の準備
-1. https://play.google.com/console/ で登録（最初に1回だけ登録料）。個人の新しいアカウントでは、公開の前に**テスターを集めた一定期間のテスト**を求められます。人数と日数は Console の画面に表示されるので、早めに始めてください。
+1. https://play.google.com/console/ で登録（最初に1回だけ登録料）。個人の新しいアカウントでは、公開の前に**12人以上のテスターが14日間続けて参加するテスト**が必要です（[Google の案内](https://support.google.com/googleplay/android-developer/answer/14151465)）。ここが一番時間のかかる所なので、早めに始めてください。
 2. 「アプリを作成」：名前 PIXEL SKY、日本語、ゲーム、無料。
 3. **署名の鍵**を作り、Codemagic → Code signing identities → Android keystores に `PIXSKY_KEYSTORE` という名前で登録。鍵とパスワードは失くすと更新できなくなるので、必ず控えを残します（リポジトリには入れない）。
 4. **課金**：「収益化」→「アプリ内アイテム」に、iOS と同じ ID で2つ登録：`pixsky.full`（製品版）、`pixsky.cr10`（クレジット 27,000）。

@@ -1,5 +1,5 @@
 # Codemagic（クラウドのMac）で iOS アプリを組み立てて TestFlight に送る設定
-# 事前準備は SETUP.md の「Codemagic の設定」を参照
+# 事前準備は README.md の「4. Codemagic の設定」と「7. Google Play の準備」を参照
 workflows:
   ios-release:
     name: PIXEL SKY iOS → TestFlight
