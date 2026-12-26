@@ -2310,7 +2310,7 @@ body.gaO #dkcB .pyN,body.gaO #dkcB .pyS{position:absolute!important;inset:auto!i
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.88</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v37.89</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5415,7 +5415,7 @@ function upBeams(dt){for(const b of G.beams){if(b.hit||b.life<=0){b.fade+=dt;con
   if(b.tgt&&b.tgt.dead)b.tgt=null;if(b.tgt)b.f=rotTo(b.f,norm(sub(hitSpheres(b.tgt)[0][0],b.h)),7*dt);
   const a=b.h;b.h=madd(b.h,b.f,b.spd*dt);
   const bw=COL?wSeg(a,b.h):-1,be=bw>=0?lerp(a,b.h,bw):b.h;for(const e of(b.tgt?[b.tgt]:E)){if(e.dead)continue;let hp=null;for(const[c,r]of hitSpheres(e))if(segHit(a,be,c,r+2)){hp=c;break;}
-   if(hp){b.h=hp.slice();b.hit=1;if(b.own)sparks(hp,[.7,.95,1],12);else wpHit(hp,e,b.pw);if(b.pw>=3)explode(hp,.6);KBY=b.own||null;hurtE(e,b.dmg||12,hp);KBY=null;if(e.dead&&b.own)b.own.kills++;break;}}
+   if(hp){b.h=hp.slice();b.hit=1;if(b.own)sparks(hp,[.7,.95,1],12);else wpHit(hp,e,b.pw);if(b.pw>=3)explode(hp,.6);KBY=b.own||null;BMH={k:b.own?'orb':'lsr',f:b.f};try{hurtE(e,b.dmg||12,hp);}finally{KBY=null;BMH=null;}if(e.dead&&b.own)b.own.kills++;break;}}
   if(!b.hit&&COL){const t=wSeg(a,b.h);if(t>=0){b.h=lerp(a,b.h,t);b.hit=1;if(b.own)sparks(b.h,[.7,.95,1],8);else wpHit(b.h,null,1);}}
   b.pts.push({p:b.h.slice(),t:G.time});
   if(!b.hit&&b.h[1]<TG(b.h[0],b.h[2])){b.hit=1;if(b.own)sparks(b.h,[.7,.95,1],6);else wpHit(b.h,null,1);}}
@@ -10700,7 +10700,7 @@ function zkList(){const L=[],A=(o)=>L.push(o);
  A({id:'tur',cat:'gr',n:JX('対空砲台','AA Battery'),d:JX('旋回砲塔に6砲身の機関砲2門と4連装ミサイル2基を載せた対空陣地。レーダーで上空を見張り、近づく機体を撃つ。','An air-defense emplacement with twin six-barrel cannons and two quad missile launchers on a turning turret.'),ctx:'land',k:'tur',R:36,act:['gun','msl'],un:()=>ZKS.has('tur')});
  A({id:'tkA',cat:'gr',n:JX('重戦車《GOLIATH》','Heavy Tank 《GOLIATH》'),d:JX('長大な主砲1門を積む重戦車。対空機銃と、2発続けて撃つ対空ミサイルで空もにらむ。','A heavy tank built around one enormous cannon. Wedge armor up front, a quad AA gun and paired missiles for the sky. A rare sight.'),hint:JX('地上基地の代わりに、まれに現れる。撃破すると登録される。','Sometimes takes the place of a ground base. Destroy it to register it.'),ctx:'land',k:'tk',tk:'A',R:54,act:['main','gun','msl'],un:()=>ZKS.has('tkA')});
  A({id:'tkB',cat:'gr',n:JX('双砲重戦車《ORTHRUS》','Twin-gun Tank 《ORTHRUS》'),d:JX('2門の主砲を続けざまに撃つ、ひと回り大きな重戦車。分厚い側面装甲と索敵レーダーを備える。','A larger heavy tank that fires its two cannons one after the other, with thick side plates, big cooling fans and a turning radar. A rare sight.'),hint:JX('地上基地の代わりに、まれに現れる。撃破すると登録される。','Sometimes takes the place of a ground base. Destroy it to register it.'),ctx:'land',k:'tk',tk:'B',R:61,act:['main','gun','msl'],un:()=>ZKS.has('tkB')});
- A({id:'lrg',cat:'gr',n:JX('超長距離レールガン《GUNGNIR》','Long-range Railgun 《GUNGNIR》'),d:JX('地下から迫り上がる巨大な固定砲。赤いレーザーで遠くの機体を狙い、空気を裂く一撃を放つ。撃ったあとは冷却のため装甲が開き、そこが弱点になる。','A giant fixed gun that rises from underground. It paints distant aircraft with a red laser, then fires a shot that splits the air. After firing, its armor opens to cool down, and that is when it is weak.'),hint:JX('ウェーブ20ごとに現れる。撃破すると登録される。','Appears every 20 waves. Destroy it to register it.'),ctx:'land',k:'lrg',R:275,act:['main','lrise','gun','msl'],un:()=>ZKS.has('lrg')});
+ A({id:'lrg',cat:'gr',n:JX('超長距離レールガン《GUNGNIR》','Long-range Railgun 《GUNGNIR》'),d:JX('地下から現れる巨大砲。撃った後の冷却中が弱点。ビームラミネート装甲で、オービターを70%、レーザーを35%弱める。','Rises from underground. Weak while cooling. Beam laminate: Orbiter -70%, laser -35%.'),hint:JX('ウェーブ15ごとに現れる。撃破すると登録される。','Appears every 15 waves. Destroy it to register it.'),ctx:'land',k:'lrg',R:275,act:['main','lrise','gun','msl'],un:()=>ZKS.has('lrg')});
  A({id:'sam',cat:'gr',n:JX('地対空ミサイル陣地《CLIFFGUARD》','SAM Site 《CLIFFGUARD》'),d:JX('峡谷の岩棚に据えられた6連装の発射装置。高度480を超えた機体をレーダーで捉え、一斉に撃ってくる。','A six-tube launcher dug into the canyon ledges. Its radar locks anything above ALT 480 and lets fly.'),hint:JX('「敵基地強襲」をクリアすると登録される。','Clear Base Strike to register it.'),ctx:'land',loc:ZKS.has('sam')?'adv':'',k:'sam',R:58,act:['salvo'],un:()=>ZKS.has('sam')});
  A({id:'abase',cat:'gr',n:JX('峡谷の敵基地','Canyon Base'),d:JX('盆地の底に隠された前線基地。中央の反応炉が、滑走路と格納庫、レーダー網のすべてに電力を送っている。','A forward base hidden on the basin floor. The central reactor powers its runway, shelters and radar net.'),hint:JX('「敵基地強襲」をクリアすると登録される。','Clear Base Strike to register it.'),ctx:'land',lb:'base',loc:ZKS.has('abase')?'adv':'',k:'abase',R:ZKS.has('abase')?300:110,act:['scr','bomb'],un:()=>ZKS.has('abase')});
  const BSN={A:'NIGHTFALL',B:'LEVIATHAN',C:'TWIN CROWN'},BSD={A:JX('ステルス全翼の空中戦艦。ノコギリ状の後縁とマゼンタの光。','A stealth flying-wing battleship with a sawtooth trailing edge.'),B:JX('矢じり型の空中戦艦。背骨の上に艦橋の塔、翼にエンジンを抱える。','An arrowhead battleship with a tall bridge tower and wing engines.'),C:JX('2本の船体を中央翼でつないだ双胴の空中要塞。リング状のエンジンが目印。','A twin-hulled sky fortress with ring-shaped engines.')};
@@ -16609,7 +16609,7 @@ function tkWrDraw(w){const T=new Float32Array([.10,.085,.07,.50+.18*Math.min(1,w
 // ===== 地上のボス：超長距離レールガン要塞砲《GUNGNIR》（ウェーブ15ごと）=====
 // 地面の下から迫り上がる固定砲台。遠くからレーザーで狙い、照準が合うと撃つ。近づくとミサイルと機銃で守る
 const GNC={aim:[6.4,4.6],fix:.85,cool:7.5,spd:2900,dmg:60,jam:15,min:300,max:3800,sc:18000},GNP=-31002,GNQ=-34002,GNX={a:[.52,.54,.55],b:[.37,.39,.42],d:[.19,.20,.215],k:[.055,.057,.062],s:[.42,.43,.44],y:[.72,.50,.10],r:[1,.16,.10],o:[1,.46,.12],c:[.50,.33,.18]},GNY=[[24,14,24],[-24,14,24],[24,14,-24],[-24,14,-24]],GNW=[[0,14,35],[35,14,0],[0,14,-35],[-35,14,0]],GNT=36; // GNT：砲の回転軸の高さ
-const GNF={L:[],sh:[]}; // 弾道の光
+const GNF={L:[],sh:[],lam:[]};let RPSW=0; // 弾道の光
 // ---- 形 ----
 function gnOct(R,y,k=0){return Array.from({length:8},(_,i)=>{const a=(i+.5)*.785398;return[Math.cos(a)*R,y,Math.sin(a)*R];}).reverse();}
 function gnRing(){const m=new TKM(),X=GNX;m.e0=GNP;m.lo([gnOct(62,-46),gnOct(60,-1),gnOct(58,2.6),gnOct(50,3.4),gnOct(47.4,2.2),gnOct(47.4,-6)],(i)=>i===3?X.d:X.b,null,null);
@@ -16788,7 +16788,7 @@ function gnKickT(dt){const ko=Math.exp(-3.4*dt);if(GNK.p!==P||!P||!P.alive||G.st
   GNK.v=mul(GNK.v,Math.exp(-3.1*dt));if(len(GNK.v)<4)GNK.v=null;}
  GNK.o=mul(GNK.o,ko);if(len(GNK.o)<.05)GNK.o=[0,0,0];}
 // ---- 光：照準のレーザー、溜め、弾道の稲妻 ----
-function gnFx(R,U){gnShDraw(R,U);const hs=x=>{x=Math.sin(x)*43758.5453;return x-Math.floor(x);},line=(a,b,w,k0,k1,c,n=10)=>{const d=norm(sub(b,a));for(let i=0;i<n;i++){const p=lerp(a,b,i/n),q=lerp(a,b,(i+1)/n),D=len(sub(lerp(p,q,.5),eye)),S=tSide(d,p,R);tq(p,q,mul(S,w+D*.0011),1,1,c,k0+(k1-k0)*i/n);}};
+function gnFx(R,U){gnShDraw(R,U);if(GNF.lam.length)gnLamFx(R);const hs=x=>{x=Math.sin(x)*43758.5453;return x-Math.floor(x);},line=(a,b,w,k0,k1,c,n=10)=>{const d=norm(sub(b,a));for(let i=0;i<n;i++){const p=lerp(a,b,i/n),q=lerp(a,b,(i+1)/n),D=len(sub(lerp(p,q,.5),eye)),S=tSide(d,p,R);tq(p,q,mul(S,w+D*.0011),1,1,c,k0+(k1-k0)*i/n);}};
  const L=E.filter(e=>e.type==='lrg'&&!e.dead);if(ZK.on&&ZK.cur&&ZK.cur.k==='lrg'&&ZK.gnE&&!ZK.lock)L.push(ZK.gnE);
  for(const e of L){if(e.pw<.05)continue;const B=gnB(e.yaw,e.el),piv=gnPiv(e),E_=gnEyeP(e),lens=madd(E_,B.f,4.4-e.rc*13),D=dist(lens,eye),A=e.st==='aim'||e.st==='fix',fx=e.st==='fix',bl=fx?(G.time*26|0)%2:1,pu=.7+.3*Math.sin(G.time*(6+e.chg*26));
   tStar(lens,(2.6+D*.011)*(A?.9+.8*e.chg:.55)*pu,[1,.16,.10],.95*e.pw,R,U);tStar(lens,(1.0+D*.004)*pu,[1,.75,.65],1,R,U);
@@ -16806,9 +16806,9 @@ function gnFx(R,U){gnShDraw(R,U);const hs=x=>{x=Math.sin(x)*43758.5453;return x-
   if(age<.42){const D=dist(s.a,eye),u=age/.42,m=madd(s.a,norm(sub(eye,s.a)),Math.min(10,D*.3)),z=(6+D*.185);gnArc(m,R,U,z*(.35+1.15*Math.sqrt(u)),(.5+D*.0075)*.8*(1-u*.7),0,6.2832,(1-u)*(1-u)*1.2);} // 撃った瞬間に広がる輪
   const sd=Math.floor(G.time*18),T1=40;for(let w=0;w<3;w++){let pa=null;for(let i=0;i<=T1;i++){const u=i/T1*2-1,z=q0+Math.sign(u)*u*u*620;if(z<0||z>Ln){pa=null;continue;}const o=madd(s.a,d,z),D=len(sub(o,eye)),S=tSide(d,o,R),Up=norm(cross(d,S)),j=(1.1+D*.013)*(1+age*1.6),pb=add(o,add(mul(S,(hs(s.s+i*7.1+w*31+sd*3.3)*2-1)*j),mul(Up,(hs(s.s+i*3.7+w*17+sd*5.9)*2-1)*j)));if(pa){const S2=tSide(norm(sub(pb,pa)),pa,R),f=k*(.55+.45*hs(s.s+sd+i*1.3+w));tq(pa,pb,mul(S2,.16+D*.0030),1,1,[.45,.55,1],.75*f);tq(pa,pb,mul(S2,.045+D*.0010),1,1,[.95,.98,1],1.2*f);}pa=pb;}}}}
 // ---- 録画：弾の軌跡・バリア・レーザーを、その時刻のまま記録して差し替える ----
-const gnRec=()=>({sh:GNF.sh.map(s=>({a:s.a,b:s.b,d:s.d,t0:s.t0,s:s.s})),sd:[GNS.t0,GNS.d],bm:G.beams.map(b=>Object.assign({},b,{pts:b.pts.slice(),tgt:null,own:b.own?1:0})),hit:WPF.hit.map(h=>Object.assign({},h,{p:h.e&&!h.e.dead?add(h.e.p,h.o):h.p,e:null})),mz:WPF.mz.slice()});
-function gnSwap(A,B,al){const v={sh:GNF.sh,t0:GNS.t0,d:GNS.d,bm:G.beams,hit:WPF.hit,mz:WPF.mz},g=A.GN,h=B&&B.GN;GNF.sh=g?g.sh.map(s=>{const n=h&&h.sh.find(x=>x.t0===s.t0&&x.s===s.s);return n?Object.assign({},s,{b:lerp(s.b,n.b,al)}):s;}):[];GNS.t0=g?g.sd[0]:-9;if(g&&g.sd[1])GNS.d=g.sd[1];G.beams=g?g.bm:[];WPF.hit=g?g.hit:[];WPF.mz=g?g.mz:[];return v;}
-function gnBack(v){GNF.sh=v.sh;GNS.t0=v.t0;GNS.d=v.d;G.beams=v.bm;WPF.hit=v.hit;WPF.mz=v.mz;}
+const gnRec=()=>({lam:GNF.lam.slice(),sh:GNF.sh.map(s=>({a:s.a,b:s.b,d:s.d,t0:s.t0,s:s.s})),sd:[GNS.t0,GNS.d],bm:G.beams.map(b=>Object.assign({},b,{pts:b.pts.slice(),tgt:null,own:b.own?1:0})),hit:WPF.hit.map(h=>Object.assign({},h,{p:h.e&&!h.e.dead?add(h.e.p,h.o):h.p,e:null})),mz:WPF.mz.slice()});
+function gnSwap(A,B,al){const v={lam:GNF.lam,sw:RPSW,sh:GNF.sh,t0:GNS.t0,d:GNS.d,bm:G.beams,hit:WPF.hit,mz:WPF.mz},g=A.GN,h=B&&B.GN;GNF.sh=g?g.sh.map(s=>{const n=h&&h.sh.find(x=>x.t0===s.t0&&x.s===s.s);return n?Object.assign({},s,{b:lerp(s.b,n.b,al)}):s;}):[];GNS.t0=g?g.sd[0]:-9;if(g&&g.sd[1])GNS.d=g.sd[1];G.beams=g?g.bm:[];WPF.hit=g?g.hit:[];WPF.mz=g?g.mz:[];GNF.lam=g&&g.lam||[];RPSW=1;return v;}
+function gnBack(v){GNF.lam=v.lam;RPSW=v.sw;GNF.sh=v.sh;GNS.t0=v.t0;GNS.d=v.d;G.beams=v.bm;WPF.hit=v.hit;WPF.mz=v.mz;}
 // 直撃を受けると機器が一時的に壊れ、自動回復が15秒止まる（当たるたびに15秒から数え直し）
 function gnJam(){if(!P.alive)return;P.jam=G.time+GNC.jam;P.jamOn=1;G.sq.push({t:G.time+.9,fn:()=>{if(P.alive&&P.jam>G.time)msg('SYSTEM ERROR',JX('機器異常 — 自動回復 15秒停止','AUTO-REPAIR OFFLINE 15s'),2.6);}});}
 function gnJamT(){if(!P.jamOn)return 0;const t=P.jam-G.time;if(t>0)return t;P.jamOn=0;if(P.alive&&G.state==='play'&&G.mode!=='duel')msg('',JX('自動回復 復旧','AUTO-REPAIR RESTORED'),1.6);return 0;}
@@ -16820,7 +16820,23 @@ function gnDraw(e,T){const p=e.p;if(CULL&&!fruIn(p[0],p[1]+30,p[2],270))return;c
  d('eye',mdl(B.r,B.u,B.f,gnAt(piv,B,[0,16.5,2-e.rc*13])));
  GNY.forEach(w=>d('pod',mdl([w[2]>0?-1:1,0,0],UP,[0,0,w[2]>0?1:-1],add(b,w))));GNW.forEach((w,i)=>{const q=gnB(e.my[i],e.me[i]*.0);d('mg',mdl(...(()=>{const g=gnB(e.my[i],e.me[i]);return[g.r,g.u,g.f];})(),add(b,[w[0],w[1]+1.2,w[2]])));});}
 // ---- 当たり：冷却中は装甲が開いて1.5倍 ----
-function gnHurt(e,d,p){if(e.st==='wait'||e.st==='rise')return 0;if(e.hot>.12){if(p&&G.time-(e.popT||0)>.5){e.popT=G.time;G.pops.push({p:p.slice(),t:.8,s:'WEAK!'});}return d*1.5;}return d;}
+// ビームラミネート：装甲がビームを散らし、オービターは70%、レーザーは35%弱める（冷却中の1.5倍とは掛け合わせ）
+let BMH=null; // いま当たっているビーム {k:'orb'｜'lsr', f:向き}
+const GNLM={orb:.30,lsr:.65};
+function gnLam(e,p,h){const t=G.time;if(e.lamK===h.k||t-(e.lamT||-9)>1.2){e.lamK=h.k;e.lamT=t;}
+ if(p&&t-(e.lamP||-9)>1.6){e.lamP=t;G.pops.push({p:add(p,[0,-34-dist(p,eye)*.035,0]),t:1.2,s:JX('ビームラミネート','BEAM LAMINATE')});}
+ if(!e.lamR){e.lamR=1;radio('gnLam',"That hull has beam laminate! It scatters Orbiter and laser fire. Hit it with guns and missiles!",'ビームラミネート装甲だ！ オービターとレーザーは散らされる。機銃とミサイルで叩け！',{cd:40});}
+ const L=GNF.lam,l=L[L.length-1];if(!p||h.k==='orb'&&l&&t-l.t0<.09&&t>=l.t0)return;const n=norm(mul(h.f,-1)),c=add(madd(p,n,22.5),mul(rdir(),h.k==='orb'?7:2));L.push({t0:t,p:c,n,k:h.k==='lsr'?1:0,s:Math.random()*99});if(L.length>9)L.shift();
+ for(let i=0;i<(h.k==='lsr'?12:4);i++)fxP(3,c,mul(norm(add(n,mul(rdir(),1.1))),rnd(40,130)),rnd(.2,.5),.30,GNLC[i%4],{g:10,sl:.05,mx:5});}
+const GNLC=[[.40,.95,1],[.72,.55,1],[1,.80,.42],[.50,1,.72]];
+// 当たった所に、虹色の六角の膜が広がって、光が四方へ散る
+function gnLamFx(R){for(let i=GNF.lam.length-1;i>=0;i--){const l=GNF.lam[i],age=G.time-l.t0,T=l.k?.62:.46;if(age<0||age>T){if(!RPSW)GNF.lam.splice(i,1);continue;}
+ const D=dist(l.p,eye);if(D<8||D>4200)continue;const u=age/T,n=l.n,X=norm(cross(n,Math.abs(n[1])>.9?[1,0,0]:UP)),Y=cross(X,n),z=(l.k?3.9:2.7)+D*(l.k?.0062:.0046),N=l.k&&!LOWG?2:1,hx_=x=>{x=Math.sin(x)*43758.5453;return x-Math.floor(x);};
+ for(let q=-N;q<=N;q++)for(let r=Math.max(-N,-q-N);r<=Math.min(N,-q+N);r++){const g=Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r)),a=clamp(1-Math.abs(u*1.25-g*.24-.12)/.42,0,1);if(a<=.02)continue;const c=GNLC[(q*2+r*3+40+(l.s|0)+Math.floor(age*14))%4],o=add(l.p,add(mul(X,(q+r*.5)*1.732*z),mul(Y,r*1.5*z)));let pa=null;
+  for(let j=0;j<=6;j++){const t=j*1.0472+.5236,pb=add(o,add(mul(X,Math.cos(t)*z*.93),mul(Y,Math.sin(t)*z*.93)));if(pa){const S=tSide(norm(sub(pb,pa)),pa,R);tq(pa,pb,mul(S,.22+D*.0020),1,1,c,.75*a);TT=1;tq(pa,pb,mul(S,.13+D*.0011),1,1,[.12+c[0]*.88,.12+c[1]*.88,.12+c[2]*.88],.8*a);TT=0;}pa=pb;}}
+ if(u<.75){const v=u/.75,M=l.k?8:4;for(let j=0;j<M;j++){const t=(j+hx_(l.s+j))/M*6.2832,d=norm(add(mul(n,.35+.7*hx_(l.s+j*3)),add(mul(X,Math.cos(t)),mul(Y,Math.sin(t))))),L_=(l.k?34:19)+D*.022,a=madd(l.p,d,L_*(.15+v*.9)),b=madd(l.p,d,L_*(.15+v*.9)+L_*.55*(1-v)),S=tSide(d,a,R),c=GNLC[j%4],k=(1-v)*1.1;tq(a,b,mul(S,.30+D*.0024),.2,1,c,.8*k);tq(a,b,mul(S,.09+D*.0008),.2,1,[.4+c[0]*.6,.4+c[1]*.6,.4+c[2]*.6],k);}}
+}}
+function gnHurt(e,d,p){if(e.st==='wait'||e.st==='rise')return 0;if(BMH){d*=GNLM[BMH.k];gnLam(e,p,BMH);}if(e.hot>.12){if(p&&!BMH&&G.time-(e.popT||0)>.5){e.popT=G.time;G.pops.push({p:p.slice(),t:.8,s:'WEAK!'});}return d*1.5;}return d;}
 // ---- やられ：砲身が折れて落ち、燃え続ける ----
 function gnDie(e){const B=gnB(e.yaw,e.el),c=gnPiv(e),mid=madd(c,B.f,90);GNF.L.length=0;WRK.push({k:'lrg',e:Object.assign({},e,{dead:1,nb:1,mq:[],st:'dead',chg:0,pw:0,hot:0}),t:0,dur:70,v:[B.f[0]*14+B.r[0]*8,30,B.f[2]*14+B.r[2]*8],B,o:c.slice(),w:rnd(.30,.45)*(Math.random()<.5?-1:1),rest:0,el0:e.el,p:e.p.slice(),bt:.2,L:12});
  for(let i=0;i<16;i++)G.sq.push({t:G.time+i*.17,fn:()=>{const q=i<8?madd(c,B.f,rnd(-40,105)):add(e.p,[rnd(-34,34),rnd(8,40),rnd(-34,34)]);explode(q,rnd(1.4,2.6));}});G.sq.push({t:G.time+2.9,fn:()=>{explode(add(e.p,[0,30,0]),5);G.shake=Math.max(G.shake,1.4);gnClank(e.p,1.6);}});gnQuake(e.p,1.2);}
@@ -16846,7 +16862,7 @@ function gnHud(y,pt){const L=E.filter(e=>e.type==='lrg'&&!e.dead&&(e.st==='aim'|
  T(fx?JX('急上昇・急旋回・加速でかわせ','CLIMB, BREAK OR BOOST'):vis?JX('山や建物の陰へ ／ フレアで遅らせる','HIDE BEHIND COVER / FLARE TO DELAY'):JX('そのまま隠れろ','STAY HIDDEN'),cx,y0+H+11,'#ffd6cf',9.5,'center');
  {const a=vis?fx?.40:.24*clamp((k-.25)/.6,0,1):0;if(a>.01){const v=h.createRadialGradient(cx,cy,m*.36,cx,cy,Math.hypot(VW,VH)*.52);v.addColorStop(0,col(50,0));v.addColorStop(1,col(50,a));h.fillStyle=v;h.fillRect(0,0,VW,VH);}}
  return y+H+24;}
-const gnSub=e=>e.st==='rise'||e.st==='wait'?'':e.hot>.12?JX('冷却中 ダメージ1.5倍','COOLING  DMG ×1.5'):dist(P.p,e.p)<GNC.min?JX('死角 主砲は撃てない','TOO CLOSE TO FIRE'):JX('主砲 レールガン','MAIN GUN: RAILGUN');
+const gnSub=e=>e.st==='rise'||e.st==='wait'?'':G.time-(e.lamT||-9)<2&&G.time>=e.lamT?e.lamK==='orb'?JX('オービター 70%減','ORBITER −70%'):JX('レーザー 35%減','LASER −35%'):e.hot>.12?JX('冷却中 ダメージ1.5倍','COOLING  DMG ×1.5'):dist(P.p,e.p)<GNC.min?JX('死角 主砲は撃てない','TOO CLOSE TO FIRE'):JX('主砲 レールガン','MAIN GUN: RAILGUN');
 // ---- ウェーブ ----
 const gnWave=w=>w>0&&w%15===0;
 // ---- 図鑑 ----
