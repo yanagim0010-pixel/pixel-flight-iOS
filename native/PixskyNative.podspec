@@ -7,6 +7,8 @@ Pod::Spec.new do |s|
   s.author = 'PIXEL SKY'
   s.source = { :git => 'https://example.com/pixsky-native.git', :tag => s.version.to_s }
   s.source_files = 'ios/Sources/**/*.{swift,h,m}'
+  # プライバシーの申告（Apple の提出要件）
+  s.resource_bundles = { 'PixskyNative_Privacy' => ['ios/PrivacyInfo.xcprivacy'] }
   s.ios.deployment_target = '15.0'
   s.dependency 'Capacitor'
   s.swift_version = '5.9'

@@ -56,6 +56,9 @@ plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientation
 plutil -replace "UISupportedInterfaceOrientations~ipad" -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationPortraitUpsideDown","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
 perl -pi -e 's/TARGETED_DEVICE_FAMILY = "?[0-9,]+"?;/TARGETED_DEVICE_FAMILY = "1,2";/g' App.xcodeproj/project.pbxproj
 
+# 掲示板なしのときは、プライバシー申告の「集めるデータ」を空にする
+[ "$BOARD" != "0" ] || plutil -replace NSPrivacyCollectedDataTypes -json '[]' "$ROOT/native/ios/PrivacyInfo.xcprivacy"
+
 # 4) アプリアイコン・起動画面
 cp "$ROOT/assets/icon-1024.png" App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
 for f in splash-2732x2732.png splash-2732x2732-1.png splash-2732x2732-2.png; do
