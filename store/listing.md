@@ -1,7 +1,17 @@
-# App Store 掲載文の下書き（日本語・英語）
+# ストア掲載文（日本語・英語／App Store・Google Play）
 
-App Store Connect の各欄にそのまま貼れる形にしています。文字数は App Store の上限内です。
-スクリーンショットは `store/screenshots/` にあります（iPhone 6.9インチ 2868×1320、iPad 13インチ 2732×2048。日本語・英語 各6枚、JPEG）。
+各欄にそのまま貼れる形です。2026-12-27 にゲームの現在の中身へ合わせて書き直しました。
+
+| 使うもの | 場所 |
+|---|---|
+| App Store の画像（iPhone 6.9インチ 1320×2868） | `store/screenshots/iphone_ja_*.jpg`・`iphone_en_*.jpg`（各8枚） |
+| App Store の画像（iPad 13インチ 2064×2752） | `store/screenshots/ipad_ja_*.jpg`・`ipad_en_*.jpg`（各8枚） |
+| Google Play の画像（スマートフォン 1080×2160） | `store/screenshots/play_ja_*.jpg`・`play_en_*.jpg`（各8枚） |
+| App Store のプレビュー動画（886×1920・27秒） | `store/video/preview_ja.mp4`・`preview_en.mp4` |
+| YouTube・SNS 用のPV（1920×1080・27秒） | `store/video/pv_ja.mp4`・`pv_en.mp4` |
+| Google Play のヘッダー画像・アイコン | `store/graphics/play_feature_1024x500.png`・`play_icon_512.png` |
+| 動画のサムネイル | `store/graphics/thumbnail_1920x1080.jpg` |
+| Game Center に登録する表 | `store/gamecenter.md` |
 
 ---
 
@@ -10,48 +20,52 @@ App Store Connect の各欄にそのまま貼れる形にしています。文�
 **アプリ名**（30文字まで）
 PIXEL SKY
 
-**サブタイトル**（30文字まで）
-8bit 3Dフライトシューティング
+**サブタイトル**（App Store・30文字まで）
+ドット絵3Dフライトシューティング
 
-**プロモーション用テキスト**（170文字まで・審査なしでいつでも変更可）
-レトロなドット絵の空を、3Dで自由に飛べ。ドッグファイト、空中要塞、空母と戦艦の大規模海戦、そして成層圏へ。撮影モードで決定的瞬間も残せます。
+**簡単な説明**（Google Play・80文字まで）
+ドット絵の空を、本格3Dで飛ぶ。空中戦、空中要塞、艦隊決戦、8連戦のボスラッシュ。指1本で飛べる戦闘機シューティング。
+
+**プロモーション用テキスト**（App Store・170文字まで・審査なしでいつでも変更可）
+8つの相手と休まず戦う「ボスラッシュ」が登場。空中要塞、巨大レールガン、空母と戦艦を次々に撃ち倒し、王者の指輪を手に入れよう。
 
 **説明文**（4000文字まで）
-ドット絵 × 3D の空中戦。PIXEL SKY は、昔のゲーム機のような荒いピクセルの見た目で、本格的な3Dの空を飛び回るフライトシューティングです。
+ドット絵の空を、本格3Dで自由に飛ぶフライトシューティング。
+敵機の背後を取り、ミサイルを放ち、海面すれすれまで降りて艦隊に挑む。空母からの発艦も、帰還の着艦も、あなたの機体で。
 
-■ 指1本で飛べる、でも奥が深い
-左手のドラッグで操縦、右手のボタンで機銃とミサイル。指を離せば自動で水平に戻るので、初めてでもすぐに飛べます。ロール回避、フレア、背後の敵への緊急転回、スロットル操作を覚えれば、エース級の空戦も。
+■ 指1本で、すぐ飛べる
+画面の左側をドラッグして操縦、右側のボタンで攻撃。指を離せば機体は自動で水平に戻ります。3分ほどの訓練で、旋回・ロックオン・ミサイルの回避まで飛びながら覚えられます。縦画面でも横画面でも遊べます。
 
-■ 多彩なモード
-・ノーマル：押し寄せる敵編隊をウェーブごとに撃破。空母や戦艦も出現
-・サドンデス：一撃も許されない緊張の勝負
-・敵基地強襲：狭い峡谷を超低空で抜け、敵基地を叩く
-・空中要塞攻略：エンジンを1基ずつ破壊し、巨大な要塞のコアを撃ち抜け
-・VS ACE：謎のエース《BANSHEE》との1対1の決闘
-・大規模海戦：空母から発艦し、敵艦隊を索敵・雷撃。空母・戦艦・重巡・駆逐艦が入り乱れる艦隊決戦
-・フリー飛行：敵のいない空を気ままに
+■ 作戦
+・ノーマル：押し寄せる敵編隊を撃破。空母、戦艦、戦車、巨大レールガンも現れる
+・サドンデス：一撃も許されない、極限の空
+・VS ACE：亡霊と呼ばれるエース《BANSHEE》との1対1
+・敵基地強襲：レーダーに映らない低さで峡谷を抜け、基地を爆撃する
+・要塞攻略：空に浮かぶ巨大要塞の砲台とエンジンを壊し、コアを撃ち抜く
+・ボスラッシュ：無強化で始まる8連戦。1戦ごとに装備を選んで勝ち残る
+・大規模海戦：制空、雷撃、艦隊決戦。敵空母を沈めろ
+・フリー飛行：敵のいない空を、気ままに
 
-■ 個性ある空
-島、市街地、古代遺跡、台風の目、雲海に浮かぶ浮島（昼と夜）。条件を満たすと、地球を見下ろす成層圏ステージも解放されます。
+■ 飛びたくなる空
+島、市街地、古代遺跡、台風の目、雲に浮かぶ島々。昼と夜。その先には、地球を見下ろす成層圏が待っています。
 
-■ 機体を強化、見た目も自分好みに
-ハンガーで機銃・ミサイル・機体・ブーストを強化。レールガンやオービター、オーバードライブなどの特殊兵装も。機体スキンや撃破エフェクトはガチャ（提供割合・天井あり）で集められます。
+■ 強化と、51種のスキン
+機銃、ミサイル、ロックオン、加速を格納庫で強化。機体の塗装や形、機銃の光、加速の炎、撃破の爆発まで着せ替えられます。複葉機から可変機まで、発艦と帰還のムービーも機体ごとに変わります。
 
-■ 撮影モード
-ゲームを止めて自由なカメラで撮影。直前10秒を巻き戻して、追従・定点・一人称などのカメラで見返せます。キーを打ってカメラワークを作り、写真アプリに保存も。
+■ 眺める楽しみ
+格納庫で機体に触れ、コックピットに座る。図鑑で敵機を回して見る。勝ち取った65種の勲章とトロフィーは、立体で手に取れます。撮影モードでは、直前の10秒を巻き戻して好きな角度から写真や動画に残せます。
 
-■ Game Center 対応
-ランキング8種と実績25個。世界のパイロットとスコアを競おう。
+■ 無料で遊べる範囲
+ノーマル、サドンデス、フリー飛行、VS ACE、ストーリーは無料です。
+製品版（買い切り）を購入すると、敵基地強襲、要塞攻略、ボスラッシュ、大規模海戦などの作戦と、スキンガチャが開きます。スキンガチャはゲームでためたクレジットで引けます。クレジットは追加で購入することもできます。提供割合と、一定の回数で好きな★5を選べる仕組みは、ゲーム内で確認できます。
 
-■ 製品版について
-ダウンロードは無料。ノーマル・サドンデス・フリー飛行などをそのまま遊べます。製品版（買い切り）を購入すると、敵基地強襲・空中要塞攻略・VS ACE・大規模海戦の各ミッションとガチャが解放されます。
+広告はありません。通信なしで遊べます。
 
-**キーワード**（100バイトまで・カンマ区切り。アプリ名の単語は入れない）
-戦闘機,空戦,シューティング,ドット絵,レトロ,3D,飛行機,空母,海戦,STG
-※ 92バイト（日本語は1文字3バイトで数える）。「フライト」はサブタイトルに入っているので省略
+**キーワード**（App Store・100バイトまで。アプリ名の単語は入れない）
+戦闘機,空戦,シューティング,ドット絵,飛行機,空母,海戦,ボスラッシュ
+※ 94バイト（日本語は1文字3バイト）
 
 **カテゴリ**：ゲーム ＞ アクション（サブ：シミュレーション）
-**年齢制限の目安**：9+（まれ／軽度のアニメ的・空想上の暴力）。ガチャがある場合「ランダムアイテム（ルートボックス）」に「はい」
 **著作権表示**：© 2026 （あなたのお名前または屋号）
 
 ---
@@ -61,45 +75,62 @@ PIXEL SKY
 **Name** (30)
 PIXEL SKY
 
-**Subtitle** (30)
-8-bit 3D flight shooter
+**Subtitle** (App Store, 30)
+Pixel-art 3D flight shooter
 
-**Promotional Text** (170)
-Fly a retro pixel-art sky in full 3D. Dogfights, a flying fortress, massive carrier fleet battles and the edge of space. Capture the moment in Photo Mode.
+**Short description** (Google Play, 80)
+Dogfights, a flying fortress, fleet battles and Boss Rush in a pixel-art 3D sky.
+
+**Promotional Text** (App Store, 170)
+New: Boss Rush. Eight battles in a row against a flying fortress, giant railguns, carriers and battleships. Win them all and claim the champion's ring.
 
 **Description** (4000)
-Pixel art meets real 3D air combat. PIXEL SKY is a flight shooter with the chunky look of a classic console and a sky you can fly anywhere in.
+Fly anywhere in a pixel-art sky, in full 3D.
+Get on an enemy's tail, let the missiles go, then drop to wave height and take on a fleet. Launch from the carrier and land back on it in your own plane.
 
-- EASY TO FLY, HARD TO MASTER
-Drag with your left thumb to fly, tap the right side to fire guns and missiles. Let go and the plane levels itself, so anyone can take off right away. Learn barrel rolls, flares, emergency reversals and throttle control to fight like an ace.
+- FLY WITH ONE THUMB
+Drag on the left to steer, tap the buttons on the right to attack. Let go and the plane levels itself. A three-minute training flight teaches you turning, lock-on and missile evasion while you fly. Play in portrait or landscape.
 
-- MODES
-• Normal: clear wave after wave of enemy squadrons, with carriers and battleships joining the fight
+- MISSIONS
+• Normal: beat wave after wave. Carriers, battleships, tanks and giant railguns join in
 • Sudden Death: one hit and it's over
-• Base Strike: thread a narrow canyon at low altitude and strike the enemy base
-• Air Fortress Assault: knock out the engines one by one, then hit the fortress core
-• VS ACE: a one-on-one duel with the mysterious ace BANSHEE
-• Naval Battle: launch from your carrier, find the enemy fleet and attack with torpedoes in a battle of carriers, battleships, cruisers and destroyers
+• VS ACE: a duel with BANSHEE, the ace they call a ghost
+• Base Strike: stay under the radar, thread the canyon and bomb the base
+• Air Fortress: break the turrets and engines, then shoot out the core
+• Boss Rush: eight battles in a row, starting with no upgrades and choosing gear between fights
+• Naval Battle: win the sky, run in with torpedoes and sink the enemy carriers
 • Free Flight: no enemies, just the sky
 
-- WORLDS
-Island, city, ancient ruins, the eye of a typhoon and floating sky islands, by day and by night. Meet the conditions to unlock a hidden stage high in the stratosphere, with Earth below.
+- SKIES WORTH FLYING
+Islands, a city, ancient ruins, the eye of a typhoon and islands floating above the clouds, by day and by night. Beyond them waits the stratosphere, with Earth below.
 
-- UPGRADES AND STYLE
-Upgrade guns, missiles, airframe and boost in the hangar. Unlock special weapons like the railgun, orbiters and overdrive. Collect aircraft skins and kill effects from the gacha (drop rates shown, with a pity system).
+- UPGRADES AND 51 SKINS
+Upgrade guns, missiles, lock-on and boost in the hangar. Change your plane's paint and shape, the color of your gunfire, your afterburner and your explosions. From biplanes to transforming mechs, each kind of plane has its own launch and landing scenes.
 
-- PHOTO MODE
-Pause and grab the camera. Rewind the last 10 seconds and replay it from chase, fixed-point, cockpit and free cameras. Set keyframes to build your own camera moves and save shots to Photos.
+- THINGS TO ADMIRE
+Walk around your plane and sit in the cockpit. Turn enemy aircraft in the encyclopedia. Pick up 65 medals and trophies modeled in 3D. In Photo Mode, rewind the last 10 seconds and save pictures and videos from any angle.
 
-- GAME CENTER
-8 leaderboards and 25 achievements.
+- WHAT IS FREE
+Normal, Sudden Death, Free Flight, VS ACE and the story are free.
+The one-time Full Version opens Base Strike, Air Fortress, Boss Rush, Naval Battle and more, plus the skin gacha. The gacha uses credits you earn by playing; extra credits can also be purchased. Drop rates, and the number of pulls after which you can pick any 5-star item, are shown in the game.
 
-- FULL VERSION
-Free to download. Normal, Sudden Death and Free Flight are free to play. The one-time Full Version unlocks the Base Strike, Air Fortress, VS ACE and Naval Battle missions plus the gacha.
+No ads. Plays offline.
 
-**Keywords** (100 bytes, no app-name words)
-flight,shooter,jet,fighter,dogfight,pixel,retro,8bit,arcade,air combat,airplane,carrier,missile,ace
-(98 bytes)
+**Keywords** (App Store, 100 bytes, no app-name words)
+flight,shooter,jet,fighter,dogfight,retro,8bit,arcade,air combat,airplane,carrier,missile,boss rush
+(99 bytes)
 
 **Category**: Games > Action (secondary: Simulation)
 **Copyright**: © 2026 (your name)
+
+---
+
+## 年齢制限の質問への答え
+
+| 質問 | 答え |
+|---|---|
+| 暴力 | アニメ的・空想上の暴力：頻繁（戦闘機・艦船を撃墜するドット絵の戦闘。流血や人体の描写なし） |
+| ランダム型アイテム（ルートボックス） | はい（提供割合をゲーム内で表示） |
+| 性的な内容・薬物・賭博・ホラー | なし |
+| 利用者が作った内容の公開 | iPhone・iPad 版：あり（動画掲示板。通報・ブロック・自動非表示つき）／Android 版：なし |
+| 広告 | なし |
