@@ -2365,6 +2365,7 @@ html[lang=en] :is(#mpk,#msk,#nvk,#acv) .pgH .tt small{display:none!important}
 @media (min-height:700px) and (min-width:900px) and (orientation:landscape){#mdoc .tbl{zoom:1.2}}
 html[lang=en] #rsv .mdN small,html[lang=en] #rsv .rpPol em,html[lang=en] #rsv .vsPl small{display:none!important}
 html[lang=en] .sfTx small{display:none!important}html[lang=en] .sfTx b{font-size:20px!important;line-height:1.2!important}
+html[lang=en] .pfL h3 small{display:none}
 /* ===== エンディング（v38.11） ===== */
 #ed{position:fixed;inset:0;z-index:50;overflow:hidden;font-family:var(--mi);color:#fff;pointer-events:auto;user-select:none;-webkit-user-select:none}
 #ed .bk{position:absolute;inset:0;background:#000;transition:opacity 2.6s ease}#ed.on .bk{opacity:0}#ed.bye .bk{opacity:1;transition-duration:.9s}
@@ -2425,7 +2426,7 @@ body.glp #ed .sk{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.14</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.15</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6327,7 +6328,7 @@ function hud(){const W=hc.width,H=hc.height;hx.setTransform(1,0,0,1,0,0);hx.clea
  HB.ty=ty;HB.low=Math.max(150,(G.hudY||150)+6)+(G.mode==='adv'?38:G.mode==='naval'?62:0);
  fortHud();navHud();
  if(cvE){const ip=cvIsl(cvE),q=proj(ip);if(q.w>0&&dist(ip,P.p)<1600&&G.state==='play'){const pu=.5+.5*Math.sin(G.time*8),r=7+pu*3;hx.strokeStyle='rgba(255,150,60,'+(.55+.45*pu)+')';hx.lineWidth=1.6;hx.beginPath();hx.moveTo(q.x,q.y-r);hx.lineTo(q.x+r,q.y);hx.lineTo(q.x,q.y+r);hx.lineTo(q.x-r,q.y);hx.closePath();hx.stroke();T('WEAK',q.x,q.y-r-4,'#ffb27a',9,'center');}}
- if(sa>.01&&G.mode!=='tut')T('SLOW ×'+G.ts.toFixed(2)+(TOUCH?'':'  [Z]'),cx,portrait?VH*.425:ty+14,'#a9d4ff',11,'center');
+ if(sa>.01&&G.mode!=='tut'&&!(G.msgT>0&&G.msg))T('SLOW ×'+G.ts.toFixed(2)+(TOUCH?'':'  [Z]'),cx,portrait?VH*.425:ty+14,'#a9d4ff',11,'center');
  if(!tutQ())huRadar();}
  // 警報
  let wy=portrait?(G.mode==='rg'?292:VH*.315):(HB.ty||30)+30;if(HB.rb&&wy<HB.rb+20)wy=HB.rb+20;const lkW=P.alive&&G.state==='play'&&(G.mode==='duel'?DUEL.lk>.4:E.some(e=>e.type==='fighter'&&!e.dead&&e.mlk>.6)),mA=P.alive?huMsl():0;
@@ -9765,7 +9766,7 @@ function pzvInit(){if($('pzv'))return;const v=document.createElement('div');v.id
  ['rtb','pr'].forEach(id=>$('pzG').appendChild($(id)));['phb','rpb'].forEach(id=>$('pzP').appendChild($(id)));['shb','inv','kyb2','tlb2','pzSet','tsk'].forEach(id=>$('pzS').appendChild($(id)));
  $('pzGo').onclick=()=>setPause(false);v.onclick=e=>{if(e.target===v)setPause(false);};
  document.body.appendChild($('rsv'));} // リザルトはメニューの枠の外に出す（切れ防止）
-function pzvSet(){pzvInit();try{rgDbgBtn();rgDeBtn();rgSusBtn();}catch(e){}$('pzI').textContent='SCORE '+(G.score||0).toLocaleString()+'　WAVE '+(G.wave||0);$('rtb').textContent=G.mode==='naval'||G.mode==='adv'||G.mode==='duel'?JX('🏳 諦める','🏳 GIVE UP'):JX('⚓ 帰還する','⚓ RETURN');$('pr').textContent=JX('↻ リスタート','↻ RESTART');const vis=[...$('pzP').children].filter(b=>b.style.display!=='none');vis.forEach((b,i)=>b.style.gridColumn=(i===vis.length-1&&vis.length%2)?'1/-1':'');document.body.classList.add('pzOn');}
+function pzvSet(){pzvInit();try{rgDbgBtn();rgDeBtn();rgSusBtn();}catch(e){}{let q='';try{const u=huMode();q=u[0]+(u[1].length&&G.mode!=='normal'?'　'+u[1][0].join(' '):'');}catch(e){}$('pzI').textContent=(G.score?'SCORE '+G.score.toLocaleString()+'　':'')+q;}$('rtb').textContent=G.mode==='naval'||G.mode==='adv'||G.mode==='duel'?JX('🏳 諦める','🏳 GIVE UP'):JX('⚓ 帰還する','⚓ RETURN');$('pr').textContent=JX('↻ リスタート','↻ RESTART');const vis=[...$('pzP').children].filter(b=>b.style.display!=='none');vis.forEach((b,i)=>b.style.gridColumn=(i===vis.length-1&&vis.length%2)?'1/-1':'');document.body.classList.add('pzOn');}
 setTimeout(pzvInit,0);
 function setPause(p){if(SBF.on||NBF.on){if(p)brMenu(1);return;}if(GLON){glPause(p);return;}if(G.state!=='play'||G.pause===p)return;G.pause=p;if(!p)gyCalib();radioPause(p);if(!p)setTimeout(radioNext,300);for(const k in K)K[k]=0;MO.ab=false;tcReset();
  if(AC)p?AC.suspend():AC.resume();
