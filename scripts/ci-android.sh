@@ -14,7 +14,9 @@ for i in 1 2 3 4 5 6; do adb shell input tap 540 1500; sleep 5; done
 adb exec-out screencap -p > shots/a3.png
 for i in 1 2 3 4 5 6 7 8; do adb shell input tap 540 1500; sleep 6; done
 adb exec-out screencap -p > shots/a4.png
-sleep 40; adb exec-out screencap -p > shots/a5.png
+# コードネームを決めて、訓練へ
+adb shell input tap 540 1394; sleep 25; adb exec-out screencap -p > shots/a5.png
+sleep 25; adb exec-out screencap -p > shots/a5b.png
 adb shell input keyevent 4; sleep 6; adb exec-out screencap -p > shots/a6_back.png
 adb shell pidof "$ID" > shots/pid.txt || echo dead > shots/pid.txt
 adb logcat -d | grep -iE "chromium|capacitor|AndroidRuntime|FATAL|Billing" | tail -200 > shots/logcat.txt
