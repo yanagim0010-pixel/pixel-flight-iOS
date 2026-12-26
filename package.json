@@ -1,17 +1,19 @@
 {
-  "name": "pixelsky-ios",
+  "name": "pixelsky-app",
   "version": "1.0.0",
   "private": true,
-  "description": "PIXEL SKY iOS app (Capacitor)",
+  "description": "PIXEL SKY app for iOS and Android (Capacitor)",
   "scripts": {
-    "sync": "npx cap sync ios"
+    "ios": "npx cap add ios --packagemanager CocoaPods && ./scripts/ios-setup.sh && npx cap sync ios",
+    "android": "npx cap add android && ./scripts/android-setup.sh && npx cap sync android"
   },
   "dependencies": {
-    "@capacitor/core": "^7.0.0",
-    "@capacitor/ios": "^7.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
     "pixsky-native": "file:./native"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.0.0"
+    "@capacitor/cli": "^8.0.0"
   }
 }

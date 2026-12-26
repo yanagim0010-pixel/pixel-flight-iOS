@@ -14,7 +14,7 @@ workflows:
       vars:
         APP_STORE_APPLE_ID: 0000000000           # ← App Store Connect のアプリ情報にある「Apple ID」（数字）
         APP_VERSION: 1.0.0
-      node: 20
+      node: 22
       xcode: latest
       cocoapods: default
     triggering:
@@ -24,9 +24,7 @@ workflows:
         script: npm install
       - name: Create & configure iOS project
         script: |
-          npx cap add ios
-          ./scripts/ios-setup.sh
-          npx cap sync ios
+          npm run ios
       - name: Code signing
         script: xcode-project use-profiles
       - name: Build number
@@ -42,3 +40,36 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  android-release:
+    name: PIXEL SKY Android → Google Play（内部テスト）
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      android_signing:
+        - PIXSKY_KEYSTORE                        # Codemagic の Code signing identities に登録したキーストアの名前
+      groups:
+        - google_play                            # GCLOUD_SERVICE_ACCOUNT_CREDENTIALS（Play Console の API 用 JSON）
+      vars:
+        APP_VERSION: 1.0.0
+      node: 22
+      java: 21
+    triggering:
+      events: []
+    scripts:
+      - name: Install packages
+        script: npm install
+      - name: Create & configure Android project
+        script: npm run android
+      - name: Build signed AAB
+        script: |
+          export PIXSKY_STORE_FILE="$CM_KEYSTORE_PATH" PIXSKY_STORE_PASSWORD="$CM_KEYSTORE_PASSWORD" PIXSKY_KEY_ALIAS="$CM_KEY_ALIAS" PIXSKY_KEY_PASSWORD="$CM_KEY_PASSWORD"
+          export APP_BUILD=$PROJECT_BUILD_NUMBER
+          cd android && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true

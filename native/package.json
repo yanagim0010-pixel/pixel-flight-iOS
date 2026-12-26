@@ -1,11 +1,22 @@
 {
   "name": "pixsky-native",
   "version": "1.0.0",
-  "description": "PIXEL SKY native bridge: haptics, save backup, Game Center, StoreKit 2",
+  "description": "PIXEL SKY native bridge (iOS / Android): haptics, save backup, purchases, photo saving, Game Center (iOS)",
   "main": "index.js",
   "license": "MIT",
   "capacitor": {
-    "ios": { "src": "ios" }
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
   },
-  "files": ["ios/", "PixskyNative.podspec", "index.js"]
+  "files": [
+    "ios/",
+    "android/src/",
+    "android/build.gradle",
+    "PixskyNative.podspec",
+    "index.js"
+  ]
 }
