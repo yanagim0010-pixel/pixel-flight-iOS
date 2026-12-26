@@ -12,6 +12,19 @@ perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET 
 #    コンテナ ID は環境変数 CLOUDKIT_CONTAINER で変更可（既定: iCloud.<バンドルID>）。手順は CLOUDKIT_SETUP.md
 BUNDLE_ID="$(node -p "require('$ROOT/capacitor.config.json').appId")"
 CK_CONTAINER="${CLOUDKIT_CONTAINER:-iCloud.$BUNDLE_ID}"
+# PIXSKY_BOARD=0 にすると、動画掲示板（iCloud）なしで組み立てる
+BOARD="${PIXSKY_BOARD:-1}"
+ICLOUD=""
+if [ "$BOARD" != "0" ]; then
+ICLOUD="	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>$CK_CONTAINER</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>"
+fi
 cat > App/App.entitlements <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -19,14 +32,7 @@ cat > App/App.entitlements <<PLIST
 <dict>
 	<key>com.apple.developer.game-center</key>
 	<true/>
-	<key>com.apple.developer.icloud-container-identifiers</key>
-	<array>
-		<string>$CK_CONTAINER</string>
-	</array>
-	<key>com.apple.developer.icloud-services</key>
-	<array>
-		<string>CloudKit</string>
-	</array>
+$ICLOUD
 </dict>
 </plist>
 PLIST
@@ -43,7 +49,7 @@ plutil -replace ITSAppUsesNonExemptEncryption -bool NO App/Info.plist
 plutil -replace CFBundleDevelopmentRegion -string "ja" App/Info.plist
 # 撮影モードの画像を「写真」に保存するための説明文（無いと保存時にアプリが落ちる）
 plutil -replace NSPhotoLibraryAddUsageDescription -string "撮影モードで撮った画像や動画を写真に保存します。Saves screenshots and videos from Photo Mode to your Photos." App/Info.plist
-plutil -replace PixskyCloudContainer -string "$CK_CONTAINER" App/Info.plist
+[ "$BOARD" = "0" ] || plutil -replace PixskyCloudContainer -string "$CK_CONTAINER" App/Info.plist
 plutil -replace CFBundleLocalizations -json '["ja","en"]' App/Info.plist
 plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]' App/Info.plist
 # iPad 対応（iPhone と iPad の両方で動くユニバーサルアプリ）。iPad は上下逆さの縦向きも許可

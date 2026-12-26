@@ -81,6 +81,12 @@ extension PixskyNativePlugin {
         return u
     }
 
+    // MARK: - 掲示板を入れた組み立てか { on }（ios-setup.sh の PIXSKY_BOARD=0 で外せる。外したときに CloudKit を呼ぶとアプリが落ちるため、先に確かめる）
+    @objc func boardInfo(_ call: CAPPluginCall) {
+        let id = Bundle.main.object(forInfoDictionaryKey: "PixskyCloudContainer") as? String ?? ""
+        call.resolve(["on": !id.isEmpty])
+    }
+
     // MARK: - 状態確認 { ok, status: available|noAccount|restricted|..., user }
     @objc func cloudStatus(_ call: CAPPluginCall) {
         Task {

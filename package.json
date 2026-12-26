@@ -4,8 +4,8 @@
   "private": true,
   "description": "PIXEL SKY app for iOS and Android (Capacitor)",
   "scripts": {
-    "ios": "npx cap add ios --packagemanager CocoaPods && ./scripts/ios-setup.sh && npx cap sync ios",
-    "android": "npx cap add android && ./scripts/android-setup.sh && npx cap sync android"
+    "ios": "npx cap add ios --packagemanager CocoaPods && ./scripts/ios-setup.sh && npx cap sync ios && ./scripts/trim.sh ios/App/App/public",
+    "android": "npx cap add android && ./scripts/android-setup.sh && npx cap sync android && ./scripts/trim.sh android/app/src/main/assets/public"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",

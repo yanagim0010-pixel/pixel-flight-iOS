@@ -66,6 +66,8 @@ https://appstoreconnect.apple.com/
 5. **Game Center**（アプリ →「サービス」→ Game Center）
    登録する内容は [`store/gamecenter.md`](store/gamecenter.md) にまとめてあります（ランキング9種・実績46種・合計1000ポイント）。画像は `assets/achievements/`。
 
+> **動画掲示板を外して出す場合**：`codemagic.yaml` の `PIXSKY_BOARD` を `"0"` にします。iCloud の設定（`CLOUDKIT_SETUP.md`）が不要になり、アプリの掲示板ボタンも出なくなります。
+
 ## 3. GitHub にアップロード
 このフォルダ一式を GitHub の新しいリポジトリ（非公開で可）にアップロードします。
 ゲームを更新したときは `docs/index.html` を差し替えるだけです。

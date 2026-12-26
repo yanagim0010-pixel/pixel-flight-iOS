@@ -14,6 +14,7 @@ workflows:
       vars:
         APP_STORE_APPLE_ID: 0000000000           # ← App Store Connect のアプリ情報にある「Apple ID」（数字）
         APP_VERSION: 1.0.0
+        PIXSKY_BOARD: "1"                        # 動画掲示板を外して出すときは "0"（CloudKit の設定が不要になる）
       node: 22
       xcode: latest
       cocoapods: default

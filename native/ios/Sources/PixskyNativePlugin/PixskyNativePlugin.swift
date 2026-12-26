@@ -32,6 +32,7 @@ public class PixskyNativePlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterContro
         CAPPluginMethod(name: "saveImage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveVideo", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shareFile", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "boardInfo", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cloudStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clipUpload", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clipList", returnType: CAPPluginReturnPromise),
