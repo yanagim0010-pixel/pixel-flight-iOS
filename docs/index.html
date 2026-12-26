@@ -2353,6 +2353,16 @@ body:has(#pwp.show) #mmTop,body:has(#pwp.show) #mmDock{visibility:hidden}#pwp .p
 /* iPad などの大きな画面：書類と設定を大きく見せる */
 @media (min-width:900px) and (min-height:900px){#hbk>.pkb,#rkv>.pkb,#sdt>.pkb{max-width:none!important;padding-left:0;padding-right:0}#hbk>.pkb>*,#rkv>.pkb>*,#sdt>.pkb>*,#prf .prW>*{zoom:1.42;max-width:640px;margin-left:auto;margin-right:auto}#prf .prW{max-width:960px!important}#mmSet .pkb,#thk .pkb,#fxp .pkb,#pwp .pkb,#scp .pkb,#dkConf>div{zoom:1.35}}
 @media (min-width:900px) and (min-height:900px){#acv .acW{max-width:960px!important}#acv .acW>*{zoom:1.42}#acv .acSG{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* 点検で見つかった乱れ（v38.13） */
+#zkH{white-space:nowrap}html[lang=en] #zkH{font-size:17px!important}html[lang=en] #zkH small{margin-left:5px}#zkLoc{max-width:34vw}
+#acv .acTk .plate{width:auto!important;min-width:46%;max-width:68%}
+html[lang=en] #acv .acTk .plate b{font-size:18px!important;letter-spacing:.04em!important}
+@media (orientation:landscape) and (min-height:561px){#zk #zkL button{flex:none!important}#zk #zkBig,#zk #zkCp{left:auto;bottom:auto;top:calc(70px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}#zk #zkCp{right:calc(68px + env(safe-area-inset-right))}}
+html[lang=en] #acv .acTk .plate small{display:none!important}
+#xfT,#xfI{box-sizing:border-box;padding:10px!important;border:0!important;border-radius:6px;font:600 13px/1.5 var(--ty),monospace!important;color:#f6e3b0!important;background:rgba(4,8,22,.86)!important;box-shadow:var(--well),0 0 0 1px var(--hair)!important;resize:none;outline:0}
+html[lang=en] :is(#mpk,#msk,#nvk,#acv) .pgH .tt small{display:none!important}
+@media (min-width:700px) and (min-height:900px) and (orientation:portrait){#mdoc .tbl{zoom:1.55}#mdoc .bp{zoom:1.35;margin:18px -52px 0!important}}
+@media (min-height:700px) and (min-width:900px) and (orientation:landscape){#mdoc .tbl{zoom:1.2}}
 /* ===== エンディング（v38.11） ===== */
 #ed{position:fixed;inset:0;z-index:50;overflow:hidden;font-family:var(--mi);color:#fff;pointer-events:auto;user-select:none;-webkit-user-select:none}
 #ed .bk{position:absolute;inset:0;background:#000;transition:opacity 2.6s ease}#ed.on .bk{opacity:0}#ed.bye .bk{opacity:1;transition-duration:.9s}
@@ -2413,7 +2423,7 @@ body.glp #ed .sk{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.12</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.13</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8478,14 +8488,14 @@ function mdAdvHTML(){const L=fmtT(advLimit());return '<div class="bp"><h3>ROUTE 
 function mdFortHTML(){const E4=[[82.2,74.7],[17.8,74.7],[69,70.1],[31,70.1]],ring=E4.map(([x,y])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="5.6" ry="10" fill="none" stroke="#d21" stroke-width="1.1"/>').join('');
  return '<div class="tbl"><div class="cup" style="left:270px;top:276px"></div>'
  +'<div class="sh" style="left:0;top:10px;width:186px;padding:6px;transform:rotate(-3deg)"><img src="'+MDI.A+'"><div class="cap">PHOTO 03-A '+JX('空中要塞','FORTRESS')+'</div></div><div class="clip" style="left:26px;top:0;transform:rotate(-3deg)"></div>'
- +'<div class="sh gr" style="left:146px;top:44px;width:200px;height:256px;padding:8px;transform:rotate(2deg)"><div class="sm" style="border-bottom:1px solid #333;padding-bottom:3px">'+JX('上面図','TOP VIEW')+' ― TOP VIEW</div>'
+ +'<div class="sh gr" style="left:146px;top:44px;width:200px;height:256px;padding:8px;transform:rotate(2deg)"><div class="sm" style="border-bottom:1px solid #333;padding-bottom:3px">'+JX('上面図 ― TOP VIEW','TOP VIEW')+'</div>'
  +'<div style="position:relative;width:190px;height:190px;margin:8px auto 0"><img src="'+MDI.T+'" style="width:100%;display:block"><svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none">'+ring+'<circle cx="50" cy="40.7" r="6" fill="none" stroke="#d21" stroke-width="1.2"/><circle cx="50" cy="40.7" r="9" fill="none" stroke="#d21" stroke-width=".6" stroke-dasharray="2 2"/><path d="M50 99 l-4 -5 M50 99 l4 -5" stroke="#1b3fa0" stroke-width="1.2"/></svg></div>'
  +'<div class="hand" style="position:absolute;left:24px;top:212px;color:#d21;font-size:13px">②ENG</div><div class="hand" style="position:absolute;right:6px;top:206px;color:#d21;font-size:13px">②ENG</div>'
  +'<div class="hand" style="position:absolute;left:132px;top:46px;color:#d21;font-size:13px;line-height:1.3">③CORE<br><small>'+JX('最後に開く','opens last')+'</small></div></div>'
  +'<div class="sh" style="left:2px;top:164px;width:142px;padding:6px 6px 8px;transform:rotate(-5deg)"><div style="position:relative"><img src="'+MDI.L+'"><svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="51" cy="66" rx="17" ry="12" stroke="#d21" stroke-width="2" fill="none"/><path d="M37 74 Q22 90 6 96" stroke="#d21" stroke-width="2" fill="none"/></svg></div><div class="cap" style="font-size:9px">03-C　'+JX('後部格納庫','REAR HANGAR')+'</div></div>'
  +'<div class="note hand" style="left:62px;top:276px;transform:rotate(-4deg)">'+JX('① 格納庫から<br>敵機が湧く！','① Fighters pour<br>out of the hangar!')+'</div>'
  +'<div class="sh" style="left:2px;top:342px;width:334px;padding:9px 12px;transform:rotate(-.8deg)"><div class="sm">'+JX('作戦要旨','MISSION SUMMARY')+'</div><div>'
- +JX('① 後部の格納庫から迎撃機が次々と出撃してくる。<br>② 左右のエンジン4基を破壊して要塞の足を止める。<br>③ 全エンジン撃破でハッチが開く。露出したコアを撃ち抜け。',
+ +JX('① 後部の格納庫から迎撃機が次々と出撃してくる。<br>② 左右のエンジン4基を破壊して要塞の足を止める。<br>③ 全エンジン撃破でハッチが開く。コアを撃ち抜け。',
      '① Fighters keep launching from the rear hangar.<br>② Destroy all 4 engines to stop the fortress.<br>③ With every engine down the armor opens — hit the exposed core.')+'</div></div>'
  +'<div class="pen" style="left:206px;top:318px;transform:rotate(-14deg)"></div></div>';}
 function mdOpen(kind,re){const d=mdEl();MD.kind=kind;d.style.visibility='';$('mdCr').textContent=CR.toLocaleString()+' CR';
@@ -14639,7 +14649,7 @@ function acRender(){const el=$('acv'),S=MDSETS(),all=[];S.forEach(x=>x.tiers.for
   +'<div class="pv">'+(recent.length?recent.map(([x,t])=>'<span>'+x.art(t)+'</span>').join(''):'<span class="no">🎖</span>')+'</div><div class="sr">ADMISSION No.'+String(gN).padStart(6,'0')+'</div></div>'
   +'<div class="st"><small>ADMIT ONE</small><b>'+JX('入室券','TICKET')+'</b><i>'+JX('入室','ENTER')+'▶</i></div></button>';
  /* 達成目録 */
- h+='<div class="acPp"><div class="fh"><span>FILE — SERVICE RECORD / '+JX('達成目録','RECORD')+'</span><span>PILOT No.01</span></div>'
+ h+='<div class="acPp"><div class="fh"><span>FILE — SERVICE RECORD'+JX(' / 達成目録','')+'</span><span>PILOT No.01</span></div>'
   +'<div class="acFx"><div class="sum"><span>'+JX('達成','DONE')+' <b>'+done.length+'</b>/'+BASE.length+'</span><span>'+ptG+'pt</span>'+(U.length?'<button id="acAll">🎁 '+JX('まとめて受け取る','CLAIM ALL')+'<small>+'+uCR.toLocaleString()+'</small></button>':'<em>'+JX('受け取り待ちなし','Nothing to claim')+'</em>')+'</div>'
   +'<div class="acTab">'+[['all',JX('すべて','All')],['claim',JX('受取待ち','Claim')+(U.length?' '+U.length:'')],['done',JX('達成','Done')],['todo',JX('未達成','Locked')]].map(([k,l])=>'<button data-f="'+k+'" class="'+(ACF===k?'on':'')+'">'+l+'</button>').join('')+'</div>'
   +'<div class="acNt" id="acNt">'+JX('スタンプをタップすると詳しく見られます','Tap a stamp for details')+'</div></div>';
