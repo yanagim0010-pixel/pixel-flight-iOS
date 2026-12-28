@@ -2512,7 +2512,7 @@ body.tgR #gz .bt .sm{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.67</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.68</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4916,7 +4916,7 @@ const AUD_FILES={
  cx_slsp:'audio/cx_slsp.mp3',
  cx_slre:'audio/cx_slre.mp3',
  cx_sfua:'audio/cx_sfua.mp3',
- cx_sfub:'audio/cx_sfub.mp3',
+ cx_sfud:'audio/cx_sfud.mp3',
  cx_sfuc:'audio/cx_sfuc.mp3',
  cx_sfsp:'audio/cx_sfsp.mp3',cx_slj:'audio/cx_slj.mp3',
  cx_enby:'audio/cx_enby.mp3',
@@ -19513,10 +19513,9 @@ for(const[k,f]of[['ebs',()=>ebsM()],['ebt',()=>ebtM()]]){let v=null;Object.defin
 halfMesh=function(ms,sg){const d=ms.d,o=new Float32Array(d.length);let n=0;for(let i=0;i<d.length;i+=30){if((d[i+2]+d[i+12]+d[i+22])*sg<0)continue;o.set(d.subarray(i,i+30),n);for(let k=0;k<30;k+=10){o[n+k+6]*=.6;o[n+k+7]*=.6;o[n+k+8]*=.6;if(o[n+k+9]>0)o[n+k+9]=KFZ;}n+=30;}const a=o.slice(0,n),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return{b,n:n/10,d:a};};
 
 // ===== v38.66：打ち上げの迫力。海面の輪の波、広がる噴煙、遠景で届く衝撃波 =====
-const SLQ={hit:2.6,b:[[.62,.50,.9],[1.28,.22,.7],[1.62,.62,1],[2.42,.18,.6],[2.70,.46,.95],[3.32,.26,.75],[3.72,.58,1],[4.46,.20,.6]]}; // hit：遠景の何秒後に衝撃波がカメラへ届くか。b：届いた後の、途切れ途切れの噴射音[時刻,長さ,強さ]
+const SLQ={hit:1.2}; // 遠景の何秒後に波がカメラへ届くか
 const slSea=()=>slOn()&&INTRO.sl==='up'&&INTRO.bas&&INTRO.t<INTRO.T.sw?INTRO:null,slFar=I=>I.T.n>I.T.c+.5&&I.t>=I.T.c&&I.t<I.T.n?I.t-I.T.c:-1,slPad0=I=>IW(I,SLP[0],0,SLP[2]);
 const slwEye=I=>{const e=IW(I,I.v2[0]*SLFR[0],0,I.v2[1]*SLFR[1]);e[1]=SEAY+SLFR[2];return e;},slwR=(I,q)=>{const c=slPad0(I),e=slwEye(I);return(Math.hypot(e[0]-c[0],e[2]-c[2])-(VH>VW?260:560))*(.55+.45*q/SLQ.hit);};
-const slBur=q=>{let k=0;for(const[a,l,g]of SLQ.b)if(q>a&&q<a+l+.25)k=Math.max(k,g*Math.min(1,(q-a)/.03)*(q<a+l?1:Math.exp(-(q-a-l)*14)));return k;};
 let SLWB=null;const SLWR=760;
 function slwGrid(){if(SLWB)return SLWB;const v=[],ix=[],NR=LOWG?84:150,NA=LOWG?64:96;for(let i=0;i<=NR;i++){const r=SLWR*Math.pow(i/NR,1.18);for(let j=0;j<=NA;j++){const a=j/NA*6.28319;v.push(Math.cos(a)*r,0,Math.sin(a)*r);}}for(let i=0;i<NR;i++)for(let j=0;j<NA;j++){const a=i*(NA+1)+j,b=a+NA+1;ix.push(a,b,b+1,a,b+1,a+1);}
  const V=gl.createBuffer(),X=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,V);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,X);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);return SLWB={V,X,n:ix.length};}
@@ -19529,7 +19528,7 @@ function slwSmoke(I,dt,pa,lo){const T=I.T,t=I.t;if(t<T.up+1||t>=T.c)return;const
 // 遠景の足もとに、もう広がりきった煙を置く
 function slwBase(I){const n=PT.length;for(const[c,m]of[[slPad0(I),LOWG?40:70],[I.q2,LOWG?24:40]])for(let i=0;i<m;i++){const a=rnd(0,6.283),r=Math.sqrt(Math.random())*135,d=[Math.cos(a),Math.sin(a)];slSmoke([c[0]+d[0]*r,SEAY+4+rnd(0,1)*(46-r*.24),c[2]+d[1]*r],[d[0]*rnd(3,9),rnd(.5,2.6),d[1]*rnd(3,9)],26,rnd(13,23),[.94,.78,.70],{sm:.92,grow:rnd(1.6,3),drag:.02,ht:0});}for(let i=n;i<PT.length;i++)PT[i].rd=1;}
 // 遠景：届いた瞬間の「バンッ」・水しぶき・振動。音は画面に合わせてここで鳴らす
-function slwTick(I){const q=slFar(I);if(q<0)return;const u=q-SLQ.hit;if(u<0)return;if(I.said.sw_)return;I.said.sw_=1;cxSnd('sfub',1.7,u);I.drp=Array.from({length:LOWG?30:46},()=>({x:Math.random(),y:Math.pow(Math.random(),.7),r:.006+.026*Math.pow(Math.random(),2.2),v:.02+.10*Math.random(),d:Math.random()*.16,l:1.5+1.9*Math.random()}));try{vib([160,40,90,30,60]);}catch(e){}
+function slwTick(I){const q=slFar(I);if(q<0)return;const u=q-SLQ.hit;if(u<0)return;if(I.said.sw_)return;I.said.sw_=1;cxSnd('sfud',1.05,u);I.drp=Array.from({length:LOWG?30:46},()=>({x:Math.random(),y:Math.pow(Math.random(),.7),r:.006+.026*Math.pow(Math.random(),2.2),v:.02+.10*Math.random(),d:Math.random()*.16,l:1.5+1.9*Math.random()}));try{vib([90,40,50]);}catch(e){}
  const c=slPad0(I),e=slwEye(I),d=norm([e[0]-c[0],0,e[2]-c[2]]),s=[d[2],0,-d[0]];
  for(let i=0;i<(LOWG?90:170);i++){const z=rnd(26,120),x=rnd(-.62,.62)*z;slSmoke(add(add(madd(e,d,-z),mul(s,x)),[0,-z*rnd(.26,.52),0]),add(mul(d,rnd(4,34)),[rnd(-5,5),z*rnd(.35,.95),rnd(-5,5)]),rnd(1.1,2.3),z*rnd(.014,.045),[.97,.97,1],{sm:.95,grow:z*rnd(.03,.09),drag:.9,g:z*.32,ht:0});}
  for(let i=0;i<(LOWG?90:180);i++){const z=rnd(18,90);fxP(3,add(add(madd(e,d,-z),mul(s,rnd(-.6,.6)*z)),[0,-z*rnd(.2,.5),0]),add(mul(d,rnd(0,30)),[rnd(-8,8),z*rnd(.5,1.35),rnd(-8,8)]),rnd(.8,1.7),z*rnd(.0025,.006),[1,.97,.95],{drag:.5,g:z*.8,mx:3});}}
@@ -19538,7 +19537,7 @@ function slwHud(I){const u=slFar(I)-SLQ.hit;if(u<0||!I.drp)return;const h=hx,S=M
  for(const p of I.drp){const t=u-p.d;if(t<0||t>p.l)continue;const a=Math.min(1,t/.05)*(1-cxS(p.l*.45,p.l,t)),big=p.r>.014,r=S*p.r*(1+.5*Math.exp(-t*16)),x=p.x*VW+(big?Math.sin(t*3+p.x*9)*r*.25:0),y=b+p.y*(VH-2*b)+(big?S*p.v*t*t*1.6:0),q=1+(big?Math.min(.5,t*.35):0);h.globalAlpha=a;if(big&&t>.25){h.strokeStyle='rgba(235,240,255,.16)';h.lineWidth=r*.9;h.lineCap='round';h.beginPath();h.moveTo(x,y);h.lineTo(p.x*VW,b+p.y*(VH-2*b));h.stroke();}
   const g=h.createRadialGradient(x-r*.2,y+r*.35,r*.1,x,y,r*1.05);g.addColorStop(0,'rgba(255,240,230,.34)');g.addColorStop(.62,'rgba(210,214,232,.13)');g.addColorStop(.88,'rgba(60,66,96,.20)');g.addColorStop(1,'rgba(255,255,255,0)');h.fillStyle=g;h.beginPath();h.ellipse(x,y,r*(.8+.3*Math.sin(p.x*40)),r*q,p.d*9,0,7);h.fill();h.beginPath();h.ellipse(x+r*.55*Math.cos(p.x*60),y+r*.5*q,r*.6,r*.5,p.x*6,0,7);h.fill();h.fillStyle='rgba(255,255,255,.6)';h.beginPath();h.ellipse(x-r*.32,y-r*.4*q,r*.16,r*.07,-.6,0,7);h.fill();}h.restore();}
 // 遠景のカメラ：到達前は静止。届くと跳ね、そのあとは噴射音に合わせて細かく震える
-function slwCam(I){const u=slFar(I)-SLQ.hit;if(u<0||SHKF()<=0)return;const n=I.t,D=dist(eye,ctr),K=SHKF(),a=(.105*Math.exp(-u*1.9)+.0085*slBur(u))*K*D,r=norm(cross(sub(ctr,eye),UP));ctr=add(add(ctr,mul(r,a*(Math.sin(n*53)+.5*Math.sin(n*89+1))*.55)),[0,a*(Math.cos(n*61)+.6*Math.sin(n*97+2))*.75-D*.05*K*Math.exp(-u*5),0]);cup=norm(add(UP,mul(r,.13*Math.exp(-u*2.2)*Math.sin(n*37)*K)));fov*=1+.10*K*Math.exp(-u*5);}
+function slwCam(I){const u=slFar(I)-SLQ.hit;if(u<0||SHKF()<=0)return;const n=I.t,D=dist(eye,ctr),K=SHKF(),a=(.050*Math.exp(-u*2.4)+.0016)*K*D,r=norm(cross(sub(ctr,eye),UP));ctr=add(add(ctr,mul(r,a*(Math.sin(n*53)+.5*Math.sin(n*89+1))*.55)),[0,a*(Math.cos(n*61)+.6*Math.sin(n*97+2))*.75-D*.022*K*Math.exp(-u*5),0]);cup=norm(add(UP,mul(r,.05*Math.exp(-u*2.4)*Math.sin(n*37)*K)));fov*=1+.05*K*Math.exp(-u*5);}
 
 
 // ===== v38.49：成層圏の専用ムービー。発進＝空母の甲板からロケットベースで打ち上げ、切り離して無重力へ。帰還＝腹を下に大気圏へ落ちていき、青い空へ戻る。もう1機（名前は出さない）も一緒に上がり、一緒に降りる =====
