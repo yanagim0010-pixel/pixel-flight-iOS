@@ -2418,6 +2418,13 @@ body.navOn:not(.pzOn) #mmSet{align-items:center!important;padding-bottom:calc(74
 body.navOn:not(.pzOn) #mmSet .pkb{max-height:calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
 @media (min-width:700px) and (min-height:700px){#mmSet .pkb{max-height:calc(90dvh / 1.3)!important}body.navOn:not(.pzOn) #mmSet .pkb{max-height:calc(100dvh / 1.3 - 96px)!important}}
 @media (min-width:900px) and (min-height:900px){#mmSet .pkb{max-height:calc(90dvh / 1.76)!important}body.navOn:not(.pzOn) #mmSet .pkb{max-height:calc((100dvh / 1.3 - 96px) / 1.35)!important}}
+
+#tutN{display:none;position:fixed;z-index:64;left:50%;top:34.5%;transform:translateX(-50%);min-width:190px;min-height:50px;padding:0 24px;border-radius:8px;border:2px solid #ffe9a0;background:rgba(255,201,60,.94);color:#1a1405;font:900 18px/1 var(--fn);letter-spacing:3px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 18px rgba(0,10,30,.45);align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+#tutN.show{display:flex;animation:tutNin .35s cubic-bezier(.2,1.5,.4,1)}
+#tutN i{font-style:normal;font-size:14px}#tutN small{font-size:10px;letter-spacing:1px;opacity:.7}
+@keyframes tutNin{from{opacity:0;transform:translateX(-50%) scale(.7)}}
+body.pzOn #tutN{display:none!important}
+@media (orientation:landscape) and (max-height:500px){#tutN{top:25%;min-height:42px;font-size:15px}}
 </style></head><body>
 <div id="bt0"><b>PIXEL <i>SKY</i></b><u></u></div><script>setTimeout(function(){var b=document.getElementById('bt0');if(b)b.remove();},20000);</script>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
@@ -2461,7 +2468,7 @@ body.navOn:not(.pzOn) #mmSet .pkb{max-height:calc(100dvh - 96px - env(safe-area-
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.35</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.36</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -5148,7 +5155,7 @@ function ebasis(e){if(Math.abs(e.f[1])>.96){e.f[1]=Math.sign(e.f[1])*.96;e.f=nor
  e.u=add(mul(u0,Math.cos(e.bank)),mul(e.r0,Math.sin(e.bank)));e.r=cross(e.f,e.u);}
 const tipPos=(o,x,z,y)=>add(add(add(o.p,mul(o.r,x)),mul(o.f,z)),mul(o.u,y||0));
 const WTIP={higuma:[5.4,.9,-1.6],yari:[3.9,-.4,.6],mustang:[5.65,-.08,.2],a10:[8.3,-.3,.05],stealth:[6.3,.08,-2.9],spirit:[11.6,.1,-3.1],zero:[6.45,.02,.2],ki27:[5.95,.0,.15],t4:[5.4,.18,-1.0],raptor:[6.6,0,-2.8],biplane:[5.2,1.85,1.2],mirage:[6.1,-.05,-4.95],flanker:[6.5,0,-2.6],paper:[4.8,.7,-5.5],saucer:[5.5,0,0]};
-function pTips(){const b=skinBody();let t;if(b&&b.mesh==='tomcat'){const a=TSW;t=[2.85+7.55*Math.cos(a)-.4*Math.sin(a),.42,-.55-7.55*Math.sin(a)-.4*Math.cos(a)];}else if(b&&WTIP[b.mesh])t=WTIP[b.mesh];else if(!b&&aceSkin())t=[6.1,0,-3];else t=[5.7/PJS,0,-2.1/PJS];
+function pTips(){const b=skinBody();let t;if(b&&b.mesh==='tomcat'){const a=TSW;t=[2.85+7.55*Math.cos(a)-.4*Math.sin(a),.42,-.55-7.55*Math.sin(a)-.4*Math.cos(a)];}else if(b&&WTIP[b.mesh])t=WTIP[b.mesh];else if(!b&&aceSkin())t=[6.1,0,-3];else t=[6.10,-.16,-3.9];
  return[tipPos(P,t[0]*PJS,t[2]*PJS,t[1]*PJS),tipPos(P,-t[0]*PJS,t[2]*PJS,t[1]*PJS)];} // 機体ごとの翼端（飛行機雲の出る位置）
 
 // ================= wingtip vapor =================
@@ -5810,7 +5817,7 @@ function upPlayer(dt){if(P.rgPark){P.spd=0;return;} /* ローグのクリア後�
  P.ti+=((RBA?0:I)-P.ti)*Math.min(1,dt*10);P.pf=P.f.slice();P.pu=P.u.slice();
  {const tc=trailCol();trailEmit(P,pTips(),tc?Math.max(P.ti,.5):P.ti);if(P.tr){const tw=(trailSk()||{}).wide||1;P.tr.forEach(t=>{t.col=tc;t.wm=tc?tw:1;if(tc)t.tl=tw>1?3.2:2.4;});}{const bs=skinBody();if(bs&&bs.smoke){if(!P.smk)P.smk={};trailEmit(P.smk,[madd(P.p,P.f,-5.9*PJS)],.9);P.smk.tr.forEach(t=>{t.col=[1,1,1];t.wm=2.2;t.tl=26;t.gw=.14;t.ae=.7;t.sp=3.5;});}} // BLUE WAVE：尾部から白いスモーク
  const ts=skEq('trail');if(ts&&ts.petals&&Math.random()<dt*36)part(pTips()[Math.random()<.5?0:1],add(mul(P.f,P.spd*.25),mul(rdir(),5)),rnd(1.2,2),rnd(.35,.6),Math.random()<.5?[1,.7,.8]:[1,.86,.9],.5,1.5,0,.6);}} // 装飾品のトレイル：色つきの煙を常に引く／桜吹雪は花びら
-function upEnemies(dt){for(const e of E){e.flash=Math.max(0,e.flash-dt*6);if(e.nv||e.cin)continue;if(e.type==='fpart'){fpartTick(e,dt);continue;}if(e.type==='weak'){e.flash=Math.max(0,e.flash-dt*6);if(e.par.dead)e.dead=true;else e.p=weakPos(e);continue;}if(e.ace){e.cd=e.cd;aceTick(e,dt);continue;}e.cd-=dt;if(e.passive)e.cd=99;if(e.rgB){rgBomb(e,dt);continue;}
+function upEnemies(dt){for(const e of E){e.flash=Math.max(0,e.flash-dt*6);if(e.nv||e.cin||e.tf)continue;if(e.type==='fpart'){fpartTick(e,dt);continue;}if(e.type==='weak'){e.flash=Math.max(0,e.flash-dt*6);if(e.par.dead)e.dead=true;else e.p=weakPos(e);continue;}if(e.ace){e.cd=e.cd;aceTick(e,dt);continue;}e.cd-=dt;if(e.passive)e.cd=99;if(e.rgB){rgBomb(e,dt);continue;}
  if(e.type==='fighter'){const d=dist(P.p,e.p);let want=P.alive?norm(sub(madd(P.p,P.f,P.spd*.6),e.p)):norm([e.f[0],.05,e.f[2]]);
   if(P.alive&&P.braking&&!(e.ovT>0)&&d<300&&dot(sub(P.p,e.p),e.f)>d*.5){e.ovT=3.5;if(!G.ovMsgT||G.time>G.ovMsgT){G.ovMsgT=G.time+2;msg('',tr('OVERSHOOT！ 敵が前に出た'),1.4);}} // 逆噴射：背後の敵は止まれず追い越す
   if(e.ovT>0){e.ovT-=dt;want=norm([e.f[0],e.f[1]*.3,e.f[2]]);e.ev=0;}
@@ -9603,30 +9610,42 @@ const TPH=[
  {g:1,b:()=>JX('加速！','FULL BURN'),s:()=>P.boosting&&TUT.pt>1.5?JX('光の輪をくぐり抜けろ','Blast through the rings'):tutKey(JX('レバーを上へ','Push the lever up'),JX('Shift を押し続ける','Hold Shift')),focus:'thr',ges:'up',slow:.3,until:boosting_,btn:TB1,
   en:"Straight road ahead. Light the burner!",ja:'前はまっすぐだ。アフターバーナー、点火！',
   au(){TC.thr=1;},bad:()=>TUT.rel&&!P.boosting&&TUT.idl>1.2?tutKey(JX('レバーを、もう一度上へ','Push the lever up again'),JX('Shift を押し続ける','Keep holding Shift')):'',
-  init(){P.boost=1;tutSafe(1900,1);tutLane(10);},tick(){P.boost=Math.max(P.boost,.35);return tutRings();},done(){TC.thr=0;TC.lv=null;}},
- // 3 機銃
- {g:2,b:()=>JX('照準を重ねろ','LINE UP THE SIGHT'),s:()=>JX('真ん中の照準を、標的にぴったり','Put the centre sight right on the drone'),btn:TB1,lv:1,gd:'gun',
-  en:"Target drones ahead. Guns fly straight, so put the sight right on them.",ja:'標的ドローンだ。機銃の弾は、まっすぐ飛ぶ。照準をきっちり重ねろ。',
-  init(){tutSafe(1500);tutDummies(1);},au(){tutPull(300);TUT.acc=.5;},bad:()=>TUT.idl>4?JX('スティックで、照準を標的へ動かす','Steer the sight onto the drone'):'',tick(rt){if(TUT.pt>.9)tutAim(.16+Math.min(1,TUT.idl*.09));const o=tutOn();TUT.acc=o?TUT.acc+rt:Math.max(0,TUT.acc-rt);return Math.min(1,TUT.acc/.55);}},
+  init(){P.boost=1;tutSafe(1300,1);tutLane(5);},tick(){P.boost=Math.max(P.boost,.35);return tutRings();},done(){TC.thr=0;TC.lv=null;}},
+ // 自由飛行（6秒たつと「次へ進む」が出る）
+ {g:8,fr:6,b:()=>JX('自由に飛んでみろ','FLY FREE'),s:()=>JX('操縦と加速を、好きに試せ','Try the stick and the throttle'),btn:TB1,fade:4,
+  en:"She's all yours for a bit. Fly her any way you like.",ja:'少し、好きに飛んでみろ。準備ができたら次へ進むぞ。',tick(){return TUT.go?1:0;}},
+ // 3 機銃：標的は1機ずつ。狙うのも撃つのも自分で
+ {g:2,b:()=>JX('照準を重ねろ','LINE UP THE SIGHT'),s:()=>JX('スティックで、照準を標的へ','Steer the sight onto the drone'),btn:TB1,lv:1,gd:'gun',
+  en:"Target drone ahead. Guns fly straight, so put the sight right on it.",ja:'標的ドローンだ。機銃の弾は、まっすぐ飛ぶ。自分で照準をきっちり重ねろ。',
+  init(){tutSafe(1500);tutDrone(.20,.03);},bad:()=>TUT.idl>5?JX('矢印の方へ、スティックを倒す','Push the stick toward the arrow'):'',tick(rt){const o=tutOn();TUT.acc=o?TUT.acc+rt:Math.max(0,TUT.acc-rt);return Math.min(1,TUT.acc/.45);}},
  {g:2,b:()=>JX('重ねたまま、撃て！','HOLD IT THERE, FIRE'),s:()=>tutKey(JX('押しっぱなしで連射','Hold it down'),JX('Space（左クリック）','Space / left click')),gd:'gun',focus:'fire',ges:'hold',slow:.3,until:firing,btn:TB2,lv:1,
   en:"On target. Open fire!",ja:'いいぞ、重なった。撃て！',
-  au(){TC.fire=true;TUT.af=1;for(const e of TUT.tg)if(!e.dead)e.hp=Math.min(e.hp,1);},bad:()=>TUT.pt>1.5&&firing()&&!tutOn()?JX('照準がずれている。標的に重ねる','Off target. Put the sight back on it'):'',
-  init(){},tick(){tutAim(.75+Math.min(1.1,TUT.idl*.12));return tutProg();},done(){if(TUT.af)TC.fire=false;tutKc('fighter');}},
- // 4 ミサイル
- {g:3,b:()=>JX('だいたい正面へ','ROUGHLY AHEAD'),s:()=>JX('敵を、円の中に入れる','Get the bandit inside the circle'),btn:TB2,gd:'lock',
+  bad:()=>TUT.pt>1.5&&firing()&&!tutOn()?JX('照準がずれている。標的に重ねる','Off target. Put the sight back on it'):'',
+  init(){},tick(){return tutProg();}},
+ {g:2,b:()=>TUT.sq<2?JX('次の標的','NEXT DRONE'):JX('最後の1機','LAST ONE'),s:()=>JX('照準を重ねて、撃て','Sight on, then fire'),gd:'gun',btn:TB2,lv:1,
+  en:"Here's another. This one's all you.",ja:'次だ。今度は、狙うところから全部自分でやれ。',
+  bad:()=>firing()&&!tutOn()&&TUT.idl>2?JX('照準がずれている。標的に重ねる','Off target. Put the sight back on it'):'',
+  init(){TUT.sq=0;TUT.sw=.5;},tick(rt){return tutSeq(rt,[()=>tutDrone(-.30,.07),()=>tutDrone(.34,-.05)]);},done(){tutKc('fighter');}},
+ // 4 ミサイル：敵機も1機ずつ。だいたい正面へ → 待つ → 撃つ → あとは追ってくれる
+ {g:3,b:()=>JX('だいたい正面へ','ROUGHLY AHEAD'),s:()=>JX('スティックで、敵を円の中へ','Steer the bandit into the circle'),btn:TB2,gd:'lock',
   en:"Now missiles. No need for a perfect aim. Just keep the bandit roughly ahead of you.",ja:'次はミサイルだ。機銃と違って、ぴったり狙わなくていい。敵を、だいたい正面に捉えろ。',
-  init(){tutSafe(1500);tutTargets(3,560,70,1);P.ms=6;TUT.lkS=2;},au(){tutPull(330);},bad:()=>TUT.idl>4?JX('スティックで、敵を円の中へ','Steer until the bandit is in the circle'):'',tick(){if(TUT.pt>1.1)tutAim(.14+Math.min(.9,TUT.idl*.08));return TUT.pt>1.9&&P.lockE&&P.lockT>.12?1:0;}},
+  init(){tutSafe(1500);tutBandit(.62,-.35);P.ms=6;TUT.lkS=2;},bad:()=>TUT.idl>5?JX('矢印の方へ、スティックを倒す','Push the stick toward the arrow'):'',tick(){return TUT.pt>1.2&&P.lockE&&P.lockT>.12?1:0;}},
  {g:3,b:()=>P.lockE?JX('そのままキープ…','HOLD HIM THERE'):JX('円から外れた','HE SLIPPED OUT'),s:()=>P.lockE?JX('ロックオンまで、少し時間がかかる','The lock takes a moment'):JX('正面に戻すと、また始まる','Bring him back ahead to start again'),btn:TB2,gd:'lock',
   en:"Hold him there. The seeker needs a moment to lock.",ja:'そのまま捉え続けろ。ロックオンには、少し時間がかかる。',
-  init(){TUT.lkS=2;P.lockT=0;},au(){tutPull(330);},tick(){tutAim(.55+Math.min(.8,TUT.idl*.08));return P.locked?1:P.lockE?Math.min(.98,P.lockT/UV.lockT()):0;}},
- {g:3,b:()=>JX('ロックオン！ 撃て','LOCKED! FOX TWO'),s:()=>tutKey(JX('枠が赤くなったら、ミサイル','Box is red: fire a missile'),JX('E（右クリック）','E / right click')),focus:'msl',ges:'tap',slow:.2,au(){fireMissile();},btn:TB3,gd:'lock',
-  en:"Tone! He's locked. Fire!",ja:'ロックオンした。撃て！',init(){TUT.ms0=P.ms;TUT.lkS=.3;},tick(){tutAim(1);return P.ms<TUT.ms0||MSL.some(m=>!m.en)?1:0;}},
+  init(){TUT.lkS=2;P.lockT=0;},tick(){return P.locked?1:P.lockE?Math.min(.98,P.lockT/UV.lockT()):0;}},
+ {g:3,b:()=>tutLk()||TUT.slow?JX('ロックオン！ 撃て','LOCKED! FOX TWO'):JX('円の中へ戻せ','BACK IN THE CIRCLE'),s:()=>tutKey(JX('枠が赤くなったら、ミサイル','Box is red: fire a missile'),JX('E（右クリック）','E / right click')),focus:'msl',ges:'tap',slow:.2,btn:TB3,gd:'lock',
+  en:"Tone! He's locked. Fire!",ja:'ロックオンした。撃て！',init(){TUT.ms0=P.ms;TUT.lkS=.3;},tick(){if(TUT.pt>4&&!tutLk())TUT.rel=true;if(MSL.some(m=>!m.en&&m.tgt))return 1;if(P.ms<TUT.ms0){TUT.ms0=P.ms=6;tutSay('まだ早い。赤くなるまで待て','Too soon. Wait for the red box');}return 0;}},
  {g:3,b:()=>JX('ミサイルは誘導されるぞ','IT DOES THE CHASING'),s:()=>JX('敵が逃げても、ミサイルが追いかける','Even if he turns, the missile follows'),btn:TB1,ok:1,slow:0,gd:'far',
   en:"It guides itself from here. He can run, but it will follow.",ja:'あとはミサイルが勝手に追う。敵が逃げても、食らいつくぞ。',
-  init(){TUT.acc=0;const m=MSL.find(m=>!m.en);TUT.mk=m&&m.tgt&&!m.tgt.dead?m.tgt:tutNear();if(m&&!m.tgt)m.tgt=TUT.mk;TUT.sd=tutSide();},
-  tick(rt){TUT.acc+=rt;const e=TUT.mk;if(e&&!e.dead){const w=norm(sub(e.p,P.p));P.f=norm(rotTo(P.f,w,1.3*rt*G.ts));P.r=norm(cross(P.f,P.u));P.u=cross(P.r,P.f);}if(!e||e.dead)return TUT.acc>1.6?1:.9;const dt=rt*G.ts,a=TUT.sd*.62*Math.min(1,TUT.acc/.5);e.f=norm(rotTo(e.f,norm([e.f[2]*-Math.sign(a),.02,e.f[0]*Math.sign(a)]),Math.abs(a)*dt));if(TUT.acc>5&&!MSL.some(m=>!m.en))return 1;if(TUT.acc>8)hurtE(e,1e4,e.p);return Math.min(.85,TUT.acc/6);}},
- {g:3,b:()=>JX('残りも落とせ','SPLASH THEM ALL'),s:()=>P.locked||P.locks&&P.locks.length?JX('赤くなった。ミサイル発射','Red box: fire a missile'):P.lockE?JX('そのまま捉えて、赤くなるまで待つ','Hold him until the box turns red'):JX('捉える → 待つ → 発射','Ahead, wait, fire'),btn:TB3,gd:'lock',init(){TUT.acc=0;TUT.lkS=1.1;TUT.ms0=P.ms;},au(){tutPull(300);P.ms=Math.max(P.ms,2);TUT.lkS=.2;fireMissile();},
-  tick(rt){TUT.acc+=rt;tutAim(.5+Math.min(1,TUT.idl*.08));if(P.ms<TUT.ms0&&MSL.some(m=>!m.en&&!m.tgt)&&!(P.locked||P.locks&&P.locks.length))tutSay('まだ早い。赤くなるまで待て','Too soon. Wait for the red box');TUT.ms0=P.ms;if(P.ms<2)P.ms=4;const k=tutProg();if(TUT.acc>22)for(const e of TUT.tg)if(!e.dead)e.hp=1;return k;},done(){TUT.lkS=0;tutKc('fighter');}},
+  init(){TUT.acc=0;const m=MSL.find(m=>!m.en);TUT.mk=m&&m.tgt&&!m.tgt.dead?m.tgt:tutNear();if(TUT.mk)TUT.mk.tw=.5*(dot(sub(TUT.mk.p,P.p),P.r)>0?1:-1);},
+  tick(rt){TUT.acc+=rt;const e=TUT.mk;if(!e||e.dead)return TUT.acc>1.6?1:.9;if(TUT.acc>4&&!MSL.some(m=>!m.en))return 1;if(TUT.acc>8)hurtE(e,1e4,e.p);return Math.min(.85,TUT.acc/6);}},
+ {g:3,b:()=>TUT.sq<2?JX('次の敵機','NEXT BANDIT'):JX('最後の1機','LAST ONE'),s:()=>tutLk()?JX('赤くなった。ミサイル発射','Red box: fire a missile'):P.lockE?JX('そのまま捉えて、赤くなるまで待つ','Hold him until the box turns red'):JX('正面に捉える → 待つ → 発射','Ahead, wait, fire'),btn:TB3,gd:'lock',
+  en:"Another one. Take him down yourself.",ja:'もう1機だ。今度は自分だけで落としてみろ。',init(){TUT.lkS=1.1;TUT.sq=0;TUT.sw=.5;TUT.ms0=P.ms=6;},
+  tick(rt){if(P.ms<TUT.ms0&&MSL.some(m=>!m.en&&!m.tgt)&&!tutLk())tutSay('まだ早い。赤くなるまで待て','Too soon. Wait for the red box');TUT.ms0=P.ms;if(P.ms<2)TUT.ms0=P.ms=6;return tutSeq(rt,[()=>tutBandit(-.55,.35),()=>tutBandit(.50,.55)]);},done(){TUT.lkS=0;tutKc('fighter');}},
+ // 自由に撃つ：いろんな向きに飛ぶ敵機と、浮いている標的。心ゆくまで
+ {g:9,fr:6,b:()=>JX('好きなだけ撃て','FREE FIRE'),s:()=>JX('機銃とミサイルの感覚をつかめ','Get a feel for guns and missiles'),btn:TB3,fade:4.5,
+  en:"The range is yours. Guns, missiles, take all the time you want.",ja:'ここからは自由だ。機銃もミサイルも、納得いくまで撃っていいぞ。',
+  init(){tutSafe(1500);TUT.lkS=0;P.ms=6;tutRange();},tick(rt){if(P.ms<2){TUT.acc+=rt;if(TUT.acc>1){TUT.acc=0;P.ms=6;}}tutRangeTick(rt);return TUT.go?1:0;}},
  // 5 回避
  {g:4,b:()=>JX('後ろだ！','BEHIND YOU'),s:()=>JX('ミサイル接近','Missile inbound'),btn:TB4,hot:1,en:"Missile! On your tail! Wait for it...",ja:'ミサイルだ！ 後ろから来るぞ！ 引きつけろ……',
   init(){TUT.mt=.35;TUT.cam='rear';},tick(rt){if(TUT.mt>0){TUT.mt-=rt;if(TUT.mt<=0)tutMissile();return 0;}const m=enemyMsl()[0];if(!m){TUT.mt=.6;return 0;}return dist(m.p,P.p)<190?1:0;}},
@@ -9638,23 +9657,19 @@ const TPH=[
   init(){tutSafe(900);const e=spawnFighter();e.passive=1;e.hp=e.max=6;e.p=add(madd(P.p,P.f,-300),[0,8,0]);TUT.td=300;e.f=P.f.slice();e.spd=P.spd;e.base=P.spd;ebasis(e);TUT.tg=[e];TUT.cam='rear';TUT.acc=0;},
   tick(rt){const e=TUT.tg[0];if(e&&!e.dead)tutTail(e);TUT.acc+=rt;return TUT.acc/1.7;}},
  {g:5,b:()=>JX('反転！','REVERSE!'),s:()=>tutKey('','T'),focus:'turn',ges:'tap',slow:.16,au(){P.manCd=0;doTurn();},btn:TB5,hot:1,
-  init(){TUT.cam='rear';P.manCd=0;},tick(){const e=TUT.tg[0];if(P.man&&P.man.type==='imm'){TUT.cam=null;if(e&&!e.dead){const h=norm([-P.f[0],0,-P.f[2]]);e.p=add(madd(P.p,h,430),[0,52,0]);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+90);e.f=h;e.spd=e.base=P.spd*.72;ebasis(e);}return 1;}if(e&&!e.dead)tutTail(e);return 0;}},
- {g:5,b:()=>JX('形勢逆転','TABLES TURNED'),s:()=>JX('そのまま捉えろ','Hold him right there'),btn:TB5,slow:0,au(){tutPull(330);},init(){P.ms=6;},tick(){const e=TUT.tg[0];if(!e||e.dead)return 1;if(P.man)return 0;tutAim(1.2+Math.min(.8,TUT.idl*.08));return(P.locks&&P.locks.length)||P.locked?1:0;}},
+  init(){TUT.cam='rear';P.manCd=0;},tick(){const e=TUT.tg[0];if(P.man&&P.man.type==='imm'){TUT.cam=null;if(e&&!e.dead){const h=norm([-P.f[0],0,-P.f[2]]);e.p=add(madd(P.p,h,430),[0,52,0]);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+90);e.f=h;e.spd=e.base=P.spd*.72;ebasis(e);e.tf=1;e.tw=0;}return 1;}if(e&&!e.dead)tutTail(e);return 0;}},
+ {g:5,b:()=>JX('形勢逆転','TABLES TURNED'),s:()=>JX('そのまま捉えろ','Hold him right there'),btn:TB5,slow:0,au(){tutPull(330);},init(){P.ms=6;},tick(){const e=TUT.tg[0];if(!e||e.dead)return 1;if(P.man)return 0;return(P.locks&&P.locks.length)||P.locked?1:0;}},
  {g:5,b:()=>JX('ミサイル！','FOX TWO'),s:()=>tutKey('',JX('E（右クリック）','E / right click')),focus:'msl',ges:'tap',slow:.2,au(){fireMissile();},btn:TB5,init(){TUT.ms0=P.ms;},tick(){const e=TUT.tg[0];if(!e||e.dead)return 1;return P.ms<TUT.ms0||MSL.some(m=>!m.en)?1:0;}},
- {g:5,b:()=>'',s:()=>'',btn:TB5,au(){tutPull(300);P.ms=Math.max(P.ms,2);fireMissile();},init(){TUT.acc=0;},tick(rt){const e=TUT.tg[0];if(!e||e.dead)return 1;tutAim(.8);TUT.acc+=rt;if(TUT.acc>6){TUT.acc=0;e.hp=1;P.ms=Math.max(P.ms,2);}return 0;},done(){tutKc('fighter');}},
- // 7 仕上げ
- {g:6,b:()=>JX('でかいのが来た','HERE COMES THE BIG ONE'),s:()=>JX('空中戦艦','Airborne battleship'),btn:TB5,hot:1,en:"Final exam, and it's a big one. Give it everything you've got!",ja:'仕上げだ。でかいのが来たぞ。全部ぶち込め！',
-  init(){tutBoss();TUT.acc=0;},tick(rt){TUT.acc+=rt;return TUT.acc/2.4;}},
- {g:6,b:()=>JX('沈めろ！','BRING IT DOWN'),s:()=>JX('機銃とミサイルを全部使え','Guns, missiles, everything'),btn:TB5,fade:4,au(){TUT.idl=6;const e=TUT.tg[0];if(e&&!e.dead){e.hp=Math.min(e.hp,e.max*.3);if(dot(norm(sub(e.p,P.p)),P.f)<.5)tutBossIn(e);}P.ms=6;fireMissile();},
-  init(){TUT.acc=0;},tick(rt){TUT.acc+=rt;const e=TUT.tg[0];if(!e||e.dead)return 1;if(P.ms<1)P.ms=6;{const c=dot(norm(sub(e.p,P.p)),P.f);if(c>.3)tutAim(.6);TUT.off=c>.3||P.man?0:(TUT.off||0)+rt;if(TUT.off>4.5||dist(e.p,P.p)>1500){TUT.off=0;tutBossIn(e);}} /* 行きすぎて見失ったら、正面から入り直す */if(TUT.acc>40)e.hp=Math.min(e.hp,e.max*.12);return 1-e.hp/e.max*.99;},done(){tutKc('boss');}},
+ {g:5,b:()=>'',s:()=>'',btn:TB5,au(){tutPull(300);P.ms=Math.max(P.ms,2);fireMissile();},init(){TUT.acc=0;},tick(rt){const e=TUT.tg[0];if(!e||e.dead)return 1;TUT.acc+=rt;if(TUT.acc>6){TUT.acc=0;e.hp=1;P.ms=Math.max(P.ms,2);}return 0;},done(){tutKc('fighter');}},
  // 8 視点（FPS ⇔ TPS）
  {g:7,b:()=>JX('視点を変えろ','SWITCH VIEW'),s:()=>tutKey(JX('上の','Tap ')+'「'+(G.view>.5?'TPS':'FPS')+'」'+JX('ボタン',''),JX('V キー','Press V')),focus:'view',ges:'tap',slow:.4,btn:TB6,au(){toggleView();},
   en:"One last thing. You can fight from the cockpit too.",ja:'最後にひとつ。操縦席の視点でも戦えるぞ。',init(){TUT.v0=G.view;P.hp=100;},tick(){return G.view!==TUT.v0?1:0;}},
  {g:7,b:()=>G.view>.5?JX('後ろからの視点','CHASE VIEW'):JX('操縦席の視点','COCKPIT VIEW'),s:()=>G.view>.5?JX('TPS ― まわりが見えて、避けやすい','TPS: see what is around you'):JX('FPS ― 狙いやすく、迫力がある','FPS: easier to aim, right in the action'),btn:TB6,ok:1,tick(rt){TUT.acc+=rt;return TUT.acc/2.3;}},
  {g:7,b:()=>JX('もう一度','AND BACK'),s:()=>tutKey(JX('同じボタンで、いつでも戻せる','Same button, any time'),JX('V キーで、いつでも戻せる','Press V, any time')),focus:'view',ges:'tap',slow:.4,btn:TB6,au(){toggleView();},init(){TUT.v0=G.view;},tick(){return G.view!==TUT.v0?1:0;}},
  {g:7,b:()=>G.view>.5?JX('後ろからの視点','CHASE VIEW'):JX('操縦席の視点','COCKPIT VIEW'),s:()=>JX('好きな方で戦え','Fight whichever way you like'),btn:TB6,ok:1,tick(rt){TUT.acc+=rt;return TUT.acc/1.3;}}];
-const TGROUPS=[()=>JX('操縦','FLYING'),()=>JX('加速','THROTTLE'),()=>JX('機銃','GUNS'),()=>JX('ミサイル','MISSILES'),()=>JX('回避','EVASION'),()=>JX('反転','REVERSAL'),()=>JX('仕上げ','FINAL'),()=>JX('視点','VIEW')];
-const TPRAISE=[()=>JX('いい腕だ','SMOOTH'),()=>JX('最高速！','FLAT OUT'),()=>JX('全機撃墜','ALL DOWN'),()=>JX('お見事','NICE SHOT'),()=>JX('かわした！','UNTOUCHABLE'),()=>JX('形勢逆転','TABLES TURNED'),()=>JX('撃沈！','IT\'S GOING DOWN'),()=>JX('準備完了','READY')];
+const TGROUPS=[()=>JX('操縦','FLYING'),()=>JX('加速','THROTTLE'),()=>JX('機銃','GUNS'),()=>JX('ミサイル','MISSILES'),()=>JX('回避','EVASION'),()=>JX('反転','REVERSAL'),()=>JX('仕上げ','FINAL'),()=>JX('視点','VIEW'),()=>JX('自由飛行','FREE FLIGHT'),()=>JX('自由練習','FREE FIRE')];
+const TORD=[0,1,8,2,3,9,4,5,7];
+const TPRAISE=[()=>JX('いい腕だ','SMOOTH'),()=>JX('最高速！','FLAT OUT'),()=>JX('全機撃墜','ALL DOWN'),()=>JX('お見事','NICE SHOT'),()=>JX('かわした！','UNTOUCHABLE'),()=>JX('形勢逆転','TABLES TURNED'),()=>JX('撃沈！','IT\'S GOING DOWN'),()=>JX('準備完了','READY'),()=>JX('次は、機銃だ','GUNS NEXT'),()=>JX('仕上がったな','LOOKING SHARP')];
 const tutHd=()=>norm([P.f[0],0,P.f[2]]);
 // いまの画面で見せるボタンと計器
 const tutVis=b=>!(TUT.on&&G.mode==='tut'&&TUT.btn)||b.id==='pause'&&!OB.on||TUT.btn.includes(b.id),tutQ=()=>TUT.on&&G.mode==='tut'&&!TUT.lv;
@@ -9667,7 +9682,7 @@ function tutSay(ja,en){TUT.nt=JX(ja,en);TUT.ntT=3;}
 // 相手を、前方に置き直す
 function tutPull(d){const f=tutHd();TUT.tg.forEach((e,i)=>{if(e.dead)return;e.p=add(madd(P.p,f,d+i*40),[(i-1)*14,4,0]);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+70);e.f=f;if(e.type==='fighter')ebasis(e);});}
 // 空域の端・墜落：暗転して、安全な空から同じ項目を続ける
-function tutBack(ja,en){const ph=TPH[TUT.i],e=TUT.tg[0];if(ph&&ph.g===6&&e&&!e.dead)tutBossIn(e);else{tutSafe(1500,2);if(ph&&ph.g===1)tutLane(Math.max(3,TUT.rn-TUT.ri));if(TUT.tg.length&&ph.g!==5)tutPull(380);if(ph&&ph.i0)ph.i0();}TUT.hd=tutHead();TUT.idl=0;tutSay(ja,en);}
+function tutBack(ja,en){const ph=TPH[TUT.i],e=TUT.tg[0];if(ph&&ph.g===6&&e&&!e.dead)tutBossIn(e);else{tutSafe(1500,2);if(ph&&ph.g===1)tutLane(Math.max(2,TUT.rn-TUT.ri));if(ph&&ph.g===9)tutRange();else if(TUT.tg.length&&ph.g!==5&&!TUT.tg[0].a)tutPull(380);if(ph&&ph.i0)ph.i0();}TUT.hd=tutHead();TUT.idl=0;tutSay(ja,en);}
 function tutPose(p,f){P.p=p;P.f=norm([f[0],0,f[2]]);P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.cr=P.cp=0;P.man=null;P.oob=false;P.auto=false;camF=P.f.slice();camU=P.u.slice();TUT.fd=1;}
 const tutTop=(x,z,f,L)=>{let g=0;for(let d=0;d<=L;d+=90)for(const s of[-60,0,60])g=Math.max(g,ground(x+f[0]*d+f[2]*s,z+f[2]*d-f[0]*s));return g;};
 // 低く飛べて、曲がっても山に当たらない所から始める
@@ -9676,20 +9691,47 @@ function tutLow(){let b=null;for(let i=0;i<24;i++){const a=i*.2618,R=HALF*.42,x=
 function tutSafe(L,st){const f=tutHd(),q=madd(P.p,f,L);if(st!==2&&Math.hypot(q[0],q[2])<HALF*.86&&tutTop(P.p[0],P.p[2],f,st?L:Math.min(L,900))<P.p[1]+(st?-35:60))return;let b=null;for(let i=0;i<16;i++){const a=i*.3927,x=Math.cos(a)*L*.5,z=Math.sin(a)*L*.5,h=[-Math.cos(a),0,-Math.sin(a)],g=tutTop(x,z,h,L);if(!b||g<b.g)b={g,x,z,h};}tutPose([b.x,b.g+110,b.z],b.h);MSL=[];}
 const tutSide=()=>{const f=tutHd(),r=[-f[2],0,f[0]];return dot(norm([-P.p[0]||1,0,-P.p[2]]),r)>=0?1:-1;};
 // ---- 加速の光の輪：まっすぐ・同じ高さに並べる ----
-function tutLane(n){const f=tutHd(),y=Math.max(P.p[1],tutTop(P.p[0],P.p[2],f,300+n*125)+40);TUT.rg=[];for(let i=0;i<n;i++){const d=290+i*125;TUT.rg.push({p:[P.p[0]+f[0]*d,P.p[1]+(y-P.p[1])*Math.min(1,(i+1)/6),P.p[2]+f[2]*d],n:f,R:21,t:0,ok:0});}TUT.rn=n;TUT.ri=0;}
+function tutLane(n){const f=tutHd(),y=Math.max(P.p[1],tutTop(P.p[0],P.p[2],f,300+n*125)+40);TUT.rg=[];for(let i=0;i<n;i++){const d=220+i*125;TUT.rg.push({p:[P.p[0]+f[0]*d,P.p[1]+(y-P.p[1])*Math.min(1,(i+1)/6),P.p[2]+f[2]*d],n:f,R:21,t:0,ok:0});}TUT.rn=n;TUT.ri=0;}
 function tutRings(){const q=TUT.rg[TUT.ri];if(!q)return 1;return Math.min(.99,TUT.ri/TUT.rn);}
 function tutRingTick(dt){for(const q of TUT.rg)q.t+=dt;const q=TUT.rg[TUT.ri];if(!q)return;const d=sub(P.p,q.p),z=dot(d,q.n),m=len(sub(d,mul(q.n,z)));
  // 輪そのものではなく、列のずっと先を目ざす（くぐる瞬間に機首が振れない）
  if(!P.man){const w=norm(sub(madd(q.p,q.n,z+190),P.p));if(dot(w,P.f)>.2)tutTurn(w,(tutStick()?.35:.8)*dt);}
  if(z>-3){const hit=m<q.R*1.9;q.ok=hit?1:2;q.t=0;TUT.ri++;if(hit){const n=TUT.ri,k=[0,2,4,7,9,12,14,16,19,21,24][Math.min(10,n-1)]/12;tone(440*Math.pow(2,k),.16,'triangle',.09);tone(880*Math.pow(2,k),.22,'sine',.05);try{vib(12);}catch(e){}}}
- else if(m>150||dot(P.f,q.n)<.1){const n=TUT.rn-TUT.ri;tutSafe(1500,1);tutLane(Math.max(3,n));TUT.lk=(TUT.lk||0)+1;if(TUT.lk>1){TUT.di={k:1,p:0,get r(){return clamp(-bankA()*1.2,-.6,.6);}};tutSay('まっすぐは任せろ。加速だけでいい',"I'll keep her straight. Just hit the burner");}else tutSay('前に並べ直した。まっすぐ飛べ','Lined them up again. Fly straight');}} // 大きくそれたら、残りを前に並べ直す
+ else if(m>150||dot(P.f,q.n)<.1){const n=TUT.rn-TUT.ri;tutSafe(1100,1);tutLane(Math.max(2,n));TUT.lk=(TUT.lk||0)+1;if(TUT.lk>1){TUT.di={k:1,p:0,get r(){return clamp(-bankA()*1.2,-.6,.6);}};tutSay('まっすぐは任せろ。加速だけでいい',"I'll keep her straight. Just hit the burner");}else tutSay('前に並べ直した。まっすぐ飛べ','Lined them up again. Fly straight');}} // 大きくそれたら、残りを前に並べ直す
 function tutFx(R){if(!TUT.on||G.mode!=='tut'||!TUT.rg.length)return;for(let i=TUT.rg.length-1;i>=0;i--){const q=TUT.rg[i];if(q.ok&&q.t>.55)continue;const D=dist(q.p,eye);if(D>1700)continue;const nx=i===TUT.ri,k=q.ok?1-q.t/.55:Math.min(1,q.t/.35),x=norm(cross(UP,q.n)),y=cross(q.n,x),rr=q.R*(q.ok?1+q.t*2.2:.55+.45*k),pu=nx?1+.35*Math.sin(G.time*7):1,c=q.ok===2?[.5,.5,.6]:q.ok?[.6,1,.7]:nx?[1,.72,.16]:[.25,.78,1],a=(q.ok?k*1.6:nx?1.5*pu:.75)*Math.min(1,1.25-D/1500),N=28,w=.62+D*.0016,P_=j=>{const t=j/N*6.2832;return add(q.p,add(mul(x,Math.cos(t)*rr),mul(y,Math.sin(t)*rr)));};
   for(let j=0;j<N;j++){const A=P_(j),B=P_(j+1),S=tSide(norm(sub(B,A)),A,R),run=nx&&((j-Math.floor(G.time*16))%7+7)%7<2?1.9:1;tq(A,B,mul(S,w*3.4),1,1,c,a*.16);tq(A,B,mul(S,w),1,1,c,a*run);if(nx&&!q.ok&&j%7===0){const v=norm(sub(A,q.p)),A2=madd(A,v,rr*.22),S2=tSide(v,A,R);tq(A,A2,mul(S2,w*.8),1,0,c,a);}}}}
 // ---- 標的・敵 ----
-function tutTargets(n,d,sp,off){TUT.tg=[];const o_=off?tutSide()*d*.50:0;for(let k=0;k<n;k++){const e=spawnFighter();e.passive=1;e.spd=44;e.turn=.2;e.hp=e.max=Math.min(e.max,8);
- e.p=add(madd(madd(P.p,P.f,d+(k%2?0:60)),P.r,(k-(n-1)/2)*sp+o_),[0,(k%2?12:-8),0]);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+80);e.f=norm([P.f[0],0,P.f[2]]);ebasis(e);TUT.tg.push(e);}}
 function dummyM(){const m=new MB(),o=[1,.42,.08],w=[.93,.94,.95],d=[.16,.17,.2];m.box(0,0,0,2.3,2.1,9.5,o);m.box(0,0,5.4,1.5,1.4,1.6,w);m.box(0,.1,.4,13.5,.4,2.8,w);for(const s of[-1,1]){m.box(6.1*s,.1,.4,1.8,.46,2.9,o);m.box(1.9*s,.5,-4.3,2.6,.3,1.6,o);}m.box(0,1.7,-4.2,.35,2.6,1.9,o);m.box(0,0,-5,1.5,1.4,.9,[1,.75,.3],1);m.box(0,1.1,1.6,1,.5,2.4,d);return m.build();}
-function tutDummies(off){const o_=off?tutSide()*58:0;if(!MESH.dummy)MESH.dummy=dummyM();TUT.tg=[];const hf=tutHd();for(let k=0;k<4;k++){const p=add(madd(madd(P.p,hf,300+k*75),P.r,(k%2?16:-16)*(k?1:.3)+o_),[0,k%2?7:-3,0]);p[1]=Math.max(p[1],ground(p[0],p[2])+60);const e={type:'dummy',p,p0:p.slice(),hp:4,max:4,rad:10,flash:0,sc:50,cd:99,mvd:hf};E.push(e);TUT.tg.push(e);}}
+// 向き：正面から横へ a（右が＋）、上へ u だけずらした方向
+const tutDir=(a,u=0)=>{const f=tutHd(),r=[-f[2],0,f[0]],q=dot(r,P.r)<0?-1:1;return norm(add(add(mul(f,Math.cos(a)),mul(r,Math.sin(a)*q)),[0,u,0]));},tutUp=(p,h)=>{p[1]=Math.max(p[1],ground(p[0],p[2])+h);return p;};
+const tutLk=()=>!!(P.locked||P.locks&&P.locks.length);
+// 標的ドローン（1機）：こちらから遠ざかる向きに飛ぶ
+function tutDrone(a,u,d=300){if(!MESH.dummy)MESH.dummy=dummyM();const w=tutDir(a,u),e={type:'dummy',p:tutUp(madd(P.p,w,d),60),hp:4,max:4,rad:10,flash:0,sc:50,cd:99,mvd:tutDir(a*.25),a,u};E.push(e);TUT.tg=[e];return e;}
+// 敵機（1機）：a の方向に現れて、自分の向いている方へ飛ぶ（h＝正面から見た進む向き）
+function tutBandit(a,h,d=520,u=.03){const e=spawnFighter();Object.assign(e,{passive:1,tf:1,tw:0,a,h,u,spd:78,bank:0});e.hp=e.max=Math.min(e.max,6);e.p=tutUp(madd(P.p,tutDir(a,u),d),90);e.f=tutDir(h);ebasis(e);TUT.tg=[e];return e;}
+// 1機ずつ順に出す。L の全部を落としたら 1
+function tutSeq(rt,L){const e=TUT.tg[0],n=L.length;if(TUT.sw>0){TUT.sw-=rt;if(TUT.sw<=0){L[TUT.sq]();TUT.sq++;TUT.idl=0;}return Math.min(.95,TUT.sq/n);}if(e&&!e.dead)return Math.max(0,TUT.sq-1)/n;if(TUT.sq>=n)return 1;TUT.sw=.7;return TUT.sq/n;}
+// 敵機・ドローンの動き
+function tutMove(dt){const turn=(f,p)=>{const R=Math.hypot(p[0],p[2]);if(R<HALF*.66||f[0]*p[0]+f[2]*p[2]<0)return f;const s=f[0]*p[2]-f[2]*p[0]>0?-1:1,a=s*.35*dt;return norm([f[0]*Math.cos(a)-f[2]*Math.sin(a),f[1],f[0]*Math.sin(a)+f[2]*Math.cos(a)]);},help=e=>{ // なかなか進まないときは、相手のほうから照準の近くへ寄ってくる（機首は動かさない）
+  if(TPH[TUT.i]&&TPH[TUT.i].fr||TUT.idl<9)return;const d=dist(e.p,P.p),g=sub(madd(P.p,P.f,d),e.p),l=len(g);if(l>6)e.p=madd(e.p,mul(g,1/l),Math.min(l,(10+TUT.idl)*dt));};
+ for(const e of E){if(e.dead)continue;
+  if(e.type==='dummy'){if(e.st){e.p[1]=e.y0+Math.sin(G.time*1.1+e.ph)*2.5;continue;}const v=sub(e.p,P.p),d=len(v);if(dot(v,P.f)<-30||d>1200){e.p=tutUp(madd(P.p,tutDir((e.a||0)*.7,e.u||0),360),60);e.mvd=tutDir((e.a||0)*.2);continue;}
+   e.mvd=turn(e.mvd,e.p);e.p=madd(e.p,e.mvd,P.spd*(d<170?1:d<260?.9:d<420?.78:.55)*dt);help(e);tutUp(e.p,50);}
+  else if(e.tf){if(e.tw){const a=e.tw*dt,f=e.f;e.f=norm([f[0]*Math.cos(a)-f[2]*Math.sin(a),f[1],f[0]*Math.sin(a)+f[2]*Math.cos(a)]);}e.f=turn(e.f,e.p);const v=sub(e.p,P.p),d=len(v);
+   if(!e.rg&&!MSL.some(m=>m.tgt===e)&&(d>1300||dot(v,P.f)<-60)){e.p=tutUp(madd(P.p,tutDir((e.a||0)*.7,e.u||0),560),90);e.f=tutDir(e.h||0);}
+   const lat=e.tw||0;e.bank=(e.bank||0)+(clamp(lat*1.6,-1.1,1.1)-(e.bank||0))*Math.min(1,dt*2.5);e.p=madd(e.p,e.f,(e.rg||d>330||!e.a?e.spd:Math.max(e.spd,P.spd*.95))*dt);if(!e.rg&&e.a)help(e);const g=ground(e.p[0],e.p[2])+75;if(e.p[1]<g)e.p[1]+=(g-e.p[1])*Math.min(1,dt*2);ebasis(e);}}}
+// ---- 自由練習：同じ速さでいろんな向きに飛ぶ敵機5機と、空に浮く標的6個。落としても、また前に出てくる ----
+const TRG={n:0};
+function tutRangeAt(d0,d1){const a=rnd(-.95,.95),p=madd(P.p,tutDir(a,0),rnd(d0,d1)),R=Math.hypot(p[0],p[2]),m=HALF*.8;if(R>m){p[0]*=m/R;p[2]*=m/R;}p[1]=P.p[1]+rnd(-50,90);return tutUp(p,90);}
+function tutRangeOne(k,near){const p=tutRangeAt(near?260:620,near?760:1050);let e;if(k){if(!MESH.dummy)MESH.dummy=dummyM();e={type:'dummy',p,y0:p[1],st:1,ph:rnd(0,6),hp:4,max:4,rad:10,flash:0,sc:50,cd:99,mvd:tutDir(rnd(-3,3))};E.push(e);}
+ else{e=spawnFighter();const h=TRG.n++*1.26+rnd(-.3,.3);Object.assign(e,{passive:1,tf:1,rg:1,tw:0,spd:72,bank:0});e.hp=e.max=Math.min(e.max,6);e.p=p;e.f=norm([Math.sin(h),0,Math.cos(h)]);ebasis(e);}TUT.tg.push(e);return e;}
+function tutRange(){for(const e of TUT.tg)if(!e.dead)e.dead=true;E=E.filter(e=>!e.dead);TUT.tg=[];TRG.w=[];for(let i=0;i<5;i++)tutRangeOne(0,i<3);for(let i=0;i<6;i++)tutRangeOne(1,i<4);}
+function tutRangeTick(rt){for(const e of TUT.tg){if(e.dead){TRG.w.push({k:e.type==='dummy'?1:0,t:1.6});continue;}const v=sub(e.p,P.p),d=len(v);if(d>1500||d>420&&dot(v,P.f)<-d*.3){e.p=tutRangeAt(700,1100);if(e.st)e.y0=e.p[1];}}TUT.tg=TUT.tg.filter(e=>!e.dead);for(const w of TRG.w)w.t-=rt;const L=TRG.w.filter(w=>w.t<=0);TRG.w=TRG.w.filter(w=>w.t>0);for(const w of L)tutRangeOne(w.k,0);}
+// ---- 「次へ進む」ボタン：自由飛行を始めて6秒たつと出る ----
+function tutNx(){let b=$('tutN');const ph=TUT.on&&TPH[TUT.i],on=!!(ph&&ph.fr&&TUT.pt>=ph.fr&&!TUT.clr&&!(TUT.wait>0)&&!TUT.go&&G.mode==='tut'&&G.state==='play'&&!G.pause&&P&&P.alive&&!PH.on&&!$('dkConf').classList.contains('show'));if(!b){if(!on)return;b=document.createElement('button');b.id='tutN';document.body.appendChild(b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();tutGo();};}
+ if(on!==b.classList.contains('show')){b.classList.toggle('show',on);if(on){b.innerHTML=JX('次へ進む','NEXT')+' <i>▶</i>'+(TOUCH?'':'<small>Enter</small>');try{tone(880,.08,'triangle',.05);}catch(e){}}}}
+function tutGo(){const b=$('tutN');if(!b||!b.classList.contains('show'))return;TUT.go=1;b.classList.remove('show');tone(700,.05,'square',.05);}
+addEventListener('keydown',e=>{if(e.code==='Enter'&&!e.repeat)tutGo();});setInterval(()=>{try{tutNx();}catch(e){}},120);
 // 照準が、いちばん近い標的に重なっているか
 const tutOn=()=>{const e=tutNear();if(!e)return 0;const d=sub(e.p,P.p),L=len(d);return dot(d,P.f)/L>Math.cos(Math.atan(((e.rad||8)+3)/L)+.006)?1:0;};
 // 案内の線：機銃は「照準 → 標的」、ミサイルは「この円の中」と、ロックオンの進み具合
@@ -9718,28 +9760,28 @@ function tutKc(t){const e=TUT.last;if(!e)return;const c=t==='boss'?hitSpheres(e)
 function tutStart(){TUT.on=true;TUT.i=-1;TUT.lv=0;TUT.btn=[];TUT.rg=[];TUT.fd=0;TUT.wait=0;TUT.lk=0;TUT.rt=0;TUT.hp=0;TUT.ntT=0;G.wave=0;P.p=[0,Math.max(520,ground(0,0)+300),0];if(OB.on)return;SFX.wave();tutNext();}
 function tutNext(){const prev=TPH[TUT.i];TUT.i++;const ph=TPH[TUT.i];
  if(!ph||!prev||ph.g!==prev.g){for(const e of E)if((e.passive||e.type==='dummy')&&!e.dead)e.dead=true;E=E.filter(e=>!e.dead);TUT.tg=[];TUT.rg=[];}
- TUT.acc=0;TUT.clr=0;TUT.pr=0;TUT.rel=false;TUT.cam=null;TUT.di=null;TUT.hold=0;TUT.lev=0;if(!TUT.nk)TUT.ntT=0;TUT.nk=0;TUT.idl=0;TUT.bp=0;TUT.pt=0;TUT.hl=0;TUT.af=0;TUT.t0=performance.now();if(!ph){tutEnd(true);return;}const b0=TUT.btn||[];TUT.btn=ph.btn||[];TUT.nb=TUT.btn.filter(x=>!b0.includes(x));if(ph.lv)TUT.lv=ph.lv;ph.init&&ph.init();if(ph.en)radio('tut'+TUT.i,ph.en,ph.ja,{pri:1,cd:0,force:1});}
+ TUT.acc=0;TUT.go=0;TUT.clr=0;TUT.pr=0;TUT.rel=false;TUT.cam=null;TUT.di=null;TUT.hold=0;TUT.lev=0;if(!TUT.nk)TUT.ntT=0;TUT.nk=0;TUT.idl=0;TUT.bp=0;TUT.pt=0;TUT.hl=0;TUT.af=0;TUT.t0=performance.now();if(!ph){tutEnd(true);return;}const b0=TUT.btn||[];TUT.btn=ph.btn||[];TUT.nb=TUT.btn.filter(x=>!b0.includes(x));if(ph.lv)TUT.lv=ph.lv;ph.init&&ph.init();if(ph.en)radio('tut'+TUT.i,ph.en,ph.ja,{pri:1,cd:0,force:1});}
+const tutAimG=()=>{const g=TPH[TUT.i]&&TPH[TUT.i].g;return g===2||g===3||g===9||g===5;};
 function tutTick(dt){if(!TUT.on||!P.alive)return;P.hp=Math.max(P.hp,40);if(G.kc){TUT.slow=0;return;}const rt=dt/Math.max(.05,G.ts);TUT.fd=Math.max(0,TUT.fd-rt*2.6);if(TUT.i<0)return;
- for(const e of E)if(e.type==='dummy'&&!e.dead){if(dot(sub(e.p,P.p),P.f)<20||dist(e.p,P.p)>1100){const hf=tutHd();e.p=add(madd(madd(P.p,hf,380+rnd(0,120)),P.r,rnd(-22,22)),[0,rnd(-6,10),0]);e.mvd=hf;}const d=dist(e.p,P.p);e.p=madd(e.p,e.mvd,P.spd*(d<240?.92:d<380?.8:.5)*dt);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+50);}
+ tutMove(dt);
  if(P.oob||areaR(P.p)>HALF*1.08){P.oob=P.auto=false;tutBack('空域の端だ。中央へ戻した','Edge of the area. Back to the middle');}
- tutRingTick(dt);if(!P.man&&!TUT.aim0&&!TUT.rg[TUT.ri]&&!TUT.di&&(!tutStick()||TUT.lev&&Math.abs(P.cp)<.15)&&Math.abs(P.f[1])<.95)tutTurn(norm([P.f[0],P.p[1]>ground(P.p[0],P.p[2])+230?-.12:0,P.f[2]]),(TUT.lev?.9:.4)*dt);if(!P.man){const f=tutHd(),gy=Math.max(tutTop(P.p[0],P.p[2],f,240),0)+34;if(P.p[1]<gy){P.p[1]+=(gy-P.p[1])*Math.min(1,dt*1.6);if(P.f[1]<.06)tutTurn(norm([P.f[0],.1,P.f[2]]),1.1*dt);}} // 練習中は地面にぶつからない
+ tutRingTick(dt);if(!P.man&&!tutAimG()&&!TUT.rg[TUT.ri]&&!TUT.di&&(!tutStick()||TUT.lev&&Math.abs(P.cp)<.15)&&Math.abs(P.f[1])<.95)tutTurn(norm([P.f[0],P.p[1]>ground(P.p[0],P.p[2])+230?-.12:0,P.f[2]]),(TUT.lev?.9:.4)*dt);if(!P.man){const f=tutHd(),gy=Math.max(tutTop(P.p[0],P.p[2],f,240),0)+34;if(P.p[1]<gy){P.p[1]+=(gy-P.p[1])*Math.min(1,dt*1.6);if(P.f[1]<.06)tutTurn(norm([P.f[0],.1,P.f[2]]),1.1*dt);}} // 練習中は地面にぶつからない
  for(const e of TUT.tg)if(e.dead)TUT.last=e;
  if(TUT.wait>0){TUT.slow=0;TUT.wait-=rt;if(TUT.wait<=0)tutNext();return;}
  const ph=TPH[TUT.i];if(!ph)return;if(ph.until&&ph.until())TUT.rel=true;TUT.slow=ph.slow&&!TUT.rel?ph.slow:0;TUT.pt+=rt;TUT.ntT=Math.max(0,TUT.ntT-rt);
  const pr=clamp(ph.tick(rt),0,1);TUT.pr=pr;
  // うまくいかないとき：6秒進まなければ、もう一度スローにして指で示す → 12秒でお手本（代わりに操作）→ 旋回は、そのあともう一度自分で
  if(pr>TUT.bp+.004){TUT.bp=pr;TUT.idl=0;}else TUT.idl+=rt;if(pr<1&&ph.au){if(TUT.hl<1&&TUT.idl>6){TUT.hl=1;if(ph.focus&&!(ph.g===1&&P.boosting))TUT.rel=false;}if(TUT.idl>12){TUT.idl=TUT.hl===2?8:0;TUT.hl=2;if(typeof ph.au==='function')ph.au();else{TUT.di={p:ph.au.p||0,r:(ph.au.r||0)*(TUT.sd||1)};if(TUT.i>1)TUT.hp=1;}tutSay('見ていろ、こうだ',"Watch me");}}if(TUT.di&&!TUT.di.k){TUT.rel=true;TUT.slow=ph.slow?.6:0;TUT.idl=Math.min(TUT.idl,6);}tutAimTick(dt);
- for(const e of TUT.tg)if(!e.dead&&e.type==='fighter'&&ph.g===3&&(dist(e.p,P.p)>1300||dot(norm(sub(e.p,P.p)),P.f)<-.2&&dist(e.p,P.p)>260)){const f=tutHd();e.p=add(madd(P.p,f,520),[rnd(-70,70),rnd(0,20),rnd(-70,70)]);e.p[1]=Math.max(e.p[1],ground(e.p[0],e.p[2])+80);e.f=f;ebasis(e);}
  if(pr>=1&&TUT.i===4&&TUT.hp&&!TUT.rt){TUT.rt=1;TUT.i=1;TUT.wait=.35;tutSay('もう一度、今度は自分で','Once more. Your turn');TUT.nk=1;return;}
- if(pr>=1){for(const e of TUT.tg)if(e.dead)TUT.last=e;const nx=TPH[TUT.i+1],last=!nx||nx.g!==ph.g;TUT.slow=0;if(ph.done)ph.done();if(last){TUT.clr=1;TUT.t0=performance.now();TUT.wait=G.kc?.5:nx?1.15:1.6;SFX.tutOk();setTimeout(()=>{if(TUT.on)SFX.tutOk();},110);const L=OB.on&&OBTL[ph.g];if(L)radio('obt'+TUT.i,L[0],L[1],{who:'PIXEL ONE',pri:1,cd:0,force:1});}else{SFX.tutOk();TUT.wait=.12;}}}
+ if(pr>=1){for(const e of TUT.tg)if(e.dead)TUT.last=e;const nx=TPH[TUT.i+1],last=!nx||nx.g!==ph.g;TUT.slow=0;if(ph.done)ph.done();if(last){TUT.clr=1;TUT.t0=performance.now();TUT.wait=G.kc?.5:ph.fr?.8:nx?1.15:1.6;SFX.tutOk();setTimeout(()=>{if(TUT.on)SFX.tutOk();},110);const L=OB.on&&OBTL[ph.g];if(L)radio('obt'+TUT.i,L[0],L[1],{who:'PIXEL ONE',pri:1,cd:0,force:1});}else{SFX.tutOk();TUT.wait=.12;}}}
 function tutEnd(ok){TUT.rg=[];TUT.btn=null;TUT.lv=1;if(ok&&OB.on&&OB.st==='tut'){TUT.fd=1;obEpi();return;}if(OB.on)obReset();if(ok)ach('tutorial');TUT.cam=null;TUT.di=null;TUT.hold=0;const first=STORE.get('pixsky_tut')!=='1';STORE.set('pixsky_tut','1');TUT.on=false;TUT.slow=0;
  if(ok){msg('TUTORIAL COMPLETE',first?tr('初回ボーナス +300 CR'):tr('おつかれさま！'),3.5);if(!OB.skipEnd)radio('tutend',"That's everything, Pixel One. You're ready for the real thing. Good luck out there.",'以上だ、ピクセル1。もう実戦に出られる。健闘を祈る。',{pri:1,cd:0});if(first){CR+=300;saveUp();}
   G.sq.push({t:G.time+4,fn:()=>{tutToTitle(ok,first);resultShow({tut:1,first});}});}else tutToTitle(false,false);}
 function tutToTitle(ok,first){E=[];MSL=[];G.state='title';G.mode='normal';showOver();$('res').style.display='none';$('ovMsg').textContent=ok?tr('チュートリアル完了！')+(first?tr('\n初回ボーナス +300 CR'):'')+tr('\nノーマルプレイで出撃しよう'):tr('チュートリアルを終了しました\n左上の 🎓 からいつでも再挑戦できます');crText();}
 // ---- 画面：大きなひと言 ----
 const tutHud=()=>{};
-function tutBig(pt){if(!TUT.on||G.kc||OB.on&&OB.cine||TUT.i<0||HB.t<.5)return;const ph=TPH[TUT.i];if(!ph)return;const h=hx,A=h.globalAlpha,t=(performance.now()-TUT.t0)/1000,n=TGROUPS.length;let cx=VW/2;
- {const w=pt?Math.min(26,(VW-150)/n):26,g=4,W=n*w+(n-1)*g,x0=cx-W/2,y=TUT.lv?pt?VH*.315+4:23:pt?70:16;for(let i=0;i<n;i++){const v=i<ph.g?1:i===ph.g?TUT.clr?1:Math.max(.06,tutGp(ph)):0,X=x0+i*(w+g);h.fillStyle='rgba(6,16,30,.55)';h.fillRect(X-.5,y-.5,w+1,4);h.fillStyle=i<ph.g?'#ffd257':TUT.clr&&i===ph.g?'#8dffb0':'#6fe6ff';h.fillRect(X,y,w*v,3);}if(pt||!TUT.lv)T(TGROUPS[ph.g](),cx,y+16,'#cfe9f6',10.5,'center');}
+function tutBig(pt){if(!TUT.on||G.kc||OB.on&&OB.cine||TUT.i<0||HB.t<.5)return;const ph=TPH[TUT.i];if(!ph)return;const h=hx,A=h.globalAlpha,t=(performance.now()-TUT.t0)/1000,n=TORD.length,gi=TORD.indexOf(ph.g);let cx=VW/2;
+ {const w=pt?Math.min(26,(VW-150)/n):26,g=4,W=n*w+(n-1)*g,x0=cx-W/2,y=TUT.lv?pt?VH*.315+4:23:pt?70:16;for(let i=0;i<n;i++){const v=i<gi?1:i===gi?TUT.clr?1:Math.max(.06,tutGp(ph)):0,X=x0+i*(w+g);h.fillStyle='rgba(6,16,30,.55)';h.fillRect(X-.5,y-.5,w+1,4);h.fillStyle=i<gi?'#ffd257':TUT.clr&&i===gi?'#8dffb0':'#6fe6ff';h.fillRect(X,y,w*v,3);}if(pt||!TUT.lv)T(TGROUPS[ph.g](),cx,y+16,'#cfe9f6',10.5,'center');}
  const sd_=!pt&&ph.gd&&!TUT.clr,TW=sd_?VW*.33:VW;if(sd_)cx=VW*.195;
  const a0=ph.fade?clamp((ph.fade-t)/.6,0,1):1,gd=ph.gd&&!TUT.clr?1:0,y=pt?VH*(gd?.383:TUT.lv?.405:.35):VH*(sd_?.39:TUT.lv?ph.g===6?.44:.405:.36),big=TUT.clr?TPRAISE[ph.g]():ph.b(),bad=TUT.clr?'':TUT.ntT>0?TUT.nt:ph.bad&&TUT.pt>.5?ph.bad():'',sub=TUT.clr?'':bad||ph.s();if(big&&a0>0){const e=clamp(t/.2,0,1),k=1+(1-e)*(1-e)*(TUT.clr?.9:.45),c=TUT.clr||ph.ok?'#8dffb0':ph.hot?'#ff7a5c':'#fff',S0=pt?gd?27:36:gd?28:34,sz=Math.min(S0,S0*(TW-(sd_?0:36))/huW(big,S0,800));h.save();h.globalAlpha=A*a0*e;h.translate(cx,y);h.scale(k,k);T(big,0,0,c,sz,'center',800);h.restore();h.globalAlpha=A*a0;
   const L=(huW(big,sz,800)/2+18)*huE(t/.35);h.fillStyle=TUT.clr||ph.ok?'#8dffb0':ph.hot?'#ff7a5c':HUA;h.fillRect(cx-L,y+8,L*2,1.6);if(sub){h.globalAlpha=A*a0*clamp((t-.12)/.25,0,1);T(sub,cx,y+(gd?25:27),TUT.ntT>0?'#8fe9ff':bad?'#ff9d7a':'#ffe9b0',Math.min(14.5,14.5*(TW-(sd_?0:24))/huW(sub,14.5)),'center');}h.globalAlpha=A;
