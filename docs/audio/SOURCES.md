@@ -15,3 +15,5 @@
 - cat_5-214759-B.wav Cat meowing x5 | peridactyloptrix
 - keyboard_typing_5-234923-A.wav Mechanical Keyboard Typing | Nmb910
 - engine_5-243783-A.wav Diesel-drive.wav | fastson
+- pouring_water_1-51436-A.wav pouring_water_6.wav | vibe_crc
+- can_opening_2-144031-A.wav Soda Can Open.aif | timgormly
