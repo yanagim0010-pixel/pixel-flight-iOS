@@ -16,7 +16,7 @@ App Store Connect →「サービス」→ Game Center に、この表のとお�
 | `pixsky.lb.brush_time` | ボスラッシュ 最速クリア | Boss Rush — Fastest Clear | 経過時間（秒） | 低い順 |
 | `pixsky.lb.naval_score` | 大規模海戦 スコア | Naval Battle — Score | 整数 | 高い順 |
 
-## 実績（46種・合計1000ポイント）
+## 実績（47種・合計1000ポイント）
 
 - Game Center は「1アプリで合計1000ポイントまで」なので、ゲーム内の表示ポイントとは別に、合計がちょうど1000になるよう割り振ってあります。
 - 画像は `assets/achievements/<ID>.png`（512×512）。「獲得前に隠す」はすべて「いいえ」、「複数回獲得」は「いいえ」。
@@ -54,8 +54,9 @@ App Store Connect →「サービス」→ Game Center に、この表のとお�
 | `pixsky.ach.mmkill` | ひと休みの一撃 | Coffee Break Kill | メインメニューで敵機を撃墜 | Shoot down an enemy on the main menu | 10 |
 | `pixsky.ach.mmace` | 背景の亡霊を討つ | Backdrop Ace | メインメニューでBANSHEEを撃墜 | Shoot down BANSHEE on the main menu | 15 |
 | `pixsky.ach.mmgold` | 黄金の翼 | Golden Wing | メインメニューで黄金機《AURUM》を撃墜 | Shoot down the golden 《AURUM》 on the main menu | 15 |
+| `pixsky.ach.cat` | 隠れた住人 | Hidden Resident | 空母《HORIZON》の格納庫に住む猫を見つけてタップ | Find and tap the cat living in the hangar of the carrier HORIZON | 10 |
 | `pixsky.ach.w15c` | 十五の嵐を越えて | Fifteen Storms | ノーマルのどのマップでもよいので、WAVE15をクリア | Clear WAVE 15 on any Normal map | 20 |
-| `pixsky.ach.w30c` | 三十の嵐を越えて | Thirty Storms | ノーマルのどのマップでもよいので、WAVE30をクリア | Clear WAVE 30 on any Normal map | 45 |
+| `pixsky.ach.w30c` | 三十の嵐を越えて | Thirty Storms | ノーマルのどのマップでもよいので、WAVE30をクリア | Clear WAVE 30 on any Normal map | 35 |
 | `pixsky.ach.wave20` | 果てなき迎撃 | Endless Intercept | ノーマルでWAVE20に到達 | Reach WAVE 20 in Normal | 25 |
 | `pixsky.ach.sd60` | 鉄壁の防空 | Iron Sky | サドンデスで60機撃墜 | Shoot down 60 in Sudden Death | 20 |
 | `pixsky.ach.allmaps` | 全空域制覇 | All Skies | 5つのマップすべてでWAVE10をクリア | Clear WAVE 10 on all five maps | 25 |

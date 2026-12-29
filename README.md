@@ -26,7 +26,7 @@
 - [x] ゲーム本体・ネイティブ連携（振動・セーブ二重保存・Game Center・課金・写真保存）
 - [x] **iOS：クラウドで組み立て成功**（Xcode 26.6・署名なし）。シミュレータで起動
 - [x] **Android：クラウドで組み立て成功**（対象 API 36・Billing 8）。仮想端末で起動し、ゲームの冒頭まで動作
-- [x] アイコン・起動画面・実績画像46枚・掲載文（日英）・スクリーンショット（iPhone／iPad／Google Play 各8枚×日英）・PV
+- [x] アイコン・起動画面・実績画像47枚・掲載文（日英）・スクリーンショット（iPhone／iPad／Google Play 各8枚×日英）・PV
 - [x] プライバシーポリシー／サポートページ（iOS・Android 両対応）
 - [ ] アプリIDの決定と書き換え（手順0）← 今は仮の `com.example.pixelsky`
 - [ ] Apple Developer Program 登録・App Store Connect の準備（手順1〜2）
@@ -64,7 +64,7 @@ https://appstoreconnect.apple.com/
    審査用スクリーンショット（購入画面のスクショ）も各1枚必要です。
 
 5. **Game Center**（アプリ →「サービス」→ Game Center）
-   登録する内容は [`store/gamecenter.md`](store/gamecenter.md) にまとめてあります（ランキング9種・実績46種・合計1000ポイント）。画像は `assets/achievements/`。
+   登録する内容は [`store/gamecenter.md`](store/gamecenter.md) にまとめてあります（ランキング9種・実績47種・合計1000ポイント）。画像は `assets/achievements/`。
 
 > **動画掲示板を外して出す場合**：`codemagic.yaml` の `PIXSKY_BOARD` を `"0"` にします。iCloud の設定（`CLOUDKIT_SETUP.md`）が不要になり、アプリの掲示板ボタンも出なくなります。
 
