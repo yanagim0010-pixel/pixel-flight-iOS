@@ -2482,6 +2482,22 @@ body.tgR #gz .bt .sm{display:none!important}
 
 .hgHt{position:fixed;z-index:390;pointer-events:none;color:#ff6b8a;text-shadow:0 2px 0 rgba(0,0,0,.5);transform:translate(-50%,-50%);animation:hgHt 1.3s ease-out forwards}@keyframes hgHt{0%{opacity:0;margin-top:8px}18%{opacity:1}100%{opacity:0;margin-top:-54px}}
 #acv .acNt .acHn{margin-top:4px;padding:5px 7px;border-left:3px solid #c8261b;background:rgba(200,38,27,.07);color:#3a2c12}
+
+/* 中を歩く */
+#zkWk{right:12px;top:calc(130px + env(safe-area-inset-top))}#zk.big #zkWv.on{opacity:.94;visibility:visible;pointer-events:auto}#zk #zkWv{right:calc(16px + env(safe-area-inset-right));left:auto;bottom:calc(160px + env(safe-area-inset-bottom))}
+@media (orientation:landscape){#zkWk{top:auto;right:auto;bottom:calc(84px + env(safe-area-inset-bottom));left:calc(50% + 32px)}}
+@media (orientation:landscape) and (max-height:560px){#zkWk{left:min(calc(27vw + 74px),306px);bottom:calc(66px + env(safe-area-inset-bottom))}}
+@media (orientation:landscape) and (min-height:561px){#zk #zkWk{left:auto;bottom:auto;top:calc(70px + env(safe-area-inset-top));right:calc(68px + env(safe-area-inset-right))}}
+body.wlk #zk,body.wlk #mmDock,body.wlk #ov{opacity:0!important;pointer-events:none!important}body.wlk #zk *,body.wlk #mmDock *{pointer-events:none!important}
+#wlk{position:fixed;inset:0;z-index:60;display:none;color:#fff;font-family:var(--fn);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#wlk.show{display:block}#wlk::before{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s;z-index:3}#wlk.in::before{opacity:1;transition:none}
+#wlk .v{position:absolute;inset:0;touch-action:none}
+#wkX{position:absolute;z-index:2;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));width:48px;height:48px;border:0;border-radius:50%;font:900 18px var(--fn);color:#f0dfb4;background:var(--lth);background-blend-mode:var(--lhb);box-shadow:inset 0 1px 0 rgba(210,222,255,.26),0 0 0 1.5px var(--hair),0 4px 8px rgba(0,0,0,.5)}
+#wkP{position:absolute;left:calc(16px + env(safe-area-inset-left));top:calc(26px + env(safe-area-inset-top));font-weight:900;font-size:14px;letter-spacing:1px;color:#ffe9b8;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.7);pointer-events:none;border-left:3px solid #e8c66a;padding-left:9px}
+#wkH{position:absolute;left:12px;right:12px;top:calc(86px + env(safe-area-inset-top));text-align:center;font-weight:700;font-size:13px;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;opacity:0;pointer-events:none}#wkH.go{animation:wkH 5.5s ease-out}@keyframes wkH{8%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#wkD{position:absolute;z-index:2;left:calc(20px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom));width:164px;height:164px;touch-action:none;opacity:.82}
+#wkD i{position:absolute;width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#f0dfb4;background:rgba(12,20,48,.62);box-shadow:inset 0 1px 0 rgba(210,222,255,.22),0 0 0 1.5px rgba(232,198,106,.55),0 3px 8px rgba(0,0,0,.45);pointer-events:none}#wkD i svg{transform:rotate(var(--a))}#wkD i.on{background:rgba(232,198,106,.85);color:#1a1405}
+#wkD .kw{left:54px;top:0}#wkD .ks{left:54px;bottom:0}#wkD .ka{left:0;top:54px}#wkD .kd{right:0;top:54px}#wkD b{position:absolute;left:62px;top:62px;width:40px;height:40px;border-radius:50%;background:rgba(12,20,48,.45);box-shadow:0 0 0 1px rgba(232,198,106,.3);pointer-events:none}
+#wkL{position:absolute;z-index:2;right:calc(16px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));padding:13px 18px;border:0;border-radius:10px;font:900 15px var(--fn);color:#1a1405;background:linear-gradient(#ffe9a8,#d9a83c);box-shadow:0 0 0 1.5px #5a4210,0 4px 10px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}#wkL.on{opacity:1;visibility:visible}
 </style></head><body>
 <div id="bt0"><b>PIXEL <i>SKY</i></b><u></u></div><script>setTimeout(function(){var b=document.getElementById('bt0');if(b)b.remove();},20000);</script>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
@@ -2525,7 +2541,7 @@ body.tgR #gz .bt .sm{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.04</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.05</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -21574,6 +21590,7 @@ function hgWalk(W,t){if(!W.T){W.L=[];let s=0;const n=W.p.length;for(let i=0;i<n;
  if(q<h){const e=Math.min(.7,h*.4),w0=pv+hgTn(pv,st)*hgS(0,e,q),w=q>h-e?st+hgTn(st,l.w)*hgS(h-e,h,q):w0;return{x:l.a[0],z:l.a[1],w,g:0,q,h,n:i};}
  const r=(q-h)*W.v,k=Math.min(1,r/l.d);return{x:l.a[0]+(l.b[0]-l.a[0])*k,z:l.a[1]+(l.b[1]-l.a[1])*k,w:l.w,g:Math.min(1,(q-h)*3,(l.d-r)/W.v*3),r};}
 function hgMen(D,at,T,t,F,lite){HGWK.forEach((W,i)=>{if(lite&&i>2)return;const s=hgWalk(W,t),y=F+W.y;if(s.g>0){const a=Math.sin(s.r*4.1),g=s.g,b=Math.cos(s.r*4.1);hgAct(D,at,T,s.x,y,s.z,s.w,W.c,[a*.48*g,(.12+.62*Math.max(0,b))*g,-a*.48*g,(.12+.62*Math.max(0,-b))*g,-a*.42*g,.35,a*.42*g,.35],{dy:-.025*Math.abs(a)*g});}
+  else if(!lite&&WLK.on&&Math.abs(WLK.y-y)<1.5&&Math.hypot(WLK.x-s.x,WLK.z-s.z)<3.6&&s.q>.8&&s.q<s.h-.8){const d=hgTn(s.w,Math.atan2(WLK.x-s.x,WLK.z-s.z)),sl=hgS(3.6,2.6,Math.hypot(WLK.x-s.x,WLK.z-s.z));hgAct(D,at,T,s.x,y,s.z,s.w+clamp(d,-1.6,1.6)*.75,W.c,[0,0,0,0,-.04,.12,1.35*sl,2.0*sl+.1],{hd:clamp(d,-1.6,1.6)*.25});}
   else{const lk=Math.sin(s.q*.9+i)*.55*hgS(.8,1.6,s.q)*(1-hgS(s.h-1.4,s.h-.6,s.q)),m=(s.n+i)%3,r=hgS(.8,1.4,s.q)*(1-hgS(s.h-1.3,s.h-.7,s.q));hgAct(D,at,T,s.x,y,s.z,s.w,W.c,m===0?[0,0,0,0,.35*r,1.5*r+.1,.3*r+.05*Math.sin(t*9)*r,1.65*r+.1]:m===1?[0,0,0,0,-.1,.2,(1.35+.12*Math.sin(t*1.7))*r,.25]:[0,0,0,0,-.25*r,.9*r+.1,-.25*r,.9*r+.1],{hd:m===0?lk*.3:lk,nd:m===0?.35*r:0});}});
  // 立ち話の2人：かわるがわる身ぶりをする
  if(!lite)for(const[x,z,w,c,p]of[[5.6,-17.6,.6,'g',0],[6.4,-16.5,-2.5,'b',2.6]]){const k=Math.max(0,Math.sin(t*.55+p))*(.7+.3*Math.sin(t*3.1+p)),n=.10*Math.sin(t*2.3+p)*Math.max(0,-Math.sin(t*.55+p));hgAct(D,at,T,x,F,z,w,c,[0,0,0,0,.25*k,1.2*k+.1,.7*k,1.0*k+.15],{nd:n,hd:.15*Math.sin(t*.7+p)});}}
@@ -21605,11 +21622,12 @@ function hgCrP(t){const u=t%118;let i=HGCR.length-1;while(i&&HGCR[i][0]>u)i--;co
 const hgFkE=t=>{const e=hgEv(t,31,78,46,0),u=e.u,up=u<0?0:hgS(1,5,u)*(1-hgS(39,44,u)),br=e.k%2===0,Z0=91,Z1=59.5;let z=Z0;if(u>=0)z=u<21?lerp1(Z0,Z1,hgS(5.5,19,u)):lerp1(Z1,Z0,hgS(25,38,u));const h=.05+(u>0?.45*(hgS(4.6,5.4,u)*(1-hgS(19.4,21,u))+hgS(23,24.6,u)*(1-hgS(38.2,39,u))):0);
  // 箱：br の回に置いて、次の回に取る
  const on=u<0?(e.q>=46?!br:br)&&0:0;let car=0,flr=0;if(u<0){flr=e.q<0?!br:br;}else if(br){car=u<20.6;flr=!car;}else{car=u>=23.4;flr=!car;}return{u,k:e.k,up,z,h,car,flr,mv:u>5.5&&u<38,bk:u>25&&u<38};};
+const hgTugP=t=>{const u=t%74,g=q=>q*q*(3-2*q),go=u<20?g(u/20):u<37?1:u<57?1-g((u-37)/20):0,w=u<20?0:u<23?Math.PI*g((u-20)/3):u<57?Math.PI:Math.PI*(1+g(Math.min(1,(u-57)/3)));return{u,go,w,z:-36+62*go};};
 function hgLive(o,T,t,D,at,J,lite){const F=TZF,I=(x,y,z)=>mdl(o.r,o.u,o.f,at(x,y,z)),bl=(x,y,z,s=1)=>draw(hgLit(1),mdl(mul(o.r,s),mul(o.u,s),mul(o.f,s),at(x,y,z)),null);
  // クレーン
  {const c=hgCrP(t),y=HXC-3.2,sw=c.mv?.05*Math.sin(t*1.4):.015*Math.sin(t*1.4),w=.10*Math.sin(t*.23),hx=c.x+sw*7;draw(hgCrane(),I(0,y,c.z),T);draw(hgTrol(),I(c.x,y,c.z),T);draw(hgHook(),J(hx,y-c.d,c.z,w),T);for(const x of[-.3,.3])for(const z of[-.16,.16])cxRod(at(c.x+x,y+.4,c.z+z),at(hx+x,y-4.3-c.d,c.z+z),.035,[.42,.43,.45]);if(c.mv&&t%.9<.5)for(const s of[-1,1])bl(s*19.6,y+.8,c.z,.9);}
  // けん引車：端に着くと、しばらく休む
- {const P=74,u=t%P,L=62,z0=-36,g=q=>q*q*(3-2*q),go=u<20?g(u/20):u<37?1:u<57?1-g((u-37)/20):0,w=u<20?0:u<23?Math.PI*g((u-20)/3):u<57?Math.PI:Math.PI*(1+g(Math.min(1,(u-57)/3)));draw(hgTugM(),J(-1.1,F,z0+L*go,w),T);if((u<20||(u>37&&u<57))&&t%.7<.36){const q=u<20?1:-1;bl(-1.1+q*.6,F+1.62,z0+L*go-q*1.3,.5);}}
+ {const L=62,z0=-36,{u,go,w}=hgTugP(t);draw(hgTugM(),J(-1.1,F,z0+L*go,w),T);if((u<20||(u>37&&u<57))&&t%.7<.36){const q=u<20?1:-1;bl(-1.1+q*.6,F+1.62,z0+L*go-q*1.3,.5);}}
  // 溶接の火花：何秒か続いて、手を止める
  {const e=hgEv(t,3,15,9);if(e.u>=0&&Math.sin(e.u*2.1)>-.55&&Math.sin(t*61)+Math.sin(t*37)>-.6){const q=hgL(5,1.95,-.1);draw(hgSpk(),J(q[0],F+1.75,q[1],t*9%6.28,.8+.5*Math.abs(Math.sin(t*47))),null);}}
  if(!MESH['sl_hgSht'])return;hgMen(D,at,T,t,F,lite);
@@ -21640,7 +21658,7 @@ const HGCT={v:.62,o:3,p:[[5.3,-13,12,-1.6],[5.2,-4,9,-1.2],[5.4,5,3],[5.1,12,14,
 // ---- 音・湯気・昇降機の自動運転（図鑑で中を見ているときだけ） ----
 const HGA={n:{},au:26,st:0};
 function hgTick(dt){{const W=HGCT;if(W.pt>0){W.pt-=dt;W.o-=dt;}W.pk=clamp((W.pk||0)+(W.pt>.35?dt*3.2:-dt*3.2),0,1);} // なでられた猫は、少しのあいだ立ち止まってこちらを見る
- const o=ZK.o,t=ZK.t,in_=HZQ.in||(HZQ.wo&&ZK.zoom<.25)||HZQ.off;if(!o||!in_){HGA.au=Math.max(HGA.au,14);return;}const at=(x,y,z)=>add(o.p,add(add(mul(o.r,x),mul(o.u,y)),mul(o.f,z))),once=(k,v,f)=>{const p=HGA.n[k];HGA.n[k]=v;if(p!==undefined&&p!==v&&v>=0)try{f();}catch(e){}},F=TZF;
+ const o=ZK.o,t=ZK.t,in_=WLK.on||HZQ.in||(HZQ.wo&&ZK.zoom<.25)||HZQ.off;if(!o||!in_){HGA.au=Math.max(HGA.au,14);return;}const at=(x,y,z)=>add(o.p,add(add(mul(o.r,x),mul(o.u,y)),mul(o.f,z))),once=(k,v,f)=>{const p=HGA.n[k];HGA.n[k]=v;if(p!==undefined&&p!==v&&v>=0)try{f();}catch(e){}},F=TZF;
  {const c=hgCrP(t);once('cr',c.mv||c.i===4||c.i===6?c.i:-1,()=>gnServo(at(c.x,HXC-3,c.z),c.mv?3:2,70,80,.10));}
  {const k=hgFkE(t),z=[at(0,F+6,HG1)];once('s1',k.u>=1&&k.u<4?k.k:-1,()=>gnServo(z[0],3.8,70,95,.28));once('s2',k.u>=5&&k.u<8?k.k:-1,()=>gnClank(z[0],.3));once('s3',k.u>=39&&k.u<42?k.k:-1,()=>gnServo(z[0],4.6,95,70,.28));once('s4',k.u>=44&&k.u<45.9?k.k:-1,()=>gnClank(z[0],.4));}
  {const e=hgEv(t,17,52,30,4);once('ms',e.u>=1&&e.u<9?e.k*2:e.u>=21&&e.u<29?e.k*2+1:-1,()=>gnServo(at(-12,F+1,-8),6,110,130,.07));}
@@ -21649,17 +21667,18 @@ function hgTick(dt){{const W=HGCT;if(W.pt>0){W.pt-=dt;W.o-=dt;}W.pk=clamp((W.pk|
  // 溶接の煙
  {const e=hgEv(t,3,15,9);if(e.u>=0&&Math.random()<dt*5){const q=hgL(5,1.95,-.1);part(at(q[0],F+2.0,q[1]),add(mul(o.u,.9),mul(o.r,(Math.random()-.5)*.4)),rnd(1.4,2.2),.16,[.52,.54,.58],0,0,.7,.4,0,.10);}}
  // 昇降機：ときどき、ひとりでに上がって下りる（カメラは動かさない）
- if(!ZK.act&&(HGA.au-=dt)<0){HGA.au=48+Math.random()*44;ZK.act={k:'hlift',t0:ZK.t,n:0,cd:0,au:1};}}
+ if(!WLK.on&&!ZK.act&&(HGA.au-=dt)<0){HGA.au=48+Math.random()*44;ZK.act={k:'hlift',t0:ZK.t,n:0,cd:0,au:1};}}
 
 // ---- 猫をタップすると鳴く。最初の1回で、実績「隠れた住人」 ----
 // 画面の上での猫の位置と大きさ。中が見えていないときや、小さすぎて見分けられないときは null
 function hgCatPx(){if(!hzOn()||!HZQ.vis||!HGCT.at||!MESH['sl_hgSht'])return null;const o=ZK.o,q=HGCT.at,p=add(o.p,add(add(mul(o.r,q[0]),mul(o.u,q[1])),mul(o.f,q[2]))),m=VP,w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<.5)return null;
  const e=hzIn(eye),ins=e[1]<HXC&&Math.abs(e[0])<hgX(e[2])&&e[2]>HG0&&e[2]<HG1;if(!ins&&HZQ.dk<.6)return null;const rc=cv.getBoundingClientRect(),x=(m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w,y=(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w,h=.62*rc.height/(2*Math.tan(fov/2)*w);return h<6||Math.abs(x)>1||Math.abs(y)>1?null:{x:rc.left+(x*.5+.5)*rc.width,y:rc.top+(.5-y*.5)*rc.height,h};}
+function hgTap(x,y){const c=hgCatPx();if(!c||Math.hypot(x-c.x,y-c.y)>Math.max(22,c.h*.95))return 0;hgPet(c.x,c.y-c.h*.4);return 1;}
 function hgPet(x,y){const W=HGCT;if(W.pt>.9)return;W.pt=2.8;let n;do n=1+(Math.random()*3|0);while(n===W.ln);W.ln=n;try{initAudio();}catch(e){}cxSnd('meow'+n,.8);try{vib(20);}catch(e){}
  for(let i=0;i<3;i++)setTimeout(()=>{const d=document.createElement('div');d.className='hgHt';d.textContent='♥';d.style.left=(x+(i-1)*16)+'px';d.style.top=(y-14)+'px';d.style.fontSize=(15+i%2*6)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1300);},i*170);
  if(!ACHD.cat)setTimeout(()=>ach('cat'),650);}
 {const v=$('zkView');let d=null;v.addEventListener('pointerdown',e=>{d=d||!e.isPrimary?null:[e.clientX,e.clientY,e.timeStamp];if(!e.isPrimary)d=null;});v.addEventListener('pointercancel',()=>{d=null;});
- v.addEventListener('pointerup',e=>{const a=d;d=null;if(!a||e.timeStamp-a[2]>400||Math.hypot(e.clientX-a[0],e.clientY-a[1])>12)return;const c=hgCatPx();if(!c||Math.hypot(e.clientX-c.x,e.clientY-c.y)>Math.max(22,c.h*.95))return;hgPet(c.x,c.y-c.h*.4);
+ v.addEventListener('pointerup',e=>{const a=d;d=null;if(!a||e.timeStamp-a[2]>400||Math.hypot(e.clientX-a[0],e.clientY-a[1])>12)return;if(!hgTap(e.clientX,e.clientY))return;
   // 猫を続けてタップしても、「2回タップで視点を戻す」が働かないようにする
   const k=[ZK.zoom,ZK.yaw,ZK.pit];setTimeout(()=>{ZK.zoom=k[0];ZK.yaw=k[1];ZK.pit=k[2];},0);},true);}
 
@@ -21670,11 +21689,11 @@ const hzJet=()=>{const s=SKOV;SKOV={k:'none'};try{return DJCUR();}finally{SKOV=s
 const HZQ={dk:0,off:0,wo:null,w1:null,cl:0,in:0},hzOn=()=>!!(ZK.on&&ZK.o&&ZK.cur&&ZK.cur.id==='hzn'&&!ZK.lock);
 const hzIn=p=>{const o=ZK.o,d=sub(p,o.p),x=dot(d,o.r),y=dot(d,o.u),z=dot(d,o.f);return[x,y,z];};
 function hzDraw(o,T){const a=ZK.act&&ZK.act.k==='hlift'?ZK.t-ZK.act.t0:-1,on=a>=0,M=mdl(o.r,o.u,o.f,o.p),at=(x,y,z)=>add(add(add(o.p,mul(o.r,x)),mul(o.u,y)),mul(o.f,z));cxShip();
- const q=sub(eye,o.p),e=[dot(q,o.r),dot(q,o.u),dot(q,o.f)],near=Math.abs(e[0])<44&&e[1]<30&&e[1]>-12&&e[2]>-130&&e[2]<130,rdy=hgPrep(HZQ.off||HZQ.in||on);
+ const q=sub(eye,o.p),e=[dot(q,o.r),dot(q,o.u),dot(q,o.f)],near=Math.abs(e[0])<44&&e[1]<30&&e[1]>-12&&e[2]>-130&&e[2]<130,rdy=hgPrep(HZQ.off||HZQ.in||on||WLK.on);
  // 甲板がつながっていて、カメラが艦の外にあるときは、中は見えないので描かない
- HZQ.vis=on||HZQ.dk>0||near;
+ HZQ.vis=WLK.on?!(WLK.L===2&&WLK.h<=0):on||HZQ.dk>0||near;
  if(!HZQ.vis)draw(MESH.cxS,M,T);
- else{const H=HZT,h=on?cxS(H.o,H.o1,a)*(1-cxS(H.c,H.c1,a)):0,dy=TZD*(1-(on?cxS(H.u,H.u1,a)*(1-cxS(H.d,H.d1,a)):0)),k=HZQ.dk*HZQ.dk*(3-2*HZQ.dk),up=75*k,U_=mdl(o.r,o.u,o.f,at(0,up,0));
+ else{const H=HZT,h=WLK.on?WLK.h:on?cxS(H.o,H.o1,a)*(1-cxS(H.c,H.c1,a)):0,dy=TZD*(1-(WLK.on?hgS(0,1,WLK.u):on?cxS(H.u,H.u1,a)*(1-cxS(H.d,H.d1,a)):0)),k=HZQ.dk*HZQ.dk*(3-2*HZQ.dk),up=75*k,U_=mdl(o.r,o.u,o.f,at(0,up,0));
   if(HZQ.dk<=0)draw(tzHull(),M,T);else{hgSplit();draw(MESH.hgLo,M,T);draw(hgCap(),M,T);if(k<.995){draw(MESH.hgUp,U_,T);draw(hgCeil(),U_,T);}}
   hgDraw(o,T,{t:ZK.t,noCeil:HZQ.dk>0});
   if(k<.995)for(const[m,s]of[[MESH.tzDrL,-1],[MESH.tzDrR,1]]){const dn=.95*cxS(0,.18,h),X=s*10.55*cxS(.16,1,h);draw(m,mdl(o.r,o.u,o.f,at(X,up-dn,0)),T);draw(tzDoor(),mdl(o.r,o.u,o.f,at(X+TZC[0]+s*5.2,up-dn,0)),T);}
@@ -21711,6 +21730,74 @@ function hzReset(){HZQ.wo=null;HZQ.w1=null;HZQ.in=0;}
   hgTick(dt);const a=ZK.act;ZK.hzJ=clamp((ZK.hzJ||0)+(a&&a.k==='launch'?dt*2.2:-dt*1.6),0,1);if(!a||a.k!=='hlift')return;const t=ZK.t-a.t0,S=(n,at,f)=>{if(t>=at&&!(a.n&n)){a.n|=n;try{f();}catch(e){}}};S(1,HZT.o1,()=>gnClank(eye,.5));S(2,HZT.u,()=>gnServo(eye,2.8,60,120,.6));S(4,HZT.u1,()=>gnClank(eye,.7));S(8,HZT.d,()=>gnServo(eye,2.6,120,60,.6));S(16,HZT.c,()=>gnServo(eye,1.6,190,90,.5));S(32,HZT.c1,()=>gnClank(eye,.6));if(a.z0==null)a.z0=ZK.zoom;if(t>HZT.c1+.2){ZK.act=null;return;}
   if(!a.au&&ZK.idle>1.2&&!HZQ.wo&&ZK.o){const f=ZK.o.f,w=Math.atan2(f[0],f[2])+Math.PI-.5;let d=((w-ZK.yaw)%6.28319+9.42478)%6.28319-3.14159;ZK.yaw+=clamp(d,-1.4,1.4)*Math.min(1,dt*2.0);ZK.pit+=(.80-ZK.pit)*Math.min(1,dt*1.8);ZK.zoom+=((t<HZT.d1?Math.min(a.z0,.66):a.z0)-ZK.zoom)*Math.min(1,dt*1.8);}};}
 function hzBt(){for(const[k,a,b,c,d,f]of[['hdeck','甲板を外す','DECK OFF','甲板を戻す','DECK ON',HZQ.off],['hin','格納庫へ','GO INSIDE','外へ戻る','GO OUTSIDE',HZQ.in]]){const q=$('zkAc').querySelector('button[data-a="'+k+'"]');if(q)q.textContent='▶ '+(f?JX(c,d):JX(a,b));}}
+
+// ===== v39.05：《HORIZON》の中を歩く。左下の方向キーで歩き、画面をなぞって見回す =====
+// 位置は艦の中の座標（x＝左右、z＝前）。L：0 格納庫 1 階段と2階の通路 2 甲板。h＝甲板の扉、u＝昇降機の高さ（0〜1）
+const WLK={on:0,x:0,z:0,y:0,L:0,yaw:0,pit:0,vx:0,vz:0,run:0,st:0,h:0,u:0,tg:0,k:{},pad:null,look:null,G:null},WKC=.25,WKX=48,WKZ=122;
+const wkIn=(x,z,m=0)=>x>TZH[0]+m&&x<TZH[1]-m&&z>TZH[2]+m&&z<TZH[3]-m;
+// ---- 通れない場所：実際の形の三角形から、体の高さにあるものを地図にする ----
+function wkRas(g,d,M,lo,hi){const nx=Math.round(WKX*2/WKC),nz=Math.round(WKZ*2/WKC),T=(i)=>{const x=d[i],y=d[i+1],z=d[i+2];return M?M(x,y,z):[x,y,z];};
+ for(let i=0;i<d.length;i+=30){const a=T(i),b=T(i+10),c=T(i+20),y0=Math.min(a[1],b[1],c[1]),y1=Math.max(a[1],b[1],c[1]);if(y0>hi||y1<lo)continue;const n=Math.min(400,Math.max(1,Math.ceil(Math.max(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),Math.hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2]),Math.hypot(c[0]-b[0],c[1]-b[1],c[2]-b[2]))/.22)));
+  for(let j=0;j<=n;j++)for(let k=0;k<=n-j;k++){const u=j/n,v=k/n,w=1-u-v,y=a[1]*w+b[1]*u+c[1]*v;if(y<lo||y>hi)continue;const gx=((a[0]*w+b[0]*u+c[0]*v+WKX)/WKC)|0,gz=((a[2]*w+b[2]*u+c[2]*v+WKZ)/WKC)|0;if(gx>=0&&gz>=0&&gx<nx&&gz<nz)g[gz*nx+gx]=1;}}}
+function wkGrid(){if(WLK.G)return;const N=Math.round(WKX*2/WKC)*Math.round(WKZ*2/WKC),A=new Uint8Array(N),B=new Uint8Array(N),C=new Uint8Array(N),F=TZF,lo=.5,hi=1.75,fl=(x,y,z)=>[x,y+F,z];
+ wkRas(A,tzRoom().d,null,F+lo,F+hi);for(const m of[hgProps(),hgProps2()])wkRas(A,m.d,fl,F+lo,F+hi);
+ HGJ.forEach((q,i)=>{const j=HGM['j'+i];if(!j||(LOWG&&(i===3||i===6)))return;const c=Math.cos(q[3]),s=Math.sin(q[3]),J=(X,Y,Z)=>(x,y,z)=>[X+(x*c+z*s)*PJS,Y+y*PJS,Z+(-x*s+z*c)*PJS];wkRas(A,j.m.d,J(q[1],F+j.h*PJS,q[2]),F+lo,F+hi);if(j.x&&!j.wing){const p=hgL(i,j.p[0],j.p[2]);wkRas(A,j.x.d,J(p[0],F+j.p[1],p[1]),F+lo,F+hi);}});
+ {const p=hgL(5,5.9,0),w=HGJ[5][3],nx=Math.round(WKX*2/WKC);for(let a=-2.4;a<=2.4;a+=.2){const gx=((p[0]+a*Math.sin(w)+WKX)/WKC)|0,gz=((p[1]+a*Math.cos(w)+WKZ)/WKC)|0;A[gz*nx+gx]=1;}}
+ for(const m of[MESH.tzHull])wkRas(B,m.d,null,13.65,14.8);
+ {const L=hzLow();wkRas(C,hzJet().d,(x,y,z)=>[TZC[0]+x*PJS,L-13.1+y*PJS,TZC[1]+z*PJS],lo,hi);}WLK.G=[A,B,C];}
+const wkHit=(g,x,z,r)=>{const nx=Math.round(WKX*2/WKC),R=Math.ceil(r/WKC),cx=(x+WKX)/WKC,cz=(z+WKZ)/WKC;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const a=(cx|0)+i,b=(cz|0)+j,dx=a+.5-cx,dz=b+.5-cz;if(dx*dx+dz*dz>r*r/WKC/WKC)continue;if(g[b*nx+a])return 1;}return 0;};
+// 甲板の形
+const WKD=[[[-29.4,-111.4],[23.6,-111.4],[23.6,99.6],[9.6,118.2],[-17.6,118.2],[-29.4,95.8]],[[22,9],[22,-111.4],[30.6,-111.4],[42.2,-80],[40.3,-20.4]]];
+const wkPoly=(P,x,z)=>{let c=0;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c^=1;}return c;};
+const wkDeck=(x,z)=>[[.5,0],[-.5,0],[0,.5],[0,-.5]].every(q=>WKD.some(P=>wkPoly(P,x+q[0],z+q[1])));
+// そこへ動いてよいか。すでに物に重なっているとき（動く物に押されたときなど）は、出られるようにする
+function wkCan(x,z){const W=WLK,r=.36,mv=W.u>0&&W.u<1,on=wkIn(W.x,W.z)&&W.L!==1&&!(W.L===2&&W.u<1&&W.h<=0),stuck=(g)=>wkHit(g,W.x,W.z,r-.06);if(on&&mv)return wkIn(x,z,.5)&&(!wkHit(W.G[2],x,z,r)||stuck(W.G[2]));
+ if(W.L===1){const s=x<0?-1:1,X=Math.abs(x);return X>19.95&&X<20.95&&z>-48.4&&z<27.6;}
+ if(W.L===0){if(wkIn(x,z)){if(W.u>0)return 0;return!wkHit(W.G[2],x,z,r)||stuck(W.G[2]);}if(Math.abs(x)>hgX(z)-1||z<HG0+1.2||z>HG1-1.4)return 0;const b=hgFkE(ZK.t);if(b.flr&&Math.abs(x+5.4)<1.05&&Math.abs(z-57.55)<1.05&&!(Math.abs(W.x+5.4)<1.05&&Math.abs(W.z-57.55)<1.05))return 0;return!wkHit(W.G[0],x,z,r)||stuck(W.G[0]);}
+ if(!wkDeck(x,z))return 0;if(wkIn(x,z,-.2)){if(W.h>0&&W.u<1)return 0;if(W.u>=1)return!wkHit(W.G[2],x,z,r)||stuck(W.G[2]);}return!wkHit(W.G[1],x,z,r)||stuck(W.G[1]);}
+// 動く物に近づきすぎたら、押しのけられる
+function wkPush(){const W=WLK;if(W.L!==0)return;const t=ZK.t,P=[];for(const Q of HGWK)if(!Q.y){const s=hgWalk(Q,t);P.push([s.x,s.z,.75]);}P.push([5.6,-17.6,.7],[6.4,-16.5,.7]);{const g=hgTugP(t);for(const q of[0,-2.4,-4.8])P.push([-1.1+Math.sin(g.w)*q,g.z+Math.cos(g.w)*q,1.45]);}{const k=hgFkE(t);if(k.u>=0&&k.z<HG1+1)for(const q of[.6,-1.2])P.push([-5.4,k.z+q,1.25]);}
+ for(const[x,z,r]of P){const dx=W.x-x,dz=W.z-z,d=Math.hypot(dx,dz);if(d<r&&d>.001){const a=x+dx/d*r,b=z+dz/d*r;if(wkCan(a,b)){W.x=a;W.z=b;}else if(wkCan(a,W.z))W.x=a;else if(wkCan(W.x,b))W.z=b;}}}
+const wkNear=()=>{const W=WLK,x=clamp(W.x,TZH[0],TZH[1]),z=clamp(W.z,TZH[2],TZH[3]);return W.L!==1&&Math.hypot(W.x-x,W.z-z)<7&&!(W.L===2&&W.u<1&&wkIn(W.x,W.z,-.5));};
+function wkLift(){const W=WLK;if(!wkNear()||W.u>0&&W.u<1||W.h>0&&W.h<1)return;W.tg=W.tg?0:1;try{gnServo(eye,W.tg?1.6:2.8,W.tg?90:120,W.tg?190:60,.5);}catch(e){}}
+function wkTick(dt){const W=WLK;if(!W.on)return;if(!hzOn()){wkClose();return;}dt=Math.min(dt,.05);
+ // 昇降機：上がるときは扉→台、下りるときは台→扉
+ const u0=W.u,h0=W.h;if(W.tg){if(W.h<1){W.h=Math.min(1,W.h+dt/1.6);if(W.h>=1)try{gnClank(eye,.4);gnServo(eye,3,60,120,.5);}catch(e){}}else W.u=Math.min(1,W.u+dt/3.4);}else if(W.u>0){W.u=Math.max(0,W.u-dt/3.4);if(W.u<=0)try{gnClank(eye,.5);gnServo(eye,1.6,190,90,.5);}catch(e){}}else W.h=Math.max(0,W.h-dt/1.6);if(u0<1&&W.u>=1)try{gnClank(eye,.6);}catch(e){}
+ const on=wkIn(W.x,W.z)&&W.L!==1&&!(W.L===2&&W.u<1&&u0<1&&W.h>0&&!W.ride)&&!(W.L===2&&W.h<=0);W.ride=on&&(W.u>0||W.L===0);
+ // 歩く
+ let kx=(W.k.d?1:0)-(W.k.a?1:0),kz=(W.k.w?1:0)-(W.k.s?1:0);if(W.pad&&W.pad.v){kx=W.pad.v[0];kz=W.pad.v[1];}const m=Math.hypot(kx,kz);if(m>1){kx/=m;kz/=m;}W.run=m>.3?W.run+dt:0;const v=2.7+2.6*cxS(1.2,3.2,W.run)*(W.L===1?.4:1)*(kz>0?1:.5),C=Math.cos(W.yaw),S=Math.sin(W.yaw),tx=(kx*C+kz*S)*v,tz=(-kx*S+kz*C)*v,e=1-Math.exp(-dt*9);W.vx+=(tx-W.vx)*e;W.vz+=(tz-W.vz)*e;
+ const ox=W.x,oz=W.z,n=Math.max(1,Math.ceil(Math.hypot(W.vx,W.vz)*dt/.12));for(let i=0;i<n;i++){const a=W.x+W.vx*dt/n,b=W.z+W.vz*dt/n,z0=W.z;if(wkCan(a,b)){W.x=a;W.z=b;}else if(wkCan(a,W.z))W.x=a;else if(wkCan(W.x,b))W.z=b;
+  // 階段の上り下り
+  const X=Math.abs(W.x);if(W.L===0&&z0<=-47.8&&W.z>-47.8&&X>19.95&&X<20.95)W.L=1;else if(W.L===1&&W.z<-47.85)W.L=0;}
+ wkPush();if(W.ride&&W.u>=1)W.L=2;else if(W.ride&&W.u<=0)W.L=0;
+ const g=W.L===1?TZF+7.68*clamp((W.z+47.6)/7.6,0,1):W.ride?TZF+TZD*hgS(0,1,W.u):W.L===2?13.12:TZF;W.y+=(g-W.y)*(W.ride?1:1-Math.exp(-dt*16));
+ const sp=Math.hypot(W.x-ox,W.z-oz)/Math.max(dt,.001),q=W.st;W.st+=Math.min(sp,6)*dt*(sp>4?.62:.74);W.bb=(W.bb||0)+((sp>.4?1:0)-(W.bb||0))*(1-Math.exp(-dt*7));
+ if(Math.floor(W.st)!==Math.floor(q)&&sp>.5&&wkSn())try{const b=bus(.5,(Math.floor(W.st)&1?.12:-.12),W.L===2?.02:.3,5200),c=W.L===1;nz(.05,c?.32:.24,'bandpass',c?1500:620,c?900:300,1.2,b,0,.001);osc('sine',c?210:120,c?150:62,.06,c?.16:.20,b);}catch(e){}
+ // 表示
+ const pl=W.L===1?JX('2階の通路','CATWALK'):W.L===2?JX('飛行甲板','FLIGHT DECK'):W.z>HXB?JX('前部作業場','FORWARD WORKSHOP'):W.z>TZH[3]+2?JX('格納庫','HANGAR BAY'):JX('昇降機エリア','ELEVATOR AREA');if(pl!==W.pl){W.pl=pl;$('wkP').textContent=pl;}
+ const nl=wkNear()&&!(W.u>0&&W.u<1)&&!(W.h>0&&W.h<1);$('wkL').classList.toggle('on',nl);if(nl){const s=(W.tg?'▼ ':'▲ ')+JX('昇降機','ELEVATOR');if($('wkL').textContent!==s)$('wkL').textContent=s;}}
+const wkSn=()=>{try{return on();}catch(e){return 0;}};
+function wkCam(){const W=WLK,o=ZK.o;if(!o)return;const A=(x,y,z)=>add(o.p,add(add(mul(o.r,x),mul(o.u,y)),mul(o.f,z))),b=Math.sin(W.st*6.2832)*.022*(W.bb||0),s=Math.sin(W.st*3.1416)*.018*(W.bb||0),C=Math.cos(W.yaw),S=Math.sin(W.yaw),p=[W.x+s*C,W.y+1.64+b,W.z-s*S],c=Math.cos(W.pit);G.fogD=FOGD*(ENV.fd||1);eye=A(...p);ctr=A(p[0]+S*c*10,p[1]+Math.sin(W.pit)*10,p[2]+C*c*10);cup=[0,1,0];fov=VH>VW?1.12:.92;}
+function wkOpen(){if(WLK.on||!hzOn())return;const W=WLK;wkUi();$('wlk').classList.add('show','in');document.body.classList.add('wlk');ZK.act=null;HZQ.off=0;HZQ.dk=0;hzReset();HZQ.g=null;try{hzBt();}catch(e){}ZK.pts.clear();ZK.drag=0;tone(700,.04,'square',.04);try{initAudio();}catch(e){}
+ // 暗いあいだに、部屋と通れる場所を用意する
+ setTimeout(()=>{if(!ZK.on)return;cxShip();hgPrep(1);wkGrid();Object.assign(W,{on:1,x:1.9,z:-41,y:TZF,L:0,yaw:-.05,pit:-.02,vx:0,vz:0,run:0,st:0,h:0,u:0,tg:0,k:{},pad:null,look:null,pl:'',ride:0});$('wlk').classList.remove('in');$('wkH').classList.remove('go');void $('wkH').offsetWidth;$('wkH').classList.add('go');},60);}
+function wkClose(){const W=WLK;W.on=0;W.k={};W.pad=W.look=null;const e=$('wlk');if(e)e.classList.remove('show','in');document.body.classList.remove('wlk');if(ZK.on){ZK.idle=0;ZK.pts.clear();ZK.drag=0;if(ZK.view)zkWake();}}
+function wkUi(){if($('wlk'))return;const w=document.createElement('div');w.id='wlk';w.innerHTML='<div class="v" id="wkV"></div><div id="wkP"></div><button id="wkX" aria-label="'+JX('歩くのをやめる','Stop walking')+'">✕</button><button id="wkL"></button><div id="wkD">'+['w','d','s','a'].map((k,i)=>'<i class="k'+k+'" style="--a:'+i*90+'deg"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 5l8 12H4z"/></svg></i>').join('')+'<b></b></div><div id="wkH">'+(TOUCH?JX('左下のキーで歩く ・ 画面をなぞって見回す','Walk with the pad · Swipe to look'):JX('WASD・矢印キーで歩く ・ ドラッグで見回す','WASD / arrows to walk · Drag to look'))+'</div>';document.body.appendChild(w);
+ const W=WLK,v=$('wkV'),d=$('wkD');$('wkX').onclick=e=>{e.stopPropagation();tone(600,.04,'square',.04);wkClose();};$('wkL').onclick=e=>{e.stopPropagation();wkLift();};
+ v.addEventListener('pointerdown',e=>{if(W.look)return;W.look={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:e.timeStamp};try{v.setPointerCapture(e.pointerId);}catch(_){}});
+ v.addEventListener('pointermove',e=>{const q=W.look;if(!q||q.id!==e.pointerId)return;const k=2.6/Math.min(innerWidth,innerHeight);W.yaw+=(e.clientX-q.x)*k;W.pit=clamp(W.pit-(e.clientY-q.y)*k*.8,-1.25,1.25);q.x=e.clientX;q.y=e.clientY;});
+ const up=e=>{const q=W.look;if(!q||q.id!==e.pointerId)return;W.look=null;if(e.type==='pointerup'&&e.timeStamp-q.t<400&&Math.hypot(e.clientX-q.sx,e.clientY-q.sy)<12)hgTap(e.clientX,e.clientY);};for(const n of['pointerup','pointercancel','lostpointercapture'])v.addEventListener(n,up);
+ // 方向キー：押したまま指をすべらせても、向きが変わる
+ const set=e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2),m=Math.hypot(x,y),a=Math.round(Math.atan2(x,-y)/(Math.PI/4))*Math.PI/4;W.pad.v=m<.16?null:[Math.sin(a),Math.cos(a)];const V=W.pad.v||[0,0];for(const[k,o]of[['w',V[1]>.3],['s',V[1]<-.3],['a',V[0]<-.3],['d',V[0]>.3]])d.querySelector('.k'+k).classList.toggle('on',o);};
+ d.addEventListener('pointerdown',e=>{if(W.pad)return;W.pad={id:e.pointerId,v:null};try{d.setPointerCapture(e.pointerId);}catch(_){}set(e);try{vib(8);}catch(_){}});d.addEventListener('pointermove',e=>{if(W.pad&&W.pad.id===e.pointerId)set(e);});const off=e=>{if(W.pad&&W.pad.id!==e.pointerId)return;W.pad=null;d.querySelectorAll('i').forEach(q=>q.classList.remove('on'));};for(const n of['pointerup','pointercancel','lostpointercapture'])d.addEventListener(n,off);
+ w.addEventListener('contextmenu',e=>e.preventDefault());}
+{const K={KeyW:'w',ArrowUp:'w',KeyS:'s',ArrowDown:'s',KeyA:'a',ArrowLeft:'a',KeyD:'d',ArrowRight:'d'};addEventListener('keydown',e=>{if(!WLK.on)return;if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();wkClose();return;}const k=K[e.code];if(k){e.preventDefault();e.stopImmediatePropagation();WLK.k[k]=1;}},true);addEventListener('keyup',e=>{const k=K[e.code];if(WLK.on&&k){e.stopImmediatePropagation();WLK.k[k]=0;}},true);addEventListener('blur',()=>{WLK.k={};WLK.pad=null;WLK.look=null;});}
+{const C0=zkCam;zkCam=function(){if(WLK.on&&hzOn()){wkCam();return;}return C0();};const T0=zkTick;zkTick=function(dt){T0(dt);if(WLK.on)wkTick(dt);};const Z0=zkClose;zkClose=function(){if(document.body.classList.contains('wlk'))wkClose();return Z0();};}
+// 入口：全画面ボタンの下と、全画面での再生ボタンの上
+try{const ic=n=>'<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.2" r="2" fill="currentColor" stroke="none"/><path d="M12.4 8.6 10.6 14l3 2.6 1 5M10.6 14l-1.6 3.6L6 21M12.4 8.6 8.4 10.4 7 13.6M12.4 8.6l2.6 3.2 3.4.8"/></svg>';
+ for(const[id,c]of[['zkWk','cpB'],['zkWv','vwB']]){const b=document.createElement('button');b.id=id;b.className=c;b.style.display='none';b.innerHTML=c==='cpB'?ic(22)+'<span>'+JX('中を歩く','WALK')+'</span>':ic(27);b.setAttribute('aria-label',JX('中を歩く','Walk inside'));$('zk').appendChild(b);b.onclick=e=>{e.stopPropagation();wkOpen();};}
+ const W0=zkWake;zkWake=function(){W0();const b=$('zkWv');b.classList.add('on');clearTimeout(WLK.bt);WLK.bt=setTimeout(()=>b.classList.remove('on'),3500);};
+ const S0=zkSel;zkSel=function(...a){const r=S0(...a),k=ZK.cur&&ZK.cur.id==='hzn'&&!ZK.lock?'':'none';$('zkWk').style.display=$('zkWv').style.display=k;return r;};}catch(e){console.error(e);}
 
 
 
