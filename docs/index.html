@@ -2496,7 +2496,7 @@ body.wlk #zk,body.wlk #mmDock,body.wlk #ov{opacity:0!important;pointer-events:no
 #wkP{position:absolute;left:calc(74px + env(safe-area-inset-left));top:calc(25px + env(safe-area-inset-top));font-weight:900;font-size:14px;letter-spacing:1px;color:#ffe9b8;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.7);pointer-events:none;border-left:3px solid #e8c66a;padding-left:9px}
 #wkM{position:absolute!important;left:auto!important;bottom:auto!important;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
 #wkH{position:absolute;left:12px;right:112px;top:calc(82px + env(safe-area-inset-top));text-align:left;font-weight:700;font-size:13px;line-height:1.55;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;opacity:0;pointer-events:none}#wkH.go{animation:wkH 7s ease-out}@keyframes wkH{8%{opacity:1}80%{opacity:1}100%{opacity:0}}
-#wkS{position:absolute;z-index:2;left:0;bottom:0;width:min(52vw,330px);height:min(44vh,330px);touch-action:none}
+#wkS{position:absolute;z-index:2;left:0;bottom:0;width:calc(184px + env(safe-area-inset-left));height:calc(196px + env(safe-area-inset-bottom));touch-action:none}
 #wkS .r{position:absolute;left:calc(92px + env(safe-area-inset-left));top:calc(100% - 104px - env(safe-area-inset-bottom));width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:radial-gradient(circle,rgba(150,220,255,.10),rgba(120,200,240,.20));border:2px solid rgba(190,230,255,.55);box-shadow:0 0 14px rgba(0,0,0,.25);opacity:.75;transition:opacity .2s,border-color .15s;pointer-events:none}#wkS .r.on{opacity:1}
 #wkS .r em{position:absolute;inset:25px;border-radius:50%;border:1px dashed rgba(190,230,255,.38)}#wkS .r.run{border-color:#ffb347;box-shadow:0 0 16px rgba(255,170,60,.45)}#wkS .r.run em{border-color:rgba(255,190,90,.6)}
 #wkS .r i{position:absolute;left:50%;top:50%;width:0;height:0;border:6px solid transparent;border-bottom-color:rgba(215,240,255,.7);border-top:0;margin:-3px 0 0 -6px}#wkS .r i:nth-child(1){transform:translateY(-49px)}#wkS .r i:nth-child(2){transform:rotate(90deg) translateY(-49px)}#wkS .r i:nth-child(3){transform:rotate(180deg) translateY(-49px)}#wkS .r i:nth-child(4){transform:rotate(270deg) translateY(-49px)}
@@ -2567,7 +2567,7 @@ body.wlk #zk,body.wlk #mmDock,body.wlk #ov{opacity:0!important;pointer-events:no
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.11</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.12</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4968,7 +4968,7 @@ const AUD_FILES={
  cx_deck:'audio/cx_deck.mp3',
  cx_idle:'audio/cx_idle.mp3',
  cx_nya1:'audio/cx_nya1.mp3',cx_nya2:'audio/cx_nya2.mp3',cx_nya3:'audio/cx_nya3.mp3',cx_nya4:'audio/cx_nya4.mp3',cx_purr:'audio/cx_purr.mp3',
- hg_ball:'audio/hg_ball.mp3',hg_bar:'audio/hg_bar.mp3',hg_barhit:'audio/hg_barhit.mp3',hg_baroff:'audio/hg_baroff.mp3',hg_baron:'audio/hg_baron.mp3',hg_beep:'audio/hg_beep.mp3',hg_can:'audio/hg_can.mp3',hg_clang1:'audio/hg_clang1.mp3',hg_clang2:'audio/hg_clang2.mp3',hg_crane:'audio/hg_crane.mp3',hg_ding:'audio/hg_ding.mp3',hg_drone:'audio/hg_drone.mp3',hg_drop1:'audio/hg_drop1.mp3',hg_drop2:'audio/hg_drop2.mp3',hg_elec:'audio/hg_elec.mp3',hg_eng:'audio/hg_eng.mp3',hg_grt1:'audio/hg_grt1.mp3',hg_grt2:'audio/hg_grt2.mp3',hg_grt3:'audio/hg_grt3.mp3',hg_hit1:'audio/hg_hit1.mp3',hg_hit2:'audio/hg_hit2.mp3',hg_hit3:'audio/hg_hit3.mp3',hg_hit4:'audio/hg_hit4.mp3',hg_hit5:'audio/hg_hit5.mp3',hg_horn:'audio/hg_horn.mp3',hg_net:'audio/hg_net.mp3',hg_pour:'audio/hg_pour.mp3',hg_rat:'audio/hg_rat.mp3',hg_rep:'audio/hg_rep.mp3',hg_repok:'audio/hg_repok.mp3',hg_rim:'audio/hg_rim.mp3',hg_room:'audio/hg_room.mp3',hg_ship:'audio/hg_ship.mp3',hg_steam:'audio/hg_steam.mp3',hg_stp1:'audio/hg_stp1.mp3',hg_stp2:'audio/hg_stp2.mp3',hg_stp3:'audio/hg_stp3.mp3',hg_stp4:'audio/hg_stp4.mp3',hg_tel:'audio/hg_tel.mp3',hg_vent:'audio/hg_vent.mp3',hg_weld:'audio/hg_weld.mp3',hg_wr1:'audio/hg_wr1.mp3',hg_wr2:'audio/hg_wr2.mp3',
+ hg_ball:'audio/hg_ball.mp3',hg_bar:'audio/hg_bar.mp3',hg_barhit:'audio/hg_barhit.mp3',hg_baroff:'audio/hg_baroff.mp3',hg_baron:'audio/hg_baron.mp3',hg_beep:'audio/hg_beep.mp3',hg_can:'audio/hg_can.mp3',hg_clang1:'audio/hg_clang1.mp3',hg_clang2:'audio/hg_clang2.mp3',hg_crane:'audio/hg_crane.mp3',hg_ding:'audio/hg_ding.mp3',hg_drone:'audio/hg_drone.mp3',hg_drop1:'audio/hg_drop1.mp3',hg_drop2:'audio/hg_drop2.mp3',hg_elec:'audio/hg_elec.mp3',hg_eng:'audio/hg_eng.mp3',hg_gst1:'audio/hg_gst1.mp3',hg_gst2:'audio/hg_gst2.mp3',hg_gst3:'audio/hg_gst3.mp3',hg_gst4:'audio/hg_gst4.mp3',hg_hit1:'audio/hg_hit1.mp3',hg_hit2:'audio/hg_hit2.mp3',hg_hit3:'audio/hg_hit3.mp3',hg_hit4:'audio/hg_hit4.mp3',hg_hit5:'audio/hg_hit5.mp3',hg_horn:'audio/hg_horn.mp3',hg_net:'audio/hg_net.mp3',hg_pour:'audio/hg_pour.mp3',hg_rat:'audio/hg_rat.mp3',hg_rep:'audio/hg_rep.mp3',hg_repok:'audio/hg_repok.mp3',hg_rim:'audio/hg_rim.mp3',hg_room:'audio/hg_room.mp3',hg_ship:'audio/hg_ship.mp3',hg_steam:'audio/hg_steam.mp3',hg_stp1:'audio/hg_stp1.mp3',hg_stp2:'audio/hg_stp2.mp3',hg_stp3:'audio/hg_stp3.mp3',hg_stp4:'audio/hg_stp4.mp3',hg_tel:'audio/hg_tel.mp3',hg_vent:'audio/hg_vent.mp3',hg_weld:'audio/hg_weld.mp3',hg_wr1:'audio/hg_wr1.mp3',hg_wr2:'audio/hg_wr2.mp3',
  cx_uend:'audio/cx_uend.mp3',
  cx_hlsc:'audio/cx_hlsc.mp3',
  cx_hlfl:'audio/cx_hlfl.mp3',
@@ -19266,11 +19266,11 @@ function trLive(I,t){const D=v=>add(add(mul(I.cr,v[0]),mul(I.cu,v[1])),mul(I.cf,
 function trLight(I,v){if(v){TUL.pl=[Array.from(PLA),Array.from(PCA)];[[-29.9,30.9,3.4,.60],[-29.9,30.9,-3.2,.60],[-29.9,30.9,-9.8,.55],[-26.9,29.0,.4,.20]].forEach((q,i)=>{const p=IW(I,q[0],q[1],q[2]);PLA.set([p[0],p[1],p[2],i<3?3.6:2.2],i*4);PCA.set([q[3]*.98,q[3],q[3]*1.02],i*3);});}else if(TUL.pl){PLA.set(TUL.pl[0]);PCA.set(TUL.pl[1]);TUL.pl=null;}gl.uniform4fv(U.uPL,PLA);gl.uniform3fv(U.uPC,PCA);}
 // 部屋の人：指揮官・副官（席）、通信、照明、発着艦、状況板の係
 function trCrew(I){const p2=TUL.room===2,u=TUL.u+(p2?1.0:0),y=14.18,dk=p2?tl2(2.35,2.75,u)*(1-tl2(3.4,4.2,u)):0,Y={y},sp=RADIO.sub&&!RADIO.sub.end&&RADIO.sub.pt==='op',t=performance.now()/1000,tk=sp?.05*Math.sin(t*7.7):0,lk=p2?I.p:TUL.sh.t&&TUL.sh.t[0]>0?I.p:IW(I,-10,16,-50),DK=[[-.35,.75,.45,.62],[.35,.75,.45,.62]],D=dk>.4,ty=(a,b)=>[[-.20,-.30+.05*Math.sin(t*5+a),.9,.80],[.20,-.30+.05*Math.sin(t*6.3+b),.9,.80]];
- // 指揮官：立ってマイクを持つ
- cxMan(I,-29.5,3.35,D?-.6:.95,'wo',D?3:6,D?DK:p2&&u>1.2?[[-.3,-.8,.4,.8],[.5,.35+tk,.9,.9,'pt']]:sp?[[-.45,-.62,.15,.72],[.10,.66+tk,.42,.60,'fist']]:[[-.45,-.62,.15,.72],[.45,-.62,.15,.72]],0,{...Y,look:lk,ln:dk*.5});
+ // 艦長：立って指揮をとる（無線で話すのは、耳あてに手を当てている管制員《スカイコントロール》）
+ cxMan(I,-29.5,3.35,D?-.6:.95,'wo',D?3:6,D?DK:p2&&u>1.2?[[-.3,-.8,.4,.8],[.5,.35+tk,.9,.9,'pt']]:[[-.45,-.62,.15,.72],[.45,-.62,.15,.72]],0,{...Y,look:lk,ln:dk*.5});
  for(const[z,c,i]of[[2.05,'y',0],[-1.05,'y',1]])cxMan(I,-28.05,z,1.5,c,D?3:7,D?DK:i?ty(1,2):p2&&u>1?[[-.3,-.2,.9,.8],[.35,.55,.9,.9,'pt']]:[[-.32,-.22,.75,.72],[.32,-.22,.75,.72]],0,{y:y+.18+(D?0:.12),look:lk});
  cxMan(I,-27.0,5.15,D?1.9:1.45,'b',D?2:6,D?DK:ty(3,4),0,{...Y,look:lk,ln:.12});
- cxMan(I,-26.95,-4.35,D?1.2:1.6,'g',D?2:6,D?DK:[ty(5,6)[0],[.10,.60,.40,.60,'fist']],0,{...Y,look:lk,ln:.08});
+ cxMan(I,-26.95,-4.35,D?1.2:1.6,'g',D?2:6,D?DK:sp?[[-.42,-.12+tk*3,.72,.80],[.10,.62+tk,.40,.60,'fist']]:[ty(5,6)[0],[.10,.60,.40,.60,'fist']],0,{...Y,look:lk,ln:.08});
  cxMan(I,-26.95,-6.9,D?1.7:1.5,'w',D?2:6,D?DK:ty(7,8),0,{...Y,look:lk,ln:.12});
  cxMan(I,-26.95,-9.6,D?1.3:1.62,'g',D?2:6,D?DK:ty(9,10),0,{...Y,look:lk,ln:.12});
  cxMan(I,-31.0,-12.5,3.05,'b',6,D?DK:[[-.3,-1,.1],[.15,.42+.07*Math.sin(t*3.1),.95,.80,'fist']],0,{...Y,look:D?I.p:IW(I,-30.7,29.4,-13.4)});
@@ -21968,7 +21968,7 @@ function wkTick(dt){const W=WLK;if(!W.on)return;if(!hzOn()){wkClose();return;}dt
  wkPush();
  const g=W.L===1?TZF+HGY2*clamp((W.z-HGST.z0)/(HGZ2[0]-HGST.z0),0,1):W.L===3?TZF+HGLD[W.ld].h*clamp((wkLd(HGLD[W.ld],W.x,W.z)[1]-wkLz(HGLD[W.ld]))/(HGLD[W.ld].h*.62),0,1):W.L===4?HGE[WEL.at].o[1]:W.L===5?27.2:W.ride?TZF+TZD*hgS(0,1,W.u):W.L===2?13.12:TZF;W.y+=(g-W.y)*(W.ride||W.L===4?1:1-Math.exp(-dt*16));
  const sp=Math.hypot(W.x-ox,W.z-oz)/Math.max(dt,.001),q=W.st;W.st+=Math.min(sp,7)*dt*(sp>4?.56:.74);W.bb=(W.bb||0)+((sp>.4?.6+sp*.12:0)-(W.bb||0))*(1-Math.exp(-dt*7));W.sp=sp;
- if(Math.floor(W.st)!==Math.floor(q)&&sp>.4&&wkSn()){const c=W.L===1||W.L===3;ws1((c?'hg_grt'+(1+(Math.random()*3|0)):'hg_stp'+(1+(Math.random()*4|0))),null,(c?.42:.36)*(.75+.06*sp),.94+Math.random()*.12,(Math.floor(W.st)&1?.14:-.14),W.L===5?1800:0);}
+ if(Math.floor(W.st)!==Math.floor(q)&&sp>.4&&wkSn()){const c=W.L===1||W.L===3;ws1((c?'hg_gst'+(1+(Math.random()*4|0)):'hg_stp'+(1+(Math.random()*4|0))),null,(c?.50:.36)*(.75+.06*sp),.94+Math.random()*.12,(Math.floor(W.st)&1?.14:-.14),W.L===5?1800:0);}
  // 表示
  const pl=W.L===1?JX('格納庫 上段','CATWALK'):W.L===2?JX('飛行甲板','FLIGHT DECK'):W.L===3?JX('作業台の上','WORK STAND'):W.L===4?JX('管制室エレベーター','TOWER LIFT'):W.L===5?JX('航空管制室','CONTROL ROOM'):W.z>HXB?JX('前部作業場','FORWARD WORKSHOP'):W.z>TZH[3]+2?JX('格納庫','HANGAR BAY'):JX('昇降機エリア','ELEVATOR AREA');if(pl!==W.pl){W.pl=pl;$('wkP').textContent=pl;}
  const nl=wkNear()&&!(W.u>0&&W.u<1)&&!(W.h>0&&W.h<1);$('wkL').classList.toggle('on',nl);if(nl){const s=(W.tg?'▼ ':'▲ ')+JX('昇降機','ELEVATOR');if($('wkL').textContent!==s)$('wkL').textContent=s;}
@@ -21984,7 +21984,7 @@ function wkCat(dt){const W=WLK;W.ct=Math.max(0,(W.ct||0)-dt);if((W.cm-=dt)<0){W.
 const WKA={};
 function wkLoop(){const b=AUD.buf.cx_sea;if(!b||!AC)return null;if(WKA.b)return WKA.b;const sr=b.sampleRate,x=Math.floor(2*sr),n=b.length-x-Math.floor(.2*sr),q=AC.createBuffer(b.numberOfChannels,n,sr);for(let c=0;c<b.numberOfChannels;c++){const s=b.getChannelData(c),d=q.getChannelData(c);for(let i=0;i<n;i++)d[i]=i<x?s[i]*Math.sin(i/x*1.5708)+s[n+i]*Math.cos(i/x*1.5708):s[i];}return WKA.b=q;}
 function wkAmb(){if(!wkSn()||!AC)return;if(!WKA.s){const b=wkLoop();if(!b)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=400;g.gain.value=0;s.connect(f);f.connect(g);g.connect(MS);s.start();Object.assign(WKA,{s,f,g});}
- const W=WLK,op=W.L<2?W.h*clamp(1-Math.hypot(W.x-TZC[0],W.z-TZC[1])/45,0,1):0,out=W.L===2?1:W.L===4&&WEL.at===2&&!WEL.mv?.35+.5*WEL.op:0,rm=W.L===5||W.L===4&&WEL.at===3?1:0,v=out?.50*out:rm?.15:W.ride?.02+.48*Math.pow(W.u,2):.02+.30*op,dk_=1-.55*Math.min(1,WX.fl*1.4),lp=out?11000*out:rm?620:W.ride?420+10000*W.u*W.u:420+3200*op,t=AC.currentTime;WKA.g.gain.setTargetAtTime(v*dk_,t,.35);WKA.f.frequency.setTargetAtTime(lp,t,.35);}
+ const W=WLK,op=W.L<2?W.h*clamp(1-Math.hypot(W.x-TZC[0],W.z-TZC[1])/45,0,1):0,out=W.L===2?1:W.L===4&&WEL.at===2&&!WEL.mv?.35+.5*WEL.op:0,rm=W.L===5||W.L===4&&WEL.at===3?1:0,v=out?.20*out:rm?.09:W.ride?.02+.18*Math.pow(W.u,2):.02+.30*op,dk_=1-.6*Math.min(1,WX.fl*1.4),lp=out?5200*out:rm?620:W.ride?420+4800*W.u*W.u:420+3200*op,t=AC.currentTime;WKA.g.gain.setTargetAtTime(v*dk_,t,.35);WKA.f.frequency.setTargetAtTime(lp,t,.35);}
 function wkAmbEnd(){if(!WKA.s)return;const{s,g}=WKA;WKA.s=null;try{g.gain.setTargetAtTime(0,AC.currentTime,.12);setTimeout(()=>{try{s.stop();g.disconnect();}catch(e){}},700);}catch(e){}}
 // ---- 味方機：甲板や管制室にいると、ときどき艦のそばを飛びすぎる ----
 const WKF={L:[],n:7};
@@ -22081,7 +22081,7 @@ const wsNr=L=>{const e=hzIn(eye);let b=L[0],m=1e9;for(const p of L){const d=Math
 function wsTick(dt){WS.tk=(WS.tk||0)+1;for(const k in WS.L)if(WS.L[k].u<WS.tk-3)wsKill(k);const act=wkSn()&&AC&&hzOn()&&(WLK.on||HZQ.in||(HZQ.wo&&ZK.zoom<.25));if(!act||document.hidden){if(WS.in)wsEnd();return;}WS.in=1;const t=ZK.t,W=WLK,F=TZF,once=(k,v,f)=>{const p=WS.n[k];WS.n[k]=v;if(p!==undefined&&p!==v&&v>=0)f();};wsBgm(W.on?.20:.45);if(BGM.g!==WS.bg){WS.bg=BGM.g;WS.bk=null;}
  const hg=!W.on||W.L<2||W.L===3||W.L===4||W.h>0;
  // 艦そのものの音：どこにいても、うっすら聞こえる
- const am=W.on&&W.L===2?.16:W.on&&W.L===5?.20:W.on&&W.L===4?.55:.62;wsSet('ship','hg_ship',null,am,1,{any:1,t:.5});wsSet('vent','hg_vent',wsNr(WSV),hg?.34:0,1,{r:6,f:.9});wsSet('air','hg_vent',null,hg&&!(W.on&&W.L===4)?.055:0,.72,{t:.5});
+ const am=W.on&&W.L===2?.05:W.on&&W.L===5?.20:W.on&&W.L===4?.55:.62;wsSet('ship','hg_ship',null,am,1,{any:1,t:.5});wsSet('vent','hg_vent',wsNr(WSV),hg?.34:0,1,{r:6,f:.9});wsSet('air','hg_vent',null,hg&&!(W.on&&W.L===4)?.055:0,.72,{t:.5});
  // けん引車とフォークリフト
  {const g=hgTugP(t),mv=g.u<20||(g.u>37&&g.u<57);wsSet('tug','hg_eng',[-1.1,F+.9,g.z],hg?.62:0,mv?1.12:.84,{r:3.4,f:1.35,rt:.5});once('tb',mv?Math.floor(t/1.35):-1,()=>ws1('hg_beep',[-1.1,F+1.6,g.z],.20,1.06,null,0,{r:3.5,f:1.3}));}
  {const k=hgFkE(t),p=[-5.4,F+1,k.z];wsSet('fork','hg_eng',p,hg&&k.u>=0&&k.up>.1?.52:0,k.mv?1.32:.98,{r:3,f:1.3,rt:.4});once('fb',k.bk?Math.floor(t/.92):-1,()=>ws1('hg_beep',p,.42,.92,null,0,{r:4,f:1.2}));wsSet('shut','hg_crane',[0,F+7,HG1],k.u>=0&&(k.u>1&&k.u<5||k.u>39&&k.u<44)?.55:0,.74,{r:7});once('sa',k.u>=0&&(k.u<5||k.u>38.5&&k.u<44)?Math.floor(t/.8):-1,()=>ws1('hg_beep',[0,F+13,HG1-1],.34,.72,null,0,{r:8}));}
@@ -22243,7 +22243,8 @@ function wxLaunch(){const W=WLK,D=CVD.us;ZK.act={k:'launch',t0:ZK.t,L:{x:D.cx[0]
 // ---- 味方機の音：近づくと高く、通りすぎると低く、うなりながら遠ざかる ----
 function wxFly(dt){const W=WLK,t=ZK.t,e=hzIn(eye),rm=W.L===5?[.34,850]:W.L===2?[1,2e4]:W.L===4?(WEL.at>=2&&!WEL.mv?[.25+.5*WEL.op,1200+8000*WEL.op]:[.06,300]):[.05+.45*W.h*clamp(1-Math.hypot(W.x-TZC[0],W.z-TZC[1])/50,0,1),500+3000*W.h];let mx=0;
  for(const q of WKF.L){if(q.k>1||t<q.T-7)continue;q.id=q.id||(wxFly.n=(wxFly.n||0)+1);const D=T=>{const p=wkFlyP(q,T);return[p,Math.hypot(p[0]-e[0],p[1]-e[1],p[2]-e[2])];};let d=D(t)[1];d=D(t-d/340)[1];const tr=t-d/340,[p,d1]=D(tr),d2=D(tr+.05)[1],vr=(d2-d1)/.05,dp=clamp(343/(343+vr),.60,1.55),g=Math.pow(62/Math.max(62,d1),.92)*(1-clamp((d1-1100)/500,0,1)),bk=.40+.60*clamp(vr/120+.35,0,1),k=q.k?.45:1,lp=Math.min(rm[1],clamp(15000*Math.pow(70/Math.max(70,d1),.75),900,15000)),o={any:1,r:1e9,lp,t:.05,rt:.05},z=t>q.T+8.3?0:1;
-  wsSet('flt'+q.id,'lp_tur',p,1.05*g*k*rm[0]*z*(1.25-bk*.6),dp*1.12,o);wsSet('flb'+q.id,'lp_ab',p,2.7*g*bk*k*rm[0]*z,dp*.95,o);mx=Math.max(mx,g*rm[0]*z);
+  // ふだんのエンジン音（低い轟き＋ジェットの噴流）を使う。高い笛のような音は入れない
+  const d_=clamp(1+(dp-1)*.42,.84,1.16),nr=clamp(1.25-d1/420,0,1);wsSet('flc'+q.id,'lp_core',p,1.75*g*k*rm[0]*z,d_*.92,{...o,lp:Math.min(o.lp,2400)});wsSet('flf'+q.id,'lp_full',p,1.25*g*(.45+.55*nr)*bk*k*rm[0]*z,d_*.80,{...o,lp:Math.min(o.lp,900+2300*nr)});wsSet('flb'+q.id,'lp_ab',p,2.3*g*bk*k*rm[0]*z,d_*.86,o);mx=Math.max(mx,g*rm[0]*z);
   if(!q.k&&!q.s&&t>=q.T+D(q.T)[1]/340-wkByPk()){q.s=1;const c=wkFlyP(q,q.T);ws1('cx_by',c,2.3*rm[0]*clamp(1.35-D(q.T)[1]/300,.6,1.15),1,null,rm[1]<2e4?rm[1]:0,{any:1,r:1e9});if(W.L===2)setTimeout(()=>{try{vib([40,30,60]);}catch(e){}},wkByPk()*900);}}
  WX.fl+=(mx-WX.fl)*(1-Math.exp(-dt*3));}
 // ---- 視点 ----
@@ -22331,7 +22332,7 @@ const WYN=[
  [[0,'お前さんは、撃ち尽くして帰ってくるから気持ちがいい。余らせて帰られると、また棚に戻すのが重くてな。','I like that you come back empty. Leftovers are heavy to put back on the shelf.']]]},
 {id:'cok',L:0,p:[18.4,-61.0],w:-1.3,c:'w',av:'cap',hu:0,n:['料理長','HEAD COOK'],t:[
  [[0,'なんだ、腹が減ったのか？ 今日はカレーだ。急げ、あと三杯しかない。','Hungry? It\'s curry today. Hurry, only three bowls left.'],[1,'さっき、内線でも聞いた気がする。','I think I heard that on the phone.'],[0,'俺が見るときは、いつも、あと三杯なんだ。不思議だろう。','It\'s always three bowls when I look. Strange, isn\'t it.']],
- [[0,'自販機のおしるこ、夏に売れるんだ。誰が買ってると思う？','That machine sells hot sweet beans in summer. Guess who buys them.'],[1,'……管制長か？','...The control chief?'],[0,'俺からは、何も言ってないからな。','You didn\'t hear it from me.']],
+ [[0,'自販機のおしるこ、夏に売れるんだ。誰が買ってると思う？','That machine sells hot sweet beans in summer. Guess who buys them.'],[1,'……スカイコントロールか？','...Sky Control?'],[0,'俺からは、何も言ってないからな。','You didn\'t hear it from me.']],
  [[0,'海が荒れる日は、汁物はやめておく。前に、味噌汁が全員に平等に行きわたった。……床からな。','No soup on rough days. Once everyone got an equal share of miso soup. ...From the floor.']]]},
 {id:'cat',L:0,p:[-8.4,26.6],w:2.6,c:'p',av:'wom',hu:0,n:['燃料係','FUEL CREW'],t:[
  [[0,'しーっ。いま、艦長がお昼寝中なの。','Shh. The captain\'s napping.'],[1,'艦長が？ こんな所で？','The captain? In here?'],[0,'そう。しっぽのある方の。','Yes. The one with a tail.']],
@@ -22360,8 +22361,8 @@ const WYN=[
  [[0,'この艦は古い。あちこち、きしむ。わしと同じだ。','She\'s an old ship. Creaks all over. Like me.'],[1,'まだ、当分は動きそうだ。','She has plenty of years left.'],[0,'ふん。どっちの話か、聞かんでおこう。','Hmph. I won\'t ask which of us you mean.']],
  [[0,'若いのは、みな空ばかり見る。だが、帰る場所は、いつも下にある。','The young ones only look at the sky. But home is always below.'],[0,'甲板を磨くのは、そのためさ。お前さんたちが、まっすぐ帰れるようにな。','That\'s why I polish this deck. So you can come straight back.']]]},
 {id:'xo',L:5,p:[-32.3,5.9],own:1,av:'lad',hu:0,n:['副官','EXECUTIVE OFFICER'],t:[
- [[0,'管制室へようこそ。飲み物は、機械の上に置かないでくださいね。……前に、誰かさんが置いたので。','Welcome to control. Please don\'t put drinks on the consoles. ...Someone did once.'],[1,'誰だ？','Who?'],[0,'（管制長の背中を見ている）','(She is looking at the control chief\'s back.)']],
- [[0,'管制長、あなたが帰ってくるまで、絶対に席を立たないんです。','The chief never leaves his seat until you\'re back.'],[0,'私が言ったことは、内緒ですよ。','You didn\'t hear that from me.']],
+ [[0,'管制室へようこそ。飲み物は、機械の上に置かないでくださいね。……前に、誰かさんが置いたので。','Welcome to control. Please don\'t put drinks on the consoles. ...Someone did once.'],[1,'誰だ？','Who?'],[0,'（艦長の背中を見ている）','(She is looking at the captain\'s back.)']],
+ [[0,'スカイコントロールの彼、あなたが帰ってくるまで、絶対に席を立たないんです。','Our Sky Control never leaves his seat until you\'re back.'],[0,'私が言ったことは、内緒ですよ。','You didn\'t hear that from me.']],
  [[0,'今日も艦の進路は異常なし。退屈なのは、いいことです。','Course steady, nothing to report. Boring is good.']]]},
 {id:'met',L:5,p:[-31,-12.5],own:1,av:'bng',hu:190,n:['気象係','WEATHER OFFICER'],t:[
  [[0,'明日は晴れ。風は南西、波は低め。飛ぶには、最高の日です。','Clear tomorrow. Wind from the southwest, low swells. A perfect day to fly.'],[1,'当たるのか？','Are you usually right?'],[0,'外れたら、「ときどき戦闘機」と付け足します。','If not, I add "with scattered fighters."']],
@@ -22369,20 +22370,95 @@ const WYN=[
 {id:'rad',L:5,p:[-26.95,-6.9],own:1,av:'wom',hu:150,n:['通信士','RADIO OPERATOR'],t:[
  [[0,'あなたの無線、いつも短くて助かります。皆さん、もっと見習ってほしいくらい。','Your radio calls are always short. Everyone should learn from you.'],[1,'了解。','Copy.'],[0,'ふふ。そういう所です。','Heh. Exactly like that.']],
  [[0,'夜中に、誰もいない周波数を聞くのが好きなんです。ザーッて音の中に、たまに歌が混じる気がして。','I like listening to empty frequencies at night. Sometimes I think there\'s a song in the static.'],[0,'……気のせいです。たぶん。','...Just my imagination. Probably.']]]},
-// いつもの管制官：場面に合う話を選ぶ（if があるものは、その条件のときだけ）
-{id:'op',L:5,p:[-29.5,3.35],own:1,av:'op',hu:0,op:1,n:['SKY CONTROL','SKY CONTROL'],t:[
+{id:'cpt',L:5,p:[-29.5,3.35],own:1,av:'gen',hu:0,n:['艦長','CAPTAIN'],t:[
+ [[0,'{CN}か。よく来たな。……そう固くなるな。敬礼は、一回でいい。','{CN}. Good of you to come. ...At ease. One salute is enough.'],[0,'君の声は、いつもここで聞いている。顔を見るのは、久しぶりだ。','I hear your voice up here every day. It\'s been a while since I saw your face.']],
+ [[0,'この艦がどこへ進むかは、私が決める。だが、どこへ帰ってくるかを決めるのは、いつも、飛んでいる君たちだ。','I decide where this ship goes. But where she waits is decided by you, up there.'],[0,'だから私は、なるべく見つけやすい場所にいるようにしている。','So I try to keep her somewhere easy to find.']],
+ [[0,'望遠鏡で甲板を見てみろ。若いのが、手すりで海を見ているだろう。','Point your telescope at the deck. There\'s a youngster at the railing, watching the sea.'],[1,'……叱らないんですか？','...You won\'t scold him?'],[0,'叱るべきなんだがな。あの顔を見ると、つい、後回しにする。私も昔、あそこに立っていた。','I ought to. But then I see his face, and I put it off. I used to stand there myself.']],
+ [[0,'この艦の本当の艦長は猫だと、言いふらしている者がいるらしい。','I hear someone is telling people a cat is the real captain of this ship.'],[1,'……噂は、聞いています。','...I\'ve heard the rumor.'],[0,'異論はない。あちらの方が、よく眠っている。','No objections. That one sleeps better than I do.']],
+ [[0,'管制員たちを、信じてやってくれ。君が無茶をするたびに、あの席の背中が、少しずつ丸くなる。','Trust our controllers. Every time you do something reckless, the back in that chair hunches a little more.'],[1,'……気をつけます。','...I\'ll be careful.'],[0,'いや、いい。丸くなるのも、あの男の仕事のうちだ。','No, never mind. Hunching is part of his job.']],
+ [[0,'夜は、艦の灯りをできるだけ落とす。だが、着艦の灯りだけは、私が消させない。','At night we dim the ship as much as we can. But I never let them turn off the landing lights.'],[0,'敵に見つかる？ 構わんさ。君たちに見つけてもらえない方が、困る。','The enemy might see us? So be it. Better that than you not finding us.']],
+ [[0,'例の件の報告書は、読んだ。……よくやった。','I read your report on that matter. ...Well done.'],[0,'書いていないことも、あるのだろう。聞かんよ。艦長にも、知らない方がいい話はある。','There are things you left out, I expect. I won\'t ask. Some things a captain is better off not knowing.'],[1,'……ありがとうございます。','...Thank you, sir.']]],
+ if:{5:()=>!!ENV.night,6:()=>duelWon()}},
+// いつもの管制員《スカイコントロール》：場面に合う話を選ぶ（if があるものは、その条件のときだけ）
+{id:'op',L:5,p:[-26.95,-4.35],own:1,av:'op',hu:0,op:1,n:['管制員《スカイコントロール》','SKY CONTROL (CONTROLLER)'],t:[
  [[0,'珍しいじゃないか、{CN}。お前が、こんなところに来るなんて。','Well, this is rare, {CN}. You, up here of all places.'],[1,'声だけの相手の、顔を見に来た。','I came to see the face behind the voice.'],[0,'……見ての通りだ。無線の方が、男前だろう。','...As you can see. I\'m better looking on the radio.'],[0,'まあ、ゆっくりしていけ。ここからの眺めは、この艦で一番だ。','Stay a while. This is the best view on the ship.']],
- [[0,'また来たのか。空より居心地がいいか？','Back again? Is it more comfortable than the sky?'],[1,'ここは、撃たれない。','Nobody shoots at me here.'],[0,'それは保証しかねるな。副官の機嫌による。','I can\'t promise that. Depends on my XO\'s mood.']],
+ [[0,'また来たのか。空より居心地がいいか？','Back again? Is it more comfortable than the sky?'],[1,'ここは、撃たれない。','Nobody shoots at me here.'],[0,'それは保証しかねるな。艦長の機嫌による。','I can\'t promise that. Depends on the captain\'s mood.']],
  [[0,'ひとつ、聞いてもいいか。無線で「後ろだ」と言ったとき、お前はいつも、もう曲がり始めているな。','May I ask something? When I call "behind you", you\'re always turning already.'],[1,'声の感じで、分かる。','I can tell from your voice.'],[0,'……そうか。なら、次からは、もっと落ち着いて言おう。','...I see. Then I\'ll try to sound calmer.']],
  [[0,'ここの仕事はな、数を数えることだ。出ていった数と、帰ってきた数。','My job is counting. How many went out, how many came back.'],[0,'同じ数になった日は、よく眠れる。','On days the numbers match, I sleep well.'],[1,'なら、今夜も眠れるようにする。','Then I\'ll make sure you sleep tonight.']],
  [[0,'この部屋から、発艦の許可を出してみるか？ 普段は、私の仕事だが。','Want to clear a launch from here? It\'s normally my job.'],[0,'許可すると言うだけだ。……ただし、その一言が、案外重い。','You just say "cleared". ...Though that one word weighs more than you\'d think.']],
  [[0,'コーヒーを淹れてやりたいところだが、あいにく切れている。','I\'d offer you coffee, but we\'re out.'],[1,'自販機に、おしるこがあった。','The vending machine has hot sweet beans.'],[0,'…………誰に聞いた？','............Who told you?']],
- [[0,'望遠鏡で甲板を見てみろ。若いのが、手すりで海を見ているだろう。','Point your telescope at the deck. There\'s a youngster at the railing, watching the sea.'],[0,'叱るべきなんだがな。……あの顔を見ると、つい、後回しにする。','I ought to scold him. ...But then I see his face, and I put it off.']],
+ [[0,'《スカイコントロール》は、この席の名前だ。当番が替わっても、みんな、そう名乗る。','Sky Control is the name of this seat. Whoever sits here answers to it.'],[1,'でも、俺のときは、いつもあんただ。','But for me, it\'s always you.'],[0,'……お前の担当だけは、譲っていない。それだけだ。','...I don\'t give up your flights. That\'s all.']],
  [[0,'正直に言うと、お前が海面すれすれを飛ぶたびに、寿命が縮んでいる。','To be honest, every time you skim the waves, I lose a year of my life.'],[1,'あと何年残っている？','How many do you have left?'],[0,'お前の引退までは、もたせるつもりだ。','Enough to last until you retire.']],
  [[0,'夜の管制室は、静かでいい。計器の灯りだけで、海が見えなくなる。','I like this room at night. Only the instrument lights, and the sea disappears.'],[0,'その真っ暗な中から、お前の声が聞こえると、ほっとする。……これは、記録に残すなよ。','Then your voice comes out of that darkness, and I can breathe. ...Keep that off the record.']],
  [[0,'さっきまで風の話をしていたんだが、このあたりの風は、どうも読めん。','We were just talking about the wind. I can\'t read it around here.'],[0,'空に浮いた島なんぞ、海図のどこに書けばいいんだ。','Floating islands. Where on a sea chart am I supposed to put those?']],
  [[0,'たまに、夕方の空を見ていると、もう一機、帰ってくるような気がする。','Sometimes, watching the evening sky, I feel like one more plane is coming home.'],[1,'……ああ。','...Yeah.'],[0,'席は、空けてある。いつでもな。','I keep a spot open. Always.']]],
  if:{8:()=>!!ENV.night,9:()=>FI.on,10:()=>duelWon()}}];
+
+// ===== v39.12：甲板の2人は、今いるステージの話をする。夜だけの話は night:1 =====
+const wyStage=()=>String(CURMAP||'island').replace(/[ND]$/,'');
+const WYM={sct:{
+island:[
+ [[0,'あの島、いい所ですよ。山のてっぺんの雪、夏でも溶けないんです。','Nice island, that one. The snow on the peak never melts, even in summer.'],[1,'登ったのか？','Have you climbed it?'],[0,'双眼鏡で、毎日。','Every day. With binoculars.']],
+ [[0,'浜辺の漁師さんが、よく手を振ってくれるんです。こっちは軍艦なのに。','The fishermen on the beach often wave at us. And we\'re a warship.'],[1,'振り返しているのか？','Do you wave back?'],[0,'任務中ですので。……両手で、振り返してます。','I\'m on duty. ...So I wave with both hands.']],
+ [[0,'新人は、みんなこの島で飛び方を覚えるんです。山に何人の名前がついてるか、知ってます？','Every rookie learns to fly here. Know how many spots on that mountain are named after them?'],[1,'……ぶつかった場所か。','...Where they crashed.'],[0,'かすった場所、です！ みんな元気ですよ。','Where they grazed it! They\'re all fine.']],
+ {night:1,t:[[0,'夜の島は、漁村の灯りだけが見えます。数えたら、いつも同じ数で、ほっとします。','At night you only see the village lights. I count them. Always the same number. It\'s comforting.']]}],
+city:[
+ [[0,'ビルの間を飛ぶとき、窓から見てる人がいるの、気付いてます？','When you fly between the buildings, did you know people watch from the windows?'],[1,'そんな余裕はない。','I have no time to look.'],[0,'この前、子どもが敬礼してました。今度、翼を振ってあげてください。','A kid saluted you the other day. Tip your wings next time.']],
+ [[0,'湾岸の風は、ビルに当たって曲がるんです。煙の流れを見ると、よく分かりますよ。','The harbor wind bends around the towers. Watch how the smoke drifts.'],[1,'参考にする。','I\'ll use that.'],[0,'お役に立てたら、上陸したときに、クレープを一つ。','If it helps, buy me a crepe on shore leave.']],
+ [[0,'高層ビルって、双眼鏡で見ると、最上階だけ電気がついてるんです。ずっと。','Through binoculars, the top floor of that tower is always lit. Always.'],[0,'働きすぎの人がいるんですよ。……わたしより。','Someone up there works too hard. ...Harder than me.']],
+ {night:1,t:[[0,'この街の夜景、艦のみんなで見に来るんです。整備長まで、黙って見てます。','The whole crew comes up to see the city at night. Even the chief just stares.'],[1,'守りがいがあるな。','Worth protecting.'],[0,'はい。だから、電気代は気にせず、つけておいてほしいです。','Yes. So I hope they never turn it off to save power.']]}],
+ruins:[
+ [[0,'あの大きな階段のピラミッド、何段あると思います？','How many steps do you think that great pyramid has?'],[1,'数えたのか？','Did you count?'],[0,'三回数えて、三回とも違いました。遺跡の呪いです。','Three times. Three different answers. It\'s the curse.']],
+ [[0,'砂漠の砂、ここまで飛んでくるんです。整備長が、毎日怒ってます。','Desert sand blows all the way out here. The chief is furious every day.'],[1,'エンジンに悪いからな。','It\'s bad for engines.'],[0,'お弁当にも悪いです。','It\'s bad for lunch, too.']],
+ [[0,'水道橋の下、くぐる人がいるって聞きました。','I heard someone flies under the aqueduct.'],[1,'……誰だろうな。','...I wonder who.'],[0,'目が泳いでますよ。','You\'re looking away.']],
+ {night:1,t:[[0,'夜の遺跡、たまに、灯りがひとつ動くんです。','At night, sometimes, one light moves among the ruins.'],[1,'考古学者だろう。','An archaeologist, surely.'],[0,'空を飛ぶ考古学者、ですか？','A flying one?']]}],
+ty:[
+ [[0,'今、台風の目の中です。まわりは全部、雲の壁。真ん中だけ、うそみたいに静か。','We\'re inside the eye. Walls of cloud all around, and here it\'s eerily calm.'],[1,'壁には近づかない方がいいな。','Best to stay clear of the wall.'],[0,'洗濯物も、あっちへ持っていかれました。今ごろ、別の海です。','It took my laundry. It\'s over some other ocean by now.']],
+ [[0,'艦が目と一緒に動いてるんです。航海長、もう二日寝てません。','The ship moves along with the eye. The navigator hasn\'t slept in two days.'],[0,'だから今日は、みんな小声で話してます。','So everyone is whispering today.']],
+ [[0,'上を見てください。丸い空があるでしょう。井戸の底のカエルって、こんな気持ちなんですね。','Look up. A round piece of sky. So this is how a frog in a well feels.'],[1,'そのカエルは、これから飛ぶんだ。','This frog is about to fly.']],
+ {night:1,t:[[0,'夜は、雲の壁が光るんです。雷が、壁の向こうを走っていく。','At night the wall glows. Lightning runs along behind it.'],[0,'きれいなんですけど、数を数えると、だんだん近づいてる気がして……数えるのをやめました。','It\'s pretty. But when I count, it seems to get closer... so I stopped counting.']]}],
+sky:[
+ [[0,'ここ、空の上の湖なんです。船が、空に浮いてるんですよ。','This is a lake in the sky. Our ship is floating in the air.'],[1,'どうやって運んだんだ？','How did they get it up here?'],[0,'それが、誰に聞いても「上からの命令」って言うんです。上って、ここより上ですか？','Everyone just says "orders from above." Above this?']],
+ [[0,'湖のふちから、水が落ちてるでしょう。下の人には、雨だと思われてるみたいです。','See the water spilling off the edge? People below think it\'s rain.'],[1,'落ちるなよ。','Don\'t fall.'],[0,'落ちたら、着くまでに本が一冊読めそうです。','I could finish a book on the way down.']],
+ [[0,'岩の輪っか、くぐりました？ 記録をつけてるんです。今のところ、一位は鳥です。','Did you fly through the stone ring? I keep score. So far a bird is winning.'],[1,'……次は抜く。','...I\'ll beat it next time.']],
+ {night:1,t:[[0,'今日は、空に緑の光が出てます。見張り番、みんな上ばかり見てて、誰も前を見てません。','There\'s green light in the sky tonight. All the lookouts are staring up. Nobody\'s watching ahead.'],[1,'君は？','And you?'],[0,'……今、前を見ました。','...I just looked ahead.']]}],
+strato:[
+ [[0,'ここまで来ると、地面が丸いって、よく分かりますね。','Up here you can really tell the ground is round.'],[0,'空が黒いのに、昼なんです。目覚まし時計が、あてになりません。','The sky is black but it\'s daytime. Alarm clocks are useless.']],
+ [[0,'息が白いどころか、息が見えません。だから、おしゃべりは手短に。以上です！','I can\'t even see my breath up here. So let\'s keep it short. That\'s all!'],[1,'了解。','Copy.']]],
+ocean:[
+ [[0,'見渡すかぎり、海です。地図係が、紙を青く塗って「できた」って言ってました。','Nothing but sea. The map guy painted a sheet blue and said "done."'],[1,'敵が来れば、すぐ分かるな。','We\'ll spot the enemy right away.'],[0,'向こうからも、すぐ分かるんですけどね。','They\'ll spot us right away, too.']],
+ [[0,'さっき、イルカの群れが艦を追い抜いていきました。艦長、ちょっと悔しそうでした。','A pod of dolphins just overtook us. The captain looked a little hurt.']],
+ [[0,'古いプロペラ機が並ぶ日は、甲板が、いい匂いになるんです。油と、木の匂い。','On days when the old prop planes line up, the deck smells wonderful. Oil and wood.'],[1,'分かる気がする。','I think I know what you mean.']]],
+rg:[
+ [[0,'ここが、最後の守りの線だそうです。うしろは、もう、わたしたちの街。','They say this is the last line. Behind us is home.'],[1,'なら、ここで止める。','Then we stop them here.'],[0,'……その言い方、日誌に書いておきますね。','...I\'m writing that in the log.']],
+ [[0,'今日は、みんな静かです。でも、手は震えてません。隣を見ると、知ってる顔があるから。','Everyone\'s quiet today. But no one\'s hands are shaking. There\'s a familiar face beside each of us.']]]},
+cam:{
+island:[
+ [[0,'動かないで。……はい、撮れた。島を背にすると、誰でも三割増しで英雄に見えるのよ。','Hold still. ...Got it. Put that island behind anyone and they look thirty percent more heroic.'],[1,'残りの七割は？','And the other seventy?'],[0,'あなたの場合は、もう足りてるわ。','You\'re already covered.']],
+ [[0,'読者がいちばん喜ぶ写真、知ってる？ 戦闘じゃないの。あの島の、夕ごはんの煙よ。','Know what readers love most? Not combat. Smoke from supper on that island.']]],
+city:[
+ [[0,'この街の人に、あなたのことを聞いて回ったの。「うるさいけど、いてくれると安心」ですって。','I asked people in this city about you. "Loud, but we feel safe with him around."'],[1,'……褒められたのか？','...Was that praise?'],[0,'見出しにしたいくらいの、最高の褒め言葉よ。','The best kind. I\'d run it as a headline.']],
+ [[0,'ビルの窓に、あなたの機体が映った写真があるの。何百枚も撮って、一枚だけ。','I have one shot of your plane reflected in a tower window. One, out of hundreds.'],[1,'見せてくれるか。','Can I see it?'],[0,'戦争が終わったら、いちばん大きく引き伸ばして、あげる。','When the war is over, I\'ll give you the biggest print I can make.']]],
+ruins:[
+ [[0,'何千年も前の人が作った都の上で、今の人が戦ってる。……写真の説明文が、書けないのよ。','People fighting above a city built thousands of years ago. ...I can\'t write the caption.'],[1,'「静かにしてほしい」とかはどうだ。','How about "Please keep it down."'],[0,'採用。','Sold.']],
+ [[0,'レンズに砂が入って、昨日の写真、全部ぼやけたの。でも、あなたの機体だけ、すごく速く見える。','Sand got in my lens and everything blurred. But your plane looks incredibly fast.']]],
+ty:[
+ [[0,'台風の目の中で撮った写真なんて、世界で私しか持ってないわ。たぶん。','I must be the only person with photos from inside a typhoon\'s eye. Probably.'],[1,'帰れたら、の話だな。','If we get back.'],[0,'縁起でもない。だからあなたが、道を開けるんでしょう？','Don\'t jinx it. That\'s why you\'re clearing the way, right?']],
+ [[0,'カメラを五台持ってきて、残り二台。風って、泥棒より手が早いのね。','I brought five cameras. Two left. Wind has quicker hands than a thief.']]],
+sky:[
+ [[0,'編集長に写真を送ったら、「合成はやめろ」って返事が来たの。','I sent my editor a photo. He wrote back, "Stop faking it."'],[1,'気持ちは分かる。','I understand him.'],[0,'次は、あなたが湖の上を飛んでるところを送るわ。もっと怒られそう。','Next I\'ll send one of you flying over the lake. He\'ll be even angrier.']],
+ [[0,'下が雲だと、影が落ちるのよ。あなたの機体の影、丸い虹に囲まれてた。','With cloud below, planes cast shadows. Yours had a round rainbow around it.'],[1,'知らなかった。','I never knew.'],[0,'飛んでる本人には、見えないものね。だから私がいるの。','The one flying never sees it. That\'s what I\'m here for.']]],
+strato:[
+ [[0,'一枚撮るたびに、指の感覚がなくなるの。でも、この青い線……地球のふちだけは、撮らせて。','Every shot numbs my fingers. But that blue line... the edge of the world. Let me have that one.']]],
+ocean:[
+ [[0,'海しかない写真って、難しいの。大きさが分からないから。……だから、ちょっとそこに立って。','Photos of only sea are hard. There\'s no sense of scale. ...So go stand over there.'],[1,'物差し代わりか。','I\'m a ruler now.'],[0,'世界一、高くつく物差しね。','The most expensive ruler in the world.']],
+ [[0,'艦隊が並ぶと、壮観でしょう。でも私、いつも、手すりで靴紐を結んでる人を撮っちゃうの。','A fleet in line is magnificent. But I always end up shooting someone tying their shoe by the rail.']]],
+rg:[
+ [[0,'今日は、フィルムを一本だけ残してあるの。何に使うか、分かる？','I\'ve saved one last roll of film. Know what it\'s for?'],[1,'勝った写真か。','The victory photo.'],[0,'みんなが、ごはんを食べてる写真。勝ったら、必ず撮るわ。','Everyone eating supper. When we win, I\'m taking it.']]]}};
+WYN.splice(WYN.length-1,0,
+ {id:'sct',L:2,p:[-15.5,14],w:-1.5,c:'g',av:'bng',hu:70,st:1,n:['偵察員','LOOKOUT'],get t(){return wyST('sct');}},
+ {id:'cam',L:2,p:[13.5,38],w:1.2,c:'w',av:'wom',hu:285,st:1,n:['従軍カメラマン','WAR PHOTOGRAPHER'],get t(){return wyST('cam');}});
+const wyST=id=>(WYM[id][wyStage()]||WYM[id].island).map(q=>Array.isArray(q)?q:q.t),wySN=(id,i)=>{const q=(WYM[id][wyStage()]||WYM[id].island)[i];return!!(q&&q.night);};
 
 // ===== v39.09：バリア発生装置・機体の修復装置・艦の人たちとの会話・マップの印 =====
 const WY={bar:{on:0,k:0,hits:[],cd:0,tc:null},rp:{st:'dmg',t:0,p:0,h:[1,1,1,1,1]},tk:null,near:null,st:{}};
@@ -22430,11 +22506,13 @@ function wyTick(dt){const b=WY.bar,r=WY.rp,t=ZK.t,W=WLK;b.k=clamp(b.k+(b.on?dt/1
  else if(r.st==='ok'){r.t+=dt;if(r.t>15&&!r.b){r.b=1;if(wsD([WYR.x,TZF+2,WYR.z])<16)wxSay(JX('「次の試験のため、穴を開けまーす！」','"Making new holes for the next test!"'),3);}if(r.b){const n=Math.floor((r.t-16.2)/.42);if(n>=0&&n<5&&r.h[n]<1){r.h[n]=1;ws1('hg_hit'+(1+n),[WYR.x,TZF+2,WYR.z],.9,.8,null,0,{r:6});}if(n>=5){r.st='dmg';r.t=0;r.b=0;}}}
  wsSet('repr','hg_rep',[WYR.x-.4,TZF+1.9,WYR.z-1.6+3.2*r.p],r.st==='run'?.62*Math.min(1,r.t*2,(7.2-r.t)*2):0,1,{r:4,f:1.1});
  // 人：話しているときはこちらを向き、近くに来ると顔だけ向ける
- for(const n of WYN){if(n.own)continue;const a=n.a||(n.a={w:n.w,h:0,g:0}),tk=WY.tk&&WY.tk.n===n,dx=W.x-n.p[0],dz=W.z-n.p[1],d=Math.hypot(dx,dz),to=Math.atan2(dx,dz),same=n.L===W.L&&!W.md,tw=tk?to:n.w;a.w+=hgTn(a.w,tw)*(1-Math.exp(-dt*(tk?5:2)));let h=same&&d<5?hgTn(a.w,to):0;if(Math.abs(h)>1.5)h=0;a.h+=(clamp(h,-1.05,1.05)-a.h)*(1-Math.exp(-dt*5));a.g+=((tk&&WY.tk.ty&&WY.tk.k===0?1:0)-a.g)*(1-Math.exp(-dt*7));}
+ for(const n of WYN){if(n.own)continue;const a=n.a||(n.a={w:n.w,h:0,g:0}),tk=WY.tk&&WY.tk.n===n,dx=W.x-n.p[0],dz=W.z-n.p[1],d=Math.hypot(dx,dz),to=Math.atan2(dx,dz),same=n.L===W.L&&!W.md,tw=tk?to:n.w;a.w+=hgTn(a.w,tw)*(1-Math.exp(-dt*(tk?5:2)));let h=same&&d<5?hgTn(a.w,to):0;if(Math.abs(h)>1.5)h=0;a.h+=(clamp(h,-1.05,1.05)-a.h)*(1-Math.exp(-dt*5));a.t=(a.t||0)+((tk||same&&d<3.2?1:0)-(a.t||0))*(1-Math.exp(-dt*4));a.g+=((tk&&WY.tk.ty&&WY.tk.k===0?1:0)-a.g)*(1-Math.exp(-dt*7));}
  wyBtn();wyHL(dt);}
 {const T0=zkTick;zkTick=function(dt){T0(dt);if(WLK.on)try{wyTick(Math.min(dt,.05));}catch(e){}};}
 // ---- 描く ----
-function wyMan(D,at,T,n,y){const a=n.a||{w:n.w,h:0,g:0},t=ZK.t+n.p[0]*3.7,g=a.g,br=.02*Math.sin(t*1.5),B={doc:[.55,1.25,.15,.3],bud:[.35,1.75,.35,1.75],wat:[.7,.5,.7,.5],wav:[.8,.55,.8,.55],lso:[.1,.2,.5,1.7],chf:[.05,.2,-.25,1.1]}[n.id]||[.04,.18,.04,.18],q=g*(.45+.35*Math.sin(t*3.3)),e=g*(.5+.4*Math.sin(t*2.6+1));hgAct(D,at,T,n.p[0],y,n.p[1],a.w,n.c,[.02,.0,-.02,.0,B[0]+br+.25*g*Math.sin(t*2.1),B[1],B[2]-br+q,B[3]+e],{hd:a.h,nd:.05+.05*g*Math.sin(t*4.3),dy:br*.15});}
+// 手に持つ物：双眼鏡とカメラ
+const wyBino=()=>hgBit('wybn',m=>{for(const s of[-1,1])m.lt([s*.055,0,-.06],[0,0,1],[[0,.034],[.07,.036],[.10,.050],[.17,.052],[.17,.044],[.15,0]],FMK.k,10);m.cb(0,0,-.01,.06,.03,.06,FMK.d,.01);for(const s of[-1,1])m.box(s*.14,-.02,0,.08,.03,.04,FMK.k,KFZ);}),wyCamr=()=>hgBit('wycm',m=>{m.cb(0,0,0,.20,.12,.08,FMK.k,.015);m.cb(0,.075,0,.07,.04,.06,FMK.d,.01);m.lt([0,-.005,.04],[0,0,1],[[0,.045],[.05,.045],[.05,.052],[.10,.052],[.10,.040],[.08,0]],[.10,.10,.11],12);m.box(.07,.068,.0,.03,.02,.03,[.8,.1,.08],KFZ);for(const s of[-1,1])m.box(s*.13,-.02,0,.08,.03,.04,FMK.k,KFZ);});
+function wyMan(D,at,T,n,y){const a=n.a||{w:n.w,h:0,g:0},t=ZK.t+n.p[0]*3.7,g=a.g,br=.02*Math.sin(t*1.5),B={doc:[.55,1.25,.15,.3],bud:[.35,1.75,.35,1.75],wat:[.7,.5,.7,.5],wav:[.8,.55,.8,.55],lso:[.1,.2,.5,1.7],chf:[.05,.2,-.25,1.1]}[n.id]||(n.st?[1.32-.78*(a.t||0),1.62-.42*(a.t||0),1.32-.78*(a.t||0),1.62-.42*(a.t||0)]:[.04,.18,.04,.18]),q=n.st?0:g*(.45+.35*Math.sin(t*3.3)),e=n.st?0:g*(.5+.4*Math.sin(t*2.6+1));if(n.st){const u=a.t||0,c=Math.cos(a.w),s=Math.sin(a.w),z=.30+.05*u,h=1.575-.36*u+br*.15;draw(n.id==='sct'?wyBino():wyCamr(),mdl(D(c,0,-s),D(0,1,0),D(s,0,c),at(n.p[0]+s*z,y+h,n.p[1]+c*z)),T);}hgAct(D,at,T,n.p[0],y,n.p[1],a.w,n.c,[.02,.0,-.02,.0,B[0]+br+.25*g*Math.sin(t*2.1),B[1],B[2]-br+q,B[3]+e],{hd:a.h,nd:.05+.05*g*Math.sin(t*4.3),dy:br*.15});}
 // 話せる人の頭の上に浮かぶ、下向きの三角
 const wyNG=(n,y,fn)=>{if(!WLK.on)return;const q=WYH2.n.find(q=>q.r===n);if(q)wyGlow(WYCG,q.k,[n.p[0],y+1,n.p[1]],.14,fn);};
 const wyTri=()=>hgBit('wyt',m=>{const c=[.25,1,.42],d=[.12,.72,.28],P=[[-.15,.13,-.15],[.15,.13,-.15],[.15,.13,.15],[-.15,.13,.15]],b=[0,-.15,0];for(let i=0;i<4;i++)m.t(P[i],b,P[(i+1)%4],i%2?c:d,1);m.q(P[0],P[3],P[2],P[1],[.70,1,.74],1);});
@@ -22443,7 +22521,7 @@ function wyTr(D,at,n,y){if(!WLK.on||WY.near===n&&!WY.tk||WY.tk&&WY.tk.n===n)retu
 var WYT=null;const WYO=Array.from({length:8},()=>new Float32Array(16)),WYH2={g:[],n:[]};
 function wyOD(m,M){gl.disableVertexAttribArray(A.C);gl.vertexAttrib4f(A.C,WYT[0],WYT[1],WYT[2],1);gl.uniformMatrix4fv(U.uM,false,M);gl.uniform4fv(U.uT,T0);for(const q of WYO){gl.uniformMatrix4fv(U.uVP,false,q);gl.drawArrays(gl.TRIANGLES,0,m.n);}gl.uniformMatrix4fv(U.uVP,false,VP);gl.enableVertexAttribArray(A.C);}
 // p＝その物の中心（艦の中の座標）、k＝光の強さ、bk＝奥へ下げる距離
-function wyGlow(c,k,p,bk,fn){if(k<=.02)return;const e=hzIn(eye),d=Math.max(.7,Math.hypot(p[0]-e[0],p[1]-e[1],p[2]-e[2])),w=(1.3+1.5*k)*(innerWidth<innerHeight?1:1.05),dz=2*(NEARZ||.12)*bk/(d*d);for(let i=0;i<8;i++){const a=i*.7854,dx=Math.cos(a)*2*w/innerWidth,dy=Math.sin(a)*2*w/innerHeight,q=WYO[i];for(let j=0;j<16;j+=4){q[j]=VP[j]+dx*VP[j+3];q[j+1]=VP[j+1]+dy*VP[j+3];q[j+2]=VP[j+2]+dz*VP[j+3];q[j+3]=VP[j+3];}}const b=k*(.80+.20*Math.sin(ZK.t*4.2));WYT=[c[0]*b,c[1]*b,c[2]*b];try{fn();}finally{WYT=null;}}
+function wyGlow(c,k,p,bk,fn){if(k<=.02)return;const e=hzIn(eye),d=Math.max(.7,Math.hypot(p[0]-e[0],p[1]-e[1],p[2]-e[2])),w=(1.3+1.5*k)*(innerWidth<innerHeight?1:1.05),dz=2*(NEARZ||.12)*bk/(d*d);for(let i=0;i<8;i++){const a=i*.7854,dx=Math.cos(a)*2*w/innerWidth,dy=Math.sin(a)*2*w/innerHeight,q=WYO[i];for(let j=0;j<16;j+=4){q[j]=VP[j]+dx*VP[j+3];q[j+1]=VP[j+1]+dy*VP[j+3];q[j+2]=VP[j+2]+dz*VP[j+3];q[j+3]=VP[j+3];}}const b=k*(.80+.20*Math.sin(ZK.t*4.2));if(WX.red&&WLK.L<2)c=[1.5,1.5,1.5];WYT=[c[0]*b,c[1]*b,c[2]*b];try{fn();}finally{WYT=null;}}
 const wyOM=k=>{const q='wo_'+k;if(MESH[q])return MESH[q];if(!WXR[k])return null;const L=[];for(const[o,a,b]of WXR[k]){const d=MESH['sl_'+o]&&MESH['sl_'+o].d;if(!d)return null;L.push(d.slice(a,b));}let n=0;for(const x of L)n+=x.length;const f=new Float32Array(n);n=0;for(const x of L){f.set(x,n);n+=x.length;}return MESH[q]=tzBuf(f);};
 const WYCB=[.30,.80,1],WYCG=[.35,1,.48];
 // どれを光らせるか：近い物から2つずつ。操作・会話できる距離なら強く
@@ -22470,7 +22548,7 @@ function wyFx(R,U){const b=WY.bar,W=WLK;if(!W.on||!hzOn())return;const o=ZK.o,[D
 // ---- 会話 ----
 const wySeen=(()=>{try{return JSON.parse(STORE.get('pixsky_tlk')||'{}')||{};}catch(e){return{};}})();
 // まだ聞いていない話から順に。条件つきの話は、合うときに先に出す
-function wyPick(n){const s=wySeen[n.id]||(wySeen[n.id]=[]),ok=i=>!n.if||!n.if[i]||!!n.if[i](),I=n.t.map((_,i)=>i).filter(ok),L=I.filter(i=>!s.includes(i));let i;if(!s.includes(0))i=0;else if(L.length)i=L.find(j=>n.if&&n.if[j])??L[0];else{const R=I.filter(j=>j!==n.ls);i=R[Math.random()*R.length|0]??0;}if(!s.includes(i))s.push(i);n.ls=i;try{STORE.set('pixsky_tlk',JSON.stringify(wySeen));}catch(e){}return n.t[i];}
+function wyPick(n){const sk=n.id+(n.st?':'+wyStage():''),s=wySeen[sk]||(wySeen[sk]=[]),ngt=i=>n.st&&wySN(n.id,i),ok=i=>ngt(i)?!!ENV.night:!n.if||!n.if[i]||!!n.if[i](),I=n.t.map((_,i)=>i).filter(ok),L=I.filter(i=>!s.includes(i));let i;if(!s.includes(0))i=0;else if(L.length)i=L.find(j=>n.if&&n.if[j]||ngt(j))??L[0];else{const R=I.filter(j=>j!==n.ls);i=R[Math.random()*R.length|0]??0;}if(!s.includes(i))s.push(i);n.ls=i;try{STORE.set('pixsky_tlk',JSON.stringify(wySeen));}catch(e){}return n.t[i];}
 const wyPx=q=>{const o=ZK.o,m=VP,p=add(o.p,add(add(mul(o.r,q[0]),mul(o.u,q[1])),mul(o.f,q[2]))),k=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return k<.12?null:[((m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/k*.5+.5)*innerWidth,(.5-(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/k*.5)*innerHeight,k];},wyFl=n=>n.L===5?27.2:n.L===2?13.12:TZF+(n.L?HGY2:0);
 // 吹き出し：顔の横に出す。しっぽの先が口もとに来る。右に入らないときは左側に
 function wyBtn(){const W=WLK,b=$('wxK');if(!b)return;let B=null,bd=1e9,bp=null;const w=innerWidth,h=innerHeight;if(!WX.sc&&!W.md&&!WY.tk&&W.L!==4&&W.L!==3&&ZK.o)for(const n of WYN){if(n.L!==W.L)continue;const d=Math.hypot(n.p[0]-W.x,n.p[1]-W.z);if(d>3.6)continue;const q=wyPx([n.p[0],wyFl(n)+(n.L===5?1.48:1.58),n.p[1]]);if(!q||q[0]<w*.03||q[0]>w*.97)continue;const c=d+Math.abs(q[0]/w-.5)*4.4;if(c<bd){bd=c;B=n;bp=q;}}
@@ -22482,9 +22560,11 @@ function wyTap(x,y){const W=WLK;if(!W.on||W.md||WX.sc||WY.tk||!ZK.o)return 0;let
  if(!b)return 0;try{vib(12);}catch(e){}b();return 1;}
 {const H0=hgTap;hgTap=function(x,y){return H0(x,y)||(WLK.on?wyTap(x,y):0);};}
 function wyTalk(n){const W=WLK;if(!n||WY.tk)return;W.vx=W.vz=0;W.sp=0;if(W.pad){W.pad.m=0;W.pad=null;const r=document.querySelector('#wkS .r');if(r){r.classList.remove('on','run');r.querySelector('b').style.transform='';}}W.k={};wxSay('');WY.tk={n,L:wyPick(n),i:-1,ty:0,ch:0,k:0};$('wlk').classList.add('tk');wyNext();}
-function wyNext(){const K=WY.tk;if(!K)return;if(K.ty){K.ty=0;K.ch=K.f.length;$('wyP').textContent=K.f;$('wkT').classList.add('nx');return;}K.i++;const l=K.L[K.i];if(!l){wyEnd();return;}K.k=l[0];K.f=(LANG==='en'?l[2]:l[1]).replace(/\{CN\}/g,stName());K.ch=0;K.ty=1;K.t0=performance.now();$('wkT').classList.remove('nx');$('wkT').classList.toggle('me',!!l[0]);$('wyN').textContent=l[0]?stName():JX(K.n.n[0],K.n.n[1]);$('wyP').textContent='';$('wyV').style.filter=!l[0]&&K.n.hu?'hue-rotate('+K.n.hu+'deg)':'';K.pf=-1;}
+function wyNext(){const K=WY.tk;if(!K)return;if(K.ty){K.ty=0;K.ch=K.f.length;$('wyP').textContent=K.f;$('wkT').classList.add('nx');return;}K.i++;const l=K.L[K.i];if(!l){wyEnd();return;}K.k=l[0];K.f=(LANG==='en'?l[2]:l[1]).replace(/\{CN\}/g,stName());K.ch=0;K.ty=1;K.t0=performance.now();$('wkT').classList.remove('nx');$('wkT').classList.toggle('me',!!l[0]);$('wyN').textContent=l[0]?stName():JX(K.n.n[0],K.n.n[1]);$('wyP').textContent='';K.pf=-1;}
 function wyEnd(){WY.tk=null;const w=$('wlk');if(w)w.classList.remove('tk');}
-const wyPI={};function wyFace(){const K=WY.tk,t=performance.now()/1000,id=K.k?'pl':K.n.av,fr=(K.ty&&(t*7.5|0)%2?1:0)|(t%3.4<.13?2:0)|5<<2;if(K.pf===id+fr)return;K.pf=id+fr;const g=$('wyV').getContext('2d');g.imageSmoothingEnabled=false;let im;try{im=K.k?avImg(avCur(),20):id==='op'?ptImg('op',fr):wyPI[id+fr]||(wyPI[id+fr]=ptMake48(id,fr));g.clearRect(0,0,96,96);g.drawImage(im,0,0,96,96);}catch(e){}}
+// 顔の絵の色ちがい：服や背景だけ色を変え、肌の色はそのまま
+function wyHue(im,hu){const c=document.createElement('canvas'),w=c.width=im.width,h=c.height=im.height,g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,w,h),d=I.data;for(let i=0;i<d.length;i+=4){const r=d[i],G_=d[i+1],b=d[i+2],mx=Math.max(r,G_,b),mn=Math.min(r,G_,b),C=mx-mn;if(!C)continue;let H=mx===r?((G_-b)/C+6)%6:mx===G_?(b-r)/C+2:(r-G_)/C+4;H*=60;const S=C/mx;if(H<48&&mx>70&&S>.10&&S<.78||H>345&&mx>120&&S<.6)continue;H=(H+hu)%360/60;const x=C*(1-Math.abs(H%2-1)),q=H<1?[C,x,0]:H<2?[x,C,0]:H<3?[0,C,x]:H<4?[0,x,C]:H<5?[x,0,C]:[C,0,x];for(let k=0;k<3;k++)d[i+k]=q[k]+mn;}g.putImageData(I,0,0);return c;}
+const wyPI={};function wyFace(){const K=WY.tk,t=performance.now()/1000,id=K.k?'pl':K.n.av,fr=(K.ty&&(t*7.5|0)%2?1:0)|(t%3.4<.13?2:0)|5<<2;if(K.pf===id+fr)return;K.pf=id+fr;const g=$('wyV').getContext('2d');g.imageSmoothingEnabled=false;let im;try{im=K.k?avImg(avCur(),20):id==='op'?ptImg('op',fr):wyPI[id+fr+'h'+K.n.hu]||(wyPI[id+fr+'h'+K.n.hu]=K.n.hu?wyHue(ptMake48(id,fr),K.n.hu):ptMake48(id,fr));g.clearRect(0,0,96,96);g.drawImage(im,0,0,96,96);}catch(e){}}
 // 会話中：歩かずに、相手の方を向く
 function wyTalkT(dt){const W=WLK,K=WY.tk,n=K.n,dx=n.p[0]-W.x,dz=n.p[1]-W.z,d=Math.hypot(dx,dz),e=1-Math.exp(-dt*5);W.yaw+=hgTn(W.yaw,Math.atan2(dx,dz))*e;W.pit+=(Math.atan2(-.06,d)-(innerHeight>innerWidth?.16:.10)-W.pit)*e;W.bb=(W.bb||0)*(1-e);
  if(K.ty){const c=Math.min(K.f.length,Math.floor((performance.now()-K.t0)/1000*(LANG==='en'?44:27)));if(c>K.ch){if((c>>1)!==(K.ch>>1)&&wkSn())tone(K.k?520:n.op?760:430+((n.id.charCodeAt(0)*37+n.id.charCodeAt(1)*11)%9)*52,.015,'square',.012);K.ch=c;$('wyP').textContent=K.f.slice(0,c);}if(c>=K.f.length){K.ty=0;$('wkT').classList.add('nx');}}wyFace();}
