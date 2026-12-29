@@ -2521,7 +2521,7 @@ body.tgR #gz .bt .sm{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.02</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.03</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -6617,7 +6617,7 @@ const WFS=`precision highp float;varying vec3 vW;uniform vec3 uCam;uniform vec3 
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(.5,a.y*.75)));}
-void main(){vec2 p=vW.xz;if(dot(uHg.zw,uHg.zw)>.1){vec2 q=p-uHg.xy;float z=dot(q,uHg.zw),x=abs(dot(q,vec2(uHg.w,-uHg.z)));if(z>-93.5&&z<86.5&&x<min(22.4,22.4-(z-30.)*.157))discard;}vec2 rp=p-uRp.xy;float rr=length(rp);if(uRp.w>0.&&uRm<.5&&rr<758.)discard;vec3 V=uCam-vW;float d=length(V);V/=d;float fd=clamp(1.-d/2400.,0.,1.);
+void main(){vec2 p=vW.xz;if(dot(uHg.zw,uHg.zw)>.1){vec2 q=p-uHg.xy;float z=dot(q,uHg.zw),x=abs(dot(q,vec2(uHg.w,-uHg.z)));if((z>-93.5&&z<86.5&&x<min(22.4,22.4-(z-30.)*.157))||(z>80.&&z<95.5&&x<8.))discard;}vec2 rp=p-uRp.xy;float rr=length(rp);if(uRp.w>0.&&uRm<.5&&rr<758.)discard;vec3 V=uCam-vW;float d=length(V);V/=d;float fd=clamp(1.-d/2400.,0.,1.);
  vec2 g=vec2(0.);float H=0.;float ph;
  float hmv=-40.;if(uHon>.5){vec2 uv=((p+uHS.x)/uHS.y+.5)/uHS.z;if(uv.x>0.&&uv.y>0.&&uv.x<1.&&uv.y<1.)hmv=texture2D(uHM,uv).r*120.-60.;}
  ph=dot(p,vec2(.8,.6))*.018+uT*.9;H+=2.2*sin(ph);g+=vec2(.8,.6)*(2.2*.018*cos(ph));
@@ -20752,7 +20752,7 @@ const tzBuf=a=>{const d=new Float32Array(a),b=gl.createBuffer();gl.bindBuffer(gl
 // 昇降機の印：どの出撃でも甲板に見える
 const tzMark=()=>slMk('tzMark',m=>{const Y=[.86,.64,.10],K=[.05,.05,.055],[a,b,c,e]=TZH,h=13.17;for(let i=0;i<14;i++){const x=a+(b-a)*(i+.5)/14;for(const z of[c,e])m.box(x,h,z,1.52,.05,.5,i%2?Y:K,KFZ);}for(let i=0;i<14;i++){const z=c+(e-c)*(i+.5)/14;for(const x of[a,b])m.box(x,h,z,.5,.05,1.6,i%2?Y:K,KFZ);}for(const x of[a+1.3,b-1.3])for(const z of[c+1.3,e-1.3])m.box(x,h,z,.9,.05,.9,Y,KFZ);});
 {const S0=cxShip;cxShip=()=>{if(!MESH.cxS){const s=S0(),k=tzMark();if(s.d&&k.d)MESH.cxS=tzBuf([...s.d,...k.d]);}if(tzOn()&&INTRO.tz.dk)return tzHull();return S0();};}
-function tzHull(){if(MESH.tzHull)return MESH.tzHull;const inn=[];let d=tzCut(MESH.cxS.d,[TZH[0],TZH[1],10.4,14,TZH[2],TZH[3]],inn);d=hgCut(d,HGPL());const top=[];for(let i=0;i<inn.length;i+=30)if(Math.min(inn[i+1],inn[i+11],inn[i+21])>12.95)for(let k=0;k<30;k++)top.push(inn[i+k]);const mid=TZC[0];MESH.tzDrL=tzBuf(tzCut(top,[mid,99,0,99,-999,999]));MESH.tzDrR=tzBuf(tzCut(top,[-99,mid,0,99,-999,999]));return MESH.tzHull=tzBuf(d);}
+function tzHull(){if(MESH.tzHull)return MESH.tzHull;const inn=[];let d=tzCut(MESH.cxS.d,[TZH[0],TZH[1],10.4,14,TZH[2],TZH[3]],inn);d=hgCut(hgCut(d,HGPL()),HGPL2());const top=[];for(let i=0;i<inn.length;i+=30)if(Math.min(inn[i+1],inn[i+11],inn[i+21])>12.95)for(let k=0;k<30;k++)top.push(inn[i+k]);const mid=TZC[0];MESH.tzDrL=tzBuf(tzCut(top,[mid,99,0,99,-999,999]));MESH.tzDrR=tzBuf(tzCut(top,[-99,mid,0,99,-999,999]));return MESH.tzHull=tzBuf(d);}
 const tzDoor=()=>slMk('tzDoor',m=>{const K=FMK;m.box(0,12.72,TZC[1],10.4,.5,21.8,K.w2,KFZ);for(let i=0;i<7;i++)m.cb(0,12.3,TZC[1]-9.6+i*3.2,10,.5,.6,K.d,.08);for(const z of[-10.4,10.4])m.box(0,12.44,TZC[1]+z,10.4,.06,.7,K.y,KFZ);});
 const tzLift=()=>slMk('tzLift',m=>{const K=FMK;m.box(0,-.22,0,20.7,.44,21.7,[.21,.22,.245],KFZ);m.cb(0,-.9,0,20.2,1.0,21.2,K.d,.15);m.box(0,.02,0,.5,.05,21.7,[.06,.06,.065],KFZ);m.box(0,.005,0,1.6,.03,21.7,[.27,.27,.29],KFZ);for(const s of[-1,1]){for(let i=0;i<12;i++){m.box(-9.4+i*1.72,.03,s*10.5,.86,.05,.7,i%2?K.y:K.k,KFZ);m.box(s*10.0,.03,-9.9+i*1.8,.7,.05,.9,i%2?K.y:K.k,KFZ);}m.box(s*4.2,-1.8,0,1.4,1.0,19,K.w2,KFZ);}});
 const tzDy=(Z,u)=>TZD*(1-cxS(Z.e0,Z.e1,u)),tzHt=(Z,u)=>cxS(Z.tH,Z.tH+1.7,u);
@@ -21361,6 +21361,7 @@ function hgCut(d,PL,inn){const out=[],T=(L,o)=>{for(let i=1;i+1<L.length;i++)o.p
  for(let i=0;i<d.length;i+=30){let P=[0,10,20].map(k=>Array.from(d.slice(i+k,i+k+10)));if(PL.some(q=>P.every(p=>V(p,q)<=0))){for(let k=0;k<30;k++)out.push(d[i+k]);continue;}for(const q of PL){if(P.length<3)break;const w=clip(P,q,-1);if(w.length>2)T(w,out);P=clip(P,q,1);}if(inn&&P.length>2)T(P,inn);}return out;}
 const HGPL=()=>[[0,1,0,-(TZF+.1)],[0,-1,0,12.4],[0,0,1,-HG0],[0,0,-1,HG1],[1,0,0,21.9],[-1,0,0,21.9],[1,0,-HGS,21.9+HXB*HGS],[-1,0,-HGS,21.9+HXB*HGS]];
 // 甲板を外した船体と、外した甲板（艦橋と、その張り出しは残す）
+const HGPL2=()=>[[0,1,0,-(TZF+.02)],[0,-1,0,TZF+6.4],[0,0,1,-85.9],[0,0,-1,95.6],[1,0,0,8],[-1,0,0,8]];
 function hgSplit(){if(MESH.hgLo)return;const top=[];let d=tzHull().d;for(const B of[[-24.4,99,11.62,99,-200,200],[-99,-24.4,11.45,99,-200,-27.6],[-99,-24.4,11.45,99,18.6,200]])d=tzCut(d,B,top);MESH.hgLo=tzBuf(d);MESH.hgUp=tzBuf(top);}
 // 甲板を外したときに見える、格納庫の外側の床
 const hgCap=()=>slMk('hgCap',m=>{const c=[.20,.21,.235],K=FMK,Q=(a,b,x0,x1,y0,y1)=>m.q([x0,11.5,a],[x1,11.5,a],[y1,11.5,b],[y0,11.5,b],c,KFZ),Z=[-93,-65,-40,-10,20,30,45,60,75,86];for(let i=0;i+1<Z.length;i++){const a=Z[i],b=Z[i+1];for(const s of[-1,1])Q(a,b,s*hgX(a),s*hgW(a),s*hgX(b),s*hgW(b));}for(const L of[[-114,-102,-93],[86,94,100,108,114]])for(let i=0;i+1<L.length;i++){const a=L[i],b=L[i+1];Q(a,b,-hgW(a),hgW(a),-hgW(b),hgW(b));m.cb(0,11.6,b-.3,hgW(b)*1.96,.3,.5,K.d,.08);}m.cb(0,11.75,HG0-.5,44,.5,1,K.o,.1);m.cb(0,11.75,HG1+.5,hgX(HG1)*2+1,.5,1,K.o,.1);for(const s of[-1,1]){m.cb(s*22.5,11.75,(HG0+HXB)/2,.9,.5,HXB-HG0,K.o,.1);m.rod([[s*22.5,11.75,HXB],[s*(hgX(HG1)+.5),11.75,HG1]],.4,K.o,6,KFZ);}});
@@ -21370,10 +21371,13 @@ function hgDig(m,n,x,y,z,h,c,ax){let k=0;for(const ch of n){const b=HXN[+ch],w=h
 // なめらかに曲がる管
 function hgHose(m,L,r,c,band){const o=[],P=i=>L[clamp(i,0,L.length-1)];for(let i=0;i+1<L.length;i++)for(let k=0;k<5;k++){const t=k/5,a=P(i-1),b=P(i),d=P(i+1),e=P(i+2);o.push([0,1,2].map(j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t*t+(3*b[j]-a[j]-3*d[j]+e[j])*t*t*t)));}o.push(L[L.length-1]);m.rod(o,r,c,8,KFZ);if(band)for(let i=3;i<o.length-1;i+=5)m.tc(lerp(o[i],o[i+1],.3),lerp(o[i],o[i+1],.7),r*1.25,r*1.25,band,8,KFZ);}
 // ---- 建物：床・壁・柱・通路・仕切り戸 ----
+function hgShut(m,z,s,D,F){const K=FMK,h=11.4;m.cb(0,F+h/2,z+s*.75,D*2,h,.5,K.w,.12);for(let i=0;i<7;i++)m.cb(0,F+1.1+i*1.6,z+s*1.05,D*2-.6,.26,.24,K.d,.06);m.box(0,F+h/2,z+s*1.06,.16,h,.2,K.k,KFZ);for(let i=0;i<Math.round(D*2/1.1);i++)m.box(-D+.55+i*1.1,F+h+.45,z+s*.8,.56,.7,.5,i%2?K.y:K.k,KFZ);}
 const tzRoom=()=>slMk('tzRoom',m=>{const K=FMK,F=TZF,C=HXC,H=C-F,[a,b,c,e]=TZH,yc=(C+F)/2,Y=K.y,W=[.66,.67,.66];
- m.q([-22,F,HG0],[22,F,HG0],[22,F,HXB],[-22,F,HXB],K.f,KFZ);m.q([-22,F,HXB],[22,F,HXB],[hgX(HG1),F,HG1],[-hgX(HG1),F,HG1],K.f,KFZ);
- for(let z=HG0+3;z<HG1;z+=6)m.box(0,F+.02,z,hgX(z)*2-.4,.03,.10,K.k,KFZ);for(const x of[-7.5,7.5])m.box(x,F+.02,(HG0+HG1)/2,.08,.03,HG1-HG0-1,K.k,KFZ);
- for(let z=HG0+6;z<HG1-2;z+=6)for(let x=-18;x<=18;x+=6)if(Math.abs(x)<hgX(z)-2)m.lt([x,F+.01,z],UP,[[0,.26],[.03,.22],[.03,0]],K.k,8);
+ // 昇降機の所だけ、床を一段低くする（昇降機の板と同じ高さで重なると、ちらつくため）
+ const fl=(x0,x1,z0,z1,y=0,k=K.f)=>m.q([x0,F+y,z0],[x1,F+y,z0],[x1,F+y,z1],[x0,F+y,z1],k,KFZ);fl(-22,a,HG0,HXB);fl(b,22,HG0,HXB);fl(a,b,HG0,c);fl(a,b,e,HXB);fl(a,b,c,e,-.14,[.10,.105,.115]);for(const x of[a,b])m.q([x,F-.14,c],[x,F-.14,e],[x,F,e],[x,F,c],K.k,KFZ);for(const z of[c,e])m.q([a,F-.14,z],[b,F-.14,z],[b,F,z],[a,F,z],K.k,KFZ);const inP=(x,z)=>x>a-.4&&x<b+.4&&z>c-.4&&z<e+.4;
+m.q([-22,F,HXB],[22,F,HXB],[hgX(HG1),F,HG1],[-hgX(HG1),F,HG1],K.f,KFZ);
+ for(let z=HG0+3;z<HG1;z+=6){const w=hgX(z)-.2;if(z>c-.2&&z<e+.2){m.box((a-w)/2,F+.02,z,a+w,.03,.10,K.k,KFZ);m.box((b+w)/2,F+.02,z,w-b,.03,.10,K.k,KFZ);}else m.box(0,F+.02,z,w*2,.03,.10,K.k,KFZ);}m.box(7.5,F+.02,(HG0+HG1)/2,.08,.03,HG1-HG0-1,K.k,KFZ);for(const[z0,z1]of[[HG0,c],[e,HG1]])m.box(-7.5,F+.02,(z0+z1)/2,.08,.03,z1-z0,K.k,KFZ);
+ for(let z=HG0+6;z<HG1-2;z+=6)for(let x=-18;x<=18;x+=6)if(Math.abs(x)<hgX(z)-2&&!inP(x,z))m.lt([x,F+.01,z],UP,[[0,.26],[.03,.22],[.03,0]],K.k,8);
  // 通路の線と、駐機の枠
  for(const x of[-4.6,4.6])m.box(x,F+.04,(e+HG1)/2+4,.24,.03,HG1-e-16,Y,KFZ);for(const x of[a-1.0,b+1.2])m.box(x,F+.04,(HG0+e)/2,.3,.03,e-HG0,Y,KFZ);
  for(const s of[-1,1])for(let i=0;i<3;i++){const z=[-27,-7,14][i];for(const[x,w,q,d]of[[5.6,.18,9.4,16],[20.2,.18,9.4,16]])m.box(s*x,F+.04,z,w,.03,16.8,W,KFZ);for(const q of[-8.4,8.4])m.box(s*12.9,F+.04,z+q,14.6,.03,.18,W,KFZ);hgDig(m,(s<0?'0':'1')+(i+1),s*7.1-(s>0?.2:.9),F+.05,z+6.6,1.7,Y,'f');}
@@ -21383,9 +21387,9 @@ const tzRoom=()=>slMk('tzRoom',m=>{const K=FMK,F=TZF,C=HXC,H=C-F,[a,b,c,e]=TZH,y
   for(const[y,r,q,o]of[[C-1.7,.36,K.s,.9],[C-2.7,.24,K.o,.8],[C-3.4,.18,[.62,.09,.07],.7],[F+9.6,.14,K.s,.5],[F+10.1,.14,[.10,.30,.36],.5]]){m.rod([p(z0,-o,y),p(z1,-o,y)],r,q,8,KFZ);for(let i=0;i<n;i++){const z=z0+(i+.5)*L;m.tc(p(z-.15,-o,y),p(z+.15,-o,y),r*1.45,r*1.45,K.d,8,KFZ);}}};
  for(const s of[-1,1]){wall(s,HG0,HXB,20);wall(s,HXB,HG1,9);}
  // 前後の壁
- const end=(z,s,w)=>{m.box(0,yc+.35,z-s*.3,w*2+.6,H+.7,.6,K.w2,KFZ);const n=Math.round(w/3.4);for(let i=0;i<=n;i++)m.cb(-w+.5+(w*2-1)*i/n,yc,z+s*.3,.8,H,.8,K.d,.1);
-  const D=Math.min(w*.72,11),h=11.4;m.cb(0,F+h/2,z+s*.75,D*2,h,.5,K.w,.12);for(let i=0;i<7;i++)m.cb(0,F+1.1+i*1.6,z+s*1.05,D*2-.6,.26,.24,K.d,.06);m.box(0,F+h/2,z+s*1.06,.16,h,.2,K.k,KFZ);for(let i=0;i<Math.round(D*2/1.1);i++)m.box(-D+.55+i*1.1,F+h+.45,z+s*.8,.56,.7,.5,i%2?Y:K.k,KFZ);for(const q of[-1,1])for(let i=0;i<10;i++)m.box(q*(D+.4),F+.6+i*1.2,z+s*.8,.6,.6,.5,i%2?Y:K.k,KFZ);
-  for(const q of[-1,1])m.lt([q*(D-1),F+h+1.6,z+s*.7],[0,0,s],[[0,.42],[.35,.42],[.5,.25],[.5,0]],[1,.55,.10],12,.8);};end(HG0,1,22);end(HG1,-1,hgX(HG1));
+ const end=(z,s,w,op)=>{if(op){const q=7.6,h=5.7,X=w+.3;for(const k of[-1,1])m.box(k*(q+X)/2,yc+.35,z-s*.3,X-q,H+.7,.6,K.w2,KFZ);m.box(0,(F+h+C+.7)/2,z-s*.3,q*2,C+.7-F-h,.6,K.w2,KFZ);}else m.box(0,yc+.35,z-s*.3,w*2+.6,H+.7,.6,K.w2,KFZ);const n=Math.round(w/3.4);for(let i=0;i<=n;i++){const x=-w+.5+(w*2-1)*i/n;if(!op||Math.abs(x)>8.2)m.cb(x,yc,z+s*.3,.8,H,.8,K.d,.1);}
+  const D=Math.min(w*.72,11),h=11.4;if(!op)hgShut(m,z,s,D,F);for(const q of[-1,1])for(let i=0;i<10;i++)m.box(q*(D+.4),F+.6+i*1.2,z+s*.8,.6,.6,.5,i%2?Y:K.k,KFZ);
+  for(const q of[-1,1])m.lt([q*(D+1.6),F+h+1.6,z+s*.7],[0,0,s],[[0,.42],[.35,.42],[.5,.25],[.5,0]],[.55,.28,.06],12);};end(HG0,1,22);end(HG1,-1,hgX(HG1),1);
  // 昇降機の四すみの柱
  for(const x of[a-.5,b+.5])for(const z of[c+2.4,e-2.4]){m.cb(x,yc,z,.9,H,1.5,K.o,.12);m.box(x+(x<-5?.5:-.5),yc,z,.16,H,.5,K.s,KFZ);for(let y=F+1;y<C;y+=1.1)m.box(x+(x<-5?.6:-.6),y,z,.1,.4,.7,K.k,KFZ);}
  // 仕切りの防火戸（開いた状態）
@@ -21406,7 +21410,7 @@ const hgCeil=()=>slMk('hgCeil',m=>{const K=FMK,C=HXC,[a,b,c,e]=TZH,R=(x0,x1,z0,z
  // 換気の太い管
  m.cb(0,C-1.7,(e+HG1)/2,2.4,1.1,HG1-e-6,[.36,.375,.39],.14);for(let z=e+6;z<HG1-4;z+=8){m.cb(0,C-1.7,z,2.6,1.3,.3,K.d,.06);for(let i=0;i<4;i++)m.box(0,C-2.27,z+2+i*.5,1.7,.05,.22,K.k,KFZ);}
  for(const x of[a,b]){m.box(x+(x<-5?-.15:.15),12.2,TZC[1],.3,1.7,22.6,K.w2,KFZ);for(let i=0;i<12;i++)m.box(x,C-.12,c+1+i*1.82,.5,.2,.9,i%2?K.y:K.k,KFZ);}for(const z of[c,e]){m.box(TZC[0],12.2,z+(z<-54?-.15:.15),21.3,1.7,.3,K.w2,KFZ);for(let i=0;i<12;i++)m.box(a+1+i*1.75,C-.12,z,.9,.2,.5,i%2?K.y:K.k,KFZ);}});
-const tzRLamp=()=>slMk('tzRLamp',m=>{const c=[1,.95,.84];for(let z=-88;z<HG1-3;z+=11){const w=hgX(z);for(const x of[-w*.62,w*.62]){if(x<1&&z>-67&&z<-41)continue;m.box(x,HXC-1.1,z,.9,.2,6,c,1);m.box(x,HXC-.95,z,1.3,.14,6.4,FMK.d,KFZ);}}for(const x of[11,18])m.box(x,HXC-1.1,-54,.9,.2,8,c,1);});
+const tzRLamp=()=>slMk('tzRLamp',m=>{const c=[1,.95,.84];for(let z=-88;z<HG1-3;z+=11){const w=hgX(z);for(const x of[-w*.62,w*.62]){if(x<1&&z>-67&&z<-41)continue;if(!(x>0&&z===0))m.box(x,HXC-1.1,z,.9,.2,6,c,1);m.box(x,HXC-.95,z,1.3,.14,6.4,FMK.d,KFZ);}}for(const x of[11,18])m.box(x,HXC-1.1,-54,.9,.2,8,c,1);});
 // ---- 中身の部品（床を 0 として作る） ----
 const HGK={rd:[.62,.09,.07],wh:[.80,.80,.78],or:[.86,.34,.05],bl:[.12,.26,.46],gn:[.16,.30,.18],mt:[.46,.47,.49],br:[.40,.28,.16],zi:[.40,.46,.30]};
 // 作業員 c＝色、p＝0立つ 1両手を上げる 2ひざをつく 3歩く
@@ -21487,7 +21491,7 @@ const hgProps=()=>slMk('hgProps',m=>{const G=HGK,K=FMK,h=(i,x,y,z)=>{const q=hgL
  for(let i=0;i<9;i++)hgDrum(m,-20.6+(i%3)*.85,-79+(i/3|0)*.85,i%4===1?G.bl:G.rd);for(let i=0;i<3;i++)hgDrum(m,-20.2+i*.85,-78.6,G.gn,.96);for(const[x,z,c]of[[19.5,-88,G.gn],[19.5,-85.6,G.br],[19.6,-86.8,G.bl]])m.cb(x,c===G.bl?3.1:1.0,z,2.2,2.0,2.2,c,.08);
  hgTug(m,17.6,-66,.15);hgCart(m,17.2,-71.4,.12,3);hgMan(m,14.9,-65,1.2,'b',0);hgTug(m,18.4,-46.5,2.9);hgGas(m,-21.0+1.6,-70,.1,G.gn);hgTool(m,16.6,-58.4,-1.3);hgMan(m,16.0,-55.6,-1.8,'w',0);hgCons(m,18.4,-53,-1.57);
  // 通路：見回り・立ち話・2階の作業員
- for(const[x,z,w,c,p]of[[1.4,-36,.2,'w',3],[-2.2,-19,.1,'y',3],[2.4,-15.6,-2.8,'g',0],[2.9,-14.4,-2.0,'b',0],[-3.4,4.2,1.4,'r',3],[3.3,24.6,-1.9,'br',0]])hgMan(m,x,z,w,c,p);for(const[s,z,w,c]of[[-1,-22,1.5,'w'],[-1,6,1.8,'g'],[1,-14,-1.5,'y'],[1,20,-1.3,'b']])hgMan(m,s*20.1,z,w,c,0,7.68);
+ for(const[x,z,w,c,p]of[[3.3,24.6,-1.9,'br',0]])hgMan(m,x,z,w,c,p);for(const[s,z,w,c]of[[-1,6,1.8,'g'],[1,-14,-1.5,'y'],[1,20,-1.3,'b']])hgMan(m,s*20.1,z,w,c,0,7.68);
  for(const z of[-36,-17.5,4.5,25])for(const s of[-1,1])hgExt(m,s,z,22);hgTyre(m,18.6,-19.5,4);hgTyre(m,19.8,-18.7,3);hgTyre(m,-18.8,3.6,4);hgGas(m,18.9,8.4,.2,G.wh);hgGas(m,-18.6,22.6,.1,G.gn);hgTool(m,19.2,-3.4,-1.57);hgTool(m,-19.2,-16.4,1.57,G.bl);
  // 床にたまった油の跡
  for(let i=0;i<22;i++){const x=(hash2(i,5)-.5)*34,z=-40+hash2(i,9)*66,r=.4+hash2(i,2)*.9;m.lt([x,.012+i*.0006,z],UP,[[0,r],[.001,0]],[.125,.128,.135],11);}});
@@ -21504,11 +21508,9 @@ const hgProps2=()=>slMk('hgProps2',m=>{const G=HGK,K=FMK;
  hgMan(m,9.4,37.8,1.7,'r',0);hgMan(m,9.0,46.8,1.5,'br',0);hgCart(m,9.6,41.8,.15,3);
  for(let r=0;r<2;r++)for(let i=0;i<3;i++)hgTank(m,12.4+i*1.12-r*0,.75+r*1.1,55.4);for(const z of[53.6,57.2]){m.cb(13.5,.22,z,3.8,.16,.3,G.or,.03);m.cb(13.5,1.28,z,3.8,.12,.3,G.or,.03);}
  // 部品庫
- hgShelf(m,-15.3,60.6,1.57+HGS,3,3);hgShelf(m,-13.9,70.2,1.57+HGS,3,7);hgShelf(m,13.6,75.8,-1.57-HGS,3,11);for(const[x,z,c,h]of[[-9.6,60,G.gn,1.5],[-9.6,62,G.br,1.2],[-10.0,79.6,G.br,1.8],[-8.0,80.6,G.gn,1.3]]){m.box(x,.12,z,1.9,.16,1.8,G.br,KFZ);m.cb(x,.2+h/2,z,1.7,h,1.6,c,.06);for(const s of[-.5,.5])m.box(x+s,.2+h/2,z,.1,h+.03,1.63,K.k,KFZ);}hgMan(m,-11.6,65.4,-1.7,'br',0);hgMan(m,-10.8,69.0,-1.4,'w',3);
- // フォークリフト
- m.at(-7.6,0,65.4,-1.2,q=>{const Y=G.or;q.cb(0,.8,-.2,1.3,.8,2.2,Y,.1);q.cb(0,1.0,-1.3,1.3,1.1,.5,K.d,.1);for(const s of[-1,1]){for(const e of[-.9,.8])hgWh(q,s*.62,e,.32,.24);q.rod([[s*.55,1.2,-1.0],[s*.5,2.3,-.7],[s*.5,2.3,.5],[s*.55,1.2,.8]],.05,K.d,5,KFZ);q.cb(s*.35,1.5,1.05,.12,2.8,.14,K.d,.02);q.cb(s*.35,.5,1.75,.14,.07,1.3,K.s,.02);}q.box(0,2.34,-.1,1.1,.06,1.3,K.d,KFZ);q.cb(0,1.3,-.3,.6,.12,.6,K.k,.03);q.cb(0,.96,1.8,1.2,.8,1.0,G.gn,.05);},1,0);
+ hgShelf(m,-15.3,60.6,1.57+HGS,3,3);hgShelf(m,-13.9,70.2,1.57+HGS,3,7);hgShelf(m,13.6,75.8,-1.57-HGS,3,11);for(const[x,z,c,h]of[[-9.6,60,G.gn,1.5],[-9.6,62,G.br,1.2],[-10.0,79.6,G.br,1.8],[-11.2,76.6,G.gn,1.3]]){m.box(x,.12,z,1.9,.16,1.8,G.br,KFZ);m.cb(x,.2+h/2,z,1.7,h,1.6,c,.06);for(const s of[-.5,.5])m.box(x+s,.2+h/2,z,.1,h+.03,1.63,K.k,KFZ);}hgMan(m,-11.6,65.4,-1.7,'br',0);hgMan(m,-10.8,69.0,-1.4,'w',3);
  // 整備管制の小部屋（窓の中に画面）
- m.at(13.6,0,63.6,-HGS,q=>{q.cb(0,.25,0,4.2,.5,7.4,K.d,.06);q.cb(1.9,2.4,0,.3,4.0,7.2,K.w,.05);q.cb(0,4.5,0,4.3,.3,7.4,K.w,.08);for(const z of[-3.6,3.6]){q.cb(.9,1.1,z,2.2,1.6,.16,K.w,.03);for(const x of[-1.95,1.9])q.cb(x,2.4,z,.2,4.0,.2,K.d,.03);}q.cb(-1.95,1.0,0,.2,1.4,7.2,K.w,.04);for(let i=0;i<5;i++)q.box(-2.0,2.9,-3.4+i*1.7,.1,2.6,.1,K.d,KFZ);q.box(-1.6,1.75,0,.9,.08,6.6,K.d,KFZ);for(let i=0;i<4;i++){q.box(1.72,3.0,-2.6+i*1.75,.05,1.0,1.5,[[.10,.55,.42],[.12,.42,.70],[.70,.40,.10],[.10,.55,.42]][i],.8);for(let k=0;k<3;k++)q.box(1.68,2.7+k*.28,-2.8+i*1.75+k*.1,.03,.07,.7,[.75,1,.9],1);}q.box(0,4.3,0,2.6,.08,5.4,[1,.95,.84],1);hgMan(q,.3,-1.6,1.57,'w',0,.5);hgMan(q,.5,1.5,1.4,'y',0,.5);},1,0);
+ m.at(13.6,0,63.6,-HGS,q=>{q.cb(0,.25,0,4.2,.5,7.4,K.d,.06);q.cb(1.9,2.4,0,.3,4.0,7.2,K.w,.05);q.cb(0,4.5,0,4.3,.3,7.4,K.w,.08);for(const z of[-3.6,3.6]){q.cb(.9,1.1,z,2.2,1.6,.16,K.w,.03);for(const x of[-1.95,1.9])q.cb(x,2.4,z,.2,4.0,.2,K.d,.03);}q.cb(-1.95,1.0,0,.2,1.4,7.2,K.w,.04);for(let i=0;i<5;i++)q.box(-2.0,2.9,-3.4+i*1.7,.1,2.6,.1,K.d,KFZ);q.box(-1.6,1.75,0,.9,.08,6.6,K.d,KFZ);for(let i=0;i<4;i++){q.box(1.72,3.0,-2.6+i*1.75,.05,1.0,1.5,[[.10,.55,.42],[.12,.42,.70],[.70,.40,.10],[.10,.55,.42]][i],.8);}q.box(0,4.3,0,2.6,.08,5.4,[1,.95,.84],1);hgMan(q,.3,-1.6,1.57,'w',0,.5);hgMan(q,.5,1.5,1.4,'y',0,.5);},1,0);
  // 奥の機体のまわり
  hgLad(m,-1.9,66.9,1.57,1.8,1.2);hgMan(m,3.8,67.4,-1.0,'b',0);hgMan(m,-3.6,74.6,1.9,'g',2);hgCons(m,4.2,64.6,-.6,[.8,1.2,67.6]);hgTug(m,6.4,80.2,-2.6);hgTool(m,-5.0,68.4,1.5);hgTyre(m,7.6,83,4);hgTyre(m,6.3,83.2,3);for(const e of[-.5,.5])for(const x of[-1.6,1.6])m.cb(x,.12,72.4+e,.7,.24,.2,K.y,.04);
  for(let i=0;i<5;i++)hgDrum(m,9.6+(i%3)*.8,82.6-(i/3|0)*.8,i%2?G.rd:G.bl);for(const s of[-1,1])for(const z of[33.4,52,81])hgExt(m,s,z,hgX(z));for(const s of[-1,1])hgMan(m,s*3.0,33.6,s>0?-1.2:1.0,s>0?'y':'w',s>0?3:0);
@@ -21516,33 +21518,132 @@ const hgProps2=()=>slMk('hgProps2',m=>{const G=HGK,K=FMK;
  {m.at(-hgX(52)+22,0,0,0,q=>hgPow(q,-1,53.4,1),1,0);hgHose(m,[[-hgX(52)+2.9,2.3,52.05],[-15.0,.6,51.6],[-13.4,.13,51.4],[-8.6,.13,52.6],[-5.2,.13,51.0],[-3.6,.13,47.6],[-1.1,1.1,47.6]],.12,G.or);}});
 // 天井クレーン（橋げた・台車・吊ったエンジン）。前後にゆっくり動く
 const hgCrane=()=>slMk('hgCrane',m=>{const K=FMK,Y=[.80,.58,.08];for(const z of[-1.1,1.1]){m.cb(0,0,z,41.2,1.1,.5,Y,.08);for(let i=0;i<20;i++)m.box(-19.4+i*2.04,0,z*1.24,.1,1.0,.06,K.d,KFZ);}for(const s of[-1,1]){m.cb(s*20.6,-.2,0,.9,1.0,4.0,K.d,.08);for(const e of[-1.4,1.4])m.lt([s*20.9-.2,-.45,e],[1,0,0],[[0,0],[0,.34],[.4,.34],[.4,0]],K.s,12);}for(let i=0;i<14;i++)m.box(-6.5+i,-.2,-1.40,.5,.5,.05,i%2?K.k:Y,KFZ);m.lt([17,.6,0],UP,[[0,.2],[.3,.2],[.4,0]],[1,.55,.10],10,1);});
-const hgTrol=()=>slMk('hgTrol',m=>{const K=FMK;m.cb(0,.8,0,2.6,.8,3.2,K.o,.1);m.lt([-.9,1.4,0],[1,0,0],[[0,0],[0,.45],[1.8,.45],[1.8,0]],K.d,14);for(const x of[-.3,.3])for(const z of[-.16,.16])m.rod([[x,.4,z],[x,-4.2,z]],.035,K.s,5,KFZ);m.cb(0,-4.5,0,1.0,.7,.6,K.y,.08);m.lt([0,-4.85,0],[0,-1,0],[[0,.1],[.3,.1],[.36,.2],[.6,.2],[.66,0]],K.s,10);m.cb(0,-5.6,0,.22,.22,3.4,K.y,.04);for(const z of[-1.5,1.5]){m.rod([[-.55,-6.5,z],[0,-5.6,z],[.55,-6.5,z]],.04,K.k,5,KFZ);m.lt([0,-7.0,z-.08],[0,0,1],[[0,.62],[0,.70],[.16,.70],[.16,.62]],HGK.or,16);}m.at(0,-7.0,0,0,q=>hgEng(q,0),1,0);m.rod([[1.2,.4,1.2],[1.2,-7.6,1.2]],.03,K.k,5,KFZ);m.cb(1.2,-7.9,1.2,.24,.7,.2,K.y,.03);});
+const hgTrol=()=>slMk('hgTrol',m=>{const K=FMK;m.cb(0,.8,0,2.6,.8,3.2,K.o,.1);m.lt([-.9,1.4,0],[1,0,0],[[0,0],[0,.45],[1.8,.45],[1.8,0]],K.d,14);m.rod([[1.2,.4,1.2],[1.2,-7.6,1.2]],.03,K.k,5,KFZ);m.cb(1.2,-7.9,1.2,.24,.7,.2,K.y,.03);});
+const hgHook=()=>slMk('hgHook',m=>{const K=FMK;m.cb(0,-4.5,0,1.0,.7,.6,K.y,.08);m.lt([0,-4.85,0],[0,-1,0],[[0,.1],[.3,.1],[.36,.2],[.6,.2],[.66,0]],K.s,10);m.cb(0,-5.6,0,.22,.22,3.4,K.y,.04);for(const z of[-1.5,1.5]){m.rod([[-.55,-6.5,z],[0,-5.6,z],[.55,-6.5,z]],.04,K.k,5,KFZ);m.lt([0,-7.0,z-.08],[0,0,1],[[0,.62],[0,.70],[.16,.70],[.16,.62]],HGK.or,16);}m.at(0,-7.0,0,0,q=>hgEng(q,0),1,0);});
 const hgTugM=()=>slMk('hgTugM',m=>{hgTug(m,0,0,0);hgMan(m,-.4,-.42,0,'y',2,.62);hgCart(m,0,-4.6,0,3,3.2);});
 const hgSpk=()=>slMk('hgSpk',m=>{let h=77;const R=()=>{h=(h*16807)%2147483647;return h/2147483647;};m.lt([0,0,0],UP,[[-.12,0],[0,.13],[.12,0]],[.85,.95,1],8,1);for(let i=0;i<16;i++){const a=R()*6.28,r=.2+R()*.9,y=.35-R()*1.0;m.rod([[Math.cos(a)*r*.6,y*.4,Math.sin(a)*r*.6],[Math.cos(a)*r,y,Math.sin(a)*r]],.018,[1,.72,.28],4,1);}});
 // ---- 機体の形。整備中のものは、部品を外した形に作りかえる ----
 const HGM={};
 function hgJet(i){const k=HGJ[i][0],w=HGJ[i][4],q='j'+i;if(HGM[q])return HGM[q];const s=k==='std'?hzJet():skinMeshM(k);let h=parkPose(s).h;const o={m:s,h,x:null};
- if(w&&s.d){const inn=[];let d;if(w==='nose'){d=tzCut(s.d,[-9,9,-9,9,6.35,99],inn);const m=new TKM();m.e0=KFM;m.a=d;let y=0,n=0;for(let j=0;j<inn.length;j+=10)if(inn[j+2]<6.4){y+=inn[j+1];n++;}y=n?y/n:0;m.lt([0,y,6.2],[0,0,1],[[0,.50],[.2,.50],[.2,0]],FMK.d,16);m.lt([0,y,6.4],norm([.12,.18,1]),[[0,.1],[.35,.1],[.35,.44],[.42,.44],[.42,0]],[.62,.56,.30],18);for(let a=-3;a<=3;a++)m.box(a*.1,y+.05,6.84,.03,.6,.02,FMK.d,KFZ);o.m=tzBuf(m.a);o.x=tzBuf(inn.map((v,j)=>j%10===2?v-7.6:j%10===1?v-y:v));o.p=[0,1.62,11.9];}
+ if(w&&s.d){const inn=[];let d;if(w==='nose'){d=tzCut(s.d,[-9,9,-9,9,6.35,99],inn);const m=new TKM();m.e0=KFM;m.a=d;let y=0,n=0;for(let j=0;j<inn.length;j+=10)if(inn[j+2]<6.4){y+=inn[j+1];n++;}y=n?y/n:0;m.lt([0,y,6.2],[0,0,1],[[0,.50],[.2,.50],[.2,0]],FMK.d,16);o.ry=y;o.m=tzBuf(m.a);o.x=tzBuf(inn.map((v,j)=>j%10===2?v-7.6:j%10===1?v-y:v));o.p=[0,1.62,11.9];}
   else if(w==='wing'){d=tzCut(s.d,[1.75,99,-1.2,1.6,-4.4,3.6],inn);const m=new TKM();m.e0=KFM;m.a=d;let y0=9,y1=-9,z0=9,z1=-9;for(let j=0;j<inn.length;j+=10)if(inn[j]<1.78){y0=Math.min(y0,inn[j+1]);y1=Math.max(y1,inn[j+1]);z0=Math.min(z0,inn[j+2]);z1=Math.max(z1,inn[j+2]);}if(y1>y0){m.box(1.7,(y0+y1)/2,(z0+z1)/2,.05,(y1-y0)*.8,(z1-z0)*.94,FMK.d,KFZ);for(let a=0;a<5;a++)m.lt([1.7,(y0+y1)/2,z0+(z1-z0)*(.15+a*.17)],[1,0,0],[[0,.09],[.35,.09],[.35,0]],a%2?[.62,.56,.38]:HGK.or,8);}o.m=tzBuf(m.a);o.x=tzBuf(inn);o.wing=1;}
   if(w!=='nose')o.h+=.35;}
  return HGM[q]=o;}
 // ---- 描く。o＝艦の向き、opt.dk＝甲板を外した度合い、opt.lite＝ムービー用（重い機体を減らす） ----
-const HGR={n:0,t:0},hgSteps=()=>[()=>tzHull(),()=>tzRoom(),()=>hgCeil(),()=>hgProps(),()=>hgProps2(),()=>{hgCrane();hgTrol();hgTugM();hgSpk();},...HGJ.map((q,i)=>()=>hgJet(i))];
+const HGR={n:0,t:0},hgSteps=()=>[()=>tzHull(),()=>tzRoom(),()=>hgCeil(),()=>hgProps(),()=>hgProps2(),()=>{hgCrane();hgTrol();hgHook();hgTugM();hgLiveM();hgSpk();},...HGJ.map((q,i)=>()=>hgJet(i))];
 // 1こまに1つずつ用意して、止まらないようにする
 function hgPrep(all){const S=HGR.S||(HGR.S=hgSteps());while(HGR.n<S.length){try{S[HGR.n]();}catch(e){}HGR.n++;if(!all)break;}return HGR.n>=S.length;}
 // ムービー用：建物と中身、軽い機体2つだけを用意する
 function hgPrepMv(n){const L=[0,1,2,3,4,5,6,10],i=L[n-1];if(i==null||(LOWG&&i>5))return;const S=HGR.S||(HGR.S=hgSteps());try{cxShip();S[i]();}catch(e){}}
 function hgDraw(o,T,opt={}){const D=(x,y,z)=>add(add(mul(o.r,x),mul(o.u,y)),mul(o.f,z)),at=(x,y,z)=>add(o.p,D(x,y,z)),M=mdl(o.r,o.u,o.f,o.p),F=TZF,Fm=mdl(o.r,o.u,o.f,at(0,F,0)),t=opt.t==null?G.time:opt.t,J=(x,y,z,w,s=1)=>mdl(D(Math.cos(w),0,-Math.sin(w)),o.u,D(Math.sin(w),0,Math.cos(w)),at(x,y,z),s);
  draw(tzRoom(),M,T);if(!opt.noCeil){draw(hgCeil(),M,T);draw(tzRLamp(),M,opt.lamp||null);}if(MESH.sl_hgProps||!opt.lite)draw(hgProps(),Fm,T);if(MESH.sl_hgProps2||!opt.lite)draw(hgProps2(),Fm,T);
- if(MESH.sl_hgSpk){const cz=6+15*Math.sin(t*.11),cx=-5+8*Math.sin(t*.07+1);draw(hgCrane(),mdl(o.r,o.u,o.f,at(0,HXC-3.2,cz)),T);draw(hgTrol(),mdl(o.r,o.u,o.f,at(cx,HXC-3.2,cz)),T);
-  // けん引車が、中央の通路を行き来する
-  const P=46,u=t%P,L=62,z0=-36,g=q=>q*q*(3-2*q),go=u<20?g(u/20):u<23?1:u<43?1-g((u-23)/20):0,w=u<20?0:u<23?Math.PI*g((u-20)/3):u<43?Math.PI:Math.PI*(1+g((u-43)/3));draw(hgTugM(),J(-1.1,F,z0+L*go,w),T);
-  const f=Math.sin(t*2.1)>-.1&&Math.sin(t*61)+Math.sin(t*37)>-.5;if(f){const q=hgL(5,1.95,-.1);draw(hgSpk(),J(q[0],F+1.75,q[1],t*9%6.28,.8+.5*Math.abs(Math.sin(t*47))),null);}}
+ if(MESH.sl_hgSpk)hgLive(o,T,t,D,at,J,opt.lite);
  for(let i=0;i<HGJ.length;i++){const q=HGM['j'+i];if(!q)continue;if(LOWG&&(i===3||i===6))continue;const[,x,z,w]=HGJ[i];draw(q.m,J(x,F+q.h*PJS,z,w,PJS),T);if(q.x){if(q.wing){const p=hgL(5,5.9,0),C=Math.cos(w),S=Math.sin(w);draw(q.x,mdl(mul(o.u,1),mul(D(C,0,-S),-1),D(S,0,C),at(p[0],F-1.2,p[1]),PJS),T);}else{const p=hgL(i,q.p[0],q.p[2]);draw(q.x,J(p[0],F+q.p[1],p[1],w,PJS),T);}}}}
 // 舷側の外板を、艦の形に足す（tz.js の昇降機の印と同じやり方）
 {const S0=cxShip;cxShip=()=>{const n=!MESH.cxS,s=S0();if(n&&MESH.cxS&&!MESH.cxS.hg){const k=hgSide();MESH.cxS=tzBuf([...MESH.cxS.d,...k.d]);MESH.cxS.hg=1;return s===MESH.tzHull?s:MESH.cxS;}return s;};}
 // 図鑑で艦を見ているあいだ、格納庫の部分だけ海を描かない
 {const S0=slwSet;slwSet=function(){const r=S0();const o=ZK.on&&ZK.o&&ZK.cur&&ZK.cur.id==='hzn'&&!ZK.lock?ZK.o:null;gl.uniform4f(WU.uHg,o?o.p[0]:0,o?o.p[2]:0,o?o.f[0]:0,o?o.f[2]:0);return r;};}
+
+// ===== v39.03：格納庫の中の、たまに動くもの。それぞれ別の周期で、始まる時刻も毎回ずれる =====
+// k 回目の動きが、いま何秒目か（動いていなければ u<0）。P＝周期 d＝動く長さ
+const hgEv=(t,id,P,d,off=0)=>{const T=t+off,k=Math.floor(T/P);return{k,u:(q=>q>=0&&q<d?q:-1)(T-k*P-hash2(k,id)*(P-d)),q:T-k*P-hash2(k,id)*(P-d)};};
+const hgS=(a,b,x)=>cxS(a,b,x);
+// ---- 動く部品 ----
+const hgBit=(n,f)=>slMk('hgB_'+n,f);
+const hgLimb=(n,L,r0,r1,c,ft)=>hgBit(n,m=>{m.tc([0,0,0],[0,-L,0],r0,r1,c,6,KFZ,c);if(ft==='f')m.box(0,-L-.02,.06,.12,.10,.28,[.05,.05,.06],KFZ);if(ft==='h')m.box(0,-L-.02,0,.08,.10,.09,[.14,.13,.12],KFZ);if(ft==='w'){m.box(0,-L-.02,0,.08,.10,.09,[.14,.13,.12],KFZ);m.tc([0,-L,.02],[0,-L-.42,.06],.04,.045,[1,.55,.12],7,1,[1,.6,.2]);}});
+const hgBody=c=>hgBit('bd'+c,m=>{const V=CMC[c],B=[.05,.05,.06],S=[.74,.56,.44],G=[.14,.13,.12];m.lt([0,-.04,0],UP,[[0,.14],[.05,.17],[.10,.165],[.42,.20],[.56,.16],[.62,.07]],V,8,KFZ);m.lt([0,-.02,0],UP,[[.03,.18],[.09,.18]],B,8,KFZ);m.box(0,.36,.18,.20,.05,.05,[.88,.88,.80],KFZ);});
+const hgHead=c=>hgBit('hd'+c,m=>{const V=CMC[c],S=[.74,.56,.44],G=[.14,.13,.12];m.tc([0,0,0],[0,.12,.01],.06,.06,S,6,KFZ);m.lt([0,.07,.01],UP,[[0,.07],[.04,.105],[.13,.115]],S,8,KFZ);m.lt([0,.17,0],UP,[[0,.135],[.08,.135],[.15,.09],[.17,0]],V,8,KFZ);m.box(0,.17,.12,.17,.06,.05,G,KFZ);for(const s of[-1,1])m.box(s*.135,.17,0,.05,.12,.10,G,KFZ);});
+const HGTR=[.12,.13,.17];
+// 人を1人描く。A＝[左もも,左ひざ,右もも,右ひざ,左うで,左ひじ,右うで,右ひじ]（前へ振る角度）、hd＝首の向き
+function hgAct(D,at,T,x,y,z,w,c,A,o={}){const C=Math.cos(w),S=Math.sin(w),B=(a,b,d)=>D(a*C+d*S,b,-a*S+d*C),P=(a,b,d)=>at(x+a*C+d*S,y+b,z-a*S+d*C),h=.86+(o.dy||0),R=B(1,0,0),lb=(m,px,py,pz,a)=>{draw(m,mdl(R,B(0,Math.cos(a),-Math.sin(a)),B(0,Math.sin(a),Math.cos(a)),P(px,py,pz)),T);};
+ const th=hgLimb('th',.42,.095,.075,HGTR),sh=hgLimb('sh',.36,.075,.055,HGTR,'f'),ua=hgLimb('ua'+c,.28,.062,.052,CMC[c]),fa=hgLimb(o.wd?'fw'+c:'fa'+c,.25,.052,.042,CMC[c],o.wd?'w':'h');
+ draw(hgBody(c),mdl(R,B(0,1,0),B(0,0,1),P(0,h,0)),T);{const n=o.hd||0,e=o.nd||0,c2=Math.cos(n),s2=Math.sin(n);draw(hgHead(c),mdl(B(c2,0,-s2),B(s2*Math.sin(e),Math.cos(e),c2*Math.sin(e)),B(s2*Math.cos(e),-Math.sin(e),c2*Math.cos(e)),P(0,h+.56,.01)),T);}
+ for(const[s,i]of[[-1,0],[1,2]]){const a=A[i],b=a-A[i+1];lb(th,s*.10,h,0,a);lb(sh,s*.10,h-.42*Math.cos(a),.42*Math.sin(a),b);}
+ for(const[s,i]of[[-1,4],[1,6]]){const a=A[i],b=a+A[i+1];lb(ua,s*.23,h+.50,0,a);lb(fa,s*.23,h+.50-.28*Math.cos(a),.28*Math.sin(a),b);}}
+// 歩く道：[x,z,止まる秒,止まったときの向き(なければそのまま)] を順に回る
+const HGWK=[{c:'g',v:1.35,y:0,p:[[3.4,-37,3],[3.4,-12,5,1.5],[3.6,24,7,.6],[4.3,26,1],[4.3,2,4,1.6],[4.2,-30,6,2.6]]},{c:'w',v:1.15,y:0,o:31,p:[[-3.6,26,6,-1.4],[-3.5,6,8,-1.5],[-3.7,-14,7,-1.8],[-3.3,-37,4,3.0],[-3.2,-20,2],[-3.3,8,5,-1.3]]},
+ {c:'y',v:1.05,y:7.68,o:12,p:[[-20.3,-37,5,1.5],[-20.3,-16,9,1.5],[-20.3,4,3],[-20.3,26,7,1.8],[-20.6,8,6,1.5],[-20.6,-20,2]]},{c:'b',v:1.4,y:0,o:7,p:[[6.6,37,5,1.6],[6.4,52,7,-1.7],[8.6,60.5,6,1.4],[8.8,64,3,1.4],[6.8,56,1],[6.4,45,8,-1.6]]},{c:'br',v:1.2,y:0,o:23,p:[[-10.9,57,8,-1.6],[-11.0,66,5,-1.5],[-11.4,72.4,9,-1.4],[-11.0,68,4,-1.6],[-9.6,53.2,6,1.6]]}];
+const hgTn=(a,b)=>((b-a)%6.28319+9.42478)%6.28319-3.14159;
+function hgWalk(W,t){if(!W.T){W.L=[];let s=0;const n=W.p.length;for(let i=0;i<n;i++){const a=W.p[i],b=W.p[(i+1)%n],d=Math.hypot(b[0]-a[0],b[1]-a[1]);W.L.push({s,a,b,w:Math.atan2(b[0]-a[0],b[1]-a[1]),d});s+=a[2]+d/W.v;}W.T=s;}
+ const u=(t+(W.o||0))%W.T;let i=W.L.length-1;while(i&&W.L[i].s>u)i--;const l=W.L[i],pv=W.L[(i||W.L.length)-1].w,q=u-l.s,h=l.a[2],st=l.a[3]==null?l.w:l.a[3];
+ if(q<h){const e=Math.min(.7,h*.4),w0=pv+hgTn(pv,st)*hgS(0,e,q),w=q>h-e?st+hgTn(st,l.w)*hgS(h-e,h,q):w0;return{x:l.a[0],z:l.a[1],w,g:0,q,h,n:i};}
+ const r=(q-h)*W.v,k=Math.min(1,r/l.d);return{x:l.a[0]+(l.b[0]-l.a[0])*k,z:l.a[1]+(l.b[1]-l.a[1])*k,w:l.w,g:Math.min(1,(q-h)*3,(l.d-r)/W.v*3),r};}
+function hgMen(D,at,T,t,F,lite){HGWK.forEach((W,i)=>{if(lite&&i>2)return;const s=hgWalk(W,t),y=F+W.y;if(s.g>0){const a=Math.sin(s.r*4.1),g=s.g,b=Math.cos(s.r*4.1);hgAct(D,at,T,s.x,y,s.z,s.w,W.c,[a*.48*g,(.12+.62*Math.max(0,b))*g,-a*.48*g,(.12+.62*Math.max(0,-b))*g,-a*.42*g,.35,a*.42*g,.35],{dy:-.025*Math.abs(a)*g});}
+  else{const lk=Math.sin(s.q*.9+i)*.55*hgS(.8,1.6,s.q)*(1-hgS(s.h-1.4,s.h-.6,s.q)),m=(s.n+i)%3,r=hgS(.8,1.4,s.q)*(1-hgS(s.h-1.3,s.h-.7,s.q));hgAct(D,at,T,s.x,y,s.z,s.w,W.c,m===0?[0,0,0,0,.35*r,1.5*r+.1,.3*r+.05*Math.sin(t*9)*r,1.65*r+.1]:m===1?[0,0,0,0,-.1,.2,(1.35+.12*Math.sin(t*1.7))*r,.25]:[0,0,0,0,-.25*r,.9*r+.1,-.25*r,.9*r+.1],{hd:m===0?lk*.3:lk,nd:m===0?.35*r:0});}});
+ // 立ち話の2人：かわるがわる身ぶりをする
+ if(!lite)for(const[x,z,w,c,p]of[[5.6,-17.6,.6,'g',0],[6.4,-16.5,-2.5,'b',2.6]]){const k=Math.max(0,Math.sin(t*.55+p))*(.7+.3*Math.sin(t*3.1+p)),n=.10*Math.sin(t*2.3+p)*Math.max(0,-Math.sin(t*.55+p));hgAct(D,at,T,x,F,z,w,c,[0,0,0,0,.25*k,1.2*k+.1,.7*k,1.0*k+.15],{nd:n,hd:.15*Math.sin(t*.7+p)});}}
+const hgLift=()=>hgBit('fork',q=>{const Y=HGK.or,K=FMK;q.cb(0,.8,-.2,1.3,.8,2.2,Y,.1);q.cb(0,1.0,-1.3,1.3,1.1,.5,K.d,.1);for(const s of[-1,1]){for(const e of[-.9,.8])hgWh(q,s*.62,e,.32,.24);q.rod([[s*.55,1.2,-1.0],[s*.5,2.3,-.7],[s*.5,2.3,.5],[s*.55,1.2,.8]],.05,K.d,5,KFZ);q.cb(s*.35,1.5,1.05,.12,2.8,.14,K.d,.02);q.box(s*.5,1.0,.92,.2,.16,.04,[1,.95,.8],1);}q.box(0,2.34,-.1,1.1,.06,1.3,K.d,KFZ);q.cb(0,1.3,-.3,.6,.12,.6,K.k,.03);hgMan(q,0,-.34,0,'br',2,.66);}),
+ hgFk=()=>hgBit('forks',q=>{for(const s of[-1,1])q.cb(s*.35,.10,1.75,.14,.07,1.3,FMK.s,.02);q.cb(0,.4,1.14,.9,.6,.06,FMK.d,.02);}),
+ hgBox=()=>hgBit('box',q=>{q.box(0,.10,0,1.5,.12,1.5,HGK.br,KFZ);q.cb(0,.80,0,1.4,1.25,1.4,HGK.gn,.05);for(const s of[-.42,.42])q.box(s,.80,0,.1,1.28,1.43,FMK.k,KFZ);q.box(0,1.0,-.71,.5,.3,.02,HGK.wh,KFZ);}),
+ hgLit=n=>hgBit('lit'+n,m=>m.lt([0,0,0],UP,[[-.2,.1],[-.1,.3],[.15,.3],[.25,0]],n?[1,.55,.10]:[1,.95,.84],10,1)),
+ hgAlc=()=>slMk('hgAlc',m=>{const K=FMK,F=TZF,z0=86.5,z1=95.2,zc=(z0+z1)/2,L=z1-z0;m.box(0,F-.1,zc,15.8,.2,L,K.f,KFZ);m.box(0,F+6.2,zc,15.8,.2,L,K.d,KFZ);m.box(0,F+3,z1,15.8,6.2,.2,K.w,KFZ);for(const s of[-1,1]){m.box(s*7.9,F+3,zc,.2,6.2,L,K.w2,KFZ);m.box(s*3.6,F+6.0,zc,.8,.14,6,[1,.95,.84],1);}for(let i=0;i<7;i++)m.cb(-7+i*2.33,F+3,z1-.25,.3,6,.3,K.d,.05);
+  m.at(0,F,0,0,q=>{hgShelf(q,3.2,93.9,Math.PI,3,5);for(let i=0;i<4;i++)hgDrum(q,6.9,87.8+i*.85,i%2?HGK.bl:HGK.rd);for(const[x,z,c]of[[-1.6,92.6,HGK.gn],[-1.6,90.6,HGK.br]])q.cb(x,.9,z,1.7,1.7,1.7,c,.06);hgMan(q,5.4,91.8,2.6,'br',0);},1,0);}),
+ hgShtM=()=>slMk('hgSht',m=>hgShut(m,HG1,-1,Math.min(hgX(HG1)*.72,11),TZF)),hgLmp=()=>hgBit('lmp',m=>m.box(0,0,0,.9,.2,6,[1,.95,.84],1)),
+ hgRad=()=>hgBit('rad',m=>{m.lt([0,0,-.1],[0,0,1],[[0,.1],[.35,.1],[.35,.44],[.42,.44],[.42,0]],[.62,.56,.30],18);for(let a=-3;a<=3;a++)m.box(a*.1,.03,.34,.03,.6,.02,FMK.d,KFZ);}),
+ hgFan=()=>hgBit('fan',m=>{m.lt([0,0,0],[0,0,1],[[0,.17],[.06,.16],[.3,0]],HGK.wh,12);m.box(.09,.05,.12,.05,.05,.12,[.75,.1,.06],KFZ);for(let i=0;i<14;i++){const a=i*.4488;m.tf([Math.cos(a)*.37,Math.sin(a)*.37,.02],0,0,a,q=>q.tf([0,0,0],.6,0,0,w=>w.box(0,0,0,.42,.13,.025,i%7?FMK.s:[.8,.6,.1],KFZ)));}}),
+ // 点検ドローンと、その置き台
+ hgDrn=()=>hgBit('drn',m=>{const K=FMK;m.cb(0,0,0,.62,.22,.8,HGK.wh,.08);m.cb(0,-.16,.18,.26,.16,.3,K.k,.04);m.box(0,.02,.42,.34,.08,.03,[.2,.9,1],1);for(const x of[-1,1])for(const z of[-1,1]){m.rod([[x*.2,.03,z*.25],[x*.72,.10,z*.72]],.045,K.d,6,KFZ);m.lt([x*.72,.02,z*.72],UP,[[0,.06],[.18,.06],[.18,0]],K.d,8);m.lt([x*.72,.06,z*.72],UP,[[0,.46],[.05,.48],[.10,.46],[.10,.42],[0,.42],[0,.46]],HGK.or,14);m.box(x*.72,-.0,z*.72+.0,.08,.05,.08,x>0?[.2,1,.4]:[1,.2,.15],1);}for(const s of[-1,1])m.rod([[s*.26,-.1,-.3],[s*.3,-.34,-.34],[s*.3,-.34,.34],[s*.26,-.1,.3]],.025,K.k,5,KFZ);}),
+ hgRot=()=>hgBit('rot',m=>{m.box(0,0,0,.80,.015,.07,FMK.k,KFZ);m.box(0,0,0,.07,.015,.80,FMK.k,KFZ);}),
+ hgPad=()=>hgBit('pad',m=>{m.cb(0,.12,0,2.4,.24,2.4,FMK.d,.05);m.lt([0,.245,0],UP,[[0,.95],[.01,.95],[.01,.80],[0,.80]],FMK.y,20);m.box(0,.25,0,.12,.01,.8,FMK.y,KFZ);m.box(0,.25,0,.8,.01,.12,FMK.y,KFZ);m.cb(1.0,.55,-1.0,.3,.7,.3,HGK.bl,.03);m.box(1.0,.82,-.84,.2,.1,.02,[.2,1,.5],1);}),
+ hgBm=()=>hgBit('beam',m=>m.box(0,0,0,1,.02,.045,[.25,1,.62],1)),hgBar=c=>hgBit('bar'+c,m=>m.box(0,0,0,.03,1,1,c?[1,.85,.55]:[.75,1,.9],1)),
+ // 弾を持ち上げる台
+ hgJk=()=>hgBit('jk',m=>{m.cb(0,.34,0,1.0,.16,2.0,HGK.gn,.04);for(const s of[-1,1])for(const e of[-.75,.75])hgWh(m,s*.48,e,.2,.12);m.rod([[0,.4,1],[0,1.0,1.7]],.04,FMK.y,5,KFZ);}),hgUpM=()=>hgBit('jkm',m=>{m.cb(0,-.24,0,.5,.08,1.8,FMK.s,.02);hgMsl(m,0,0,0,3.0,.16);}),
+ // 艦の猫
+ hgCatB=()=>hgBit('cat',m=>{const c=[.86,.52,.22],w=[.92,.88,.80];m.lt([0,0,-.17],[0,0,1],[[0,0],[.03,.07],[.14,.085],[.28,.075],[.34,0]],c,8);for(let i=0;i<3;i++)m.box(0,.076,-.10+i*.09,.10,.02,.03,[.62,.32,.10],KFZ);m.lt([0,-.05,.06],[0,0,1],[[0,0],[.03,.05],[.10,0]],w,6);}),
+ hgCatH=()=>hgBit('cath',m=>{const c=[.86,.52,.22];m.lt([0,0,-.07],[0,0,1],[[0,0],[.02,.070],[.10,.080],[.15,.040],[.165,0]],c,8);for(const s of[-1,1]){m.lt([s*.044,.058,-.005],norm([s*.2,1,0]),[[0,.030],[.06,0]],c,4);m.box(s*.030,.016,.070,.014,.012,.008,[.35,.8,.3],KFZ);}m.box(0,-.012,.088,.03,.02,.012,[.92,.88,.80],KFZ);}),
+ hgCatL=()=>hgBit('catl',m=>m.tc([0,0,0],[0,-.13,0],.020,.015,[.86,.52,.22],5,KFZ,[.9,.86,.8])),hgCatT=()=>hgBit('catt',m=>m.tc([0,0,0],[0,0,-.095],.020,.017,[.86,.52,.22],5,KFZ,[.86,.52,.22]));
+function hgLiveM(){for(const f of[hgLift,hgFk,hgBox,()=>hgLit(1),hgAlc,hgShtM,hgLmp,hgRad,hgFan,hgDrn,hgRot,hgPad,hgBm,()=>hgBar(0),()=>hgBar(1),hgJk,hgUpM,hgCatB,hgCatH,hgCatL,hgCatT])f();for(const c of['g','w','y','b','br']){hgBody(c);hgHead(c);}}
+// クレーン：[秒,z,x,下げる長さ]
+const HGCR=[[0,6,-4,0],[5,6,-4,0],[15,20,5,0],[17,20,5,0],[23,20,5,3.6],[31,20,5,3.6],[37,20,5,0],[45,20,5,0],[58,-20,-1,0],[60,-20,-1,0],[63,-20,-1,1.2],[70,-20,-1,1.2],[73,-20,-1,0],[84,3.6,-14,0],[88,3.6,-14,3.4],[101,3.6,-14,3.4],[106,3.6,-14,0],[114,6,-4,0]];
+function hgCrP(t){const u=t%118;let i=HGCR.length-1;while(i&&HGCR[i][0]>u)i--;const a=HGCR[i],b=HGCR[i+1]||a,k=b===a?0:hgS(a[0],b[0],u);return{z:lerp1(a[1],b[1],k),x:lerp1(a[2],b[2],k),d:lerp1(a[3],b[3],k),mv:b!==a&&(a[1]!==b[1]||a[2]!==b[2]),i};}
+// フォークリフト：奥のシャッターが開いて箱を運び込み、次の回に持ち帰る
+const hgFkE=t=>{const e=hgEv(t,31,78,46,0),u=e.u,up=u<0?0:hgS(1,5,u)*(1-hgS(39,44,u)),br=e.k%2===0,Z0=91,Z1=59.5;let z=Z0;if(u>=0)z=u<21?lerp1(Z0,Z1,hgS(5.5,19,u)):lerp1(Z1,Z0,hgS(25,38,u));const h=.05+(u>0?.45*(hgS(4.6,5.4,u)*(1-hgS(19.4,21,u))+hgS(23,24.6,u)*(1-hgS(38.2,39,u))):0);
+ // 箱：br の回に置いて、次の回に取る
+ const on=u<0?(e.q>=46?!br:br)&&0:0;let car=0,flr=0;if(u<0){flr=e.q<0?!br:br;}else if(br){car=u<20.6;flr=!car;}else{car=u>=23.4;flr=!car;}return{u,k:e.k,up,z,h,car,flr,mv:u>5.5&&u<38,bk:u>25&&u<38};};
+function hgLive(o,T,t,D,at,J,lite){const F=TZF,I=(x,y,z)=>mdl(o.r,o.u,o.f,at(x,y,z)),bl=(x,y,z,s=1)=>draw(hgLit(1),mdl(mul(o.r,s),mul(o.u,s),mul(o.f,s),at(x,y,z)),null);
+ // クレーン
+ {const c=hgCrP(t),y=HXC-3.2,sw=c.mv?.05*Math.sin(t*1.4):.015*Math.sin(t*1.4),w=.10*Math.sin(t*.23),hx=c.x+sw*7;draw(hgCrane(),I(0,y,c.z),T);draw(hgTrol(),I(c.x,y,c.z),T);draw(hgHook(),J(hx,y-c.d,c.z,w),T);for(const x of[-.3,.3])for(const z of[-.16,.16])cxRod(at(c.x+x,y+.4,c.z+z),at(hx+x,y-4.3-c.d,c.z+z),.035,[.42,.43,.45]);if(c.mv&&t%.9<.5)for(const s of[-1,1])bl(s*19.6,y+.8,c.z,.9);}
+ // けん引車：端に着くと、しばらく休む
+ {const P=74,u=t%P,L=62,z0=-36,g=q=>q*q*(3-2*q),go=u<20?g(u/20):u<37?1:u<57?1-g((u-37)/20):0,w=u<20?0:u<23?Math.PI*g((u-20)/3):u<57?Math.PI:Math.PI*(1+g(Math.min(1,(u-57)/3)));draw(hgTugM(),J(-1.1,F,z0+L*go,w),T);if((u<20||(u>37&&u<57))&&t%.7<.36){const q=u<20?1:-1;bl(-1.1+q*.6,F+1.62,z0+L*go-q*1.3,.5);}}
+ // 溶接の火花：何秒か続いて、手を止める
+ {const e=hgEv(t,3,15,9);if(e.u>=0&&Math.sin(e.u*2.1)>-.55&&Math.sin(t*61)+Math.sin(t*37)>-.6){const q=hgL(5,1.95,-.1);draw(hgSpk(),J(q[0],F+1.75,q[1],t*9%6.28,.8+.5*Math.abs(Math.sin(t*47))),null);}}
+ if(!MESH['sl_hgSht'])return;hgMen(D,at,T,t,F,lite);
+ // 奥のシャッターとフォークリフト
+ const k=lite?{up:0,u:-1,z:91,h:.05}:hgFkE(t);draw(hgShtM(),I(0,5.4*k.up,0),T);
+ if(!lite){if(k.up>.01||k.u>=0){draw(hgAlc(),I(0,0,0),T);const m=mdl(mul(o.r,-1),o.u,mul(o.f,-1),at(-7.0+1.6,F,k.z));draw(hgLift(),m,T);draw(hgFk(),mdl(mul(o.r,-1),o.u,mul(o.f,-1),at(-5.4,F+k.h,k.z)),T);if(k.car)draw(hgBox(),I(-5.4,F+k.h+.08,k.z-1.95),T);if(k.mv&&t%.8<.4)bl(-5.4,F+2.5,k.z+.4,.5);}
+  if(k.u>=0&&k.up<1&&(k.u<5.2||k.u>38.5)||k.u>=0&&k.up>0&&t%1<.5)for(const s of[-1,1])if(t%1<.5)bl(s*(Math.min(hgX(HG1)*.72,11)+1.6),F+13,HG1-1.2,1.5);if(k.flr)draw(hgBox(),I(-5.4,F,57.55),T);}
+ // 調子の悪い灯り
+ {const e=hgEv(t,5,17,2.2),on=e.u<0||(Math.sin(e.u*41)+Math.sin(e.u*23)>.2);if(on&&!(ZK.on&&HZQ.dk>0))draw(hgLmp(),I(22*.62,HXC-1.1,0),null);}
+ if(lite)return;
+ // レーダーの首ふり
+ {const q=HGM.j4;if(q&&q.ry!=null){const e=hgEv(t,8,24,11),u=e.u,a=u<0?0:.62*Math.sin(u*1.7)*hgS(0,1,u)*(1-hgS(10,11,u)),b=u<0?-.18:-.18+.32*Math.sin(u*.8)*hgS(0,1,u)*(1-hgS(10,11,u)),[,x,z,w]=HGJ[4],p=hgL(4,0,6.44*PJS),W=w+a,cw=Math.cos(W),sw=Math.sin(W),cb=Math.cos(b),sb=Math.sin(b);draw(hgRad(),mdl(D(cw,0,-sw),D(sw*sb,cb,cw*sb),D(sw*cb,-sb,cw*cb),at(p[0],F+(q.h+q.ry)*PJS,p[1]),PJS),T);}}
+ // 分解中のエンジン：ときどき羽根を回して試す
+ {const e=hgEv(t,12,41,16,9),s=e.u<0?0:e.u/16,a=170*s*s*(3-2*s),c=Math.cos(a),n=Math.sin(a);draw(hgFan(),mdl(D(c,n,0),D(-n,c,0),o.f,at(0,F+1.5,49.36)),T);if(e.u>=0&&t%.6<.3)bl(-4.0,F+3.95,51.6,.5);}
+ // 弾の積み込み：台がゆっくり上がり、しばらくして下りる
+ {const e=hgEv(t,17,52,30,4),h=e.u<0?0:hgS(1,9,e.u)*(1-hgS(21,29,e.u)),p=hgL(1,-2.75,-.7),w=HGJ[1][3];draw(hgJk(),J(p[0],F,p[1],w),T);draw(hgUpM(),J(p[0],F+.78+.72*h,p[1],w),T);const C=Math.cos(w),S=Math.sin(w);for(const s of[-.55,.55])for(const r of[-1,1])cxRod(at(p[0]+(s*r)*S,F+.42,p[1]+(s*r)*C),at(p[0]+s*S,F+.50+.72*h,p[1]+s*C),.04,[.80,.58,.08]);}
+ // 管制の小部屋の画面：棒グラフが動く
+ {const a=-HGS,C=Math.cos(a),S=Math.sin(a);for(let i=0;i<4;i++)for(let j=0;j<4;j++){const st=Math.floor(t*(1.1+i*.3)+j*.37),h0=hash2(st,i*7+j),h1=hash2(st+1,i*7+j),f=(t*(1.1+i*.3)+j*.37)%1,h=.10+.62*(h0+(h1-h0)*hgS(0,.5,f)),x=1.67,z=-3.05+i*1.75+j*.30;draw(hgBar(i===2?1:0),mdl(D(C,0,-S),mul(o.u,h),mul(D(S,0,C),.19),at(13.6+x*C+z*S,F+2.58+h/2,63.6-x*S+z*C)),null);}}
+ // 点検ドローン：台から飛び立ち、機体のまわりを回って戻る
+ {const e=hgEv(t,23,70,40,16),u=e.u,X=8.6,Z=-17,i=e.k%2?4:3,B=[HGJ[i][1],HGJ[i][2]];let p=[X,.60,Z],w=0,fl=0;if(u>=0){const a0=i===3?.9:2.2,an=a0+(u-6)/27*6.2832*hgS(5,7,u),R=[Math.sin(an)*5.4,Math.cos(an)*9.2],q=[B[0]+R[0],6.7+.18*Math.sin(t*2.1),B[1]+R[1]],s0=[X,6.7,Z],k1=hgS(0,3,u),k2=hgS(3,6.5,u),k3=hgS(33,36.5,u),k4=hgS(36.5,40,u);p=u<20?lerp([X,.60+6.1*k1,Z],q,k2):lerp(q,[X,.60+6.1*(1-k4),Z],k3);w=Math.atan2(B[0]-p[0],B[1]-p[2])*Math.min(k2,1-k3);fl=1;if(u>6.5&&u<33){const sc=Math.sin(t*1.9)*3.2,dx=B[0]-p[0],dz=B[1]-p[2],dd=Math.hypot(dx,dz)||1,nx=dx/dd,nz=dz/dd,by=2.6,a=[p[0]+nx*.3,p[1]-.2,p[2]+nz*.3];for(const s of[-1,1]){const c=[p[0]+nx*(dd*.72)+nz*s*2.2,by,p[2]+nz*(dd*.72)-nx*s*2.2+sc*.0],g=[c[0]+nx*sc*.5,by,c[2]+nz*sc*.5];cxRod(at(a[0],F+a[1],a[2]),at(g[0],F+g[1],g[2]),.012,[.25,1,.62]);}draw(hgBm(),mdl(mul(D(nz,0,-nx),4.4),o.u,D(nx,0,nz),at(p[0]+nx*(dd*.72+sc*.5),F+by,p[2]+nz*(dd*.72+sc*.5))),null);}}
+  draw(hgPad(),I(X,F,Z),T);const sp=u<0?0:hgS(-.2,1.2,u)*(1-hgS(39,40,u)),wb=fl?.03*Math.sin(t*3):0;draw(hgDrn(),J(p[0],F+p[1]+wb,p[2],w),T);for(const x of[-1,1])for(const z of[-1,1]){const C=Math.cos(w),S=Math.sin(w);draw(hgRot(),J(p[0]+x*.72*C+z*.72*S,F+p[1]+wb+.21,p[2]-x*.72*S+z*.72*C,t*31*sp*x+x),T);}}
+ // 艦の猫：通路のわきを気ままに歩いて、すわる
+ {const W=HGCT,s=hgWalk(W,t),g=s.g>0?s.g:0,si=s.g>0?0:hgS(.4,1.2,s.q)*(1-hgS(s.h-1.0,s.h-.3,s.q)),C=Math.cos(s.w),S=Math.sin(s.w),K=1.25,P=(x,y,z)=>at(s.x+(x*C+z*S)*K,F+y*K,s.z+(-x*S+z*C)*K),R=mul(D(C,0,-S),K),B=(a)=>[mul(D(S*Math.sin(-a),Math.cos(a),C*Math.sin(-a)),K),mul(D(S*Math.cos(a),Math.sin(a),C*Math.cos(a)),K)],b=B(.75*si),cy=.20-.035*si,ph=(s.r||0)*13;draw(hgCatB(),mdl(R,b[0],b[1],P(0,cy,0)),T);
+  const hy=cy+.06+.13*si,hz=.19-.05*si,ln=s.g>0?0:.7*Math.sin(s.q*.8)*si,Hw=s.w+ln;draw(hgCatH(),mdl(mul(D(Math.cos(Hw),0,-Math.sin(Hw)),K),mul(o.u,K),mul(D(Math.sin(Hw),0,Math.cos(Hw)),K),P(0,hy,hz)),T);
+  for(const[x,z,q]of[[-.045,.11,0],[.045,.11,3.14],[-.05,-.11,3.14],[.05,-.11,0]]){const a=z>0?.5*Math.sin(ph+q)*g:lerp1(.5*Math.sin(ph+q)*g,1.25,si),l=B(-a);draw(hgCatL(),mdl(R,B(a)[0],B(a)[1],P(x,z>0?.14+.02*si:.14-.085*si,z)),T);}
+  let q=[0,cy+.02-.09*si,-.16],a=s.g>0?1.0:.15;for(let i=0;i<4;i++){const y=(.5+.35*i)*Math.sin(t*1.6+i*.7)*(.35+.3*si),cb=Math.cos(a),d=[Math.sin(y)*cb,Math.sin(a),-Math.cos(y)*cb];const f=mul(D(d[0]*C+d[2]*S,d[1],-d[0]*S+d[2]*C),-K),r=norm(cross(f,o.u));draw(hgCatT(),mdl(mul(r,K),cross(norm(f),r).map(v=>-v*K),f,P(...q)),T);q=[q[0]+d[0]*.09,q[1]+d[1]*.09,q[2]+d[2]*.09];a+=s.g>0?.12:.10;}}}
+const HGCT={v:.62,o:3,p:[[5.3,-13,12,-1.6],[5.2,-4,9,-1.2],[5.4,5,3],[5.1,12,14,-1.9],[5.4,1,7,1.4],[5.2,-9,4,-2.4]]};
+// ---- 音・湯気・昇降機の自動運転（図鑑で中を見ているときだけ） ----
+const HGA={n:{},au:26,st:0};
+function hgTick(dt){const o=ZK.o,t=ZK.t,in_=HZQ.in||(HZQ.wo&&ZK.zoom<.25)||HZQ.off;if(!o||!in_){HGA.au=Math.max(HGA.au,14);return;}const at=(x,y,z)=>add(o.p,add(add(mul(o.r,x),mul(o.u,y)),mul(o.f,z))),once=(k,v,f)=>{const p=HGA.n[k];HGA.n[k]=v;if(p!==undefined&&p!==v&&v>=0)try{f();}catch(e){}},F=TZF;
+ {const c=hgCrP(t);once('cr',c.mv||c.i===4||c.i===6?c.i:-1,()=>gnServo(at(c.x,HXC-3,c.z),c.mv?3:2,70,80,.10));}
+ {const k=hgFkE(t),z=[at(0,F+6,HG1)];once('s1',k.u>=1&&k.u<4?k.k:-1,()=>gnServo(z[0],3.8,70,95,.28));once('s2',k.u>=5&&k.u<8?k.k:-1,()=>gnClank(z[0],.3));once('s3',k.u>=39&&k.u<42?k.k:-1,()=>gnServo(z[0],4.6,95,70,.28));once('s4',k.u>=44&&k.u<45.9?k.k:-1,()=>gnClank(z[0],.4));}
+ {const e=hgEv(t,17,52,30,4);once('ms',e.u>=1&&e.u<9?e.k*2:e.u>=21&&e.u<29?e.k*2+1:-1,()=>gnServo(at(-12,F+1,-8),6,110,130,.07));}
+ // 湯気：壁ぎわの管から、たまに吹く
+ {const L=[[-20.6,3.2,-14.5],[20.6,3.4,-18],[-19.8,3.2,28],[20.4,3.2,11],[-15.6,2.6,46]],e=hgEv(t,41,13,2.6);if(e.u>=0&&(HGA.st+=dt)>.05){HGA.st=0;const q=L[(hash2(e.k,2)*L.length)|0],s=q[0]<0?1:-1;part(at(q[0],F+q[1],q[2]),add(add(mul(o.r,s*(2.6+Math.random()*1.6)),mul(o.u,.6+Math.random()*.9)),mul(o.f,(Math.random()-.5)*1.2)),rnd(.9,1.6),rnd(.16,.3),[.74,.77,.80],0,0,1.5,1.6,0,.20);}}
+ // 溶接の煙
+ {const e=hgEv(t,3,15,9);if(e.u>=0&&Math.random()<dt*5){const q=hgL(5,1.95,-.1);part(at(q[0],F+2.0,q[1]),add(mul(o.u,.9),mul(o.r,(Math.random()-.5)*.4)),rnd(1.4,2.2),.16,[.52,.54,.58],0,0,.7,.4,0,.10);}}
+ // 昇降機：ときどき、ひとりでに上がって下りる（カメラは動かさない）
+ if(!ZK.act&&(HGA.au-=dt)<0){HGA.au=48+Math.random()*44;ZK.act={k:'hlift',t0:ZK.t,n:0,cd:0,au:1};}}
 
 // ===== 図鑑の《HORIZON》。格納庫の中はいつも描き、昇降機・甲板の取り外し・中へ入るカメラを用意する =====
 const HZT={o:0,o1:1.7,u:1.9,u1:4.9,d:7.6,d1:10.4,c:10.5,c1:12.2};
@@ -21562,10 +21663,12 @@ function hzDraw(o,T){const a=ZK.act&&ZK.act.k==='hlift'?ZK.t-ZK.act.t0:-1,on=a>=
   draw(hzJet(),mdl(o.r,o.u,o.f,at(TZC[0],hzLow()-dy,TZC[1]),PJS),T);}
  // 噴射よけは、発艦のときだけ起こす（ふだんは甲板に倒しておく。昇降機のふたの上に重ならないように）
  const j=ZK.hzJ||0;if(j>.02)drawJbd(o,[JBDUP*j,JBDUP*j],T);}
+// 波で上下しても、海の底が床から出ないように、図鑑の艦は少しだけ高く浮かべる
+{const S0=zkPose;zkPose=function(dt){const o=S0(dt);if(o&&ZK.cur&&ZK.cur.id==='hzn')o.p[1]=SEAY+.35+.15*Math.sin(ZK.t*.6);return o;};}
 function hzReset(){HZQ.wo=null;HZQ.w1=null;HZQ.in=0;}
 {const Z0=zkAct;zkAct=function(k){if(!hzOn())return Z0(k);if(k==='hdeck'){HZQ.off=HZQ.off?0:1;HZQ.cl=HZQ.off&&!HZQ.in?1.6:0;if(HZQ.off&&ZK.act&&ZK.act.k==='launch')ZK.act=null;try{gnServo(eye,1.2,HZQ.off?90:190,HZQ.off?190:90,.5);}catch(e){}hzBt();return;}
   if(k==='hin'){if(HZQ.in){hzReset();HZQ.g={z:HZQ.off?.72:1,p:HZQ.off?.8:.3,t:1.6};}else{HZQ.in=1;HZQ.w1=[0,TZF+5,-10];HZQ.g={z:.062,p:.10,y:Math.atan2(ZK.o.f[0],ZK.o.f[2])+Math.PI-.16,t:2.2};}try{SFX.roll();}catch(e){}hzBt();return;}
-  if(k==='hlift'){ZK.act={k,t0:ZK.t,n:0,cd:0};ZK.idle=9;if(HZQ.in||(HZQ.wo&&ZK.zoom<.2)){HZQ.w1=[-6,TZF+6.5,-40];HZQ.g={z:.085,p:.06,y:Math.atan2(ZK.o.f[0],ZK.o.f[2])-.30,t:2.2};}try{gnServo(eye,1.6,90,190,.5);}catch(e){}return;}
+  if(k==='hlift'){ZK.act={k,t0:ZK.t,n:0,cd:0};ZK.idle=9;HGA.au=60;if(HZQ.in||ZK.zoom<.2){HZQ.w1=[-6,TZF+6.5,-40];HZQ.g={z:.085,p:.06,y:Math.atan2(ZK.o.f[0],ZK.o.f[2])-.30,t:2.2};}try{gnServo(eye,1.6,90,190,.5);}catch(e){}return;}
   if(k==='launch'&&(HZQ.off||HZQ.in||ZK.zoom<.2)){HZQ.off=0;hzReset();HZQ.g={z:1,p:.3,t:1.2};hzBt();}return Z0(k);};
  // ボタンの名前は、今の状態に合わせる
  const B0=zkAcBtns;zkAcBtns=function(e){const r=B0(e);if(e&&e.id==='hzn')hzBt();return r;};
@@ -21573,7 +21676,7 @@ function hzReset(){HZQ.wo=null;HZQ.w1=null;HZQ.in=0;}
  // 動いているあいだは、昇降機が見える向きへゆっくり回る（指で動かしているときは動かない）
  const T0=zkTick;zkTick=function(dt){if(!hzOn()){HZQ.dk=HZQ.off=0;HZQ.vw=null;hzReset();T0(dt);if(HZQ.on){HZQ.on=0;ZK.idle=Math.max(ZK.idle,0);}return;}HZQ.on=1;
   // 指2本の移動は、艦の中での位置として覚える（回しても、見ている場所が動かないように）
-  const R=ZK.cur.R*ZK.zoom;if(HZQ.vw!==ZK.view){if(HZQ.vw!=null&&!HZQ.in)hzReset();HZQ.vw=ZK.view;}
+  const R=ZK.cur.R*ZK.zoom;if(HZQ.vw!==ZK.view){if(HZQ.vw!=null&&!HZQ.in&&ZK.zoom>=.3)hzReset();HZQ.vw=ZK.view;}
   if(ZK.view&&ZK.zoom===1&&ZK.pit===.18&&HZQ.wo&&!HZQ.g)hzReset();
   if(ZK.px||ZK.py){const c=ZK.cam;if(c){const fw=norm(sub(c[1],c[0])),rt=norm(cross(fw,UP)),uv=cross(rt,fw),q=add(mul(rt,(ZK.px||0)*ZK.cur.R),mul(uv,(ZK.py||0)*ZK.cur.R)),o=ZK.o,w=HZQ.wo||[0,0,0];HZQ.wo=[clamp(w[0]+dot(q,o.r),-60,60),clamp(w[1]+dot(q,o.u),TZF+1,60),clamp(w[2]+dot(q,o.f),-125,125)];HZQ.w1=null;HZQ.g=null;}ZK.px=ZK.py=0;}
   if(HZQ.w1){const w=HZQ.wo||[0,0,0];HZQ.wo=lerp(w,HZQ.w1,Math.min(1,dt*3));if(dist(HZQ.wo,HZQ.w1)<.05)HZQ.w1=null;}
@@ -21586,8 +21689,8 @@ function hzReset(){HZQ.wo=null;HZQ.w1=null;HZQ.in=0;}
     // 「格納庫の中」では、壁や床の外へ出ないところまでで止める
     if(HZQ.in){const w=HZQ.wo||[0,0,0],v=sub(e,w);let k=1;for(let i=0;i<24;i++){const t=(i+1)/24,x=w[0]+v[0]*t,y=w[1]+v[1]*t,z=w[2]+v[2]*t;if(Math.abs(x)>hgX(z)-1.4||y<TZF+.7||(y>HXC-1.6&&!HZQ.off)||z<HG0+2||z>HG1-2){k=i/24;break;}}if(k<1){const q=add(w,mul(v,Math.max(.04,k)));c[0]=add(o.p,add(add(mul(o.r,q[0]),mul(o.u,q[1])),mul(o.f,q[2])));}}
     else if(e[1]<mn)c[0]=add(c[0],[0,mn-e[1],0]);}}
-  const a=ZK.act;ZK.hzJ=clamp((ZK.hzJ||0)+(a&&a.k==='launch'?dt*2.2:-dt*1.6),0,1);if(!a||a.k!=='hlift')return;const t=ZK.t-a.t0,S=(n,at,f)=>{if(t>=at&&!(a.n&n)){a.n|=n;try{f();}catch(e){}}};S(1,HZT.o1,()=>gnClank(eye,.5));S(2,HZT.u,()=>gnServo(eye,2.8,60,120,.6));S(4,HZT.u1,()=>gnClank(eye,.7));S(8,HZT.d,()=>gnServo(eye,2.6,120,60,.6));S(16,HZT.c,()=>gnServo(eye,1.6,190,90,.5));S(32,HZT.c1,()=>gnClank(eye,.6));if(a.z0==null)a.z0=ZK.zoom;if(t>HZT.c1+.2){ZK.act=null;return;}
-  if(ZK.idle>1.2&&!HZQ.wo&&ZK.o){const f=ZK.o.f,w=Math.atan2(f[0],f[2])+Math.PI-.5;let d=((w-ZK.yaw)%6.28319+9.42478)%6.28319-3.14159;ZK.yaw+=clamp(d,-1.4,1.4)*Math.min(1,dt*2.0);ZK.pit+=(.80-ZK.pit)*Math.min(1,dt*1.8);ZK.zoom+=((t<HZT.d1?Math.min(a.z0,.66):a.z0)-ZK.zoom)*Math.min(1,dt*1.8);}};}
+  hgTick(dt);const a=ZK.act;ZK.hzJ=clamp((ZK.hzJ||0)+(a&&a.k==='launch'?dt*2.2:-dt*1.6),0,1);if(!a||a.k!=='hlift')return;const t=ZK.t-a.t0,S=(n,at,f)=>{if(t>=at&&!(a.n&n)){a.n|=n;try{f();}catch(e){}}};S(1,HZT.o1,()=>gnClank(eye,.5));S(2,HZT.u,()=>gnServo(eye,2.8,60,120,.6));S(4,HZT.u1,()=>gnClank(eye,.7));S(8,HZT.d,()=>gnServo(eye,2.6,120,60,.6));S(16,HZT.c,()=>gnServo(eye,1.6,190,90,.5));S(32,HZT.c1,()=>gnClank(eye,.6));if(a.z0==null)a.z0=ZK.zoom;if(t>HZT.c1+.2){ZK.act=null;return;}
+  if(!a.au&&ZK.idle>1.2&&!HZQ.wo&&ZK.o){const f=ZK.o.f,w=Math.atan2(f[0],f[2])+Math.PI-.5;let d=((w-ZK.yaw)%6.28319+9.42478)%6.28319-3.14159;ZK.yaw+=clamp(d,-1.4,1.4)*Math.min(1,dt*2.0);ZK.pit+=(.80-ZK.pit)*Math.min(1,dt*1.8);ZK.zoom+=((t<HZT.d1?Math.min(a.z0,.66):a.z0)-ZK.zoom)*Math.min(1,dt*1.8);}};}
 function hzBt(){for(const[k,a,b,c,d,f]of[['hdeck','甲板を外す','DECK OFF','甲板を戻す','DECK ON',HZQ.off],['hin','格納庫へ','GO INSIDE','外へ戻る','GO OUTSIDE',HZQ.in]]){const q=$('zkAc').querySelector('button[data-a="'+k+'"]');if(q)q.textContent='▶ '+(f?JX(c,d):JX(a,b));}}
 
 
