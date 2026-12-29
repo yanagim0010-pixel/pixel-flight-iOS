@@ -2521,7 +2521,7 @@ body.tgR #gz .bt .sm{display:none!important}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.82</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v38.83</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -4922,6 +4922,8 @@ const AUD_FILES={
  cx_deck:'audio/cx_deck.mp3',
  cx_idle:'audio/cx_idle.mp3',cx_tfr:'audio/cx_tfr.mp3',cx_tfj:'audio/cx_tfj.mp3',cx_tgr:'audio/cx_tgr.mp3',cx_tgj:'audio/cx_tgj.mp3',
  cx_slup:'audio/cx_slup.mp3',
+ cx_fmgo:'audio/cx_fmgo.mp3',
+ cx_fmre:'audio/cx_fmre.mp3',
  cx_slsp:'audio/cx_slsp.mp3',
  cx_slre:'audio/cx_slre.mp3',
  cx_sfua:'audio/cx_sfua.mp3',
@@ -16171,10 +16173,10 @@ const GLO={sk:{},map:null,nt:null,it:null};
 function glKind(s){const v=SKOV;SKOV=s||{k:'none'};try{const k=rkKind(),m=s&&s.mesh;return['paper','saucer'].includes(m)||k==='jet'&&(cxProp()||rbSkin())?'':k;}finally{SKOV=v;}}
 const glOwned=()=>SKINS.filter(s=>s.k==='body'&&!s.ban&&(SKD.own[s.id]||DBG));
 function glCrafts(it){if(it.op.nv)return NVP.filter(p=>(it.op.nv==='all'||(p.k==='mustang')===(it.op.nv==='us'))&&nvOwn(p.id)).map(p=>skById(p.id));let L=[null,...glOwned()];if(it.op.k){L=L.filter(s=>glKind(s)===it.op.k);if(!L.length)L=[SKINS.find(x=>x.id===(it.op.k==='prop'?'x_zero':it.op.k==='wing'?'x_spirit':'x_higuma'))];}return L;}
-const glMapOk=g=>ZKP.has(g.day)||g.night&&ZKP.has(g.night)||mbSeen(g),glMaps=it=>MGRP.filter(g=>!g.hid||glMapOk(g)),glMapIt=(it,g)=>glMapOk(g)&&!(g.hid&&(it.op.k||it.id==='tank')); // 成層圏：行ったことがあれば出す。レア演出と戦車は無いので選べない
+const glMapOk=g=>ZKP.has(g.day)||g.night&&ZKP.has(g.night)||mbSeen(g),glMaps=it=>MGRP.filter(g=>!g.hid||glMapOk(g)),glMapIt=(it,g)=>glMapOk(g)&&(it.only?g.day===it.only:!(it.sea&&(g.hid||g.day==='sky'))&&!(g.hid&&(it.op.k||it.id==='tank'))); // 成層圏：行ったことがあれば出す。レア演出と戦車は無いので選べない
 // いま選ばれている組み合わせ（選んでいなければ、今の機体とマップ）
 function glSel(it){const C=glCrafts(it),key=it.op.nv||it.op.k||'n',id=s=>s?s.id:'';let sk=C.find(s=>GLO.sk[key]!==undefined&&id(s)===GLO.sk[key]);if(sk===undefined)sk=C.find(s=>id(s)===id(skEq('body')));if(sk===undefined)sk=C[0]===undefined?null:C[0];if(it.op.nv)return{sk,C,key};
- const M=glMaps(it),m0=mgOf(G.map);let g=M.find(q=>q.day===GLO.map&&glMapIt(it,q))||M.find(q=>q===m0&&glMapIt(it,q))||M[0];const nt=g.night?GLO.nt==null?G.map===g.night:GLO.nt:false;return{sk,C,key,M,g,nt:!!nt,map:nt?g.night:g.day};}
+ const M=glMaps(it),m0=mgOf(G.map);let g=M.find(q=>q.day===GLO.map&&glMapIt(it,q))||M.find(q=>q===m0&&glMapIt(it,q))||M.find(q=>glMapIt(it,q))||M[0];const nt=g.night?GLO.nt==null?G.map===g.night:GLO.nt:false;return{sk,C,key,M,g,nt:!!nt,map:nt?g.night:g.day};}
 function glFly(it,ld){const o=glSel(it);SKOV=o.sk||(skEq('body')?{k:'none'}:null);if(it.op.k)GL[ld?'rl':'rk']=1;if(!ld){glGo('free',o.map,{intro:1});return;}glGo('free',o.map);glAir();introStart({land:1,ret:1});}
 // ---- 撃破の場面：実際にミサイルや魚雷を撃って当てる ----
 function glMsl(e){const m={p:madd(madd(P.p,P.u,-1.2),P.r,2.6),f:P.f.slice(),spd:P.spd+30,hs:1.35,tgt:e,life:9,en:false};MSL.push(m);m.snd=mslVoice();SFX.mlaunch();}
@@ -16237,7 +16239,7 @@ function glStd(){const c=skEq('body')?0:colGet(),k='_std'+c;if(THC[k]==null){try
 function glOR(top){const it=GLO.it,o=glSel(it),B=$('glO').querySelector('.bd'),nm=s=>s?s.n:JX('PIXEL ONE 標準機','PIXEL ONE Standard'),sc=B.querySelector('.ac'),x0=sc?sc.scrollLeft:0,y0=B.scrollTop;
  const pic=s=>s?skVis(s,''):glStd()?'<i class="sw th"><img src="'+glStd()+'"></i>':'<i class="sw"></i>';
  B.innerHTML='<h4>'+JX('機体','AIRCRAFT')+'<span>'+nm(o.sk)+'</span></h4><div class="ac">'+o.C.map((s,i)=>'<button data-i="'+i+'" class="'+(s===o.sk?'on':'')+'" aria-pressed="'+(s===o.sk)+'">'+pic(s)+'<small>'+nm(s)+'</small></button>').join('')+'</div>'+(it.op.k?'<p>'+JX('この演出に合う機体だけを表示しています','Only aircraft that fit this scene are shown')+'</p>':'')
-  +(it.op.nv?'<p>'+JX('大規模海戦は専用の海域（昼）です','The naval battle has its own waters (day)')+'</p>':'<h4>'+JX('マップ','MAP')+'<span>'+o.g.n+'</span></h4><div class="mp">'+o.M.map((g,i)=>{const ok=glMapIt(it,g);return '<button data-i="'+i+'" class="'+(g===o.g?'on':'')+(ok?'':' lk')+'" aria-pressed="'+(g===o.g)+'"'+(ok?'':' disabled')+' style="background-image:url(rs/gl_mb_'+g.art+'.webp)"><b>'+(ok?g.n:g.hid?g.n+'<br>'+JX('演出なし','N/A'):JX('未出撃','NOT FLOWN'))+'</b></button>';}).join('')+'</div><h4>'+JX('時間','TIME')+'</h4><div class="tm"><button data-t="0" class="'+(o.nt?'':'on')+'">☀ '+JX('昼','DAY')+'</button><button data-t="1" class="'+(o.nt?'on':'')+'"'+(o.g.night?'':' disabled')+'>🌙 '+JX('夜','NIGHT')+'</button></div>');
+  +(it.op.nv?'<p>'+JX('大規模海戦は専用の海域（昼）です','The naval battle has its own waters (day)')+'</p>':'<h4>'+JX('マップ','MAP')+'<span>'+o.g.n+'</span></h4><div class="mp">'+o.M.map((g,i)=>{const ok=glMapIt(it,g);return '<button data-i="'+i+'" class="'+(g===o.g?'on':'')+(ok?'':' lk')+'" aria-pressed="'+(g===o.g)+'"'+(ok?'':' disabled')+' style="background-image:url(rs/gl_mb_'+g.art+'.webp)"><b>'+(ok?g.n:g.hid||it.only||it.sea&&glMapOk(g)?'🔒 '+g.n+'<br>'+(it.only?JX('この演出はなし','N/A HERE'):JX('演出なし','N/A')):JX('未出撃','NOT FLOWN'))+'</b></button>';}).join('')+'</div><h4>'+JX('時間','TIME')+'</h4><div class="tm"><button data-t="0" class="'+(o.nt?'':'on')+'">☀ '+JX('昼','DAY')+'</button><button data-t="1" class="'+(o.nt?'on':'')+'"'+(o.g.night?'':' disabled')+'>🌙 '+JX('夜','NIGHT')+'</button></div>');
  const re=()=>{tone(620,.04,'square',.04);glOR();};B.querySelectorAll('.ac button').forEach(b=>b.onclick=()=>{const s=o.C[+b.dataset.i];GLO.sk[o.key]=s?s.id:'';re();});B.querySelectorAll('.mp button').forEach(b=>b.onclick=()=>{GLO.map=o.M[+b.dataset.i].day;re();});B.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{GLO.nt=b.dataset.t==='1';re();});
  const a=B.querySelector('.ac');if(top){B.scrollTop=0;const c=a.querySelector('.on');if(c)a.scrollLeft=c.offsetLeft-a.offsetLeft-a.clientWidth/2+c.clientWidth/2;}else{a.scrollLeft=x0;B.scrollTop=y0;}}
 
@@ -20481,6 +20483,145 @@ const blCard=()=>'<div class="tgC stc blc"><div class="ch">'+JX('爆発の色','
 {const S0=skinCard;skinCard=function(){const h=S0();if(skEq('boom'))return h;const m='<div class="ch">'+skKind('boom')+'</div>',i=h.indexOf(m);return i<0?h:h.slice(0,i+m.length)+blCard()+h.slice(i+m.length);};
  const B0=skinBind;skinBind=function(){B0();const q=$('hgl');q.querySelectorAll('.tgC.blc button').forEach(b=>b.onclick=()=>{const i=+b.dataset.bl;initAudio();if(i>stMax()){SFX.uiNg();askBox('LOCKED','<div class="nm">'+blSw(BLC[i]).replace('<i ','<i class="stB" ')+JX(...BLC[i][0])+'</div><div class="ds" style="text-align:center">'+JX('強化画面で「基本性能」を <b style="color:#ffd23f">Lv'+i+'</b> にすると解放されます','Raise the Frame to <b style="color:#ffd23f">Lv'+i+'</b> in Upgrades to unlock')+'</div>','OK',()=>{});$('dkcNo').style.display='none';return;}STORE.set('pixsky_blc',i<0?'':String(i));tone(720+i*70,.06,'square',.05);renderHangar();dkpvGo('boom');});
   q.querySelectorAll('.skb').forEach(b=>{const k=b.dataset.k,f=b.onclick;if(!f||!['gun','flame','boom'].includes(k))return;b.onclick=e=>{const lk=b.classList.contains('lk');f.call(b,e);if(!lk){DK.fx=0;dkpvGo(k);}};});};}
+
+// ===== v38.83：浮島の専用ムービー。島のふちの下、滝の裏に隠した格納庫。発進＝滝が左右に割れ、レールで撃ち出され、雲海へ落ちてから機首を起こす。帰還＝割れた滝へ飛びこみ、走ってくる台車が機体を受け止める =====
+const FMG={a:2.9,b:6.2,c:8.6,up:10.3,d:13.7,end:17.4},FMR={a:3.0,tc:5.3,st:6.61,b:6.9,end:10.9};
+const FM={on:0,E:[]},FMH=6.6,FMZ=-68,fmOn=()=>!!(G.intro&&INTRO&&INTRO.fm);
+const FMK={w:[.36,.375,.39],w2:[.25,.262,.275],d:[.115,.12,.13],k:[.03,.031,.035],s:[.42,.43,.45],y:[.80,.58,.08],o:[.80,.30,.06],f:[.17,.178,.19]};
+// ---- 格納庫：床の中心の、口のところが原点。+z が外 ----
+const fmHall=()=>slMk('fmHall',m=>{const K=FMK,Z0=-96,L=96,zc=-48;
+ m.box(0,-1,zc,46,2,L,K.f,KFZ);for(let z=-92;z<0;z+=8)m.box(0,.04,z,42,.06,.18,K.k,KFZ);for(const s of[-1,1]){m.box(s*8.6,.06,zc,.5,.08,L,K.y,KFZ);m.cb(s*17.4,1.3,zc,7.2,2.6,L-.4,K.w2,.12);m.box(s*13.78,2.3,zc,.06,.35,L-1,K.y,KFZ);for(let z=-92;z<-2;z+=6){m.rod([[s*14.1,2.6,z],[s*14.1,5.2,z]],.10,K.s,5,KFZ);}m.rod([[s*14.1,5.2,-94],[s*14.1,5.2,-1]],.11,K.s,5,KFZ);m.rod([[s*14.1,3.9,-94],[s*14.1,3.9,-1]],.07,K.s,4,KFZ);
+  // 壁：パネルと配管
+  m.box(s*21.6,11,zc,1.2,20,L,K.w2,KFZ);for(let z=-90;z<-2;z+=6)m.cb(s*20.8,9.6,z,.5,10.5,5.2,(z/6|0)%2?K.w:K.w2,.10);for(const[y,r,c]of[[16.2,.42,K.s],[17.3,.28,K.o],[18.1,.22,K.s]])m.rod([[s*20.2,y,-95],[s*20.2,y,-1]],r,c,8,KFZ);
+  m.tf([s*14.6,22.0,zc],0,0,s*-.62,q=>q.box(0,0,0,15,1.0,L,K.w2,KFZ));}
+ m.box(0,25.6,zc,22,1.0,L,K.d,KFZ);
+ // 骨組み：太い枠を等間隔に
+ for(let i=0;i<8;i++){const z=-90+i*12.4;for(const s of[-1,1]){m.cb(s*20.4,9.5,z,1.7,19.4,1.5,K.d,.12);m.tf([s*14.6,21.0,z],0,0,s*-.62,q=>q.cb(0,0,0,14.6,1.5,1.5,K.d,.12));m.box(s*19.5,6,z+.8,.12,3.4,.05,K.y,KFZ);}m.cb(0,24.4,z,18.6,1.6,1.5,K.d,.12);m.rod([[-6,24,z],[-6,22.6,z]],.12,K.s,4,KFZ);m.rod([[6,24,z],[6,22.6,z]],.12,K.s,4,KFZ);}
+ // レール：2本の軌条とコイル
+ for(const s of[-1,1]){m.cb(s*3.1,.55,zc+6.5,1.1,1.1,L+13,K.d,.10);m.box(s*3.1,1.14,zc+6.5,.5,.10,L+13,K.s,KFZ);for(let z=-92;z<11;z+=4)m.cb(s*4.4,.45,z,1.2,.9,2.2,K.o,.10);}for(let z=-94;z<12;z+=3)m.box(0,.25,z,5.4,.3,.5,K.k,KFZ);
+ // 口から外へ伸びるレールの足場
+ m.cb(0,-1.6,6,13,2.4,13.6,K.d,.2);for(const s of[-1,1]){m.box(s*6.3,-.2,6,.4,.5,13.4,K.y,KFZ);m.rod([[s*5.5,-2.6,11],[s*9,-15,-1]],.45,K.s,7,KFZ);}
+ // 奥：噴射をさえぎる板と扉、操作室
+ m.box(0,12,Z0+.5,44,26,1,K.d,KFZ);for(let i=0;i<5;i++)m.cb(-13+i*6.5,10,Z0+1.4,6.1,19,.8,i%2?K.w:K.w2,.12);m.box(0,15,Z0+1.95,9,4.4,.1,K.y,KFZ);m.box(0,15,Z0+2.02,8.4,3.8,.1,K.k,KFZ);
+ m.tf([0,4.6,-86],-.62,0,0,q=>{q.cb(0,0,0,17,.9,11,K.s,.16);for(let i=-3;i<4;i++)q.box(i*2.3,.5,0,.25,.12,10,K.k,KFZ);});for(const s of[-1,1])m.rod([[s*6,.4,-91],[s*6,7.4,-89.6]],.4,K.o,7,KFZ);
+ m.cb(19.0,14.2,-52,4.6,6.2,17,K.w,.25);m.box(16.66,14.8,-52,.1,2.9,14.6,[.55,.80,.92],.55);for(let i=0;i<5;i++)m.box(16.6,14.8,-58.6+i*3.3,.14,3.1,.22,K.d,KFZ);
+ // 台車・工具・燃料
+ for(const[x,z,c]of[[-17,-74,[.62,.09,.07]],[-17.4,-62,K.y],[17.2,-30,[.62,.09,.07]],[-17,-22,K.w],[17,-16,K.y]]){m.cb(x,4.0,z,3.2,2.6,4.6,c,.2);for(let i=0;i<3;i++)m.box(x-Math.sign(x)*1.63,3.4+i*.65,z,.05,.08,3.8,K.k,KFZ);}for(const z of[-40,-44.4])m.lt([-17.2,2.6,z],UP,[[0,0],[0,1.5],[.3,1.7],[4.2,1.7],[4.6,1.4],[4.6,0]],K.o,14);});
+// 入口の枠：厚い扉枠と、滝を割る板の付け根
+const fmGate=()=>slMk('fmGate',m=>{const K=FMK;for(const s of[-1,1]){m.cb(s*24.2,11.4,-1.2,6.4,28.6,5.4,K.w2,.5);m.cb(s*22.0,11.4,1.8,1.6,27.4,1.0,K.d,.2);for(let i=0;i<7;i++)m.tf([s*24.4,.6+i*3.8,1.56],0,0,s*.7,q=>q.box(0,0,0,4.6,.9,.08,i%2?K.y:K.k,KFZ));m.cb(s*24.2,27.4,.6,5,3.4,5.2,K.d,.4);}m.cb(0,27.2,-1.2,55,5.4,5.4,K.w2,.5);m.cb(0,27.0,1.9,44,2.0,1.0,K.d,.2);m.cb(0,-3.4,-1.2,55,4.6,5.4,K.w2,.5);for(let i=0;i<11;i++)m.box(-20+i*4,27.2,2.45,1.9,.5,.08,i%2?K.y:K.k,KFZ);});
+// 滝を割る板：付け根が原点、+z へ伸びるくさび形の屋根
+const fmFlap=()=>slMk('fmFlap',m=>{const K=FMK;for(const s of[-1,1]){m.tf([s*11.6,-.4,10.4],0,0,s*-.20,q=>{q.cb(0,0,0,23.6,1.0,20.8,K.w,.2);for(let i=-2;i<3;i++)q.cb(i*4.6,-.8,0,.7,.9,20,K.d,.1);q.box(0,.54,9.4,23,.1,1.0,K.y,KFZ);});m.rod([[s*17,-1.6,3],[s*17,-2.4,17]],.35,K.s,7,KFZ);}m.cb(0,1.9,10.4,1.4,1.4,21,K.d,.3);m.tc([-22,0,0],[22,0,0],.8,.8,K.s,12,KFZ,K.d);});
+const fmLamp=()=>slMk('fmLamp',m=>{for(const s of[-1,1]){m.box(s*6,22.3,0,1.0,.35,8.4,[1,.96,.86],1);m.tf([s*18.6,17.6,0],0,0,s*.9,q=>q.box(0,0,0,.35,.9,5,[1,.93,.78],1));}});
+const fmLampO=()=>slMk('fmLampO',m=>{for(const s of[-1,1])m.box(s*6,22.3,0,1.0,.35,8.4,[.10,.10,.11],KFZ);});
+// 台車：レールの上を走り、2本の腕で機体の腹を支える（原点は受ける高さ）
+const fmSled=()=>slMk('fmSled',m=>{const K=FMK;const y=-FMH;m.cb(0,y+2.0,0,8.2,1.5,9.4,K.w,.3);m.cb(0,y+3.0,-.4,4.6,.8,7.4,K.d,.2);for(const s of[-1,1]){m.cb(s*3.1,y+1.35,0,1.7,1.5,10.4,K.d,.2);m.box(s*4.13,y+2.0,0,.06,.6,8,K.y,KFZ);m.cb(s*2.2,y+2.0,4.9,1.6,.8,.5,K.o,.1);m.box(s*2.2,y+2.0,5.2,1.0,.35,.06,[1,.30,.12],.9);}});
+// 岩：入口のまわりを固める崖。ふちの高さから格納庫の下まで、でこぼこの面で組む
+const fmRock=()=>MESH.sl_fmRock||(MESH.sl_fmRock=(()=>{const m=new MB(),H=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);},RK=[[.42,.355,.305],[.36,.305,.262],[.48,.41,.35],[.33,.285,.25]],S=9,X0=-9,X1=9,Y0=-6,Y1=13;m.mt=(c,e)=>e||mt_(12);
+ const P=(i,j)=>{const x=i*S,y=j*S+1,e=Math.abs(x)/81,b=clamp((-y)/60,0,1),n=H(i,j),q=Math.abs(x)<30&&y>-6&&y<32;let z=-3-26*e*e*e-36*b*b+(q?-1.5:(n-.35)*9);if(y>112)z=-1-14*e*e*e;return[x+(q?0:(H(i+9,j)-.5)*5),y+(q||y>112?0:(H(i,j+7)-.5)*5),z];};
+ for(let i=X0;i<X1;i++)for(let j=Y0;j<Y1;j++){const cx=(i+.5)*S,cy=(j+.5)*S+1;if(Math.abs(cx)<21&&cy>0&&cy<27)continue;const a=P(i,j),b=P(i+1,j),c=P(i+1,j+1),d=P(i,j+1);m.q(a,b,c,d,RK[(H(i*3,j*5)*4)|0].map(v=>v*(.85+.15*H(j,i))),0);}
+ // 左右と下：奥へ引っこんで島の斜面につながる
+ for(const s of[-1,1])for(let j=Y0;j<Y1;j++)for(let k=0;k<9;k++){const A=(jj,kk)=>{const p=P(s*9,jj),w=(H(jj,kk*3+s)-.5)*7;return[p[0]+s*(kk?w:0)-s*kk*3.2,p[1],p[2]-kk*13];},a=A(j,k),b=A(j,k+1),c=A(j+1,k+1),d=A(j+1,k);m.q(a,b,c,d,RK[(H(j*7+s,k)*4)|0],0);}
+ for(let i=X0;i<X1;i++)for(let k=0;k<8;k++){const A=(ii,kk)=>{const p=P(ii,Y0);return[p[0]*(1-kk*.045),p[1]+kk*7+(kk?(H(ii,kk)-.5)*8:0),p[2]-kk*12];};m.q(A(i,k),A(i,k+1),A(i+1,k+1),A(i+1,k),RK[(H(i,k*9)*4)|0].map(v=>v*.8),0);}
+ // 上：草の縁と、川の口の大きな岩
+ for(let i=X0;i<X1;i++){const a=P(i,Y1),b=P(i+1,Y1);if(Math.abs((i+.5)*S)<27)continue;m.q([a[0],a[1]+.6,a[2]+1],[b[0],b[1]+.6,b[2]+1],[b[0],b[1]+3,b[2]-66],[a[0],a[1]+3,a[2]-66],[.27,.47,.22],mt_(11));m.q([a[0],a[1]-4-4*H(i,3),a[2]+1.4],[b[0],b[1]-4-4*H(i+1,3),b[2]+1.4],[b[0],b[1]+.6,b[2]+1],[a[0],a[1]+.6,a[2]+1],[.22,.39,.19],mt_(11));}
+ for(const s of[-1,1])for(let k=0;k<5;k++)rockV_(m,s*(29.5+2*H(k,2)),117+H(k,s),2-k*9,5+3*H(k,5),[.44,.38,.33]);
+ for(let k=0;k<16;k++){const s=k%2?1:-1,x=s*(30+44*H(k,1)),y=100*H(k,2)+4;rockV_(m,x,y,-6-26*Math.pow(Math.abs(x)/81,3),6+7*H(k,3),RK[k%4]);}
+ return m.build();})());
+// 水：川の口と上の滝（全幅）／下の滝（右半分。左は裏返す）。材質は島の滝と同じ、流れる水
+const FMC=[[.86,.94,1],[.62,.80,.97]],fmFall=s=>[2+15*Math.sqrt(Math.max(0,s)/118),118-s];
+const fmWatM=(n,x0,x1,s0,s1,NX,NY)=>MESH['sl_'+n]||(MESH['sl_'+n]=(()=>{const m=new MB();for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const P=(u,v,o)=>{const s=s0+(s1-s0)*v,q=fmFall(s),x=x0+(x1-x0)*u;return[x*(1+Math.max(0,s-88)*.0009),q[1],q[0]+o+1.1*Math.sin(x*.55+1)];};for(const o of[0,-2.2])m.q(P(i/NX,j/NY,o),P((i+1)/NX,j/NY,o),P((i+1)/NX,(j+1)/NY,o),P(i/NX,(j+1)/NY,o),FMC[(i+j+(o?1:0))%2],mt_(16));}
+ if(!s0)for(let i=0;i<NX;i++){const a=x0+(x1-x0)*i/NX,b=x0+(x1-x0)*(i+1)/NX;m.q([a,118,2],[b,118,2],[b,119.6,-84],[a,119.6,-84],[.25,.55,.85],mt_(13));}return m.build();})());
+const fmTop=()=>fmWatM('fmW1',-27,27,0,87.5,14,8),fmLow=()=>fmWatM('fmW2',0,27,86,300,8,14);
+// ---- 場所：中央へ向いた島のふち。滝・岩の輪・島にかからない向きを探す ----
+function fmSite(){const k=CURMAP+FI.isl.length;if(FM.k===k&&FM.i===FI.isl)return FM.s;let best=null;for(const n of[3,1,2,4])for(const da of[.42,-.42,.55,-.55,.3,-.3,.7,-.7]){const I=FI.isl[n];if(!I)continue;const a=Math.atan2(-I.c[0],-I.c[2])+da,f=[Math.sin(a),0,Math.cos(a)],r=norm(cross(f,UP)),o=add(madd(I.c,f,I.R+42),[0,-118,0]),W=(x,y,z)=>add(add(madd(o,r,x),[0,y,0]),mul(f,z));let c=0;
+   for(const w of FI.wf)if(Math.hypot(w.lip[0]-o[0],w.lip[2]-o[2])<130)c+=50;for(const[p,q]of FI.sph){const d=sub(p,o),z=dot(d,f),x=dot(d,r);if(z>-20&&z<760&&Math.abs(x)<60+q&&Math.abs(d[1]+40)<190+q)c+=20;}
+   for(let z=30;z<=700;z+=25)for(const y of[20,-30,-90,-140])if(fiHit(W(0,y,z),26))c+=y>-120?6:2;for(const[x,y,z]of[[150,-20,190],[-150,-20,190],[60,-40,90],[-90,40,260]])if(fiHit(W(x,y,z),12))c+=4;if(!best||c<best.c)best={c,o,f,r,n,da};if(!c)break;}
+ FM.k=k;FM.i=FI.isl;return FM.s=best;}
+const fmW=(I,x,y,z)=>add(add(madd(I.o,I.cr,x),[0,y,0]),mul(I.cf,z)),fmMl=(I,p,sx=1)=>mdl(mul(I.cr,sx),[0,1,0],I.cf,p||I.o);
+// ---- 動き ----
+function fmPath(I){const L=[],h=1/60;let p=fmW(I,0,FMH,FMZ),v=0,z=FMZ,ex=null;for(let q=0;q<=FMG.end-FMG.up+.1;q+=h){let a=0,rl=0;if(z<20&&ex==null){v+=112*h;}else{if(ex==null)ex=q;const e=q-ex;a=-.70*cxS(.10,1.25,e)*(1-cxS(2.0,3.7,e))+.20*cxS(2.7,3.8,e)*(1-cxS(4.2,5.5,e));rl=.55*Math.sin(Math.PI*clamp((e-.5)/2.4,0,1))-.30*Math.sin(Math.PI*clamp((e-3.0)/2.2,0,1));v+=((e<2.4?142:112)-v)*Math.min(1,h*1.1);}p=add(p,add(mul(I.cf,Math.cos(a)*v*h),[0,Math.sin(a)*v*h,0]));z=dot(sub(p,I.o),I.cf);L.push([p.slice(),a,rl,v]);}I.ex=ex;return L;}
+const fmOpen=(I,t)=>I.fm==='go'?cxS(6.7,8.2,t)*(1-cxS(FMG.d-.4,FMG.d+1.2,t)):cxS(3.1,4.3,t)*(1-cxS(FMR.b+.3,FMR.b+1.7,t));
+function fmPose(I,t){if(I.fm==='go'){const q=t-FMG.up;let P_=[fmW(I,0,FMH,FMZ),0,0,0];if(q>0){const L=I.L||(I.L=fmPath(I));P_=L[Math.min(L.length-1,q*60|0)];const n=L[Math.min(L.length-1,(q*60|0)+1)],u=q*60%1;P_=[lerp(P_[0],n[0],u),P_[1]+(n[1]-P_[1])*u,P_[2]+(n[2]-P_[2])*u,P_[3]];}I.p=P_[0];I.v=P_[3];I.bas=slB3(I.cf,I.cr,P_[1],P_[2]);I.sz=Math.min(7,q>0?dot(sub(I.p,I.o),I.cf):FMZ);I.ab=t<FMG.c?.0:t<FMG.up?.30*cxS(FMG.c,FMG.c+.6,t)+.75*cxS(FMG.up-.75,FMG.up-.1,t):1.1-.5*cxS(FMG.d+.6,FMG.end,t);}
+ else{const R=FMR,q=t-R.tc,V=92,z=q<0?-6-V*q:q<R.st-R.tc?-6-V*q+.5*V*V/(2*60.2)*q*q*1:FMZ+1.8,k=clamp(-q/5.3,0,1),b=slB3(mul(I.cf,-1),mul(I.cr,-1),-.05*cxS(.12,.5,k)+.05*cxS(-.9,-.1,q)*(1-cxS(0,.4,q)),.30*Math.sin(k*5)*k);I.p=fmW(I,70*k*k*Math.sin(k*2.6),FMH+(q<0?1.2*cxS(-1.2,-.4,q)*(1-cxS(-.35,0,q)):0)+52*k*k,Math.max(FMZ+1.8,z));I.bas=b;I.v=q<0?V:Math.max(0,V-V*V/(2*60.2)*q);const s0=q+.283;I.sz=q<0?s0<0?7:7-.5*(V/.283)*s0*s0:Math.max(FMZ+1.8,z);I.ab=q<-2.2?.7:q<-.6?.35:q<0?.15:0;}
+ I.f=I.bas.f;return I.p;}
+// ---- 絵 ----
+const fmLit=(I,t,i)=>I.fm==='go'?t>3.15+i*.23?1:0:1;
+function fmDraw(){const I=INTRO,t=I.t;introRes(1);introResT();if(!I.bas||I.wait)return;const go=I.fm==='go',M=fmMl(I),op=fmOpen(I,t);let n=0;for(let i=0;i<8;i++)n+=fmLit(I,t,i);const kd=.72-.60*n/8,T=new Float32Array([.012,.016,.026,kd]),in_=dot(sub(I.p,I.o),I.cf),TC=in_<6?new Float32Array([.02,.025,.04,kd*.8]):null;
+ const L=(p,r,c,i)=>{PLA.set([p[0],p[1],p[2],r],i*4);PCA.set(c,i*3);};gl.useProgram(prog);
+ w2Beg(null);w2Draw(fmRock(),M);w2End();
+ {const k=n/8,w=ENV.night?.8:.45;L(fmW(I,0,17,-74),26,[1.0*k*w,.92*k*w,.78*k*w],0);L(fmW(I,0,17,-40),26,[1.0*k*w,.92*k*w,.78*k*w],1);const f=in_>24?0:I.ab*(.38+.14*Math.random());L(madd(I.p,I.bas.f,-13),16,[2.2*f,1.1*f,.4*f],2);L(fmW(I,0,13,4),20,[.5*op,.62*op,.8*op],3);if(prog&&U.uPL){gl.uniform4fv(U.uPL,PLA);gl.uniform3fv(U.uPC,PCA);}}
+ draw(fmHall(),M,T);draw(fmGate(),M);{const a=1.45*(1-op),c=Math.cos(a),s=Math.sin(a);draw(fmFlap(),mdl(I.cr,add([0,c,0],mul(I.cf,s)),add(mul(I.cf,c),[0,-s,0]),fmW(I,0,29.2,2.2)));}
+ for(let i=0;i<8;i++){const z=-83.8+i*12.4;if(z>0)continue;draw(fmLit(I,t,i)?fmLamp():fmLampO(),fmMl(I,fmW(I,0,0,z)));}
+ // 整備員：両側の通路
+ const cr=(x,z,c,ps,ln)=>{const f=mul(I.cr,-Math.sign(x)),d=ln?I.cf:f;draw(cxBody(c,ps),mdl(norm(cross(d,UP)),UP,d,fmW(I,x,2.62,z),2.0),T);};try{cr(-15.6,-58,'y',go&&t>FMG.c&&t<FMG.up?2:0,1);cr(15.8,-66,'g',0);cr(15.4,-38,'w',0);cr(-16,-34,'r',0);cr(16,-12,'g',0);}catch(e){}
+ // 台車と機体
+ const g=slGrip(),by=Math.min(g.y[0][1],g.y[1][1]),sf=I.cf,sp=fmW(I,0,FMH,I.sz);draw(fmSled(),mdl(I.cr,[0,1,0],sf,sp),T);const ct=!go&&t<FMR.tc?1:0;for(const x of[-1.35,1.35])for(const z of[-3.4,1.4]){const top=add(add(madd(sp,I.cr,x),[0,by-.12-(ct?1.0:0),0]),mul(sf,z));cxRod(add(madd(sp,I.cr,x*1.4),add([0,-FMH+3.2,0],mul(sf,z*1.2))),top,.22,[.17,.175,.19]);cxRod(add(top,mul(sf,-.9)),add(top,mul(sf,.9)),.34,[.06,.06,.065]);}
+ {const b=I.bas;P.p=I.p.slice();P.f=b.f.slice();P.r=b.r.slice();P.u=b.u.slice();if(rbSkin()){HG.m=1;HG.tf=1;HG.jf=b.f.slice();HG.ju=b.u.slice();P.abk=I.ab||0;const N=RFL.length,sv=I.ab>.02?null:RFL.splice(0,N);try{rbDraw(TC);}finally{if(sv)RFL.push(...sv);}}else{draw(pjFine(),mdl(b.r,b.u,b.f,I.p,PJS),TC);if(I.ab>.02)jetAB(I.p,b.r,b.u,b.f,I.ab,PJS);drawProp(I.p,b.r,b.u,b.f,PJS);}}
+ // 水：下半分は、割れると外側の端へ寄る
+ const k=1-.80*op;w2Beg(null);w2Draw(fmTop(),M);for(const s of[-1,1])w2Draw(fmLow(),mdl(mul(I.cr,s*k),[0,1,0],I.cf,fmW(I,s*27*(1-k),0,0)));w2End();}
+function fmFx(R,U_){const I=INTRO,t=I.t;if(!I.bas||I.wait)return;const op=fmOpen(I,t),go=I.fm==='go',v=(x,s,o)=>{const q=fmFall(s);return fmW(I,x,q[1],q[0]+(o||0));};
+ // 割れ目のふちに寄った白い水、口の明かり
+ if(op>.03)for(const s of[-1,1])for(let i=0;i<9;i++){const s0=88+i*22,x=s*(27-27*(1-.80*op))+s*rnd(-.4,.4);gq(v(x,s0),v(x,s0+23),mul(I.cr,1.7+i*.25),1,1,[.92,.97,1],.55*op);}
+ for(let i=0;i<8;i++)if(fmLit(I,t,i)){const z=-83.8+i*12.4,fl=go&&t<3.15+i*.23+.25?.4+.9*Math.random():1;for(const s of[-1,1])tStar(fmW(I,s*6,22,z),3.4*fl,[1,.93,.78],.34*fl,R,U_);}
+ // レールの誘導灯：発進の合図で前へ流れる
+ const cd=go?cxS(FMG.c-.4,FMG.c,t):1;if(cd>0)for(let i=0;i<26;i++){const z=-90+i*4,ph=(t*(go?t>FMG.up-1?26:14:-20)-i)%7,on=((ph+7)%7)<1.6?1:.16;for(const s of[-1,1])tStar(fmW(I,s*6.6,.5,z),1.0+1.0*on,go&&t<FMG.up-1.05?[1,.55,.12]:[.25,1,.55],.75*on*cd,R,U_);}
+ if(!go&&t>FMR.tc&&t<FMR.st)for(const s of[-1,1])tStar(fmW(I,s*3.1,1,I.sz),5+3*Math.random(),[.6,.8,1],.8,R,U_);
+ if(go&&t>FMG.up&&t<FMG.up+I.ex)for(const s of[-1,1]){const a=fmW(I,s*3.1,1.2,I.sz-4);tq(a,madd(a,I.cf,-26),mul(I.cr,.7),1,0,[.45,.75,1],.9);}}
+{const F0=gnFx;gnFx=function(R,U_){F0(R,U_);if(fmOn())try{fmFx(R,U_);}catch(e){if(!FM.er)console.error(e);FM.er=1;}};}
+// ---- せりふ ----
+const FMLG=[[.5,'a','op',"Hidden hangar, stand by to launch.",'滝の裏の格納庫、発進準備。'],[3.6,'b','pl',"Nobody would look for a runway back here.",'こんな所に滑走路があるとは、誰も思わないな。'],[6.7,'c','op',"Parting the falls. Exit is clear!",'滝を割るぞ。……進路、開いた！'],[9.0,'d','op',"Drop below the edge, then pull up over the clouds. Go!",'飛び出したら、いったん落ちて、雲の上で起こせ。行け！']],
+ FMLR=[[.3,'e','op',"Good work. Come home through the waterfall.",'よくやった。滝の裏へ帰ってこい。'],[2.9,'f','op',"Parting the falls. Fly straight in!",'滝を割る。そのまま、まっすぐ突っ込め！'],[7.1,'g','pl',"...That never gets easier.",'……何度やっても、心臓に悪いな。']];
+// ---- 時間の進み ----
+function fmTick(dt){const I=INTRO,go=I.fm==='go';if(I.wait){I.wait--;if(!I.wait){radioStop();document.body.classList.add('slOn');}fmPose(I,0);return;}I.t+=dt;const t=I.t,once=(at,k,fn)=>{if(t>=at&&!I.said[k]){I.said[k]=1;fn(t-at);}};if(G.tipT)G.tipT=Math.max(G.tipT,G.time+6);slSay(I,go?FMLG:FMLR,'fm_');fmPose(I,t);
+ once(.02,'S1',d=>cxSnd(go?'fmgo':'fmre',1.1,d));const lo=LOWG?.5:1,W=(x,y,z)=>fmW(I,x,y,z),op=fmOpen(I,t),mist=(p,v,l,s,a,g)=>{const n=ENV.night;slSmoke(p,v,l,s,n?[.55,.62,.82]:[.93,.96,1],{sm:a,grow:g,drag:.7,ht:0});};
+ // 滝の細かいしぶき、割れ目からの霧
+ for(let i=dt*26*lo;i>Math.random();i--){const s=rnd(110,280),q=fmFall(s),x=rnd(27*.80*op,30)*(Math.random()<.5?-1:1);mist(W(x,q[1],q[0]+rnd(0,5)),add(mul(I.cf,rnd(2,9)),[rnd(-2,2),-rnd(16,34),rnd(-2,2)]),rnd(1.0,1.9),rnd(2,4.5),.22,rnd(3,6));}
+ if(op>.02&&op<.98)for(let i=dt*70*lo;i>Math.random();i--){const s=Math.random()<.5?-1:1;mist(W(s*27*.8*op,rnd(-8,28),rnd(14,20)),add(add(mul(I.cr,s*rnd(4,20)),mul(I.cf,rnd(-6,16))),[0,rnd(-14,6),0]),rnd(.5,1.2),rnd(.8,2),.42,rnd(3,6));}
+ {const q=fmFall(292),pf=l=>mist(W(rnd(-24,24),q[1]+rnd(-14,10),q[0]+rnd(-6,8)),[rnd(-3,3),-rnd(2,8),rnd(-3,3)],l,rnd(9,15),.42,rnd(4,8));once(0,'mb',()=>{for(let i=0;i<(LOWG?14:30);i++)pf(rnd(1,3));});const d=dot(sub(eye,I.o),I.cf);if(d>30&&d<700)for(let i=dt*13*lo;i>Math.random();i--)pf(rnd(1.8,3));}
+ const jolt=(k,ms)=>{G.shake=Math.max(G.shake,k);try{vib(ms);}catch(e){}};
+ const burst=(z,dir)=>{for(let i=0;i<(LOWG?50:110);i++){const a=rnd(0,6.283),r=rnd(6,20);mist(W(Math.cos(a)*r,FMH+Math.sin(a)*r*.7,z+rnd(-5,5)),add(add(mul(I.cr,Math.cos(a)*rnd(10,42)),[0,Math.sin(a)*rnd(8,34),0]),mul(I.cf,dir*rnd(20,95))),rnd(.6,1.5),rnd(.9,2.6),.62,rnd(5,11));}for(let i=0;i<(LOWG?40:90);i++){const a=rnd(0,6.283);fxP(3,W(Math.cos(a)*rnd(5,18),FMH+Math.sin(a)*rnd(4,14),z),add(add(mul(I.cr,Math.cos(a)*rnd(12,60)),[0,Math.sin(a)*rnd(10,50),0]),mul(I.cf,dir*rnd(30,120))),rnd(.5,1.2),rnd(.12,.3),[.92,.97,1],{g:30,drag:.8,mx:3});}};
+ if(go){for(let i=0;i<8;i+=2)once(3.15+i*.23,'l'+i,()=>jolt(.10,8));once(6.7,'op',()=>jolt(.35,40));once(FMG.c,'ig',()=>jolt(.4,40));if(t>FMG.up-.7&&t<FMG.up)G.shake=Math.max(G.shake,.35);once(FMG.up,'up',()=>jolt(1.5,[70,20,60]));
+  if(t>FMG.up&&t<FMG.up+1.3)G.shake=Math.max(G.shake,.7);const tx=FMG.up+(I.ex||1.24);once(tx-.04,'bs',()=>{burst(16,1);jolt(1.4,[50,30,90]);});
+  if(t>FMG.c&&t<FMG.up+.4)for(let i=dt*(t<FMG.up-.7?14:40)*lo;i>Math.random();i--)slSmoke(W(rnd(-7,7),rnd(1,8),-84),[rnd(-5,5),rnd(4,16),rnd(-3,3)],rnd(.8,1.6),rnd(1.2,2.4),[.7,.71,.74],{sm:.32,grow:4,drag:1.2,ht:rnd(.2,.8),pal:[0,[1,.6,.25]]});
+  if(t>tx&&t<tx+3.6)for(let i=dt*60*lo;i>Math.random();i--)mist(add(I.p,add(mul(I.bas.r,rnd(-6,6)),mul(I.bas.f,-rnd(4,9)))),add(mul(I.bas.f,I.v*.35),mul(rdir(),4)),rnd(.4,.9),rnd(.3,.8),.34*(1-(t-tx)/3.6),3);}
+ else{once(3.1,'op',()=>jolt(.3,30));once(FMR.tc-.25,'bs',()=>{burst(14,-1);jolt(1.0,[40,20,60]);});once(FMR.tc,'ct',()=>{jolt(1.3,[90]);for(let i=0;i<46;i++)fxP(3,add(I.p,[rnd(-2,2),-2.4,rnd(-2,2)]),add(mul(I.cf,rnd(-20,50)),add(mul(rdir(),18),[0,rnd(2,18),0])),rnd(.3,.8),rnd(.12,.24),[1,.78,.4],{g:26,drag:1,mx:5});});if(t>FMR.tc&&t<FMR.st){G.shake=Math.max(G.shake,.5);for(let i=dt*60*lo;i>Math.random();i--){const s=Math.random()<.5?-1:1;fxP(3,W(s*3.1,1.1,I.sz),add(mul(I.cf,-rnd(10,50)),[rnd(-8,8),rnd(3,16),rnd(-8,8)]),rnd(.25,.6),rnd(.1,.2),[1,.8,.45],{g:26,mx:5});}}
+  once(FMR.st,'st',()=>{jolt(.5,50);for(let i=0;i<30;i++)slSmoke(W((i%2?1:-1)*rnd(4,7),rnd(1,3),I.sz+rnd(-6,6)),add(mul(I.cr,(i%2?1:-1)*rnd(6,16)),[0,rnd(0,5),0]),rnd(.7,1.6),rnd(.7,1.4),[.86,.88,.92],{sm:.45,grow:4,drag:1.8});});}
+ if(t>=I.T.end||I.skp)introEnd();}
+// ---- カメラ ----
+function fmCam(){const I=INTRO,t=I.t,po=VH>VW,E3=cxS,W=(x,y,z)=>fmW(I,x,y,z),p=I.p;cup=[0,1,0];G.fogD=FOGD*(ENV.fd||1);if(!I.bas||I.wait)return;let sh=.03;
+ if(I.fm==='go'){const T=FMG;
+  if(t<T.a){const k=t/T.a,s=k*k*(3-2*k);eye=W(-150+34*s,-34+22*s,(po?250:205)-40*s);ctr=W(6,po?50:44,-10);fov=po?.98:.92;}
+  else if(t<T.b){const k=(t-T.a)/(T.b-T.a);eye=W(-10.5+3*k,5.4+1.2*k,-34-10*k);ctr=W(1.5,FMH+1,FMZ-4);fov=po?1.0:.86;sh=.01;}
+  else if(t<T.c){const k=E3(T.b,T.c,t);eye=W(4.5-3.2*k,FMH+6.5+1.2*k,FMZ-19-1*k);ctr=W(0,FMH+(po?2.5:-1),-20);fov=po?1.05:.95;sh=.012;}
+  else if(t<T.up-.75){const k=(t-T.c)/(T.up-T.c);const b=I.bas;eye=slWb(p,b,-9+1.5*k,-1.6,-13.5+2*k);ctr=slWb(p,b,.5,.6,1.5);fov=po?.98:.92;sh=.03;}
+  else if(t<T.up+.62){const k=E3(T.up-.75,T.up+.1,t),b=I.bas;eye=slWb(p,b,8.5-2*k,2.4,14-3*k);ctr=slWb(p,b,0,.4,-2);fov=(po?1.02:.96)+.12*E3(T.up,T.up+.5,t);sh=.09;}
+  else if(t<T.d-1.0){const k=(t-T.up-.62)/(T.d-1.62-T.up),q=[I.p[0],I.p[1],I.p[2]],z=dot(sub(q,I.o),I.cf);eye=W(-26+4*k,-15+3*k,100+6*k);const g=E3(20,120,z);ctr=lerp(W(0,12,8),q,z>10?.25+.75*g:0);fov=po?.92:.86;sh=.07;}
+  else{const k=E3(T.d-1.0,T.end,t),b=I.bas,s=clamp((t-T.d+1)/(T.end-T.d+1),0,1);eye=add(add(madd(p,I.cf,-30-6*Math.sin(s*3.1)),[0,11-4*k,0]),mul(I.cr,13*(1-k)));ctr=add(madd(p,b.f,26),[0,2,0]);fov=(po?1.0:.94)+.05*(1-k);sh=.03;}}
+ else{const T=FMR;
+  if(t<T.a){const k=t/T.a,b=I.bas;eye=add(add(madd(p,I.cf,30-3*k),[0,8+2*k,0]),mul(I.cr,-4.5+2.5*k));ctr=lerp(p,W(0,34,0),po?.42:.55);fov=po?.90:.82;}
+  else if(t<T.tc-.42){const k=(t-T.a)/(T.tc-.42-T.a);eye=W(-7+2*k,9+1*k,-44-4*k);ctr=lerp(W(0,11,16),p,.35*E3(4.2,4.9,t));fov=po?.92:.78;sh=.015;}
+  else if(t<T.b){const k=E3(T.tc-.42,T.b,t);eye=W(-11.5+2*k,5.2,Math.min(4,I.sz+13)-9*k);ctr=add(p,[0,-.5,0]);fov=po?1.06:.98;sh=.08;}
+  else{const k=(t-T.b)/(T.end-T.b),s=k*k*(3-2*k);eye=W((po?6:9.5)-2*s,FMH+6+3*s,FMZ-(po?15.5:13.5)-1.0*s);ctr=W(0,FMH-.5,po?-50:-40);fov=po?1.04:.94;sh=.01;}}
+ {const n=t*9,a=sh*(.4)+Math.min(1.2,G.shake||0)*.16*SHKF();eye=add(eye,[Math.sin(n*1.3)*a,Math.sin(n*1.7+1)*a,Math.sin(n*1.1+2)*a]);}}
+// ---- 帯・題名・暗転 ----
+function fmHud(){const I=INTRO,t=I.t,go=I.fm==='go',ja=LANG!=='en',bar=VH*.11,fill=(c,a)=>{if(a>.004){hx.globalAlpha=Math.min(1,a);hx.fillStyle=c;hx.fillRect(0,0,VW,VH);hx.globalAlpha=1;}};if(I.wait){fill('#000',1);return;}
+ if(go)fill('#f2f8ff',.55*cxS(FMG.up+(I.ex||1.24)-.10,FMG.up+(I.ex||1.24)+.02,t)*(1-cxS(FMG.up+(I.ex||1.24)+.02,FMG.up+(I.ex||1.24)+.5,t)));
+ {const v=hx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.45,VW/2,VH/2,Math.hypot(VW,VH)*.58);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,4,10,.38)');hx.fillStyle=v;hx.fillRect(0,0,VW,VH);}
+ fill('#000',go?1-cxS(0,.7,t):Math.max(1-cxS(0,.5,t),GLON?0:cxS(FMR.end-.7,FMR.end-.05,t)));if(go)fill('#000',.9*cxS(FMG.a-.16,FMG.a-.01,t)*(1-cxS(FMG.a+.02,FMG.a+.25,t)));
+ hx.fillStyle='#000';hx.fillRect(0,0,VW,bar);hx.fillRect(0,VH-bar,VW,bar);const cap=go?t<FMG.a?'SKY ISLES':t<FMG.b?'HANGAR POWER ON':t<FMG.c?'WATER GATE OPEN':t<FMG.up?'RAIL LAUNCH STANDBY':t<FMG.d?'LAUNCH':'CLIMB OUT':t<FMR.a?'RETURN TO BASE':t<FMR.tc?'WATER GATE OPEN':t<FMR.st?'CAPTURE':'RETURN COMPLETE';sbTx(cap,16,bar>70?bar-20:bar*.6,11,'#e8c66a',{al:'left',sp:2,d:0,w:700});
+ const ti=(a,b_,p,q)=>{const k=cxS(a,a+.5,t)*(1-cxS(b_-.5,b_,t));if(k<=0)return;const y=VH-bar-44;hx.globalAlpha=k;hx.fillStyle='#e8c66a';hx.fillRect(18,y-16,2.5,34);hx.globalAlpha=1;sbTx(p,29,y-6,16,'#fff',{al:'left',a:k,w:700,sp:1});sbTx(q,29,y+12,9.5,'#d9dde6',{al:'left',a:k,sp:2});};
+ if(go)ti(.6,2.8,ja?'浮島 秘密格納庫':'SKY ISLES HIDDEN HANGAR',ja?'滝の裏の発進口':'THE GATE BEHIND THE FALLS');else ti(FMR.b+.4,FMR.end-.4,ja?'帰還完了':'WELCOME BACK',ja?'浮島 秘密格納庫':'SKY ISLES HIDDEN HANGAR');}
+// ---- 始まりと終わり ----
+function fmBegin(k){const s=fmSite();INTRO={fm:k,T:k==='go'?FMG:FMR,t:0,said:{},land:k==='re',ret:k==='re',lt:0,rare:0,wait:2,o:s.o,cf:s.f,cr:s.r,cu:[0,1,0],cp:s.o,p:P.p.slice(),f:s.f,v:0};G.intro=INTRO;P.inv=99;MSL=[];BL=[];PT=[];FM.on=1;FM.E=E;E=[];FM.al=ALLY.e;ALLY.e=null;if(k==='re')try{jetStop(.6);}catch(e){}galMark(k==='re'?'fmRe':'fmUp');fmPose(INTRO,0);}
+function fmEnd(){const I=INTRO,go=I.fm==='go';cxSndEnd();if(go){if(I.skp)PT=[];I.wait=0;I.t=I.T.end;fmPose(I,I.t);G.shake=0;fmCam();}const X0=[eye.slice(),ctr.slice(),cup.slice(),fov],e=FM.E;FM.on=0;FM.E=[];introRes(0);document.body.classList.remove('slOn');G.intro=null;INTRO=null;if(I.skp)radioStop();if(GLON){glEnd();return;}if(!go){rtbFinish();return;}
+ E=e||[];ALLY.e=FM.al||null;P.p=I.p.slice();P.f=I.cf.slice();P.u=[0,1,0];P.r=norm(cross(P.f,P.u));P.spd=Math.max(UV.cruise(),100);P.inv=2;P.cr=P.cp=0;camF=P.f.slice();camU=P.u.slice();G.shake=0;HB.bar=1;if(I.skp)HB.blk=1;xbStart(X0,P.p.slice());slMsg2();}
+function slMsg2(){if(G.mode==='free')msg('FREE FLIGHT',JX('浮島の空を自由に飛ぼう','Fly freely among the sky isles'),2.5);else msg(G.mode==='sd'?'SUDDEN DEATH':'WAVE '+G.wave,G.mode==='sd'?tr('敵が途切れず出続ける'):'ENEMY '+E.filter(q=>!q.dead&&q.type!=='weak').length+' UNITS',2.2);}
+{const S0=introStart;introStart=function(o){if(FI.on&&!G.inOff&&P&&G.mode!=='adv'&&(!o||o.ret)&&fmSite()){fmBegin(o&&o.ret?'re':'go');return;}S0(o);};const w=(f,g)=>function(...a){if(INTRO&&INTRO.fm){g(...a);return;}return f.apply(this,a);};introTick=w(introTick,fmTick);introCam=w(introCam,fmCam);introDraw=w(introDraw,fmDraw);introHud=w(introHud,fmHud);introEnd=w(introEnd,fmEnd);
+ setInterval(()=>{if(FM.on&&!fmOn()){FM.on=0;FM.E=[];document.body.classList.remove('slOn');introRes(0);}},300);const R0=radio;radio=function(k,...a){if(fmOn()&&!/^fm_/.test(k))return;return R0(k,...a);};}
+// ===== ギャラリー：専用の空域だけの演出は、ほかのマップを選べないようにする。空母の発艦・着艦は、浮島と成層圏では選べない =====
+{const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='fmUp'))return L;L1=L;for(const x of L)if(/^sl(Fs|Up|Re)$/.test(x.id))x.only='strato';else if(/^(lnDay|ldRet|(ln|ld)Rare.*)$/.test(x.id))x.sea=1;const i=L.findIndex(x=>x.id==='slFs'),b=L.find(x=>x.id==='ldRet');if(i<0||!b)return L;
+  const mk=(id,n,h,re)=>{const o=Object.assign({},b,{id,n,un:()=>GLS.has(id)||DBG,op:{k:''},im:id,sea:0,only:'sky',run:()=>{const s=glSel(o),m=/^sky/.test(s.map)?s.map:'sky';SKOV=s.sk||(skEq('body')?{k:'none'}:null);if(!re){glGo('free',m,{intro:1});return;}glGo('free',m);glAir(980);introStart({land:1,ret:1});}});for(const q in b)if(b[q]===SLH0(b))o[q]=h;return o;};
+  L.splice(i,0,mk('fmUp',JX('浮島 ― 滝の裏からの発進','LAUNCH THROUGH THE FALLS'),JX('浮島へ出撃すると解放','Unlocks when you sortie to the Sky Isles'),0),mk('fmRe',JX('浮島 ― 滝の裏へ帰還','RETURN THROUGH THE FALLS'),JX('浮島から帰還すると解放','Unlocks when you return from the Sky Isles'),1));return L;};}
 
 
 
