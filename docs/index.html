@@ -2630,6 +2630,7 @@ body.wlk #cvSk{display:none}
 @media (orientation:landscape){#hg.nw>#dkSeg{left:auto;right:env(safe-area-inset-right);width:min(48vw,470px);bottom:auto;top:calc(66px + env(safe-area-inset-top))}#hg.nw>#dkSeg button{height:34px}#hg.nw .dk-panel,#hg.nw.skin .dk-panel{padding-top:calc(108px + env(safe-area-inset-top))!important;-webkit-mask-image:linear-gradient(transparent calc(100px + env(safe-area-inset-top)),#000 calc(102px + env(safe-area-inset-top)))!important;mask-image:linear-gradient(transparent calc(100px + env(safe-area-inset-top)),#000 calc(102px + env(safe-area-inset-top)))!important}#hg.nw .skH{top:0;margin-top:0}#hg.nw .upt{height:54px!important}}
 @media (max-width:360px){#hg.nw .upt{grid-template-columns:22px minmax(0,1fr)!important;column-gap:4px!important;padding:0 4px!important}#hg.nw .upt>img{width:23px!important;height:23px!important}#hg.nw .upt b{font-size:11px!important}}
 #glO .cl{display:flex;gap:7px;padding:2px}#glO .cl button{flex:0 1 52px;min-width:0;height:44px;padding:4px;border:0;border-radius:8px;background:rgba(255,235,200,.07);box-shadow:inset 0 0 0 1px rgba(214,178,96,.35)}#glO .cl button.on{box-shadow:inset 0 0 0 2.5px #ffd76a,0 0 10px rgba(255,205,90,.35)}#glO .cl i{display:block;width:100%;height:100%;border-radius:4px}
+#ogW{position:fixed;inset:0;z-index:9650;display:none;background:transparent;touch-action:none;-webkit-tap-highlight-color:transparent}#ogW.on{display:block}
 </style></head><body>
 <div id="bt0"><b>PIXEL <i>SKY</i></b><u></u></div><script>setTimeout(function(){var b=document.getElementById('bt0');if(b)b.remove();},20000);</script>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
@@ -2673,7 +2674,7 @@ body.wlk #cvSk{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.28</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.29</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -23191,7 +23192,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mmSk.o
 const ogUni=L=>L.length?{getClientRects:()=>[1],getBoundingClientRect:()=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(q=>q.left)),y=Math.min(...r.map(q=>q.top)),X=Math.max(...r.map(q=>q.right)),Y=Math.max(...r.map(q=>q.bottom));return{left:x,top:y,right:X,bottom:Y,width:X-x,height:Y-y};}}:null;
 const ogQ=q=>document.querySelector(q),ogVis=e=>!!(e&&e.getClientRects().length);
 {const c=$('coach'),b=document.createElement('button');b.id='ogSk';b.textContent=JX('案内を飛ばす','SKIP GUIDE');b.onclick=e=>{e.stopPropagation();if(OG.fl)ogEnd(OG.fl);tone(600,.04,'square',.04);};c.appendChild(b);
- c.onclick=e=>{const s=OG.on&&OG.st;if(!s){chNext();return;}if(performance.now()-OG.t<350)return;const el=s.el();if(!el)return;const r=el.getBoundingClientRect(),q=8,hit=e.clientX>=r.left-q&&e.clientX<=r.right+q&&e.clientY>=r.top-q&&e.clientY<=r.bottom+q;
+ c.onclick=e=>{const s=OG.on&&OG.st;if(!s){chNext();return;}if(performance.now()-OG.t<600)return;const el=s.el();if(!el)return;const r=el.getBoundingClientRect(),q=8,hit=e.clientX>=r.left-q&&e.clientX<=r.right+q&&e.clientY>=r.top-q&&e.clientY<=r.bottom+q;
   if(s.go&&!hit){const u=c.querySelector('.hole');u.classList.remove('ngE');void u.offsetWidth;u.classList.add('ngE');tone(260,.05,'square',.03);return;}
   if((s.go||s.opt)&&hit&&el.click)el.click();if(s.fn)s.fn();OG.hold=performance.now()+(s.w||250);ogHide();};}
 function ogHide(){OG.on=0;OG.st=null;OG.id='';$('coach').classList.remove('show','og','lt');}
@@ -23537,7 +23538,7 @@ function cvmWalkTo(q){tone(700,.04,'square',.04);try{initAudio();}catch(e){}if(q
 function cvmSkip(){const t=CVM.tr;if(!t)return;cvmFade();t.on=null;if(t.to==='dock'){HZQ.off=1;HZQ.dk=1;}else if(t.to==='menu'||t.to==='walk'){if(t.off!=null){HZQ.off=0;HZQ.dk=0;}}t.off=null;t.t=t.T+t.dl+1;}
 {const d=document.createElement('div');d.id='cvSk';document.body.appendChild(d);d.textContent=JX('画面に触れるとスキップ','Tap to skip');addEventListener('pointerdown',e=>{const t=CVM.tr;if(!t||t.t<.3)return;const q=e.target.closest&&e.target.closest('button,a,input,#mmDock,.dk-panel');if(q)return;e.preventDefault();e.stopPropagation();cvmSkip();},true);}
 // ---- ホーム：空に見える艦に触れると空母メニュー。ステージもここで選べる ----
-const hmOn=()=>G.state==='title'&&MM.on&&!ZK.on&&!DK.on&&!CVM.on&&!CVM.tr&&navTab()==='home'&&$('ov').classList.contains('show')&&!document.querySelector('#cvs.show,#coach.show');
+const hmOn=()=>G.state==='title'&&MM.on&&!ZK.on&&!DK.on&&!CVM.on&&!CVM.tr&&navTab()==='home'&&$('ov').classList.contains('show')&&!document.querySelector('#cvs.show,#coach.show,#ogW.on');
 {const s=$('mmSide');if(s){const b=document.createElement('button');b.id='mmStg';b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8l8.500-3 9 3L29 5v19l-8.500 3-9-3L3 27z" fill="#e9dcb4" stroke="#6b4a14" stroke-width="1.500" stroke-linejoin="round"/><path d="M3 8l8.500-3v19L3 27zM20.500 8 29 5v19l-8.500 3z" fill="#cdb984" opacity=".75"/><path d="M7 20c3-5 5 1 8-4s5-2 8-6" fill="none" stroke="#2f7fc2" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.500 3"/><path d="M23 4.500c2.600 0 4.200 1.800 4.200 4 0 2.800-4.200 7-4.200 7s-4.200-4.200-4.200-7c0-2.200 1.600-4 4.200-4z" fill="#e0382c" stroke="#7a130c" stroke-width="1.200"/><circle cx="23" cy="8.500" r="1.500" fill="#fff"/></svg><b></b>';s.prepend(b);b.querySelector('b').textContent=JX('ステージ','STAGE');b.onclick=()=>{cvsOpen(1);};}
  addEventListener('click',e=>{if(!hmOn()||!CVM.rdy||CVM.map!==CURMAP||!CVM.o)return;const q=e.target;if(q.closest&&q.closest('button,a,input,.pk,.show:not(#ov)'))return;if(cvmPick(CVM.o,e.clientX,e.clientY,26)){e.stopPropagation();cvmOpen();}},true);
  // 艦の上に小さな札を出して、触れることを知らせる
@@ -23654,5 +23655,30 @@ const gcTgPic=()=>{const i=gcT(),s=tgSk();return gcPic('_tsu'+i,()=>{gcTg(i);try
  const P0=glPlay;glPlay=function(it){GLCW.on=null;if(!GLON&&it&&it.op&&!it.own){const o=glSel(it);GLO.sk[o.key]=o.sk?o.sk.id:'';if(!o.sk)GLCW.on=gcC();else if(o.sk.id==='x_tsurugi')gcTg(gcT());}P0(it);if(!GLON){GLCW.on=null;gcTg(null);}};
  const C0=glClean;glClean=function(){try{C0();}finally{GLCW.on=null;gcTg(null);}};
  const V0=VF;VF=()=>VFO==null&&GLON&&GLCW.on!=null&&!skinBody()?GLCW.on:V0();}
+
+// ===== v39.29：案内が続いている間、次の案内が出るまでのすき間は、タップを受け付けない =====
+// 透明な板で受け止める。案内（#coach）や会話はこの板より手前に出る。空母への移動を飛ばすタップは今までどおり効く
+const OGW={d:null,t:0,s:-1e9,k:'',cap:4500};
+const ogwHm=()=>G.state==='title'&&(styWait()||slStW()||rgStW()||tgWait());
+// いまの画面に、このあと案内か会話が出てくるか
+function ogwNext(){
+ if(OG.on||ogSh('coach')||GLON)return'';
+ if(OG.ms)return ogSh('stt')||ogSh('nvU')||ogBlk()?'':'ms';
+ if(ogBlk())return'';
+ const p=ogPg(),f=ogFl();
+ if(!p)return f&&G.state==='title'&&!WLK.on&&!document.body.classList.contains('wlk')&&!ogQ('.pk.show')&&(CVM.tr?CVM.tr.to!=='walk':performance.now()-OGW.s<5000)?'tr':'';
+ if(p==='home'&&!ogVis($('srb')))return'';
+ if(p==='home'&&f!=='a'&&ogwHm())return'st';
+ if(f==='a')return(UO.gun|0)<1?(['home','ach','up','cv'].includes(p)?f+p:''):p==='gz'||p==='srt'&&!S_().intro?'':f+p;
+ if(f==='b')return['sk','up','home','cv'].includes(p)?f+p:'';
+ if(f==='c')return p==='gz'?(OGS.f&&$('gz').classList.contains('dn')?f+p:''):(OGS.f?['sk','gc','home','up','cv']:['gc','up','home','sk','cv']).includes(p)?f+p:'';
+ return'';}
+// 万一、案内が出てこなくても、4.5秒で必ず操作を返す
+function ogwTick(){const n=performance.now(),k=ogwNext();if(k!==OGW.k){OGW.k=k;OGW.t=n;}const on=!!k&&n-OGW.t<OGW.cap;
+ if(!OGW.d){if(!on)return;OGW.d=document.createElement('div');OGW.d.id='ogW';document.body.appendChild(OGW.d);}
+ if(OGW.d.classList.contains('on')!==on)OGW.d.classList.toggle('on',on);}
+{const g=()=>{try{ogwTick();}catch(e){if(!OGW.er)console.error(e);OGW.er=1;if(OGW.d)OGW.d.classList.remove('on');}};
+ // 案内を閉じた瞬間・画面を押した直後にも、すぐ確かめる
+ const H0=ogHide;ogHide=function(){if(OG.on&&OG.st&&OG.st.go)OGW.s=performance.now();H0();g();};setInterval(g,40);addEventListener('click',()=>setTimeout(g,0));}
 
 </script></body></html>
