@@ -2631,6 +2631,7 @@ body.wlk #cvSk{display:none}
 @media (max-width:360px){#hg.nw .upt{grid-template-columns:22px minmax(0,1fr)!important;column-gap:4px!important;padding:0 4px!important}#hg.nw .upt>img{width:23px!important;height:23px!important}#hg.nw .upt b{font-size:11px!important}}
 #glO .cl{display:flex;gap:7px;padding:2px}#glO .cl button{flex:0 1 52px;min-width:0;height:44px;padding:4px;border:0;border-radius:8px;background:rgba(255,235,200,.07);box-shadow:inset 0 0 0 1px rgba(214,178,96,.35)}#glO .cl button.on{box-shadow:inset 0 0 0 2.5px #ffd76a,0 0 10px rgba(255,205,90,.35)}#glO .cl i{display:block;width:100%;height:100%;border-radius:4px}
 #ogW{position:fixed;inset:0;z-index:9650;display:none;background:transparent;touch-action:none;-webkit-tap-highlight-color:transparent}#ogW.on{display:block}
+#cvm button.ogLk{color:#e2d0a0;background-color:#a4988a;background-blend-mode:multiply;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1.5px rgba(120,98,54,.6),0 4px 10px rgba(0,0,0,.5)}#cvm button.ogLk b,#cvm button.ogLk .ds{color:#e2d0a0;opacity:.8;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 </style></head><body>
 <div id="bt0"><b>PIXEL <i>SKY</i></b><u></u></div><script>setTimeout(function(){var b=document.getElementById('bt0');if(b)b.remove();},20000);</script>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
@@ -2674,7 +2675,7 @@ body.wlk #cvSk{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.29</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.30</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -23680,5 +23681,39 @@ function ogwTick(){const n=performance.now(),k=ogwNext();if(k!==OGW.k){OGW.k=k;O
 {const g=()=>{try{ogwTick();}catch(e){if(!OGW.er)console.error(e);OGW.er=1;if(OGW.d)OGW.d.classList.remove('on');}};
  // 案内を閉じた瞬間・画面を押した直後にも、すぐ確かめる
  const H0=ogHide;ogHide=function(){if(OG.on&&OG.st&&OG.st.go)OGW.s=performance.now();H0();g();};setInterval(g,40);addEventListener('click',()=>setTimeout(g,0));}
+
+// ===== v39.30：空母の中を歩く視点の被写界深度。画面の中央あたりに自動でピントを合わせ、それより奥をぼかす =====
+// 仕組み：歩いている間だけ、画面の代わりに「絵＋奥行き」の下書きへ描き、最後にぼかしながら画面へ写す。対応していない端末では何もしない
+const DFW={on:1,cur:null,rt:null,ng:0,i:0,lt:0,k:0};
+{const B0=gl.bindFramebuffer.bind(gl);gl.bindFramebuffer=(t,f)=>B0(t,f||DFW.cur||null);DFW.b=B0;}
+const dfwOn=()=>DFW.on&&!DFW.ng&&WLK.on&&ZK.on&&!CPV.on&&WLK.md!=='cpt'&&!WX.sc&&!PH.on&&!DK.on&&!RWP&&!DFW.cur;
+function dfwTx(w,h,f,ty,fl){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,f,w,h,0,f,ty,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,fl],[gl.TEXTURE_MAG_FILTER,fl],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t;}
+function dfwFree(){const r=DFW.rt;if(!r)return;gl.deleteTexture(r.c);gl.deleteTexture(r.d);gl.deleteFramebuffer(r.f);DFW.rt=null;}
+function dfwInit(){if(DFW.p)return;if(!gl.getExtension('WEBGL_depth_texture'))throw 0;
+ const V='attribute vec2 aP;varying vec2 vQ;void main(){vQ=aP*.5+.5;gl_Position=vec4(aP,0.,1.);}',H='precision highp float;varying vec2 vQ;uniform sampler2D uC,uD,uF;uniform vec2 uZ,uP;uniform float uK,uR,uA;float zz(vec2 q){return uZ.x*uZ.y/(uZ.y-texture2D(uD,q).r*(uZ.y-uZ.x));}float df(vec4 c){return .25*exp2((c.r*255.*256.+c.g*255.)/65535.*12.);}';
+ // ピント：中央を多めに測り、前のコマからなめらかに動かす
+ const F=H+'void main(){float s=0.,w=0.;for(int i=0;i<13;i++){float a=float(i)*2.4,r=sqrt(float(i)/13.);vec2 q=vec2(.5,.47)+vec2(cos(a)*uA,sin(a))*r*.15;float k=1.25-r;s+=k*log2(clamp(zz(q),.6,22.));w+=k;}float f=mix(log2(df(texture2D(uF,vec2(.5)))),s/w,uK),v=clamp((f+2.)/12.,0.,1.)*65535.,h=floor(v/256.);gl_FragColor=vec4(h/255.,floor(v-h*256.)/255.,0.,1.);}';
+ // ぼかし：ピントの合った手前の物は、奥へにじませない
+ const N=LOWG>1?14:LOWG?20:30;
+ const B=H+'uniform float uJ;float cc(float z,float f){return clamp(log2(z/(f*1.45))/3.1,0.,1.)*uR*mix(1.,.5,clamp((f-1.5)/16.,0.,1.));}void main(){float f=df(texture2D(uF,vec2(.5)));vec3 c=texture2D(uC,vQ).rgb;float r=cc(zz(vQ),f);if(r>.35){vec3 s=c;float w=1.;for(int i=0;i<'+N+';i++){float k=float(i)+.5,d=sqrt(k/'+N+'.)*r,a=k*2.39996;vec2 q=vQ+vec2(cos(a),sin(a))*d*uP;float e=cc(zz(q),f);vec3 t=texture2D(uC,q).rgb;float g=smoothstep(d-1.,d+.2,e)*(1.+1.6*pow(max(t.r,max(t.g,t.b)),6.));s+=t*g;w+=g;}c=mix(c,s/w,smoothstep(.35,1.,r));}gl_FragColor=vec4(c,1.);}';
+ const mk=f=>{const p=mkProg(V,f,['aP']),u={p};for(const n of['uC','uD','uF','uZ','uP','uK','uR','uA'])u[n]=gl.getUniformLocation(p,n);return u;};DFW.pf=mk(F);DFW.p=mk(B);DFW.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,DFW.vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ gl.activeTexture(gl.TEXTURE4);DFW.fo=[0,1].map(()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([85,0,0,255]));for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);const f=gl.createFramebuffer();DFW.b(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f};});gl.activeTexture(gl.TEXTURE0);DFW.b(gl.FRAMEBUFFER,null);}
+function dfwBegin(){dfwInit();const w=cv.width,h=cv.height;let r=DFW.rt;if(!r||r.w!==w||r.h!==h){dfwFree();gl.activeTexture(gl.TEXTURE4);r={w,h,c:dfwTx(w,h,gl.RGBA,gl.UNSIGNED_BYTE,gl.LINEAR),d:dfwTx(w,h,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,gl.NEAREST),f:gl.createFramebuffer()};DFW.b(gl.FRAMEBUFFER,r.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,r.c,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,r.d,0);const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);DFW.rt=r;if(!ok){dfwFree();throw 1;}}
+ gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);DFW.cur=r.f;DFW.b(gl.FRAMEBUFFER,r.f);}
+function dfwEnd(){const r=DFW.rt,n=performance.now(),dt=clamp((n-DFW.lt)/1000,0,.5);DFW.lt=n;DFW.cur=null;
+ // 端末に重すぎるとき（およそ毎秒22コマを下回る状態が続く）は、ぼかしだけやめる
+ if(dt>0&&dt<.3){DFW.av=(DFW.av||.017)*.98+dt*.02;if(DFW.av>.045&&(DFW.bd=(DFW.bd||0)+dt)>5){DFW.on=0;}else if(DFW.av<=.045)DFW.bd=0;}
+ const T=[4,5,6],A=DFW.fo[DFW.i],Z=DFW.fo[DFW.i^=1],W=r.w,H=r.h,nr=NEARZ||.9,fr=FARZ||4800;[r.c,r.d,A.t].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+T[i]);gl.bindTexture(gl.TEXTURE_2D,t);});
+ gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(false);gl.bindBuffer(gl.ARRAY_BUFFER,DFW.vb);for(const i of[1,2])gl.disableVertexAttribArray(i);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ const set=u=>{gl.useProgram(u.p);gl.uniform1i(u.uC,4);gl.uniform1i(u.uD,5);gl.uniform1i(u.uF,6);gl.uniform2f(u.uZ,nr,fr);gl.uniform2f(u.uP,1/W,1/H);gl.uniform1f(u.uK,dt>=.5?1:1-Math.exp(-dt*5));gl.uniform1f(u.uR,Math.min(W,H)*.0135);gl.uniform1f(u.uA,H/W);};
+ DFW.b(gl.FRAMEBUFFER,Z.f);gl.viewport(0,0,1,1);set(DFW.pf);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,Z.t);DFW.b(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);set(DFW.p);gl.drawArrays(gl.TRIANGLES,0,3);
+ for(const i of T){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,null);}gl.activeTexture(gl.TEXTURE0);for(const i of[1,2])gl.enableVertexAttribArray(i);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.useProgram(prog);}
+{const R0=render0;render0=function(){if(!dfwOn()){if(DFW.rt&&!WLK.on)dfwFree();return R0();}
+  // 大きさの切り替えが残っているコマは、いつもどおりに描く
+  if(DQ.hi||CXR.rq)return R0();
+  try{dfwBegin();}catch(e){DFW.ng=1;DFW.cur=null;DFW.b(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);return R0();}
+  try{R0();}finally{if(DFW.rt&&(cv.width!==DFW.rt.w||cv.height!==DFW.rt.h)){DFW.cur=null;DFW.b(gl.FRAMEBUFFER,null);}else try{dfwEnd();}catch(e){DFW.ng=1;DFW.cur=null;DFW.b(gl.FRAMEBUFFER,null);console.error(e);}}};
+ cv.addEventListener('webglcontextrestored',()=>{DFW.p=null;DFW.rt=null;DFW.cur=null;});}
 
 </script></body></html>
