@@ -2629,6 +2629,7 @@ body.wlk #cvSk{display:none}
 @media (orientation:portrait){#hg.nw .dk-panel,#hg.nw.skin .dk-panel{height:var(--ph)!important;max-height:none!important;box-sizing:border-box!important;background:linear-gradient(#0a1129,#070b1c)!important}}
 @media (orientation:landscape){#hg.nw>#dkSeg{left:auto;right:env(safe-area-inset-right);width:min(48vw,470px);bottom:auto;top:calc(66px + env(safe-area-inset-top))}#hg.nw>#dkSeg button{height:34px}#hg.nw .dk-panel,#hg.nw.skin .dk-panel{padding-top:calc(108px + env(safe-area-inset-top))!important;-webkit-mask-image:linear-gradient(transparent calc(100px + env(safe-area-inset-top)),#000 calc(102px + env(safe-area-inset-top)))!important;mask-image:linear-gradient(transparent calc(100px + env(safe-area-inset-top)),#000 calc(102px + env(safe-area-inset-top)))!important}#hg.nw .skH{top:0;margin-top:0}#hg.nw .upt{height:54px!important}}
 @media (max-width:360px){#hg.nw .upt{grid-template-columns:22px minmax(0,1fr)!important;column-gap:4px!important;padding:0 4px!important}#hg.nw .upt>img{width:23px!important;height:23px!important}#hg.nw .upt b{font-size:11px!important}}
+#glO .cl{display:flex;gap:7px;padding:2px}#glO .cl button{flex:0 1 52px;min-width:0;height:44px;padding:4px;border:0;border-radius:8px;background:rgba(255,235,200,.07);box-shadow:inset 0 0 0 1px rgba(214,178,96,.35)}#glO .cl button.on{box-shadow:inset 0 0 0 2.5px #ffd76a,0 0 10px rgba(255,205,90,.35)}#glO .cl i{display:block;width:100%;height:100%;border-radius:4px}
 </style></head><body>
 <div id="bt0"><b>PIXEL <i>SKY</i></b><u></u></div><script>setTimeout(function(){var b=document.getElementById('bt0');if(b)b.remove();},20000);</script>
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="phUI"><div id="phPad"></div><div id="phStick"><div id="phKnob"></div></div>
@@ -2672,7 +2673,7 @@ body.wlk #cvSk{display:none}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo" aria-label="PIXEL SKY"><span class="lgP">PIXEL<i class="lgT t1"></i></span><b>SKY<i class="lgT t2"></i></b><span class="lgS" aria-hidden="true">PIXEL<b>SKY</b></span></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.27</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v39.28</span></div>
 <div id="res" class="res" style="display:none"></div><div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>敵基地強襲／要塞攻略<br>ボスラッシュ／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><div class="fxw"><button id="fxb"></button><button id="fxd" title="演出の詳細設定">⚙</button></div><button id="kyb" class="nkt">⌨ キー設定</button><button id="tlb" class="tkt">📱 ボタン配置</button><button id="lgb"></button><button id="rkb">🏆 RANKING</button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="zk"><div id="zkView"></div><div id="zkTop"><div id="zkH"></div><button id="zkMd">🎖 <span>勲章室</span></button><button id="zkLoc"></button><button id="zkX">✕</button></div><button id="zkBig" aria-label="拡大"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="zkSml" aria-label="戻す"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button><button id="zkCam" class="vwB" aria-label="撮影"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button id="zkPl" class="vwB" aria-label="動かす"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><div id="zkVH"></div><div id="zkLp"></div><div id="zkSide"><div id="zkT"></div><div id="zkL"></div></div><div id="zkInfo"><div id="zkCx"></div><div id="zkN"></div><div id="zkD"></div><div id="zkAc"></div></div></div>
@@ -8033,7 +8034,7 @@ function jetAB(p,r,u,f,k,sc){const sb=skinBody();if(sb&&sb.mesh==='spirit'){spFl
 var VFO=null,VBO=null;const COLN=[()=>JX('デフォルト','DEFAULT'),()=>'STRIKE BLUE',()=>'CRIMSON FANG',()=>'OBSIDIAN'];
 const colGet=()=>{let c=STORE.get('pixsky_col');if(c==null){c=String(UL.frame|0);STORE.set('pixsky_col',c);}return clamp(+c||0,0,DBG?3:UO.frame|0);};
 const colSet=n=>{STORE.set('pixsky_col',String(n));if(STORE.get('pixsky_camo')==='ace')STORE.set('pixsky_camo','0');SKD.eq.body=null;skSave();};
-const VF=()=>VFO!=null?VFO:skinBody()?UL.frame||0:rkbStd()||SKOV||(G.mode==='duel'&&G.state!=='title')?0:colGet(),VB=()=>VBO!=null?VBO:skinBody()?UL.boost||0:SKOV||(G.mode==='duel'&&G.state!=='title')?0:UL.boost||0;
+let VF=()=>VFO!=null?VFO:skinBody()?UL.frame||0:rkbStd()||SKOV||(G.mode==='duel'&&G.state!=='title')?0:colGet();const VB=()=>VBO!=null?VBO:skinBody()?UL.boost||0:SKOV||(G.mode==='duel'&&G.state!=='title')?0:UL.boost||0;
 const colAuto=()=>{if(!skinBody()&&!aceSkin())colSet(UL.frame|0);}; // 基本性能を変えたら、その色に着替える（ガチャの機体やBANSHEEを着ている時はそのまま）
 const colOn=n=>!skinBody()&&!aceSkin()&&colGet()===n,COLS=[0,1,2,3].map(n=>({id:'col'+n,k:'body',r:3,col:n}));
 // ===== 飛行中のエンジン・風切り（繰り返しの音源）と、武器などの効果音（docs/audio/lp_*.mp3・se_*.mp3） =====
@@ -16350,12 +16351,12 @@ const glMapOk=g=>ZKP.has(g.day)||g.night&&ZKP.has(g.night)||mbSeen(g),glMaps=it=
 // いま選ばれている組み合わせ（選んでいなければ、今の機体とマップ）
 function glSel(it){const C=glCrafts(it),key=it.op.nv||it.op.k||'n',id=s=>s?s.id:'';let sk=C.find(s=>GLO.sk[key]!==undefined&&id(s)===GLO.sk[key]);if(sk===undefined)sk=C.find(s=>id(s)===id(skEq('body')));if(sk===undefined)sk=C[0]===undefined?null:C[0];if(it.op.nv)return{sk,C,key};
  const M=glMaps(it),m0=mgOf(G.map);let g=M.find(q=>q.day===GLO.map&&glMapIt(it,q))||M.find(q=>q===m0&&glMapIt(it,q))||M.find(q=>glMapIt(it,q))||M[0];const nt=g.night?GLO.nt==null?G.map===g.night:GLO.nt:false;return{sk,C,key,M,g,nt:!!nt,map:nt?g.night:g.day};}
-function glFly(it,ld){const o=glSel(it);SKOV=o.sk||(skEq('body')?{k:'none'}:null);if(it.op.k)GL[ld?'rl':'rk']=1;if(!ld){glGo('free',o.map,{intro:1});return;}glGo('free',o.map);glAir();introStart({land:1,ret:1});}
+function glFly(it,ld){const o=glSel(it);SKOV=o.sk||glNone();if(it.op.k)GL[ld?'rl':'rk']=1;if(!ld){glGo('free',o.map,{intro:1});return;}glGo('free',o.map);glAir();introStart({land:1,ret:1});}
 // ---- 撃破の場面：実際にミサイルや魚雷を撃って当てる ----
 function glMsl(e){const m={p:madd(madd(P.p,P.u,-1.2),P.r,2.6),f:P.f.slice(),spd:P.spd+30,hs:1.35,tgt:e,life:9,en:false};MSL.push(m);m.snd=mslVoice();SFX.mlaunch();}
 const glLook=(p,t)=>{P.p=p;P.f=norm(sub(t,p));P.r=norm(cross(P.f,UP));P.u=cross(P.r,P.f);P.spd=UV.cruise();camF=P.f.slice();camU=P.u.slice();};
 const glSure=(t,e)=>G.sq.push({t:G.time+t,fn:()=>{if(GLON&&!e.dead)hurtE(e,1e6,e.p);}});
-function glScn(it){const o=glSel(it);SKOV=o.sk||(skEq('body')?{k:'none'}:null);glGo('free',o.map);glAir(FI.on?980:420);G.sq=[];E=[];MSL=[];ALLY.want=false;ALLY.e=null;P.invQ=1;GL.kc=1;}
+function glScn(it){const o=glSel(it);SKOV=o.sk||glNone();glGo('free',o.map);glAir(FI.on?980:420);G.sq=[];E=[];MSL=[];ALLY.want=false;ALLY.e=null;P.invQ=1;GL.kc=1;}
 function glShotAir(it){glScn(it);const e=spawnFighter();E=[e];e.passive=1;e.hp=1;e.p=add(madd(P.p,P.f,310),[0,16,0]);e.f=norm(add(P.f,mul(P.r,.12)));e.spd=P.spd*.95;ebasis(e);GL.at=[[1,()=>glMsl(e)]];glSure(6,e);}
 // 自機の視点：再生するたびに、これまでに倒した相手（敵機・地上基地・戦車）を順に出す
 function glShotMe(it){GL.me=it.id==='killRv'?2:1;const L=[()=>glShotAir(it)];if(ZKS.has('tur'))L.push(()=>glShotGnd(it));if((ZKS.has('tkA')||ZKS.has('tkB'))&&glSel(it).map!=='strato')L.push(()=>glShotTnk(it));GL.mi=((GL.mi==null?-1:GL.mi)+1)%L.length;L[GL.mi]();}
@@ -20006,7 +20007,7 @@ const slStW=()=>stratoOpen()&&STORE.get('pixsky_sst')!=='1'&&!!S_().won;
 function slStory(){if(OG.ms)return;OG.ms=1;stTalk(SCR.strato,()=>{STORE.set('pixsky_sst','1');galMark('stStr');try{const a=JSON.parse(STORE.get('pixsky_seen')||'null');if(a&&!a.includes('strato')){a.push('strato');STORE.set('pixsky_seen',JSON.stringify(a));}}catch(e){}setTimeout(()=>nvUnlock(5,()=>{OG.ms=0;MM.coachChk=true;}),300);});}
 {const T0=ogTick;ogTick=function(){if(!OG.ms&&!ogBlk()&&ogPg()==='home'&&slStW()&&!styWait()&&ogFl()!=='a'&&G.state==='title'){if(OG.on)ogHide();const n=performance.now();if(!SL.sw_)SL.sw_=n;if(n-SL.sw_>900){SL.sw_=0;slStory();}return;}SL.sw_=0;T0();};const M0=mmCoachCheck;mmCoachCheck=function(){if(slStW()&&!ogBlk())return false;return M0();};}
 // ===== ギャラリー =====
-{const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='slUp'))return L;L1=L;const i=L.findIndex(x=>x.id==='ldRet'),b=L[i];if(!b)return L;const mk=(id,n,h,re)=>{const o=Object.assign({},b,{id,n,un:()=>GLS.has(id)||DBG,op:{k:''},im:id,run:()=>{const s=glSel(o);SKOV=s.sk||(skEq('body')?{k:'none'}:null);if(!re){SL.gs=id==='slFs'?1:0;glGo('free','strato',{intro:1});return;}glGo('free','strato');glAir();introStart({land:1,ret:1});}});for(const q in b)if(b[q]===SLH0(b))o[q]=h;return o;};
+{const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='slUp'))return L;L1=L;const i=L.findIndex(x=>x.id==='ldRet'),b=L[i];if(!b)return L;const mk=(id,n,h,re)=>{const o=Object.assign({},b,{id,n,un:()=>GLS.has(id)||DBG,op:{k:''},im:id,run:()=>{const s=glSel(o);SKOV=s.sk||glNone();if(!re){SL.gs=id==='slFs'?1:0;glGo('free','strato',{intro:1});return;}glGo('free','strato');glAir();introStart({land:1,ret:1});}});for(const q in b)if(b[q]===SLH0(b))o[q]=h;return o;};
   L.splice(i+1,0,mk('slFs',JX('成層圏へ ― 初めての打ち上げ','THE FIRST LAUNCH'),JX('初めて成層圏へ発進すると解放','Unlocks on your first launch to the stratosphere'),0),mk('slUp',JX('成層圏へ ― ロケット発進','ROCKET LAUNCH'),JX('成層圏へ発進すると解放','Unlocks when you launch to the stratosphere'),0),mk('slRe',JX('大気圏再突入','RE-ENTRY'),JX('成層圏から帰還すると解放','Unlocks when you return from the stratosphere'),1));
   const j=L.findIndex(x=>x.id==='skin2'),c=L[j];if(c)L.splice(j+1,0,Object.assign({},c,{id:'stStr',n:JX('2本のロケット','TWO ROCKETS'),un:()=>STORE.get('pixsky_sst')==='1'||GLS.has('stStr'),im:'stStr2',run:glT(SCR.strato)}));return L;};}
 const SLH0=b=>JX('空母へ帰還すると解放','Unlocks when you return to the carrier');
@@ -20841,7 +20842,7 @@ function slMsg2(){if(G.mode==='free')msg('FREE FLIGHT',JX('浮島の空を自由
  setInterval(()=>{if(FM.on&&!fmOn()){FM.on=0;FM.E=[];document.body.classList.remove('slOn');introRes(0);}},300);const R0=radio;radio=function(k,...a){if(fmOn()&&!(INTRO.rare?/^rk(z_|[bce]$)/:/^fm_/).test(k))return;return R0(k,...a);};}
 // ===== ギャラリー：専用の空域だけの演出は、ほかのマップを選べないようにする。空母の発艦・着艦は、浮島と成層圏では選べない =====
 {const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='fmUp'))return L;L1=L;for(const x of L)if(/^sl(Fs|Up|Re)$/.test(x.id))x.only='strato';else if(/^(lnDay|ldRet)$/.test(x.id))x.sea=1;const i=L.findIndex(x=>x.id==='slFs'),b=L.find(x=>x.id==='ldRet');if(i<0||!b)return L;
-  const mk=(id,n,h,re)=>{const o=Object.assign({},b,{id,n,un:()=>GLS.has(id)||DBG,op:{k:''},im:id,sea:0,only:'sky',run:()=>{const s=glSel(o),m=/^sky/.test(s.map)?s.map:'sky';SKOV=s.sk||(skEq('body')?{k:'none'}:null);if(!re){glGo('free',m,{intro:1});return;}glGo('free',m);glAir(980);introStart({land:1,ret:1});}});for(const q in b)if(b[q]===SLH0(b))o[q]=h;return o;};
+  const mk=(id,n,h,re)=>{const o=Object.assign({},b,{id,n,un:()=>GLS.has(id)||DBG,op:{k:''},im:id,sea:0,only:'sky',run:()=>{const s=glSel(o),m=/^sky/.test(s.map)?s.map:'sky';SKOV=s.sk||glNone();if(!re){glGo('free',m,{intro:1});return;}glGo('free',m);glAir(980);introStart({land:1,ret:1});}});for(const q in b)if(b[q]===SLH0(b))o[q]=h;return o;};
   L.splice(i,0,mk('fmUp',JX('浮島 ― 滝の裏からの発進','LAUNCH THROUGH THE FALLS'),JX('浮島へ出撃すると解放','Unlocks when you sortie to the Sky Isles'),0),mk('fmRe',JX('浮島 ― 滝の裏へ帰還','RETURN THROUGH THE FALLS'),JX('浮島から帰還すると解放','Unlocks when you return from the Sky Isles'),1));return L;};}
 
 // ===== v38.84：5つの空域のレールガン《GUNGNIR》（ノーマル WAVE 15）をすべて壊すと、ロケットで成層圏へ上がれる =====
@@ -21084,7 +21085,7 @@ function tzEnd(){const I=INTRO,Z=I.tz,go=Z.k==='go',f=Z.f;cxSndEnd();if(go){if(I
  const R0=radio;radio=function(k,...a){if(tzOn()&&!(INTRO.rare?/^rk(z_|[bce]$)/:/^tz_/).test(k))return;return R0(k,...a);};setInterval(()=>{if(TZ.on&&!tzOn())tzClean();},300);}
 // ===== ギャラリー =====
 {const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='tzUp'))return L;L1=L;const i=L.findIndex(x=>x.id==='slFs'),b=L.find(x=>x.id==='ldRet');if(i<0||!b)return L;
-  const mk=(id,n,h,re)=>{const o=Object.assign({},b,{id,n,un:()=>GLS.has(id)||DBG,op:{k:''},im:id,sea:0,only:'ty',run:()=>{const s=glSel(o),m=/^ty/.test(s.map)?s.map:'ty';SKOV=s.sk||(skEq('body')?{k:'none'}:null);if(!re){glGo('free',m,{intro:1});return;}glGo('free',m);glAir();introStart({land:1,ret:1});}});for(const q in b)if(b[q]===SLH0(b))o[q]=h;return o;};
+  const mk=(id,n,h,re)=>{const o=Object.assign({},b,{id,n,un:()=>GLS.has(id)||DBG,op:{k:''},im:id,sea:0,only:'ty',run:()=>{const s=glSel(o),m=/^ty/.test(s.map)?s.map:'ty';SKOV=s.sk||glNone();if(!re){glGo('free',m,{intro:1});return;}glGo('free',m);glAir();introStart({land:1,ret:1});}});for(const q in b)if(b[q]===SLH0(b))o[q]=h;return o;};
   L.splice(i,0,mk('tzUp',JX('台風の目 ― 嵐に紛れた発艦','LAUNCH FROM THE STORM'),JX('台風の目へ出撃すると解放','Unlocks when you sortie to the Eye of the Storm'),0),mk('tzRe',JX('台風の目 ― 灯りだけの着艦','LANDING BY A SINGLE LIGHT'),JX('台風の目から帰還すると解放','Unlocks when you return from the Eye of the Storm'),1));return L;};}
 
 // ===== v38.90：宇宙空母・宇宙戦艦の後部ブースター。推進剤タンク・燃焼室・冷却管の走るノズル・首振りの軸・放熱板・姿勢制御まで作りこむ =====
@@ -21155,7 +21156,7 @@ const SLRLN=[SLRL[0],[10.2,'c','pl',"Here it comes...!",'来た……！'],[16.6
 if(STORE.get('pixsky_slmg')!=='1'){STORE.set('pixsky_slmg','1');if(GLS.has('slRe')){galMark('slRs');STORE.set('pixsky_slrs','1');}}
 {const B0=slBegin;slBegin=function(k){const g=SL.gr;SL.gr=0;B0(k);if(k!=='re')return;const st=GLON?g:G.mode==='normal'&&G.wclr>=15&&STORE.get('pixsky_slrs')!=='1';if(!st){INTRO.T=SLRN;return;}if(!GLON){STORE.set('pixsky_slrs','1');galMark('slRs');}};}
 // ギャラリー：初めての打ち上げと、ストーリー版の再突入は「ストーリー」へ
-{const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='slRs'))return L;L1=L;const by=q=>L.findIndex(x=>x.id===q),a=by('slFs'),r=L[by('slRe')];if(a<0||!r)return L;const F=L.splice(a,1)[0],X=Object.assign({},r,{id:'slRs',n:JX('大気圏再突入 ― 青い空へ','RE-ENTRY ― BACK TO BLUE'),un:()=>GLS.has('slRs')||DBG,im:'slRs2',run:()=>{const s=glSel(X);SKOV=s.sk||(skEq('body')?{k:'none'}:null);glGo('free','strato');glAir();SL.gr=1;introStart({land:1,ret:1});}});
+{const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='slRs'))return L;L1=L;const by=q=>L.findIndex(x=>x.id===q),a=by('slFs'),r=L[by('slRe')];if(a<0||!r)return L;const F=L.splice(a,1)[0],X=Object.assign({},r,{id:'slRs',n:JX('大気圏再突入 ― 青い空へ','RE-ENTRY ― BACK TO BLUE'),un:()=>GLS.has('slRs')||DBG,im:'slRs2',run:()=>{const s=glSel(X);SKOV=s.sk||glNone();glGo('free','strato');glAir();SL.gr=1;introStart({land:1,ret:1});}});
  const h=JX('成層圏の WAVE 15 を突破して帰還すると解放','Clear WAVE 15 in the stratosphere and return');for(const q in X)if(X[q]===JX('成層圏から帰還すると解放','Unlocks when you return from the stratosphere'))X[q]=h;r.im='slRn';for(const x of[F,X]){x.g='st';x.s=null;}const j=by('stStr');L.splice(j<0?L.length:j+1,0,F,X);return L;};}
 
 // ===== v38.94：成層圏 WAVE 15 の決戦。地上を狙う大型衛星レーザー《HELIOS》=====
@@ -21538,7 +21539,7 @@ function ueTx(s,x,y,sz,c,o,n,cr,u){hx.save();hx.font=o.w+' '+sz+'px '+SBFN;try{h
 {const F=tlEng;tlEng=function(dt){if(!ueOn())return F(dt);const i=TUL.i;TUL.i=4;try{F(dt);}finally{TUL.i=i;}if(!AC||!EBG)return;const n=i-UEN,s=TUL.sh,d=dist(eye,INTRO.p),ps=n>=2&&n<=4,g=(ps?.95/(1+Math.pow(d/48,1.25)):.50/(1+Math.pow(d/95,1.3)))*(s&&s.room?.6:1)*(s&&s.fin?1-cxS(3,11,TUL.u):1);UE.eg=1;EBG.gain.setTargetAtTime(g,AC.currentTime,ps?.05:.18);};
  const T0=seTick;seTick=function(st,o){if(ueOn()&&TUL.sh){const n=TUL.i-UEN,u=TUL.u,k=n===1?tl2(3.1,3.4,u):n<1?0:n<5?1:n===5?1-tl2(.6,2.6,u):0;o=Object.assign({},o,{fly:1,fly0:0,thr:.48+.46*k,ab:k>.5?1:0,ti:0,ck:0,dead:0});}else if(UE.eg){UE.eg=0;try{EBG.gain.setTargetAtTime(1,AC.currentTime+.6,.1);}catch(e){}}return T0(st,o);};}
 // ギャラリー：ストーリーの最後。先にヘリオスを倒していた人は、最初から見られる
-{const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='ueEd'))return L;L1=L;const b=L.find(x=>x.id==='slRs');if(!b)return L;const X=Object.assign({},b,{id:'ueEd',im:'ueEd',n:JX('終わらない空','THE SKY GOES ON'),un:()=>GLS.has('ueEd')||STORE.get('pixsky_hls')==='1'||DBG,run:()=>{const s=glSel(X);SKOV=s.sk||(skEq('body')?{k:'none'}:null);glGo('free','strato');glAir();ueStart();}}),h=JX('ヘリオスを撃破して帰還すると解放','Destroy HELIOS and return home');for(const q in X)if(X[q]===JX('成層圏の WAVE 15 を突破して帰還すると解放','Clear WAVE 15 in the stratosphere and return'))X[q]=h;L.splice(L.indexOf(b)+1,0,X);return L;};}
+{const L0=glList;let L1=null;glList=function(){const L=L0();if(L===L1||L.some(x=>x.id==='ueEd'))return L;L1=L;const b=L.find(x=>x.id==='slRs');if(!b)return L;const X=Object.assign({},b,{id:'ueEd',im:'ueEd',n:JX('終わらない空','THE SKY GOES ON'),un:()=>GLS.has('ueEd')||STORE.get('pixsky_hls')==='1'||DBG,run:()=>{const s=glSel(X);SKOV=s.sk||glNone();glGo('free','strato');glAir();ueStart();}}),h=JX('ヘリオスを撃破して帰還すると解放','Destroy HELIOS and return home');for(const q in X)if(X[q]===JX('成層圏の WAVE 15 を突破して帰還すると解放','Clear WAVE 15 in the stratosphere and return'))X[q]=h;L.splice(L.indexOf(b)+1,0,X);return L;};}
 
 // ===== v38.97：ギャラリーの並び＝出てくる順・ステージの順 =====
 {const ORD={fl:['lnDay','ldRet','tzUp','tzRe','fmUp','fmRe','slUp','slRe'],bf:['bf_adv','bf_fort','bf_ace','bf_naval','bf_rg','encEf','encTu','encBo','encTk','encCv','encBs','encGn','encSl','encSb'],ev:['fighter','killMe','killRv','turret','boss','tank','cvIntro','carrier','bsIntro','battleship','lrgIntro','lrg','dualIntro']};
@@ -23633,5 +23634,25 @@ function hsDraw(o,T){const at=(x,y,z)=>add(add(add(o.p,mul(o.r,x)),mul(o.u,y)),m
  // ホームの空に見えている艦にも付ける
  const C0=cvmTitle;cvmTitle=function(){C0();const c=CVM.o;if(hsOn()&&c&&CVM.rdy&&CVM.map===CURMAP&&MESH.cxS&&MESH.sl_hsSide&&!tyMap()&&cvmOk())hsDraw({r:c.r,u:c.u,f:c.f,p:[c.p[0],SEAY+.35+.15*Math.sin(G.time*.6),c.p[2]]},null);};
  const P0=cvmPose;cvmPose=function(){const r=P0();if(CURMAP==='strato'&&!MESH.sl_hsSide)try{hsRear();hsTxt(1);hsTxt(-1);hsSide();}catch(e){console.error(e);}return r;};}
+
+// ===== v39.28：ギャラリーの再生画面で、標準機と《剣》の色を選ぶ。ここで選んだ色は再生だけに使い、装備中の色は変えない =====
+const GLCW={c:null,t:null,on:null,tg:0};
+function glNone(){return skEq('body')||STORE.get('pixsky_camo')==='ace'&&!GL.std&&duelWon()?{k:'none'}:null;}
+const gcC=()=>GLCW.c==null?colGet():clamp(GLCW.c,0,stMax()),gcT=()=>GLCW.t==null?tgI():GLCW.t;
+// 今の機体で選べる色の一覧（無ければ空）
+const gcL=s=>!s?STC.slice(0,stMax()+1):s.id==='x_tsurugi'?TGC.map(c=>[c.n[0],c.n[1],c.h,c.h2,c.h3]):[];
+// 《剣》は、色ごとに形を作り直す
+function gcTg(i){const v=i==null||i===tgI()?null:i;if(TGV===v)return;TGV=v;tgFlush();}
+const gcPic=(k,f)=>{if(THC[k]==null)try{THC[k]=f();}catch(e){THC[k]='';}return THC[k];};
+glStd=function(){const c=gcC(),k='_std'+c;return gcPic(k,()=>skRender({id:k,k:'body',col:c},-2.35).toDataURL());};
+const gcTgPic=()=>{const i=gcT(),s=tgSk();return gcPic('_tsu'+i,()=>{gcTg(i);try{return skRender(Object.assign({},s),-2.35).toDataURL();}finally{gcTg(null);}});};
+{const R0=glOR;glOR=function(top){R0(top);const it=GLO.it,o=glSel(it),B=$('glO').querySelector('.bd'),ac=B.querySelector('.ac'),L=gcL(o.sk);if(!ac)return;
+  const ti=o.C.findIndex(s=>s&&s.id==='x_tsurugi');if(ti>=0&&gcT()!==tgI()){const u=gcTgPic(),i=ac.querySelector('button[data-i="'+ti+'"] i');if(u&&i)i.innerHTML='<img src="'+u+'">';}
+  if(L.length<2)return;const n=o.sk?gcT():gcC(),d=document.createElement('div');d.className='gcR';d.innerHTML='<h4>'+JX('カラーリング','COLORWAY')+'<span>'+JX(...L[n])+'</span></h4><div class="cl">'+L.map((c,i)=>'<button data-c="'+i+'" class="'+(i===n?'on':'')+'" aria-pressed="'+(i===n)+'" aria-label="'+JX(c[0],c[1])+'">'+stSw(c)+'</button>').join('')+'</div>';ac.after(d);
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;if(i===n)return;if(o.sk)GLCW.t=i;else GLCW.c=i;tone(720+i*70,.06,'square',.05);glOR();});};
+ // 再生：画面に出ている機体と色を、そのまま使う
+ const P0=glPlay;glPlay=function(it){GLCW.on=null;if(!GLON&&it&&it.op&&!it.own){const o=glSel(it);GLO.sk[o.key]=o.sk?o.sk.id:'';if(!o.sk)GLCW.on=gcC();else if(o.sk.id==='x_tsurugi')gcTg(gcT());}P0(it);if(!GLON){GLCW.on=null;gcTg(null);}};
+ const C0=glClean;glClean=function(){try{C0();}finally{GLCW.on=null;gcTg(null);}};
+ const V0=VF;VF=()=>VFO==null&&GLON&&GLCW.on!=null&&!skinBody()?GLCW.on:V0();}
 
 </script></body></html>
